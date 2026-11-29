@@ -1,6 +1,37 @@
 {
  "days": [
   {
+   "headline": "영어 학습 앱을 로그인 없이 둘러볼 수 있도록 기능을 다듬었습니다.",
+   "projects": [
+    {
+     "name": "SHADOW",
+     "emoji": "🗣️",
+     "items": [
+      "로그인하지 않고도 서비스를 이용하고 후기를 미리 살펴볼 수 있게 했습니다.",
+      "방문자가 쉽게 둘러볼 수 있도록 임시 공개 여부를 켜고 끄는 스위치를 추가했습니다."
+     ]
+    }
+   ],
+   "learned": "",
+   "date": "2026-11-29",
+   "weekday": "일",
+   "commits": 2,
+   "en": {
+    "headline": "Refined features so users can explore the English learning app without logging in.",
+    "projects": [
+     {
+      "name": "SHADOW",
+      "emoji": "🗣️",
+      "items": [
+       "Enabled users to use the service and preview reviews without logging in.",
+       "Added a toggle to switch temporary public access on and off so visitors can easily explore."
+      ]
+     }
+    ],
+    "learned": ""
+   }
+  },
+  {
    "headline": "원어민 교사 앱 기능을 다듬고 소개팅 앱 운영을 잠시 보류했습니다.",
    "projects": [
     {
@@ -704,149 +735,125 @@
  ],
  "weeks": [
   {
-   "title": "신규 서비스 배포와 AI 협업 체계 확립",
+   "title": "안드로이드 앱 테스트와 새 서비스 기획·배포",
    "summary": [
-    "원어민 교사를 위한 신규 정보 웹 서비스를 기획부터 정식 배포까지 빠르게 완성했습니다.",
-    "기존 네트워크 학습 웹사이트와 모바일 앱의 관리 기능을 고도화하고 전 세계 출시를 위한 테스트를 시작했습니다.",
-    "인공지능과의 효율적인 병렬 협업 규칙을 확립하고 작업 일지와 보고 메일 자동화 체계를 구축했습니다."
+    "네트워크 학습 사이트 TRACER의 관리자 화면 기능과 대기 시간 안내 화면을 개선하고 배포했습니다.",
+    "안드로이드 앱 Tracer Route 1.1 버전을 스토어에 등록하고 비공개 테스트를 진행했습니다.",
+    "소개팅 앱 프로토타입 구축 후 보류하고, 원어민 교사를 위한 정보 공유 사이트를 새로 기획해 웹으로 배포했습니다."
    ],
    "projects": [
     {
-     "name": "Midnight Run Korea",
-     "emoji": "🏫",
-     "outcome": "국내 원어민 교사들이 학원 정보를 쉽게 검색하고 솔직한 근무 후기를 안전하게 나눌 수 있게 되었습니다.",
-     "items": [
-      "공공데이터를 활용한 전국 학원 검색 및 지도 기반 위치 조회 기능 구현",
-      "실제 근무 경험을 공유하는 리뷰 작성 공간과 자유로운 소통을 위한 익명 게시판 개설",
-      "신뢰도 유지를 위한 회원 가입 승인 절차 및 허위 게시물 관리를 위한 검수 시스템 구축",
-      "검색 포털 등록과 함께 누구나 접속해 이용할 수 있도록 웹 서비스 정식 배포"
-     ]
-    },
-    {
      "name": "TRACER",
      "emoji": "🌐",
-     "outcome": "관리자가 일상적인 대화형 명령과 통계 화면을 통해 사이트 데이터를 손쉽게 관리할 수 있게 되었습니다.",
+     "outcome": "실제 관리자 화면에서 기간별 분석과 보고서를 다루고, 인공지능 응답 대기 화면을 자연스럽게 보여줄 수 있게 되었습니다.",
      "items": [
-      "일상적인 문장으로 데이터를 조회하고 일괄 처리할 수 있는 관리자 명령창 구축",
-      "기간별 이용 통계, 문제 정답률 비교, 활동 요약 보고서 자동 생성 기능 추가",
-      "문제 풀이 및 채점 대기 화면을 개선하고 지연 시간에 맞춘 시각적 안내 카드 적용"
+      "모의 관리자 화면 기능(기간 비교·정답률 분석·보고서 생성·명령 취소) 검증 후 실제 관리자 화면에 적용",
+      "인공지능 처리 중 경로 안내와 진행 과정을 보여주는 공통 대기 화면 추가",
+      "서버 응답 속도에 맞춰 4초 이상 걸릴 때만 대기 화면이 뜨도록 표시 조건 개선"
      ]
     },
     {
      "name": "Tracer Route",
      "emoji": "📱",
-     "outcome": "앱의 전 세계 정식 출시를 앞두고 글로벌 테스터 모집과 사전 점검을 시작했습니다.",
+     "outcome": "새 화면이 적용된 1.1 버전을 전 세계 테스트로 전환하고 스토어 심사를 거쳐 참여자를 모집했습니다.",
      "items": [
-      "앱 스토어 사전 체험(비공개 테스트) 등록 및 홈 화면을 개선한 최신 버전 갱신",
-      "참여 방법과 앱 안전성을 안내하는 영문·국문 테스터 모집 전용 웹페이지 제작",
-      "글로벌 커뮤니티를 통한 초기 사용자 모집 및 스토어 안내 화면 정돈"
+      "홈 화면을 개편한 1.1 버전 구글 플레이 비공개 테스트 검토 제출 및 게시",
+      "테스트 참여 안내 페이지(국문·영문) 제작 및 최신 스크린샷 반영",
+      "커뮤니티를 통한 외부 테스트 참여자 모집 진행"
      ]
     },
     {
      "name": "소개팅 앱 say when",
      "emoji": "💬",
-     "outcome": "사용자 편의 기능과 시제품을 점검한 뒤 운영 우선순위에 따라 서비스를 안전하게 정리했습니다.",
+     "outcome": "화면 시안 설계부터 소셜 로그인과 기본 데이터베이스 연결까지 웹 프로토타입을 빠르게 확인했습니다.",
      "items": [
-      "핵심 기능을 담은 초기 시제품 화면 제작 및 간편 로그인 연동",
-      "사용자 데이터 보호 규칙 마련 및 모바일 환경에 맞춘 디자인 다듬기",
-      "개발 우선순위 조정에 따라 작업을 중단하고 서버 및 사이트를 비공개로 전환"
+      "핵심 기능 정의, 12장 분량의 화면 디자인 시안 및 다크 모드 스타일 확정",
+      "구글 로그인 연결과 데이터베이스 자동 백업 체계 마련 후 웹 배포",
+      "서비스 우선순위 재조정에 따라 배포 사이트 및 자동 백업 비활성화 보류 조치"
      ]
     },
     {
      "name": "작업실·위키",
      "emoji": "🛠️",
-     "outcome": "인공지능과의 원활한 공동 작업 규칙과 일일 보고 자동화 체계를 마련했습니다.",
+     "outcome": "인공지능 간 협업 기준을 세우고, 작업 일지와 이메일 보고 자동화로 진행 상황을 한눈에 보게 되었습니다.",
      "items": [
-      "두 인공지능이 충돌 없이 역할을 나누어 작업할 수 있는 병렬 협업 기준 정립",
-      "매일 아침 하루 일정과 밤 작업 결과를 자동으로 정리해 발송하는 보고 메일 구축",
-      "작업 기록을 알기 쉽게 정리한 공개 일지 사이트 개설 및 대외 소개 프로필 개편"
+      "두 인공지능 모델의 역할 분담 규칙 및 작업 지시서 정립",
+      "매일 아침·저녁 작업 내용과 일정을 메일로 발송하는 자동 보고 장치 구축",
+      "공개 작업 일지 웹페이지 개설 및 이력 소개 내용 전문화"
      ]
     }
    ],
    "decisions": [
-    "신규 원어민 교사 서비스는 법적 위험을 줄이기 위해 외부 글을 직접 옮겨오지 않고 자체적인 학원 검색과 리뷰를 중심으로 운영하기로 정했습니다.",
-    "소개팅 앱 서비스는 전략적 판단에 따라 추가 개발을 잠정 중단하고 비공개로 전환하기로 결정했습니다.",
-    "인공지능과의 협업 시 서로의 작업 구역을 분리하고 수정한 파일만 안전하게 반영하도록 규칙을 확립했습니다.",
-    "모바일 앱은 국내에 한정하지 않고 전 세계 사용자를 대상으로 사전 테스트를 거쳐 글로벌 출시하기로 결정했습니다."
+    "소개팅 앱은 프로토타입 검증 후 추가 개발을 보류하고 사이트를 비공개로 전환했습니다.",
+    "Tracer Route 앱의 출시 전략을 국내 한정에서 전 세계 대상 비공개 테스트로 넓혔습니다.",
+    "두 인공지능이 충돌 없이 협업할 수 있도록 파일 단위 분담과 작업 규칙을 문서로 확정했습니다."
    ],
    "next": [
-    "원어민 교사 서비스의 초기 사용자 유입과 신규 리뷰 활성화",
-    "모바일 앱 사전 테스트 피드백 수집 및 정식 출시 준비",
-    "작업 일지와 자동 보고 체계를 바탕으로 한 지속적인 서비스 운영 및 관리"
+    "새로 배포한 원어민 교사 정보 사이트의 사용자 반응 점검 및 관리자 편의 기능 보완",
+    "Tracer Route 앱 비공개 테스트 참여자 피드백 수집 및 스토어 정식 출시 준비",
+    "매일 자동으로 발송되는 작업 보고와 공개 일지 시스템의 안정적인 운영 확인"
    ],
    "start": "2026-11-23",
    "end": "2026-11-29",
-   "commits": 236,
+   "commits": 238,
    "en": {
     "projects": [
      {
-      "name": "Midnight Run Korea",
-      "emoji": "🏫",
-      "outcome": "Enabled native English teachers in Korea to easily search academy information and safely share candid workplace reviews.",
-      "items": [
-       "Implemented nationwide academy search and map-based location lookup using public open data",
-       "Built a review-sharing space for verified workplace experiences and an anonymous board for open community discussions",
-       "Set up an approval-based sign-up flow and content moderation system to maintain trust and prevent fraudulent posts",
-       "Officially launched the public web service with search engine indexing for open access"
-      ]
-     },
-     {
       "name": "TRACER",
       "emoji": "🌐",
-      "outcome": "Empowered administrators to manage site data effortlessly through natural language commands and analytics dashboards.",
+      "outcome": "Enabled period-based analytics and reporting on the production admin dashboard, along with a seamless AI response loading screen.",
       "items": [
-       "Built an admin command palette supporting natural language queries and batch operations",
-       "Added automated report generation for period-based usage metrics, question accuracy rates, and activity summaries",
-       "Improved problem-solving and grading screens with visual progress cards mapped to wait times"
+       "Validated mock admin features (period comparison, accuracy analytics, report generation, command cancellation) and deployed them to the production dashboard",
+       "Added a shared loading screen displaying routing guidance and progress during AI processing",
+       "Refined display logic so the loading screen appears only when server responses take 4 seconds or longer"
       ]
      },
      {
       "name": "Tracer Route",
       "emoji": "📱",
-      "outcome": "Initiated global closed testing and pre-launch evaluations ahead of the worldwide app store release.",
+      "outcome": "Transitioned v1.1 with new UI to a global test track, passed store review, and recruited testers.",
       "items": [
-       "Registered the app for app store closed testing and updated to the latest build featuring a revamped home screen",
-       "Created a bilingual (English/Korean) recruitment landing page detailing testing guidelines and app safety",
-       "Recruited early testers via global online communities and polished app store listing assets"
+       "Submitted and published v1.1 featuring a redesigned home screen to Google Play closed testing",
+       "Created bilingual (Korean/English) testing guide pages with updated screenshots",
+       "Recruited external testers across online communities"
       ]
      },
      {
       "name": "say when (dating app)",
       "emoji": "💬",
-      "outcome": "Evaluated prototype features and usability, then gracefully sunset the service in line with operational priorities.",
+      "outcome": "Rapidly validated a web prototype spanning UI wireframes, social login, and primary database integration.",
       "items": [
-       "Built an early prototype UI covering core flows with social login integration",
-       "Established user data protection policies and refined mobile-responsive UI design",
-       "Halted development following priority reallocations, taking the server and web service private"
+       "Defined core features and finalized 12 screen wireframes along with dark mode styling",
+       "Connected Google login, established automated database backups, and deployed to the web",
+       "Put live site and automated backups on hold following service priority realignment"
       ]
      },
      {
       "name": "Workshop & Wiki",
       "emoji": "🛠️",
-      "outcome": "Established parallel collaboration guidelines for AI assistants and built an automated daily reporting pipeline.",
+      "outcome": "Established AI collaboration standards and gained real-time visibility through automated dev logs and email reporting.",
       "items": [
-       "Defined parallel workflow protocols to prevent workspace collisions across multiple AI assistants",
-       "Built automated email reporting scripts dispatching daily schedules and overnight progress digests every morning",
-       "Launched a public dev log website showcasing work records and redesigned external public profiles"
+       "Established role division rules and operational guidelines for two AI models",
+       "Built automated morning and evening email reports covering dev tasks and schedules",
+       "Launched a public work log webpage and refined professional experience summaries"
       ]
      }
     ],
-    "title": "New Service Launch and Establishment of AI Collaboration Workflows",
+    "title": "Android App Testing, New Service Planning & Deployment",
     "summary": [
-     "Delivered a new information web service for native English teachers from concept to production launch.",
-     "Enhanced administrative capabilities for the existing network learning platform and initiated global mobile app testing.",
-     "Formulated multi-AI collaboration protocols and automated work logs and daily reporting emails."
+     "Improved and deployed admin dashboard features and loading screens for TRACER, a network learning platform.",
+     "Published Android app Tracer Route v1.1 to the store and ran a closed test.",
+     "Prototyped and paused a dating app, then planned and deployed a new community site for native English teachers."
     ],
     "decisions": [
-     "Decided to operate the native teacher service centered on in-house academy search and direct user reviews rather than scraping external posts, minimizing legal exposure.",
-     "Decided to pause further development on the dating app and take it private based on strategic prioritization.",
-     "Established strict protocols for AI collaboration to isolate work directories and safely commit only modified files.",
-     "Decided to target a worldwide audience rather than a local-only launch, proceeding through global pre-launch testing."
+     "Paused further development on the dating app after prototype validation and took the site offline.",
+     "Expanded the Tracer Route launch strategy from domestic-only to global closed testing.",
+     "Documented file-level division and workflow rules to enable conflict-free collaboration between two AI models."
     ],
     "next": [
-     "Drive early user acquisition and active review contributions for the native English teacher platform",
-     "Collect feedback from mobile app closed testing and prepare for the official global launch",
-     "Maintain ongoing service operations backed by public work logs and automated reporting systems"
+     "Monitor user response for the new teacher community site and add admin convenience features",
+     "Collect feedback from Tracer Route closed testers and prepare for official store launch",
+     "Ensure stable operation of automated daily dev reports and the public log system"
     ]
    }
   },
@@ -972,5 +979,5 @@
    }
   }
  ],
- "updated": "2026-11-28 22:04"
+ "updated": "2026-11-29 22:36"
 }
