@@ -655,3 +655,6 @@
 
 ## [2026-11-30] output | 원어민 교사 앱 개인정보 안내 보강 및 Search Console 사이트 계정 인증 (앱)
 - `about.html`에 GA4 분석 쿠키·수집 항목·차단 방법 명시(`50495ae`, `about_design.spec.js` 8/8 통과). `midnightrunkorea@gmail.com` Search Console 소유권 확인 파일(`web/googlebdf50b084bf3e85c.html`) 추가·배포(`68ae29e`) 및 URL 접두어 인증 완료(`/sitemap.xml` 2,359쪽 확인). [[fair-work]] · [[개발 보드]]
+
+## [2026-11-30] output | 일지 자동 요약에 원어민 교사 앱(Midnight Run Korea) 이름 추가
+- `scripts/journal-site.py` 프로젝트 이름 목록(한·영)에 추가. 11/29 일지에서 "영어 학습 앱"으로 잘못 요약된 문제 방지.

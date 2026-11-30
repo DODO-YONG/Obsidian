@@ -22,7 +22,7 @@ DATA = VAULT / "docs" / "journal" / "data.json"
 SKIP = re.compile(r"^(vault backup|private 백업|Merge |일지:)", re.I)
 WD = "월화수목금토일"
 PROJECT_HINT = ("프로젝트 이름은 되도록 이 중에서 고른다: TRACER(CCNA 문제·해설 사이트), Tracer Route(안드로이드 앱), "
-                "소개팅 앱 say when, Heartline(가상 연인 웹앱), SHADOW(영어 섀도잉 코치), MIRROR(면접 연습), "
+                "소개팅 앱 say when, Midnight Run Korea(원어민 교사 앱), Heartline(가상 연인 웹앱), SHADOW(영어 섀도잉 코치), MIRROR(면접 연습), "
                 "SENTINEL(보안 점검), SWEEPER(노트북 정리), 작업실·위키(규칙·자동 장치·사이트). 이름 뒤 괄호 설명은 쓰지 않는다.")
 
 
@@ -67,7 +67,7 @@ RULES = ("이 글은 누구나 보는 공개 사이트에 올라간다. 처음 �
          "파일을 만들거나 고치거나 명령을 실행하지 말고, JSON 하나만 출력하라(코드블록 표시 없이). " + PROJECT_HINT)
 
 
-EN_NAMES = ("Project names: keep TRACER, Tracer Route, Heartline, SHADOW, MIRROR, SENTINEL, SWEEPER as is; "
+EN_NAMES = ("Project names: keep TRACER, Tracer Route, Midnight Run Korea, Heartline, SHADOW, MIRROR, SENTINEL, SWEEPER as is; "
             "'소개팅 앱 say when' → 'say when (dating app)'; '작업실·위키' → 'Workshop & Wiki'.")
 
 
