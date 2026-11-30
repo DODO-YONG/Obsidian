@@ -652,3 +652,6 @@
 
 ## [2026-11-30] output | 원어민 교사 앱 방문 통계(GA4) 연결 (앱)
 - Midnight Run Korea에 Google Analytics 4(`G-N250EY8REN`) 도입 및 배포(`c4028c4`). 외부 `web/ga.js`(운영 도메인 전용·초대 코드 제거·광고 개인화/Google Signals 끔), 공개 HTML 13개(`admin.html` 제외)·정적 학원 페이지 2,356개에 GA4 최소 CSP 허용, `about.html` 개인정보 안내 수정. GA4 Data Redaction(`code`) 설정. `generate_seo_pages.py --self-test` 및 Playwright E2E 22/22 통과. [[fair-work]] · [[개발 보드]]
+
+## [2026-11-30] output | 원어민 교사 앱 개인정보 안내 보강 및 Search Console 사이트 계정 인증 (앱)
+- `about.html`에 GA4 분석 쿠키·수집 항목·차단 방법 명시(`50495ae`, `about_design.spec.js` 8/8 통과). `midnightrunkorea@gmail.com` Search Console 소유권 확인 파일(`web/googlebdf50b084bf3e85c.html`) 추가·배포(`68ae29e`) 및 URL 접두어 인증 완료(`/sitemap.xml` 2,359쪽 확인). [[fair-work]] · [[개발 보드]]
