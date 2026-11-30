@@ -649,3 +649,6 @@
 
 ## [2026-11-29] output | 원어민 교사 앱 임시 공개 스위치
 - 친구 시험용으로 로그인 없이 리뷰 전부 읽기(DB 스위치 open_read, 켜짐). 쓰기·Lounge는 그대로. Supabase 적용·실사이트 확인(로그아웃 상태로 리뷰 목록 보임). 시험 Claude DB 6·agy 화면 6, 전체 191 통과. 끄는 일은 개발 보드에. [[fair-work]] · [[개발 보드]]
+
+## [2026-11-30] output | 원어민 교사 앱 방문 통계(GA4) 연결 (앱)
+- Midnight Run Korea에 Google Analytics 4(`G-N250EY8REN`) 도입 및 배포(`c4028c4`). 외부 `web/ga.js`(운영 도메인 전용·초대 코드 제거·광고 개인화/Google Signals 끔), 공개 HTML 13개(`admin.html` 제외)·정적 학원 페이지 2,356개에 GA4 최소 CSP 허용, `about.html` 개인정보 안내 수정. GA4 Data Redaction(`code`) 설정. `generate_seo_pages.py --self-test` 및 Playwright E2E 22/22 통과. [[fair-work]] · [[개발 보드]]
