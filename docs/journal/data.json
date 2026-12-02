@@ -1,6 +1,75 @@
 {
  "days": [
   {
+   "headline": "Midnight Run Korea 화면·리뷰 설계와 작업실·프로필을 정리한 하루",
+   "projects": [
+    {
+     "name": "Midnight Run Korea",
+     "emoji": "🌙",
+     "items": [
+      "첫 페이지에 서비스를 만든 이유를 담고 전체 구성을 보기 쉽게 다듬었다.",
+      "소개 페이지를 나누고 상단 메뉴에 이용 방식 안내를 더해 구조를 정리했다.",
+      "정정 요청이 들어오면 글을 즉시 가리는 원칙을 정하고, 사이트 문구와 기록 사이의 어긋난 내용을 맞췄다.",
+      "태그와 자유 글을 함께 써서 리뷰를 빠르게 남길 수 있는 방식과 대우·지시·블랙리스트 협박 관련 세부 태그를 정리했다.",
+      "달빛·구름 태그와 달 모양으로 한눈에 볼 수 있는 요약 방식을 설계했다."
+     ]
+    },
+    {
+     "name": "작업실·위키",
+     "emoji": "🛠️",
+     "items": [
+      "공개 프로필에 빠졌던 경력과 업무 설명을 보강하고 군더더기를 덜어내 간결하게 다듬었다.",
+      "끝난 실험 파일과 쓰지 않는 페이지를 정리하고, 작업 규칙을 줄이는 과정에서 빠진 핵심 항목 세 가지를 되살렸다.",
+      "자동 일지 요약에 쓰던 AI 모델이 지원 종료되어 새 모델로 교체하고 전날 일지를 다시 만들었다."
+     ]
+    },
+    {
+     "name": "TRACER",
+     "emoji": "📡",
+     "items": [
+      "소개 페이지에 안드로이드 앱 비공개 테스트 참여 안내를 추가했다."
+     ]
+    }
+   ],
+   "learned": "리뷰를 부담 없이 빠르게 남길 수 있도록 태그와 자유 글을 결합하고, 정정 요청이 들어오면 즉시 가리는 운영 원칙을 세웠다.",
+   "date": "2026-12-02",
+   "weekday": "수",
+   "commits": 21,
+   "en": {
+    "headline": "Designed Midnight Run Korea pages and review flows, and tidied up the workshop and profile",
+    "projects": [
+     {
+      "name": "Midnight Run Korea",
+      "emoji": "🌙",
+      "items": [
+       "Added the motivation behind the service to the landing page and refined the overall layout for readability.",
+       "Split the about page and added a how-it-works guide to the top navigation to clarify the site structure.",
+       "Established a policy to immediately hide posts upon correction requests and aligned discrepancies between site copy and records.",
+       "Organized a quick review format combining tags with free-form text, along with detailed tags for treatment, instructions, and blacklist threats.",
+       "Designed an at-a-glance summary format using moonlight and cloud tags with moon shapes."
+      ]
+     },
+     {
+      "name": "Workshop & Wiki",
+      "emoji": "🛠️",
+      "items": [
+       "Added missing career history and role descriptions to the public profile and trimmed unnecessary details for conciseness.",
+       "Cleaned up completed experiment files and unused pages, and restored three key items dropped while condensing workflow rules.",
+       "Replaced the deprecated AI model used for automated log summaries with a new model and regenerated the previous day's log."
+      ]
+     },
+     {
+      "name": "TRACER",
+      "emoji": "📡",
+      "items": [
+       "Added instructions for joining the Android app closed test to the about page."
+      ]
+     }
+    ],
+    "learned": "Combined tags and free-form text so reviews can be left quickly without friction, and established an operational policy to immediately hide posts upon correction requests."
+   }
+  },
+  {
    "headline": "원어민 교사 앱의 외부 글 공개 방식과 정정 요청 처리 원칙을 정리했다.",
    "projects": [
     {
@@ -805,91 +874,93 @@
  ],
  "weeks": [
   {
-   "title": "교사 앱 검색 노출과 작업실 대정리",
+   "title": "교사 앱 검색·리뷰 다듬고 작업실 정리",
    "summary": [
-    "원어민 교사 앱이 구글과 빙 검색에 잘 잡히도록 검색엔진 등록과 방문자 통계 연결을 마쳤습니다.",
-    "비회원도 리뷰를 맛보기로 볼 수 있게 화면과 지도 정렬을 다듬고, 외부 글 공개와 정정 요청 처리 원칙을 세웠습니다.",
-    "안드로이드 앱 비공개 테스트 참여 안내를 올리고, 오래된 실험 파일과 작업실 규칙을 깔끔하게 정리했습니다."
+    "원어민 교사 앱이 구글과 빙 검색에 잘 잡히도록 등록을 마치고, 로그인하지 않은 방문자도 리뷰를 미리 볼 수 있게 열었습니다.",
+    "리뷰를 빠르게 남길 수 있는 태그와 정정 요청 처리 원칙을 세우고, 첫 페이지와 소개 메뉴를 읽기 쉽게 나누었습니다.",
+    "끝난 실험과 쓰지 않는 페이지를 정리해 작업 규칙을 가볍게 만들고, 일지 자동 요약 모델과 프로필 경력도 새로 다듬었습니다."
    ],
    "projects": [
     {
      "name": "Midnight Run Korea",
-     "emoji": "🗺️",
-     "outcome": "검색엔진을 통해 처음 방문한 사람도 학원 리뷰를 미리 살펴보고 쉽게 찾아올 수 있게 되었습니다.",
+     "emoji": "🌙",
+     "outcome": "검색으로 들어온 방문자도 리뷰를 맛보고 쉽게 후기를 남길 수 있게 되었습니다.",
      "items": [
-      "구글과 빙 검색엔진에 사이트를 등록하고 방문자 통계 도구와 개인정보 안내를 보강했습니다.",
-      "비회원도 기존 외부 글과 리뷰를 맛보기로 볼 수 있게 하고, 지도 목록을 글이 많은 순으로 정렬했습니다.",
-      "외부 글들을 해당 학원과 한 번에 연결하고, 리뷰 탭의 글 표시 및 로그인 오류를 고쳤습니다.",
-      "외부 글 공개 방식과 정정 요청 처리 원칙을 정리하고, 가입 질문 확인 과정을 빠르게 다듬었습니다."
+      "방문자 통계를 연결하고 구글·빙 검색 도구에 사이트를 등록해 검색 노출 기반을 마련함",
+      "비회원도 기존 외부 글과 리뷰를 맛보기로 볼 수 있게 열고, 지도 목록을 글이 많은 순으로 정렬하며 로그인 오류를 고침",
+      "기존 외부 글을 각 학원에 한꺼번에 연결하고, 가입 시 3가지 질문을 빠르게 확인하도록 개선함",
+      "대우·지시·블랙리스트 협박 등 리뷰 태그와 빠른 작성 방식을 정리하고, 첫 페이지와 소개·이용 방법 메뉴를 알기 쉽게 나눔",
+      "정정 요청이 들어오면 즉시 가리는 처리 원칙을 세우고 사이트 문구와 위키의 어긋난 부분을 바로잡음"
      ]
     },
     {
      "name": "작업실·위키",
-     "emoji": "🧹",
-     "outcome": "불필요한 페이지와 규칙을 덜어내고 공개 소개 자료를 최신 상태로 정비했습니다.",
+     "emoji": "🛠️",
+     "outcome": "불필요한 기록과 규칙을 덜어내고 자동 일지와 소개 페이지를 최신 상태로 맞췄습니다.",
      "items": [
-      "TRACER 소개 페이지에 안드로이드 비공개 테스트 참여 안내를 추가했습니다.",
-      "공개 개발자 프로필에 빠졌던 경력과 업무 소개를 채워 넣고 간결하게 다듬었습니다.",
-      "끝난 실험과 쓰지 않는 페이지를 지우고 작업실 규칙을 핵심만 남게 줄인 뒤, 빠진 필수 항목을 보완했습니다.",
-      "주간 일지 자동 요약 대상 목록에 Midnight Run Korea를 추가했습니다."
+      "끝난 비교 실험 결과와 쓰지 않는 페이지를 지우고 작업 규칙을 간결하게 정리함",
+      "일지 자동 요약 프로젝트 목록에 Midnight Run Korea를 추가하고, 요약에 쓰는 AI 모델을 새로 바꿔 12월 1일 일지를 다시 만듦",
+      "깃허브 프로필의 경력 소개를 링크드인 내용에 맞춰 보강하고 간결하게 다듬음",
+      "TRACER 소개 페이지에 안드로이드 비공개 테스트 참여 안내를 추가함"
      ]
     }
    ],
    "decisions": [
-    "원어민 교사 앱의 테스트용 임시 공개를 끄고, 검색엔진에 정식으로 노출하는 방향으로 운영하기로 정했습니다.",
-    "수집된 외부 글은 별도 수정 없이 원문 그대로 공개하기로 결정했습니다.",
-    "정정 요청 처리 원칙을 마련하되, 법률 상담 안내는 포함하지 않기로 했습니다.",
-    "규칙을 간소화하면서도 협업 구역 경로, 브라우저 확인, 모순 표기 기준 세 가지는 꼭 남기기로 했습니다."
+    "원어민 교사 앱에서 정정 요청이 들어오면 즉시 가림 처리하기로 하고, 안내 문구에서 법률 상담 안내는 빼기로 정함",
+    "기존 외부 글을 그대로 공개하고 비회원에게도 리뷰 맛보기를 제공하기로 정함",
+    "리뷰를 빠르게 남길 수 있도록 상황별 태그를 두고, 서비스 소개는 만든 이유와 이용 방법 메뉴로 나누어 안내하기로 정함",
+    "작업 규칙은 짧게 줄이되 구역 경로·브라우저 확인·모순 표기 세 가지 핵심 원칙은 그대로 유지하기로 정함"
    ],
    "next": [
-    "검색엔진 등록과 방문자 통계 연결 이후 유입 흐름과 리뷰 노출 상태를 확인합니다.",
-    "TRACER 안드로이드 비공개 테스트 안내를 통해 모이는 참여자 의견을 살핍니다.",
-    "새로 다듬은 작업실 규칙과 프로젝트 목록에 맞춰 주간 기록을 이어갑니다."
+    "구글·빙 검색 등록과 방문자 통계가 잘 잡히는지 살펴보며 원어민 교사 앱 첫 페이지 다듬기",
+    "TRACER 안드로이드 비공개 테스트 참여 안내 이후 들어오는 반응 확인하기",
+    "새로 바꾼 일지 자동 요약 모델의 결과 품질 점검하기"
    ],
    "start": "2026-11-30",
    "end": "2026-12-06",
-   "commits": 25,
+   "commits": 38,
    "en": {
     "projects": [
      {
       "name": "Midnight Run Korea",
-      "emoji": "🗺️",
-      "outcome": "Enabled first-time visitors arriving via search engines to easily find the site and preview academy reviews.",
+      "emoji": "🌙",
+      "outcome": "Enabled visitors arriving from search to preview reviews and easily submit their own.",
       "items": [
-       "Registered the site with Google and Bing search engines, integrated visitor analytics, and expanded the privacy notice.",
-       "Enabled non-members to preview external posts and reviews, and sorted the map list by post count.",
-       "Bulk-linked external posts to their corresponding academies, and fixed review tab display issues and login bugs.",
-       "Defined policies for publishing external posts and handling correction requests, and streamlined the signup question review flow."
+       "Connected visitor analytics and registered the site with Google and Bing search tools to establish search visibility.",
+       "Opened previews of existing external posts and reviews to non-members, sorted the map list by post count, and fixed login errors.",
+       "Bulk-linked existing external posts to each academy and streamlined the three-question check during sign-up.",
+       "Organized review tags—including treatment, instructions, and blacklist threats—along with quick-entry flows, and separated the landing page and About/How to Use menus for clarity.",
+       "Established a policy to immediately hide content upon correction requests and resolved inconsistencies between site copy and the wiki."
       ]
      },
      {
       "name": "Workshop & Wiki",
-      "emoji": "🧹",
-      "outcome": "Removed obsolete pages and rules while bringing public profile materials up to date.",
+      "emoji": "🛠️",
+      "outcome": "Trimmed unnecessary records and rules, and brought the automated devlog and intro pages up to date.",
       "items": [
-       "Added Android closed-testing participation instructions to the TRACER landing page.",
-       "Filled in missing career history and work descriptions on the public developer profile and refined the copy for conciseness.",
-       "Deleted concluded experiments and unused pages, trimmed workshop rules to essentials, and restored missing required items.",
-       "Added Midnight Run Korea to the automated weekly log summary list."
+       "Removed completed comparison experiment results and unused pages, and simplified workspace rules.",
+       "Added Midnight Run Korea to the automated log summary project list, switched the summarization AI model, and regenerated the December 1 log.",
+       "Expanded and tightened the career overview on the GitHub profile to align with LinkedIn.",
+       "Added Android closed testing participation instructions to the TRACER intro page."
       ]
      }
     ],
-    "title": "Teacher App Search Indexing & Workshop Cleanup",
+    "title": "Refined Teacher App Search & Reviews and Cleaned Up Workshop",
     "summary": [
-     "Registered the native-teacher app with Google and Bing and connected visitor analytics to improve search visibility.",
-     "Refined the UI and map sorting so non-members can preview reviews, and established policies for publishing external posts and handling correction requests.",
-     "Published Android closed-testing instructions and cleaned up outdated experiment files and workshop rules."
+     "Registered the native English teacher app with Google and Bing for search visibility and opened review previews to logged-out visitors.",
+     "Established tags for quick review writing and a correction request policy, and split the landing page and intro menus for readability.",
+     "Cleaned up finished experiments and unused pages to lighten workspace rules, and updated the automated log summary model and profile career overview."
     ],
     "decisions": [
-     "Turned off temporary test visibility for the native-teacher app and decided to index it officially on search engines.",
-     "Decided to publish collected external posts verbatim without modification.",
-     "Established a correction-request policy while excluding legal advice notices.",
-     "Retained three essential items while simplifying the rules: collaboration zone paths, browser verification, and contradiction-marking criteria."
+     "Decided to immediately hide content upon correction requests in the native English teacher app and remove legal consultation notices from the copy.",
+     "Decided to keep existing external posts public and provide review previews to non-members.",
+     "Decided to offer situational tags for faster review writing and split the service introduction into 'Why We Built It' and 'How to Use' menus.",
+     "Decided to shorten workspace rules while retaining three core principles: zone paths, browser verification, and contradiction flags."
     ],
     "next": [
-     "Monitor traffic trends and review visibility following search engine registration and analytics setup.",
-     "Review participant feedback gathered from the TRACER Android closed-testing notice.",
-     "Continue weekly logging in line with the updated workshop rules and project list."
+     "Monitor Google and Bing search indexing and visitor analytics while refining the native English teacher app landing page",
+     "Check incoming responses following the TRACER Android closed testing announcement",
+     "Review the output quality of the newly switched automated log summary model"
     ]
    }
   },
@@ -1138,5 +1209,5 @@
    }
   }
  ],
- "updated": "2026-12-02 11:30"
+ "updated": "2026-12-02 22:02"
 }
