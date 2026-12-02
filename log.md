@@ -719,3 +719,6 @@
 
 ## [2026-12-02] output | Midnight Run Korea 리뷰 빠르게 쓰기(태그 + 자유 글)
 - [[fair-work]] 설계 결정 추가. 👍6·👎8 태그, Anything else 글(선택), 제목 비우면 자동, Add more 접기. DB 패치 Supabase 적용, 배포 `085286a`
+
+## [2026-12-02] output | Midnight Run Korea About 페이지 나눔
+- [[fair-work]] 설계 결정 추가. About / How reviews work / Privacy, 학원용 원칙은 정정 요청 화면으로
