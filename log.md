@@ -734,3 +734,6 @@
 
 ## [2026-12-02] output | Midnight Run Korea 대우·지시 태그·빈도·예시 도우미
 - [[fair-work]] 가스라이팅·불합리한 지시를 행동 단위 태그로, 세 묶음 18개, 빈도, 예시 틀
+
+## [2026-12-02] output | Midnight Run Korea 블랙리스트 협박 태그
+- [[fair-work]] 🗣️ 묶음에 threatened_blacklist 추가
