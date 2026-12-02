@@ -694,3 +694,6 @@
 
 ## [2026-12-02] output | TRACER 소개 페이지에 안드로이드 비공개 테스트 참여 안내
 - `docs/ccna/about.html`: "출시 예정"·QR 자리 → 테스트 참여 버튼·3단계 카드(영·한), FAQ·맺음말도 "지금 테스터로 받기"로. 기존 모집 페이지 `docs/tracer-route/#join`으로 연결, 그 페이지에 `?lang=` 지원 추가.
+
+## [2026-12-02] output | GitHub 프로필에 LabQ 경력 추가
+- `scripts/profile/README.template.md`: LabQ AI Researcher(정규직, 2022-04~2023-05, 사용자 확인) 경력 칸·소개 문단에 추가 → 프로필 README 반영. 링크드인과 다른 점은 사용자 확인 대기.

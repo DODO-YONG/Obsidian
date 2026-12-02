@@ -5,7 +5,7 @@
 **Aspiring Network & Security Engineer** · building AI agents and automation tools
 
 I'm building a career in network and security engineering, with the goal of working in KY or IN.
-Before tech I spent three years in retail management in South Korea, then moved into data science as a bootcamp teaching assistant and mentor. I learn by building: recently I designed, shipped, and operated several small AI agents and web apps on my own, with security and zero running cost as ground rules.
+Before tech I spent three years in retail management in South Korea, then moved into data science as a bootcamp teaching assistant and mentor, and worked full-time as an AI researcher at LabQ. I learn by building: recently I designed, shipped, and operated several small AI agents and web apps on my own, with security and zero running cost as ground rules.
 
 [🌐 Workshop site](https://dodo-yong.github.io/Obsidian/) · [📓 Work journal (daily & weekly)](https://dodo-yong.github.io/Obsidian/journal/?lang=en) · [🧠 TRACER (live)](https://tracer-eosin.vercel.app/ccna/) · [📁 Main repository](https://github.com/DODO-YONG/Obsidian)
 
@@ -20,6 +20,8 @@ Before tech I spent three years in retail management in South Korea, then moved 
 - **Fast Campus — SeSAC Business Big Data Analyst program** (a Seoul city-funded software academy), Aug 2021 – Jan 2022: learning manager. Answered learner questions on lectures and projects, wrote and graded assignments, wrote lecture notes, and ran day-to-day course operations (Python, SQL, Linux, Tableau, ML/DL).
 - **Fast Campus — corporate training**, Jun 2021 – Sep 2021: lab assistant for data analysis, machine learning, and Python courses delivered to large Korean employers (KB Financial Group, SK Group, LG Electronics).
 - **Fast Campus — SK Academy AI/DT training**, Dec 2020 – Jan 2021: lab assistant for SK Group new hires' data analysis course (code reviews, hands-on labs, troubleshooting).
+
+**LabQ** · AI Researcher · Full-time · Apr 2022 – May 2023
 
 **Deepnoid** (Korean medical-imaging AI company) · Contract · Feb 2021 – Mar 2021
 - Collected and prepared data for the clinical research team.
