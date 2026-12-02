@@ -710,3 +710,6 @@
 - `scripts/journal-site.py`·`scripts/work-report.py` 모델 교체, 12-01 일지·11-30 주 회고 다시 만듦(한·영), `CLAUDE.md` 모델 목록에서 없어진 `gemini-4-argon-high` 빼고 Carbon으로 합침
 
 ## [2026-12-02] lint | 위키 A/B 실험 결과 파일 2개 삭제(`wiki/shared/output/`)
+
+## [2026-12-02] output | Midnight Run Korea 소개 페이지: 만든 이유·게시 방식·정정 요청 즉시 가림
+- [[fair-work]] 설계 결정 추가. 처벌 면제 약속은 쓰지 않고, 정정 요청은 바로 가린 뒤 사실이면 다시 공개로 합침
