@@ -18,6 +18,7 @@ date: 2026-11-26
 - **일본 확장 검토**: [[일본 확장 검토_261127]] — 일본은 큰 파견 회사·사회보험 빼기가 문제, 공식 자료 대응표, 한국판이 자리 잡은 뒤 다시 봄
 
 ## 설계 결정
+- **대우·지시 태그 + 빈도 + 예시 도우미**(사용자 2026-12-02 '가스라이팅·불합리한 지시는 어떻게 적을지 애매', 명세 2단계): '가스라이팅' 같은 판단어 대신 **행동 단위**로 고름. 👎를 💰 Pay & contract / 🗣️ How you were treated(비자·LOR 위협, 내 탓으로 돌림, 약속 부인, '한국에선 원래 이래', 학생·직원 앞 비하, 월급 얘기 금지, 감시, 근무 외 연락) / 📋 Unreasonable instructions(무급 추가 근무, 계약 밖 일, 모르는 서류 서명 압박, 학부모·기관에 거짓말 요구, 병가 막음) 세 묶음 18개로. 대우·지시를 고르면 '얼마나 자주'(Once·A few times·Regularly). 'Write one example' 누르면 글 칸에 'What was said or asked / What happened after' 틀(안 채운 줄은 빼고 저장). 글 칸 아래 '날짜·나만 아는 일은 빼라' 신원 안내. 학원 집계는 묶음별. 옛 태그 키 유지. 배포 `7d5a98e`.
 - **첫 페이지 정리**(사용자 2026-12-02 '지저분해'): 페이지마다 할 일 하나 — Home은 학원 찾기(제목·검색·예시·지도 한 줄 → 지역별 둘러보기 → 'Why this exists' 한 칸, 검색 중엔 숨김). 'midnight run이란' 칸은 Why 칸에 합치고, 사용법 3단계는 How it works로(지역 팁 포함). About 아래 카드 4개 → 'More:' 링크 한 줄.
 - **첫 페이지에 만든 이유**(사용자 2026-12-02): 홈 사용법 3단계 아래 'Why this exists' 칸(가족이 한국에서 교사·비자 협박·계약 불이행·아는 교사 몇 명이 midnight run, No money from schools, Read our story → About). 검색이 먼저, 이유는 짧게 아래. '두 명' 대신 'a few teachers'(사용자).
 - **About 페이지 나눔**(사용자 2026-12-02 '내용이 너무 많아'): `about.html`(약속 3개·Why the name·Why we built this·다른 페이지 카드 4개) / 새 `rules.html` How it works(사용법 4단계·누가 읽나·리뷰 규칙·게시 방식, 머리 메뉴 About 옆에 따로 — 사용자 "소개하는 곳·어떻게 쓰는지 알려 주는 곳 따로") / 새 `privacy.html` Privacy(수집 항목·삭제와 연락) / 학원용 처리 원칙은 `request.html` 맨 위로. 머리 메뉴 = … About · How it works(휴대폰 폭에선 둘 다 숨김), 바닥 메뉴 = Map · About · How it works · Privacy · Feedback · For schools. 정적 학원 페이지 바닥·sitemap도 갱신.

@@ -731,3 +731,6 @@
 
 ## [2026-12-02] output | Midnight Run Korea 첫 페이지 정리
 - [[fair-work]] 홈을 검색→지역→Why 세 덩어리로, About 카드는 링크 한 줄로
+
+## [2026-12-02] output | Midnight Run Korea 대우·지시 태그·빈도·예시 도우미
+- [[fair-work]] 가스라이팅·불합리한 지시를 행동 단위 태그로, 세 묶음 18개, 빈도, 예시 틀
