@@ -737,3 +737,6 @@
 
 ## [2026-12-02] output | Midnight Run Korea 블랙리스트 협박 태그
 - [[fair-work]] 🗣️ 묶음에 threatened_blacklist 추가
+
+## [2026-12-02] output | Midnight Run Korea 달빛·구름 태그와 달 모양 요약
+- [[fair-work]] 좋은 점 15개, 금빛 달빛·라벤더 구름, 학원 페이지 달 모양 요약
