@@ -708,3 +708,5 @@
 
 ## [2026-12-02] lint | 자동 보고 모델 교체: `gemini-3.8-flash-medium`이 agy에서 사라져 12-01 일지·보고 요약 실패 → `gemini-4-neon-medium`
 - `scripts/journal-site.py`·`scripts/work-report.py` 모델 교체, 12-01 일지·11-30 주 회고 다시 만듦(한·영), `CLAUDE.md` 모델 목록에서 없어진 `gemini-4-argon-high` 빼고 Carbon으로 합침
+
+## [2026-12-02] lint | 위키 A/B 실험 결과 파일 2개 삭제(`wiki/shared/output/`)
