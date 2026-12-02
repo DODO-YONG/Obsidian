@@ -23,9 +23,8 @@ Before tech I spent three years in retail management in South Korea, then moved 
 - **Fast Campus — SK Academy AI/DT training**, Dec 2020 – Jan 2021: lab assistant for SK Group new hires' data analysis course. Explained code, ran hands-on labs, and troubleshot learners' errors. Structured data: scikit-learn and logistic regression basics. Unstructured data: word-frequency analysis, topic modeling, and news clustering.
 
 **LabQ** · AI Researcher · Full-time · Apr 2022 – May 2023
-- Wrote proposals for Korea's government-funded **AI Voucher program**, which pairs AI companies with non-AI businesses to build AI solutions. Turned each partner's business problem into a technical plan with scope, data, and evaluation criteria.
-- Built and evaluated the AI models described in those proposals, taking projects from the pitch to a working model.
-- Co-wrote a proposal with a security company to add AI to CCTV for detecting dangerous situations; it passed the first-round document review.
+- Wrote proposals for Korea's government-funded **AI Voucher program**, then built and evaluated the proposed models.
+- Co-wrote an AI CCTV danger-detection proposal with a security company (passed first-round review).
 
 **Deepnoid** (Korean medical-imaging AI company) · Contract · Feb 2021 – Mar 2021
 - Collected and prepared data for the clinical research team.
