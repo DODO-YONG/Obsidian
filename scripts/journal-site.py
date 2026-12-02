@@ -51,7 +51,7 @@ def ask_json(prompt):
     """agy에 JSON만 달라고 하고 꺼낸다. 실패하면 None."""
     for _ in range(2):
         try:
-            r = subprocess.run([str(VAULT / "scripts" / "gemini.sh"), "-m", "gemini-3.8-flash-medium", prompt],
+            r = subprocess.run([str(VAULT / "scripts" / "gemini.sh"), "-m", "gemini-4-neon-medium", prompt],
                                capture_output=True, text=True, timeout=600, cwd=VAULT)
             t = r.stdout
             i, j = t.find("{"), t.rfind("}")

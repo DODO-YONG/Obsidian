@@ -1,26 +1,39 @@
 {
  "days": [
   {
-   "headline": "커밋 6건",
+   "headline": "원어민 교사 앱의 외부 글 공개 방식과 정정 요청 처리 원칙을 정리했다.",
    "projects": [
     {
-     "name": "작업 기록",
-     "emoji": "📝",
+     "name": "Midnight Run Korea",
+     "emoji": "🏫",
      "items": [
-      "자동 백업: 2026-12-01 09:48",
-      "원어민 교사 앱 외부 글 일괄 학원 연결 기록",
-      "원어민 교사 앱 정정 요청 처리 원칙 기록",
-      "원어민 교사 앱 정정 원칙에서 법률 상담 안내 뺌",
-      "원어민 교사 앱 외부 글 그대로 공개 결정 기록",
-      "원어민 교사 앱 가입 질문 3 빠른 확인 기록"
+      "외부에서 모은 글을 여러 학원에 한꺼번에 연결한 작업을 기록했다.",
+      "내용 정정 요청을 처리하는 원칙을 정리하고, 그중 법률 상담 안내는 제외했다.",
+      "외부 글은 따로 바꾸지 않고 그대로 공개하기로 한 결정을 남겼다.",
+      "가입할 때 묻는 세 번째 질문에 '빠른 확인'을 적용한 내용을 기록했다."
      ]
     }
    ],
-   "learned": "",
+   "learned": "외부 글은 그대로 공개하고, 정정 요청 처리 원칙에서는 법률 상담 안내를 빼기로 결정했다.",
    "date": "2026-12-01",
    "weekday": "화",
    "commits": 6,
-   "en": null
+   "en": {
+    "headline": "Defined external post publishing rules and correction request guidelines for the native-speaking teacher app.",
+    "projects": [
+     {
+      "name": "Midnight Run Korea",
+      "emoji": "🏫",
+      "items": [
+       "Documented batch-linking externally collected posts to multiple academies.",
+       "Established guidelines for handling content correction requests, excluding legal consultation guidance.",
+       "Recorded the decision to publish external posts as-is without edits.",
+       "Documented applying 'Quick Check' to the third sign-up question."
+      ]
+     }
+    ],
+    "learned": "Decided to publish external posts as-is and exclude legal consultation guidance from the correction request guidelines."
+   }
   },
   {
    "headline": "원어민 교사 앱의 검색 등록을 마치고 비회원 후기 둘러보기를 열었습니다.",
@@ -792,15 +805,93 @@
  ],
  "weeks": [
   {
-   "title": "커밋 17건",
-   "summary": [],
-   "projects": [],
-   "decisions": [],
-   "next": [],
+   "title": "교사 앱 검색 노출과 작업실 대정리",
+   "summary": [
+    "원어민 교사 앱이 구글과 빙 검색에 잘 잡히도록 검색엔진 등록과 방문자 통계 연결을 마쳤습니다.",
+    "비회원도 리뷰를 맛보기로 볼 수 있게 화면과 지도 정렬을 다듬고, 외부 글 공개와 정정 요청 처리 원칙을 세웠습니다.",
+    "안드로이드 앱 비공개 테스트 참여 안내를 올리고, 오래된 실험 파일과 작업실 규칙을 깔끔하게 정리했습니다."
+   ],
+   "projects": [
+    {
+     "name": "Midnight Run Korea",
+     "emoji": "🗺️",
+     "outcome": "검색엔진을 통해 처음 방문한 사람도 학원 리뷰를 미리 살펴보고 쉽게 찾아올 수 있게 되었습니다.",
+     "items": [
+      "구글과 빙 검색엔진에 사이트를 등록하고 방문자 통계 도구와 개인정보 안내를 보강했습니다.",
+      "비회원도 기존 외부 글과 리뷰를 맛보기로 볼 수 있게 하고, 지도 목록을 글이 많은 순으로 정렬했습니다.",
+      "외부 글들을 해당 학원과 한 번에 연결하고, 리뷰 탭의 글 표시 및 로그인 오류를 고쳤습니다.",
+      "외부 글 공개 방식과 정정 요청 처리 원칙을 정리하고, 가입 질문 확인 과정을 빠르게 다듬었습니다."
+     ]
+    },
+    {
+     "name": "작업실·위키",
+     "emoji": "🧹",
+     "outcome": "불필요한 페이지와 규칙을 덜어내고 공개 소개 자료를 최신 상태로 정비했습니다.",
+     "items": [
+      "TRACER 소개 페이지에 안드로이드 비공개 테스트 참여 안내를 추가했습니다.",
+      "공개 개발자 프로필에 빠졌던 경력과 업무 소개를 채워 넣고 간결하게 다듬었습니다.",
+      "끝난 실험과 쓰지 않는 페이지를 지우고 작업실 규칙을 핵심만 남게 줄인 뒤, 빠진 필수 항목을 보완했습니다.",
+      "주간 일지 자동 요약 대상 목록에 Midnight Run Korea를 추가했습니다."
+     ]
+    }
+   ],
+   "decisions": [
+    "원어민 교사 앱의 테스트용 임시 공개를 끄고, 검색엔진에 정식으로 노출하는 방향으로 운영하기로 정했습니다.",
+    "수집된 외부 글은 별도 수정 없이 원문 그대로 공개하기로 결정했습니다.",
+    "정정 요청 처리 원칙을 마련하되, 법률 상담 안내는 포함하지 않기로 했습니다.",
+    "규칙을 간소화하면서도 협업 구역 경로, 브라우저 확인, 모순 표기 기준 세 가지는 꼭 남기기로 했습니다."
+   ],
+   "next": [
+    "검색엔진 등록과 방문자 통계 연결 이후 유입 흐름과 리뷰 노출 상태를 확인합니다.",
+    "TRACER 안드로이드 비공개 테스트 안내를 통해 모이는 참여자 의견을 살핍니다.",
+    "새로 다듬은 작업실 규칙과 프로젝트 목록에 맞춰 주간 기록을 이어갑니다."
+   ],
    "start": "2026-11-30",
    "end": "2026-12-06",
-   "commits": 17,
-   "en": null
+   "commits": 25,
+   "en": {
+    "projects": [
+     {
+      "name": "Midnight Run Korea",
+      "emoji": "🗺️",
+      "outcome": "Enabled first-time visitors arriving via search engines to easily find the site and preview academy reviews.",
+      "items": [
+       "Registered the site with Google and Bing search engines, integrated visitor analytics, and expanded the privacy notice.",
+       "Enabled non-members to preview external posts and reviews, and sorted the map list by post count.",
+       "Bulk-linked external posts to their corresponding academies, and fixed review tab display issues and login bugs.",
+       "Defined policies for publishing external posts and handling correction requests, and streamlined the signup question review flow."
+      ]
+     },
+     {
+      "name": "Workshop & Wiki",
+      "emoji": "🧹",
+      "outcome": "Removed obsolete pages and rules while bringing public profile materials up to date.",
+      "items": [
+       "Added Android closed-testing participation instructions to the TRACER landing page.",
+       "Filled in missing career history and work descriptions on the public developer profile and refined the copy for conciseness.",
+       "Deleted concluded experiments and unused pages, trimmed workshop rules to essentials, and restored missing required items.",
+       "Added Midnight Run Korea to the automated weekly log summary list."
+      ]
+     }
+    ],
+    "title": "Teacher App Search Indexing & Workshop Cleanup",
+    "summary": [
+     "Registered the native-teacher app with Google and Bing and connected visitor analytics to improve search visibility.",
+     "Refined the UI and map sorting so non-members can preview reviews, and established policies for publishing external posts and handling correction requests.",
+     "Published Android closed-testing instructions and cleaned up outdated experiment files and workshop rules."
+    ],
+    "decisions": [
+     "Turned off temporary test visibility for the native-teacher app and decided to index it officially on search engines.",
+     "Decided to publish collected external posts verbatim without modification.",
+     "Established a correction-request policy while excluding legal advice notices.",
+     "Retained three essential items while simplifying the rules: collaboration zone paths, browser verification, and contradiction-marking criteria."
+    ],
+    "next": [
+     "Monitor traffic trends and review visibility following search engine registration and analytics setup.",
+     "Review participant feedback gathered from the TRACER Android closed-testing notice.",
+     "Continue weekly logging in line with the updated workshop rules and project list."
+    ]
+   }
   },
   {
    "title": "안드로이드 앱 테스트와 새 서비스 기획·배포",
@@ -1047,5 +1138,5 @@
    }
   }
  ],
- "updated": "2026-12-01 22:01"
+ "updated": "2026-12-02 11:30"
 }

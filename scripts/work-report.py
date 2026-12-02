@@ -118,7 +118,7 @@ def summarize(kind, start, end, raw):
         "파일을 만들거나 고치거나 명령을 실행하지 말고, 보고서 본문만 출력하라. 제목(#)은 쓰지 마라.\n\n"
         + raw)
     try:
-        r = subprocess.run([str(VAULT / "scripts" / "gemini.sh"), "-m", "gemini-3.8-flash-medium", prompt],
+        r = subprocess.run([str(VAULT / "scripts" / "gemini.sh"), "-m", "gemini-4-neon-medium", prompt],
                            capture_output=True, text=True, timeout=600, cwd=VAULT)
         text = r.stdout.strip()
         if r.returncode == 0 and len(text) > 80:

@@ -26,10 +26,9 @@
 - 제미나이(agy)는 `scripts/gemini.sh "할 일"`로 부른다. 나와 **같은 권한**이라 맡긴 일을 반영하고 커밋까지 한다(옵션·권한·명세 요령은 작업지시서).
 - **말하지 않아도 내가 판단해서 부른다.** 부를 때: 큰 PDF·여러 자료 읽기, 최신 정보 검색(정책·API·버전·가격), 큰 변경 뒤 두 번째 검토, 영·한 글 초안. 안 부를 때: 몇 번의 도구 호출로 끝나는 일, 결과를 바로 이어 고쳐야 하는 코드. 부르면 "제미나이에게 ○○ 맡김(모델)" 한 줄로 알리고, 결과는 확인한 뒤 쓴다.
 - **여러 단계 작업은 겹치지 않는 파일 단위로 agy와 병렬**, agy를 먼저 띄운다(명세 → agy → 내 작업). 맡긴 파일은 끝날 때까지 안 고치고, 확인 후 함께 커밋. 화면·DB 시험 작성도 기본 agy(한도가 다 되면 서브에이전트 `e2e-test-writer`). 매번 브라우저로 직접 눌러 보지 않는다(시험 실행은 GitHub Actions).
-- **모델**(`-m`, 제미나이 Neon·Argon·Carbon만. 예외: 자동 보고 `work-report.py`·`journal-site.py`는 `gemini-3.8-flash-medium`):
+- **모델**(`-m`, 제미나이 Neon·Carbon만, 목록은 `agy models`. 자동 보고 `work-report.py`·`journal-site.py`는 `gemini-4-neon-medium`):
   - 일반·위키·ingest·요약·검색·코드 검토·테스트(기본) → 생략(`gemini-4-neon-high`, 빠르게는 `gemini-4-neon-medium`)
-  - 전문 문서·약관·법률·구조화 비교 → `gemini-4-argon-high`
-  - 복잡한 설계·원인 불명 버그·고난도 로직/보안 → `gemini-4-carbon-high`
+  - 전문 문서·약관·법률·복잡한 설계·원인 불명 버그·고난도 로직/보안 → `gemini-4-carbon-high`
 - **계정 대시보드**(Supabase·구글 클라우드·Vercel·GitHub)는 **내가 Chrome으로 직접**, 본인 확인·동의·비밀값만 사용자에게.
 
 ## 항상 지킬 핵심

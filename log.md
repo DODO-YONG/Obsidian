@@ -705,3 +705,6 @@
 
 ## [2026-12-02] lint | 규칙 정리 뒤 빠진 세 줄 되살림
 - `GEMINI.md` 비공개 앱 구역 나누기 경로, `CLAUDE.md` '브라우저로 매번 직접 눌러 보지 않음'·모순 표기
+
+## [2026-12-02] lint | 자동 보고 모델 교체: `gemini-3.8-flash-medium`이 agy에서 사라져 12-01 일지·보고 요약 실패 → `gemini-4-neon-medium`
+- `scripts/journal-site.py`·`scripts/work-report.py` 모델 교체, 12-01 일지·11-30 주 회고 다시 만듦(한·영), `CLAUDE.md` 모델 목록에서 없어진 `gemini-4-argon-high` 빼고 Carbon으로 합침
