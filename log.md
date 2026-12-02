@@ -728,3 +728,6 @@
 
 ## [2026-12-02] output | Midnight Run Korea 첫 페이지에 만든 이유
 - [[fair-work]] 홈에 Why this exists 칸, About 문구 a few teachers
+
+## [2026-12-02] output | Midnight Run Korea 첫 페이지 정리
+- [[fair-work]] 홈을 검색→지역→Why 세 덩어리로, About 카드는 링크 한 줄로
