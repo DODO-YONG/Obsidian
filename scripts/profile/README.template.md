@@ -16,10 +16,11 @@ Before tech I spent three years in retail management in South Korea, then moved 
 
 **Teaching Assistant, Mentor & Code Reviewer — data science bootcamps** · Contract · Dec 2020 – Apr 2025
 - **Fast Campus** (a leading Korean tech-education company) — **Big Data Analysis online course** (part of K-Digital Credit, a Korean government-funded digital-skills program), Jul 2021 – Apr 2025: assistant instructor and reviewer. Answered questions and evaluated and reviewed project code.
-- **Day1 Company** (Korean edtech company) — **Zero-Base Data Science School**, Mar 2021 – Mar 2022: mentor for an online bootcamp. Answered learners' questions and gave assignment feedback (Python, SQL, Linux, ML/DL).
+- **Fast Campus — K-Digital Basic Skills Training** (a Korean government-funded program that teaches basic digital skills), May 2022 – Apr 2025: freelance project reviewer for the **Digital Kindergarten** and **First Steps in Digital Literacy** online courses. Reviewed learners' projects and gave written feedback.
+- **Fast Campus (Day1 Company)** — **Zero-Base Data Science School**, Mar 2021 – Mar 2022: mentor for an online bootcamp. Answered learners' questions and gave assignment feedback (Python, SQL, Linux, ML/DL).
 - **Fast Campus — SeSAC Business Big Data Analyst program** (a Seoul city-funded software academy), Aug 2021 – Jan 2022: learning manager. Answered learner questions on lectures and projects, wrote and graded assignments, wrote lecture notes, and ran day-to-day course operations (Python, SQL, Linux, Tableau, ML/DL).
-- **Fast Campus — corporate training**, Jun 2021 – Sep 2021: lab assistant for data analysis, machine learning, and Python courses delivered to large Korean employers (KB Financial Group, SK Group, LG Electronics).
-- **Fast Campus — SK Academy AI/DT training**, Dec 2020 – Jan 2021: lab assistant for SK Group new hires' data analysis course (code reviews, hands-on labs, troubleshooting).
+- **Fast Campus — corporate training**, Jun 2021 – Sep 2021: lab assistant for data analysis, machine learning, and Python courses delivered to large Korean employers (KB Financial Group's data analysis academy, SK University's Citizen Data Scientist course, and LG Electronics' big data career-transition course).
+- **Fast Campus — SK Academy AI/DT training**, Dec 2020 – Jan 2021: lab assistant for SK Group new hires' data analysis course. Explained code, ran hands-on labs, and troubleshot learners' errors. Structured data: scikit-learn and logistic regression basics. Unstructured data: word-frequency analysis, topic modeling, and news clustering.
 
 **LabQ** · AI Researcher · Full-time · Apr 2022 – May 2023
 
@@ -30,6 +31,7 @@ Before tech I spent three years in retail management in South Korea, then moved 
 - **New-store opening & customer service manager:** opened a new store and reached about US$70K (₩100M) in sales in the first week.
 - **Store manager:** grew men's suit sales 30% year over year.
 - **Online channel sales:** reached about US$210K (₩300M) in monthly sales.
+- Day-to-day floor management: staff leadership, store operations, and visual merchandising.
 - Left to change careers into data and technology.
 
 ## 🎓 Education
@@ -74,8 +76,10 @@ Before tech I spent three years in retail management in South Korea, then moved 
 - **Networking:** routing, switching, subnetting · Cisco Packet Tracer · Wireshark
 - **Data center operations (in training):** server rack installation · cabling · hardware diagnostics and replacement · server maintenance
 - **Security:** non-intrusive web checks (headers, cookies, TLS) · secret scanning with pre-commit hooks · least-privilege database rules · privacy policies
+- **Data analysis & ML:** Python (scikit-learn) · R · SQL · Tableau · data collection (Selenium, Scrapy) · data visualization · statistics · machine learning and deep learning basics
 - **Development:** Python · JavaScript · HTML/CSS · SQL (PostgreSQL) · Linux shell
 - **Cloud & DevOps:** AWS (EC2) · Vercel · Supabase · GitHub Pages · GitHub Actions (CI, scheduled jobs) · Playwright end-to-end tests
+- **Teaching & communication:** bootcamp teaching and code review · written project feedback · English
 - **AI tooling:** Claude Code · Claude Agent SDK · Gemini · multi-agent workflows (two AI assistants splitting tasks in parallel)
 
 ## 🧭 How I work
