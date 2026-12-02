@@ -22,7 +22,7 @@ if (/\.vercel\.app$/.test(location.hostname)) location.replace('https://dodo-yon
   document.documentElement.setAttribute('lang', l);
 })();
 (function () {
-  var SITE_V = '20261127164901';
+  var SITE_V = '20261202091532';
   fetch('../version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.v || j.v === SITE_V) return;
     var k = 'site-reloaded-' + j.v;
@@ -31,8 +31,8 @@ if (/\.vercel\.app$/.test(location.hostname)) location.replace('https://dodo-yon
   }).catch(function () {});
 })();
 </script>
-<link rel="stylesheet" href="tracer-site.css?v=20261127164901">
-<link rel="stylesheet" href="../tracer-how.css?v=20261127164901">
+<link rel="stylesheet" href="tracer-site.css?v=20261202091532">
+<link rel="stylesheet" href="../tracer-how.css?v=20261202091532">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -53,16 +53,19 @@ if (/\.vercel\.app$/.test(location.hostname)) location.replace('https://dodo-yon
       <h1 id="en-t">Network certification practice, <em>offline</em>, in your pocket</h1>
       <p class="lead">1,808 original practice questions covering the CCNA 200-301 exam topics. Every answer comes with a full explanation, including <b>why each wrong choice is wrong</b>.</p>
       <div class="cta">
-        <span class="soon">Google Play <small>COMING SOON</small></span>
-        <a class="btn primary" href="app.html">Try the web demo →</a>
+        <a class="btn primary" href="../tracer-route/?lang=en#join">Join the Android test →</a>
+        <a class="btn" href="app.html">Try the web demo</a>
       </div>
       <div class="chips"><span>Free</span><span>No account</span><span>Works offline</span><span>6 domains · 52 topics</span></div>
     </div>
     <aside class="getapp" aria-label="Get the app">
       <img class="app-ic" src="icon.svg" alt="" aria-hidden="true" width="72" height="72">
       <h2>Get Tracer Route</h2>
-      <div class="qr" role="img" aria-label="QR code placeholder"><b>▦</b>QR code<br>at launch</div>
-      <p>Scan with your Android phone to open the app on Google Play. Launching soon.</p>
+      <div class="tester-k">ANDROID · CLOSED TEST · OPEN NOW</div>
+      <p>Tracer Route is in a closed test on Google Play. Join now and get the app before launch. It's free and takes 2 minutes.</p>
+      <ol class="tester-steps"><li>Join the tester group</li><li>Tap <b>Become a tester</b></li><li>Install from Google Play</li></ol>
+      <a class="btn primary" href="../tracer-route/?lang=en#join">Become a tester →</a>
+      <p class="tester-note">Google needs 12 testers for 14 days before public launch. Keeping the app installed until then helps a lot.</p>
     </aside>
   </section>
 
@@ -129,7 +132,7 @@ if (/\.vercel\.app$/.test(location.hostname)) location.replace('https://dodo-yon
     <div class="sec-h"><div class="k">FAQ</div><h2 id="en-s5">Questions</h2></div>
     <div class="faq">
       <details><summary>Is it free?</summary><p>Yes. The app and the web demo are free, and we never ask for payment details.</p></details>
-      <details><summary>When can I download the app?</summary><p>Tracer Route is in testing before its Google Play launch. The QR code and store link will appear on this page when it's live.</p></details>
+      <details><summary>When can I download the app?</summary><p>Now, as a tester. Tracer Route is in a closed test on Google Play. <a href="../tracer-route/?lang=en#join">Join the test</a> to install it today. The public store link will appear on this page at launch.</p></details>
       <details><summary>Are these real exam questions?</summary><p>No. All questions are original practice questions written for study.</p></details>
       <details><summary>I found a mistake in a question.</summary><p>Tap <b>Report an error</b> under the explanation. We review every report and fix questions in updates.</p></details>
       <details><summary>Is there an iPhone version?</summary><p>Not yet. On iPhone you can use the web demo in your browser.</p></details>
@@ -138,8 +141,8 @@ if (/\.vercel\.app$/.test(location.hostname)) location.replace('https://dodo-yon
 
   <div class="end">
     <h2>Start practicing</h2>
-    <p>The app is coming soon to Google Play. Until then, try the web demo.</p>
-    <a class="btn primary" href="app.html">Try the web demo →</a>
+    <p>Android: join the closed test and install it from Google Play today. Other devices: try the web demo.</p>
+    <div class="cta" style="justify-content:center"><a class="btn primary" href="../tracer-route/?lang=en#join">Join the Android test →</a><a class="btn" href="app.html">Try the web demo</a></div>
   </div>
   <p class="fine">Tracer Route and TRACER are independent study tools made by an individual developer. Cisco and CCNA are trademarks of Cisco Systems, Inc. These tools are not affiliated with, endorsed by or sponsored by Cisco. · <a href="../tracer-route/privacy.html">Privacy policy</a></p>
 </main>
@@ -152,16 +155,19 @@ if (/\.vercel\.app$/.test(location.hostname)) location.replace('https://dodo-yon
       <h1 id="ko-t">네트워크 자격증 공부, <em>인터넷 없이</em> 폰 하나로</h1>
       <p class="lead">CCNA 200-301 시험 범위를 다루는 직접 만든 연습 문제 1,808개. 답마다 해설이 붙고, <b>나머지 보기가 왜 틀렸는지</b>까지 알려 줘요.</p>
       <div class="cta">
-        <span class="soon">Google Play <small>출시 예정</small></span>
-        <a class="btn primary" href="app.html">웹 데모 써 보기 →</a>
+        <a class="btn primary" href="../tracer-route/?lang=ko#join">안드로이드 테스트 참여 →</a>
+        <a class="btn" href="app.html">웹 데모 써 보기</a>
       </div>
       <div class="chips"><span>무료</span><span>회원 가입 없음</span><span>인터넷 없이</span><span>6개 단원 · 52개 범위</span></div>
     </div>
     <aside class="getapp" aria-label="앱 받기">
       <img class="app-ic" src="icon.svg" alt="" aria-hidden="true" width="72" height="72">
       <h2>Tracer Route 받기</h2>
-      <div class="qr" role="img" aria-label="QR 코드 자리"><b>▦</b>출시하면<br>QR 코드</div>
-      <p>안드로이드 폰으로 찍으면 Google Play의 앱 페이지가 열려요. 곧 출시해요.</p>
+      <div class="tester-k">안드로이드 · 비공개 테스트 · 지금 참여 가능</div>
+      <p>Google Play에서 비공개 테스트 중이에요. 지금 참여하면 출시 전에 앱을 먼저 받을 수 있어요. 무료이고 2분이면 돼요.</p>
+      <ol class="tester-steps"><li>테스터 그룹 가입</li><li><b>테스터 되기</b> 누르기</li><li>Google Play에서 설치</li></ol>
+      <a class="btn primary" href="../tracer-route/?lang=ko#join">테스터 되기 →</a>
+      <p class="tester-note">정식 출시하려면 테스터 12명이 14일 동안 테스트해야 해요. 출시 때까지 앱을 지우지 않고 두시면 큰 도움이 돼요.</p>
     </aside>
   </section>
 
@@ -234,7 +240,7 @@ if (/\.vercel\.app$/.test(location.hostname)) location.replace('https://dodo-yon
     <div class="sec-h"><div class="k">FAQ</div><h2 id="ko-s6">자주 묻는 질문</h2></div>
     <div class="faq">
       <details><summary>정말 무료인가요?</summary><p>네. 앱도 웹 데모도 무료이고, 결제 정보를 받지 않아요.</p></details>
-      <details><summary>앱은 언제 받을 수 있나요?</summary><p>Google Play 출시 전 테스트 중이에요. 출시되면 이 페이지에 QR 코드와 스토어 링크가 생겨요.</p></details>
+      <details><summary>앱은 언제 받을 수 있나요?</summary><p>지금 테스터로 받을 수 있어요. Google Play에서 비공개 테스트 중이라 <a href="../tracer-route/?lang=ko#join">테스트에 참여</a>하면 바로 설치돼요. 정식 출시하면 이 페이지에 스토어 링크가 생겨요.</p></details>
       <details><summary>실제 시험 문제인가요?</summary><p>아니요. 모든 문제는 공부용으로 직접 만든 연습 문제예요.</p></details>
       <details><summary>문제나 해설이 틀린 것 같아요.</summary><p>해설 아래 <b>오류 신고</b>(웹은 <b>신고하기</b>)를 눌러 주세요. 확인해서 고쳐요.</p></details>
       <details><summary>아이폰 버전도 있나요?</summary><p>아직 없어요. 아이폰에서는 브라우저로 웹 데모를 쓰면 돼요.</p></details>
@@ -244,14 +250,14 @@ if (/\.vercel\.app$/.test(location.hostname)) location.replace('https://dodo-yon
 
   <div class="end">
     <h2>지금 바로 풀어 보세요</h2>
-    <p>앱은 곧 Google Play에 나와요. 그동안 웹 데모로 먼저 써 보세요.</p>
-    <a class="btn primary" href="app.html">웹 데모 써 보기 →</a>
+    <p>안드로이드는 비공개 테스트에 참여해 Google Play에서 바로 설치할 수 있어요. 다른 기기는 웹 데모로 써 보세요.</p>
+    <div class="cta" style="justify-content:center"><a class="btn primary" href="../tracer-route/?lang=ko#join">안드로이드 테스트 참여 →</a><a class="btn" href="app.html">웹 데모 써 보기</a></div>
   </div>
   <p class="fine">Tracer Route와 TRACER는 개인이 만든 비공식 학습 도구입니다. Cisco·CCNA는 Cisco Systems의 상표이며 이 사이트와 관계없습니다. · <a href="../tracer-route/privacy.html#ko">개인정보 처리방침</a></p>
 </main>
 
-<script src="tracer-auth.js?v=20261127164901"></script>
-<script src="../tracer-how.js?v=20261127164901" defer></script>
+<script src="tracer-auth.js?v=20261202091532"></script>
+<script src="../tracer-how.js?v=20261202091532" defer></script>
 <script>
 document.getElementById('themeBtn').addEventListener('click', function () {
   var r = document.documentElement, light = r.getAttribute('data-theme') === 'light';

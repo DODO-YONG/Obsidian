@@ -17,6 +17,7 @@
   var d = document.documentElement, t = 'dark', l = 'en';
   try { if (localStorage.getItem('tr-theme') === 'light') t = 'light'; } catch (e) {}
   try { var s = localStorage.getItem('tr-lang'); if (s === 'ko' || s === 'en') l = s; else if ((navigator.language || '').toLowerCase().indexOf('ko') === 0) l = 'ko'; } catch (e) {}
+  var q = /[?&]lang=(en|ko)\b/.exec(location.search); if (q) l = q[1];
   d.setAttribute('data-theme', t); d.setAttribute('data-lang', l); d.lang = l;
 })();
 </script>
