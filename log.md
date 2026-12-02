@@ -716,3 +716,6 @@
 
 ## [2026-12-02] lint | Midnight Run Korea 사이트 문구·위키 모순 정리
 - 사이트 문구를 실제 동작에 맞추고, [[fair-work]] 허브·기획서의 옛 결정(임시 공개 켜짐·운영자 판단 없음·Tokyo Jon 탭·최대 30일 가림·Vercel 통계)에 바뀜 표시
+
+## [2026-12-02] output | Midnight Run Korea 리뷰 빠르게 쓰기(태그 + 자유 글)
+- [[fair-work]] 설계 결정 추가. 👍6·👎8 태그, Anything else 글(선택), 제목 비우면 자동, Add more 접기. DB 패치 Supabase 적용, 배포 `085286a`
