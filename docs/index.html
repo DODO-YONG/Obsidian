@@ -15,12 +15,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232C4BD6'/%3E%3Cpath d='M9 11l5 5-5 5M16 22h7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261202091532">
-<link rel="stylesheet" href="tracer-how.css?v=20261202091532">
+<link rel="stylesheet" href="style.css?v=20261202103442">
+<link rel="stylesheet" href="tracer-how.css?v=20261202103442">
 <script>
 /* 새 버전 자동 확인: 브라우저가 예전 페이지를 보여 주면 한 번만 새로고침 (scripts/bump-site-version.sh) */
 (function () {
-  var SITE_V = '20261202091532';
+  var SITE_V = '20261202103442';
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.v || j.v === SITE_V) return;
     var k = 'site-reloaded-' + j.v;
@@ -78,11 +78,7 @@
         <div><span class="prompt">$</span> git log --oneline --reverse</div>
         <!-- gitlog:start -->
         <ol>
-          <li class="day"># 11-17 ~ 11-28 · 11일 · 360 commits (접음)</li>
-          <li class="day"># 13일차 · 11-29 · 3 commits</li>
-          <li><span class="h">ccd6301</span><span class="t">09:55</span><span class="m">원어민 교사 앱 로그인 없이 쓰기·리뷰 미리보기 기록</span></li>
-          <li><span class="h">865bc66</span><span class="t">10:06</span><span class="m">원어민 교사 앱 임시 공개 스위치 기록</span></li>
-          <li><span class="h">04f3ad9</span><span class="t">22:36</span><span class="m">일지: 2026-11-29 자동 갱신</span></li>
+          <li class="day"># 11-17 ~ 11-29 · 12일 · 363 commits (접음)</li>
           <li class="day"># 14일차 · 11-30 · 12 commits</li>
           <li><span class="h">fd7d7c0</span><span class="t">10:59</span><span class="m">원어민 교사 앱 방문 통계(GA4) 연결 기록</span></li>
           <li><span class="h">6c11f77</span><span class="t">11:27</span><span class="m">원어민 교사 앱 개인정보 안내 보강·Search Console 인증 기록</span></li>
@@ -95,8 +91,14 @@
           <li><span class="h">a2a9fb6</span><span class="t">10:59</span><span class="m">원어민 교사 앱 정정 요청 처리 원칙 기록</span></li>
           <li><span class="h">99c2d65</span><span class="t">11:00</span><span class="m">원어민 교사 앱 정정 원칙에서 법률 상담 안내 뺌</span></li>
           <li class="more">… 외 3개 (잡음·작은 수정 포함)</li>
+          <li class="day"># 16일차 · 12-02 · 6 commits</li>
+          <li><span class="h">43a11f2</span><span class="t">09:15</span><span class="m">TRACER 소개 페이지에 안드로이드 비공개 테스트 참여 안내</span></li>
+          <li><span class="h">78ced7a</span><span class="t">10:11</span><span class="m">GitHub 프로필에 LabQ 경력 추가</span></li>
+          <li><span class="h">9d44513</span><span class="t">10:13</span><span class="m">GitHub 프로필: 링크드인에만 있던 경력·세부 내용 추가</span></li>
+          <li><span class="h">cd5ff1a</span><span class="t">10:27</span><span class="m">GitHub 프로필: LabQ 업무 설명 추가</span></li>
+          <li class="more">… 외 2개 (잡음·작은 수정 포함)</li>
         </ol>
-        <div class="tail">382 commits · 14 days<span class="cursor" aria-hidden="true"></span></div>
+        <div class="tail">388 commits · 15 days<span class="cursor" aria-hidden="true"></span></div>
         <!-- gitlog:end -->
       </div>
     </figure>
@@ -491,6 +493,6 @@
   }
 })();
 </script>
-<script src="tracer-how.js?v=20261202091532" defer></script>
+<script src="tracer-how.js?v=20261202103442" defer></script>
 </body>
 </html>

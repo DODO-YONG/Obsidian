@@ -113,11 +113,10 @@ flowchart LR
 ```
 agents/<이름>/          에이전트 코드 (프로젝트 하나 = 폴더 하나)
 wiki/projects/<이름>/   설계·학습 메모 (Obsidian)
-wiki/shared/            여러 프로젝트 공통 (코드명 목록·백업 현황·위키 효과 측정·나)
+wiki/shared/            여러 프로젝트 공통 (코드명 목록·백업 현황·나)
 wiki/_규칙/             위키 상세 규칙 (작업·페이지 작성) — CLAUDE.md는 요약판, 필요할 때만 읽음
 docs/                   공개 사이트 (소개·TRACER·터미널 기록)
 scripts/                도구 스크립트 (아래 표)
-tools/                  분석 도구 (위키 A/B 측정)
 raw/                    원본 자료 (읽기 전용)
 private/                비공개 — 이 저장소에서 제외, 별도 비공개 저장소로 백업
 ```
@@ -130,7 +129,6 @@ private/                비공개 — 이 저장소에서 제외, 별도 비공�
 | `scripts/journal-site.py` | 공개 [작업 일지](https://dodo-yong.github.io/Obsidian/journal/)(일자별·주별) 데이터 `docs/journal/data.json` 만들기. 공개 저장소 커밋·log만 읽고 제미나이가 쉬운 말로 요약. 매일 밤 작업 보고 뒤 자동 갱신·푸시, `backfill`로 지난 기록 채움 |
 | `scripts/profile-readme.py` | GitHub 프로필(영문 이력서) README = `scripts/profile/README.template.md` + 최근 작업 일지(영어). 매일 밤 일지 갱신 뒤 자동으로 올림 |
 | `scripts/update-site-log.py` | 소개 페이지 맨 위 git log 상자를 실제 커밋으로 다시 만듦. 하루 커밋이 많으면 4개만 보이고 '외 N개'로 축약(서버 주소 갱신 등 잡음 제외, 최근 3일만 펼침). 먼저 보여 줄 커밋·문구는 `docs/gitlog-highlights.txt` |
-| `tools/wiki_ab_test.py` | 같은 질문을 위키로·위키 없이 답하게 해 토큰·시간 비교 (구독 사용량 듦, `--dry-run`은 0) → [결과](wiki/shared/위키%20효과%20측정.md) |
 
 ## 🔒 비밀 정보 다루는 법
 

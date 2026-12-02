@@ -13,13 +13,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232C4BD6'/%3E%3Cpath d='M9 11l5 5-5 5M16 22h7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261202091532">
+<link rel="stylesheet" href="style.css?v=20261202103442">
 <script>
 /* 기본은 어두운 화면. 직접 고른 값이 있으면 그것을 따른다. */
 try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 /* 새 버전 자동 확인 (scripts/bump-site-version.sh) */
 (function () {
-  var SITE_V = '20261202091532';
+  var SITE_V = '20261202103442';
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.v || j.v === SITE_V) return;
     var k = 'site-reloaded-' + j.v;
@@ -218,7 +218,6 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
             <div class="top"><h4>규칙과 기억</h4><span class="cost ai">매 세션 조금</span></div>
             <span class="path">CLAUDE.md · wiki/ · index.md</span>
             <p>Claude Code가 매번 읽는 짧은 규칙과, 설계 결정을 남기는 위키. 무엇을 어디서 찾을지 알려 줘서 매번 저장소 전체를 다시 읽지 않게 합니다.</p>
-            <dl><dt>효과 측정</dt><dd><span class="mono">tools/wiki_ab_test.py</span> — 위키 있을 때/없을 때 토큰 비교</dd></dl>
           </article>
         </div>
       </div>
