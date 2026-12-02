@@ -725,3 +725,6 @@
 
 ## [2026-12-02] output | Midnight Run Korea 머리 메뉴에 How it works
 - [[fair-work]] 소개(About)와 사용법(How it works)을 메뉴에서 따로
+
+## [2026-12-02] output | Midnight Run Korea 첫 페이지에 만든 이유
+- [[fair-work]] 홈에 Why this exists 칸, About 문구 a few teachers
