@@ -722,3 +722,6 @@
 
 ## [2026-12-02] output | Midnight Run Korea About 페이지 나눔
 - [[fair-work]] 설계 결정 추가. About / How reviews work / Privacy, 학원용 원칙은 정정 요청 화면으로
+
+## [2026-12-02] output | Midnight Run Korea 머리 메뉴에 How it works
+- [[fair-work]] 소개(About)와 사용법(How it works)을 메뉴에서 따로
