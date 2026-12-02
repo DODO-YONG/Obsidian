@@ -24,7 +24,6 @@ Before tech I spent three years in retail management in South Korea, then moved 
 
 **LabQ** · AI Researcher · Full-time · Apr 2022 – May 2023
 - Wrote proposals for Korea's government-funded **AI Voucher program**, then built and evaluated the proposed models.
-- Co-wrote an AI CCTV danger-detection proposal with a security company (passed first-round review).
 
 **Deepnoid** (Korean medical-imaging AI company) · Contract · Feb 2021 – Mar 2021
 - Collected and prepared data for the clinical research team.
