@@ -740,3 +740,6 @@
 
 ## [2026-12-02] output | Midnight Run Korea 달빛·구름 태그와 달 모양 요약
 - [[fair-work]] 좋은 점 15개, 금빛 달빛·라벤더 구름, 학원 페이지 달 모양 요약
+
+## [2026-12-03] lint | Midnight Run Korea 소개 문구 컨셉 점검
+- [[fair-work]] 모든 페이지 소개 글 대조, 어긋난 7곳(로그인 문구·가입 부탁·Privacy·by teachers·gaslighting·달 요약·Feedback 링크) 고쳐 배포
