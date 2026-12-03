@@ -755,3 +755,6 @@
 
 ## [2026-12-03] output | Midnight Run Korea About에 흩어진 정보를 한곳에 문단
 - [[fair-work]] About 문단 배포, [[원어민 교사 앱 초기 홍보 전략_261126]] 레딧 소개 글에 같은 뜻 한 줄
+
+## [2026-12-03] output | Midnight Run Korea 가입 자동 승인 + 메일
+- [[fair-work]] 기준 4개 자동 승인·애매하면 운영자 알림, 메일 대기열·Edge Function, Supabase 적용·배포
