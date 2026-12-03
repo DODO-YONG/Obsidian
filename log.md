@@ -743,3 +743,6 @@
 
 ## [2026-12-03] lint | Midnight Run Korea 소개 문구 컨셉 점검
 - [[fair-work]] 모든 페이지 소개 글 대조, 어긋난 7곳(로그인 문구·가입 부탁·Privacy·by teachers·gaslighting·달 요약·Feedback 링크) 고쳐 배포
+
+## [2026-12-03] output | Midnight Run Korea 외부 자료 확신 낮은 8건 검수
+- [[fair-work]] 지점 모름 4·연결 1·해당 없음 3, Supabase 적용, 검수 대기 0
