@@ -746,3 +746,6 @@
 
 ## [2026-12-03] output | Midnight Run Korea 외부 자료 확신 낮은 8건 검수
 - [[fair-work]] 지점 모름 4·연결 1·해당 없음 3, Supabase 적용, 검수 대기 0
+
+## [2026-12-03] output | Midnight Run Korea 실제 계정 가입 시험
+- [[fair-work]] 시험 리뷰 삭제, 두 번째 계정으로 초대 링크 가입 → 바로 승인 확인
