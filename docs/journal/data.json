@@ -911,45 +911,45 @@
   {
    "title": "원어민 교사 앱 공개 준비와 작업실 정리",
    "summary": [
-    "Midnight Run Korea를 검색엔진에 등록하고 비회원 미리보기와 자동 가입 승인을 붙여 정식 공개 준비를 마쳤다.",
-    "소개 문구와 리뷰 태그, 정정 요청 처리 원칙을 다듬고 커뮤니티와 노조에 보낼 홍보 초안까지 마련했다.",
-    "작업실과 위키에서는 끝난 실험과 안 쓰는 페이지를 비우고 자동 보고 모델과 공개 프로필을 정비했다."
+    "Midnight Run Korea의 검색엔진 등록, 비회원 리뷰 미리보기, 가입 자동 승인까지 외부 공개를 위한 핵심 준비를 마쳤습니다.",
+    "소개 페이지와 리뷰 태그를 다듬고, 외부 자료 검수와 실제 계정 가입 시험을 거쳐 홍보 초안까지 정비했습니다.",
+    "작업실에서는 끝난 실험과 안 쓰는 페이지를 정리하고, 일지 자동 요약 모델 교체와 프로필·테스트 참여 안내 갱신을 진행했습니다."
    ],
    "projects": [
     {
      "name": "Midnight Run Korea",
      "emoji": "🌙",
-     "outcome": "검색으로 찾아온 방문자가 리뷰를 미리 보고 바로 가입해 참여할 수 있는 공개 준비를 마쳤다.",
+     "outcome": "검색엔진 노출부터 비회원 리뷰 맛보기, 가입 자동 승인까지 외부 방문자가 바로 서비스를 둘러보고 가입할 수 있게 되었습니다.",
      "items": [
-      "방문 통계를 연결하고 구글·빙 검색엔진에 사이트를 등록해 검색으로 찾아올 수 있게 했다.",
-      "가입하지 않은 방문자도 리뷰와 기존 외부 글을 맛보기로 보게 하고, 지도 목록을 글이 많은 순으로 정렬했다.",
-      "외부 글을 학원별로 한꺼번에 연결하고, 외부 자료 8건을 검수해 정보의 정확도를 높였다.",
-      "첫 화면과 소개·이용 안내 페이지를 정리하고, 대우·지시·블랙리스트 협박 태그와 빠른 리뷰 작성 방식을 갖췄다.",
-      "실제 계정으로 가입 과정을 시험한 뒤 자동 승인과 안내 메일을 적용하고, 커뮤니티·노조용 홍보 초안을 다듬었다."
+      "방문 통계 연결과 구글·빙 검색엔진 등록, 개인정보 안내 보강으로 공개 운영 기반을 마련했습니다.",
+      "로그인하지 않은 방문자도 리뷰와 기존 외부 글을 미리 볼 수 있게 하고, 지도를 리뷰가 많은 학원 순으로 정렬했습니다.",
+      "외부 글을 학원 정보와 일괄 연결하고, 리뷰 태그와 첫 페이지·소개 메뉴 구성을 다듬었습니다.",
+      "외부 자료 8건을 검수하고 실제 계정으로 가입 흐름을 시험한 뒤, 가입 자동 승인과 안내 메일을 적용했습니다.",
+      "레딧 소개글·운영진 문의와 노조 메일 등 홍보 초안을 '흩어진 정보를 한곳에' 방향에 맞춰 정비했습니다."
      ]
     },
     {
      "name": "작업실·위키",
      "emoji": "🗂️",
-     "outcome": "끝난 실험과 불필요한 규칙을 덜어내고 자동 요약과 공개 프로필을 깔끔하게 정비했다.",
+     "outcome": "오래된 실험 파일과 규칙을 덜어내고 자동 요약과 프로필·소개 안내를 최신 상태로 정리했습니다.",
      "items": [
-      "끝난 실험 결과 파일과 안 쓰는 페이지를 삭제하고 작업 규칙을 간결하게 정리했다.",
-      "일지 자동 요약 대상에 Midnight Run Korea를 추가하고, 자동 보고에 쓰는 AI 모델을 새 버전으로 바꿨다.",
-      "TRACER 소개 페이지에 안드로이드 앱 비공개 테스트 참여 안내를 추가했다.",
-      "공개 프로필에 빠져 있던 경력과 업무 설명을 보강하고 불필요한 내용을 덜어냈다."
+      "끝난 위키 실험 파일과 안 쓰는 페이지를 삭제하고, 작업 규칙을 간결하게 줄이되 필요한 핵심 항목은 되살렸습니다.",
+      "일지 자동 요약에 Midnight Run Korea를 추가하고, 자동 보고에 쓰는 AI 모델을 교체해 일지를 다시 생성했습니다.",
+      "GitHub 프로필에 경력과 업무 소개를 보강하고 불필요한 문구를 정리했습니다.",
+      "TRACER 소개 페이지에 안드로이드 비공개 테스트 참여 안내를 추가했습니다."
      ]
     }
    ],
    "decisions": [
-    "정정 요청이 들어온 글은 즉시 가리기로 정하고, 처리 원칙에서 법률 상담 안내는 제외했다.",
-    "기존 외부 글은 내용을 바꾸지 않고 그대로 공개하기로 했다.",
-    "리뷰를 쉽고 빠르게 남길 수 있도록 상황별 태그와 달빛·구름 요약 방식을 도입하기로 했다.",
-    "Midnight Run Korea의 핵심 소개 방향을 '흩어진 정보를 한곳에'로 잡았다."
+    "Midnight Run Korea에 정정 요청이 들어오면 해당 글을 즉시 가리고, 처리 원칙에서 법률 상담 안내는 제외하기로 했습니다.",
+    "외부 글은 원문 그대로 공개하고, 리뷰는 태그를 활용해 빠르게 작성할 수 있게 정했습니다.",
+    "서비스 소개 방향을 '흩어진 정보를 한곳에'로 정리해 사이트와 홍보 초안에 일관되게 반영했습니다.",
+    "끝난 실험과 쓰지 않는 페이지를 정리해 작업실과 규칙을 가볍게 유지하기로 했습니다."
    ],
    "next": [
-    "준비한 커뮤니티 운영진 문의·소개글·노조 메일 초안을 바탕으로 Midnight Run Korea 홍보를 진행한다.",
-    "Midnight Run Korea의 검색 유입과 방문 통계, 자동 가입 승인 흐름을 살펴본다.",
-    "TRACER 소개 페이지의 안내를 통해 안드로이드 앱 비공개 테스트 참여를 이어간다."
+    "정비한 홍보 초안을 바탕으로 Midnight Run Korea 외부 알리기를 진행합니다.",
+    "검색엔진 등록과 방문 통계 연결 이후 실제 유입과 가입 흐름을 지켜보며 보완합니다.",
+    "TRACER 소개 페이지의 안내를 통해 안드로이드 비공개 테스트 참여자를 모읍니다."
    ],
    "start": "2026-11-30",
    "end": "2026-12-06",
@@ -959,43 +959,43 @@
      {
       "name": "Midnight Run Korea",
       "emoji": "🌙",
-      "outcome": "Completed public launch preparations so visitors arriving from search can preview reviews, sign up immediately, and participate.",
+      "outcome": "Enabled external visitors to immediately explore the service and sign up, from search engine visibility and guest review previews to automatic signup approval.",
       "items": [
-       "Connected site analytics and registered the site with Google and Bing for search discoverability.",
-       "Added review and external post previews for non-registered visitors and sorted the map list by post count.",
-       "Bulk-linked external posts to their respective academies and verified 8 external sources to improve data accuracy.",
-       "Refined the landing, about, and guide pages, and added tags for treatment, directives, and blacklist threats along with a quick review flow.",
-       "Tested the signup flow with a real account, implemented auto-approval and onboarding emails, and polished outreach drafts for communities and unions."
+       "Established a public launch foundation by connecting visitor analytics, registering with Google and Bing search engines, and strengthening privacy notices.",
+       "Enabled guest previews for reviews and existing external posts, and sorted the map by academies with the most reviews.",
+       "Batch-linked external posts to academy profiles and refined review tags, the landing page, and the About menu structure.",
+       "Reviewed 8 external records, tested the signup flow with a real account, and implemented automatic signup approval with onboarding emails.",
+       "Aligned outreach drafts—including Reddit posts, moderator inquiries, and union emails—around the theme of bringing scattered information into one place."
       ]
      },
      {
       "name": "Workshop & Wiki",
       "emoji": "🗂️",
-      "outcome": "Cleaned up completed experiments and unnecessary rules, and updated automated summaries and the public profile.",
+      "outcome": "Cleared out outdated experiment files and rules, and updated automated summaries, profiles, and onboarding guides.",
       "items": [
-       "Deleted completed experiment files and unused pages, and streamlined workspace rules.",
-       "Added Midnight Run Korea to automated daily summaries and upgraded the AI model used for automated reporting.",
-       "Added instructions for joining the closed Android test to the TRACER overview page.",
-       "Filled in missing career history and role descriptions on the public profile while trimming unnecessary content."
+       "Deleted concluded wiki experiment files and unused pages, and streamlined working rules while restoring essential items.",
+       "Added Midnight Run Korea to automated log summaries, swapped the AI model used for automated reporting, and regenerated the logs.",
+       "Expanded career and work descriptions on the GitHub profile and removed unnecessary wording.",
+       "Added Android closed-testing participation instructions to the TRACER overview page."
       ]
      }
     ],
-    "title": "Public Launch Prep for Native Teacher App & Workshop Cleanup",
+    "title": "Public Launch Prep for the Native English Teacher App and Workshop Cleanup",
     "summary": [
-     "Registered Midnight Run Korea with search engines and added guest previews and automatic signup approval to finish preparing for public launch.",
-     "Refined the intro copy, review tags, and correction request policy, and prepared outreach drafts for communities and unions.",
-     "Cleared out completed experiments and unused pages in the Workshop & Wiki, and updated the automated reporting model and public profile."
+     "Completed core public-launch preparations for Midnight Run Korea, including search engine registration, guest review previews, and automatic signup approval.",
+     "Refined the About page and review tags, verified external records, tested signup with a real account, and polished outreach drafts.",
+     "Cleaned up concluded experiments and unused pages in the workshop, swapped the automated log summary model, and updated profile details and testing instructions."
     ],
     "decisions": [
-     "Decided to immediately hide posts subject to correction requests and removed legal consultation guidance from the policy.",
-     "Decided to publish existing external posts verbatim without altering their content.",
-     "Adopted situational tags and a moonlight/cloud summary format to make leaving reviews fast and easy.",
-     "Set Midnight Run Korea's core messaging to 'scattered information in one place.'"
+     "Decided to immediately hide posts upon correction requests on Midnight Run Korea and exclude legal advice references from the handling policy.",
+     "Decided to publish external posts in their original text and allow quick review writing using tags.",
+     "Unified the service positioning around 'scattered information in one place' across both the site and outreach drafts.",
+     "Decided to keep the workshop and working rules lightweight by removing concluded experiments and unused pages."
     ],
     "next": [
-     "Launch outreach for Midnight Run Korea using the drafted community admin inquiries, intro posts, and union emails.",
-     "Monitor search traffic, site analytics, and the automatic signup approval flow for Midnight Run Korea.",
-     "Continue onboarding participants to the TRACER Android closed test via the overview page guide."
+     "Launch external outreach for Midnight Run Korea using the finalized promotional drafts.",
+     "Monitor live traffic and signup flows following search engine registration and analytics integration, and iterate as needed.",
+     "Recruit Android closed-testing participants via the instructions on the TRACER overview page."
     ]
    }
   },
@@ -1244,5 +1244,5 @@
    }
   }
  ],
- "updated": "2026-12-04 22:01"
+ "updated": "2026-12-05 22:01"
 }
