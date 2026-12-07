@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.dodo-yong.slack-ask</string>
+  <!-- Slack /ask·봇 DM 답변기(Socket Mode). Mac이 켜져 있는 동안 항상 실행, 죽으면 다시 켬 -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/deno</string><string>run</string>
+    <string>--allow-net</string><string>--allow-env</string>
+    <string>--allow-read</string>
+    <string>--allow-run=/Users/mj/.local/bin/agy,git</string>
+    <string>--allow-write=/Users/mj/mcp-runs/slack-ask.log</string>
+    <string>/Users/mj/Obsidian/scripts/slack-bot/ask.ts</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin:/Users/mj/.local/bin</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>StandardOutPath</key><string>/tmp/slack-ask.log</string>
+  <key>StandardErrorPath</key><string>/tmp/slack-ask.log</string>
+</dict>
+</plist>

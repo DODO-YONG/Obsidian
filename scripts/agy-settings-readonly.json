@@ -1,0 +1,23 @@
+{
+  "agentMode": "",
+  "toolPermission": "request-review",
+  "allowNonWorkspaceAccess": true,
+  "enableTerminalSandbox": true,
+  "modelProvider": "",
+  "permissions": {
+    "allow": [
+      "read_file(/Users/mj/Obsidian)"
+    ],
+    "deny": [
+      "write_file(*)",
+      "command(*)",
+      "read_file(/Users/mj/Obsidian/.env)",
+      "read_file(/Users/mj/Obsidian/.git)",
+      "read_file(/Users/mj/Obsidian/agents/heartline/server/.env)",
+      "read_file(/Users/mj/.config/dodo-yong)",
+      "read_file(/Users/mj/mcp-runs/.env)",
+      "read_file(/Users/mj/.ssh)"
+    ]
+  },
+  "useG1Credits": false
+}

@@ -13,13 +13,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232C4BD6'/%3E%3Cpath d='M9 11l5 5-5 5M16 22h7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261207152514">
+<link rel="stylesheet" href="style.css?v=20261207155501">
 <script>
 /* 기본은 어두운 화면. 직접 고른 값이 있으면 그것을 따른다. */
 try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 /* 새 버전 자동 확인 (scripts/bump-site-version.sh) */
 (function () {
-  var SITE_V = '20261207152514';
+  var SITE_V = '20261207155501';
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.v || j.v === SITE_V) return;
     var k = 'site-reloaded-' + j.v;
@@ -260,6 +260,12 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
             <span class="path">.github/workflows/site-watch.yml · scripts/site-watch.py</span>
             <p>LOOKOUT 사이트와 TRACER 상태 확인 주소를 열어 보고, 안 열리게 됐을 때와 복구됐을 때만 Slack으로 알립니다(한 번 실패는 30초 뒤 다시 확인). 내 Mac이 꺼져 있어도 돕니다. 메일 쪽은 UptimeRobot이 5분마다 따로 봅니다.</p>
             <dl><dt>언제</dt><dd>10분마다 (GitHub 예약 실행이라 몇 분 늦을 수 있음)</dd></dl>
+          </article>
+          <article class="item">
+            <div class="top"><h4>Slack 봇 /dodo · /ask</h4><span class="cost zero">Claude 토큰 0</span></div>
+            <span class="path">scripts/slack-bot/supabase/functions/dodo · scripts/slack-bot/ask.ts · com.dodo-yong.slack-ask.plist · agy-settings-readonly.json</span>
+            <p>Slack 내 DM에서 부르는 도우미 두 개입니다. <b>/dodo</b>는 무료 서버 함수(TRACER Supabase)라 Mac이 꺼져 있어도 답합니다: 자동 작업 상태, LOOKOUT 관리자 처리할 일 건수, 사이트가 열리는지, 개발 보드. AI 없이 정해진 것만 읽습니다. <b>/ask</b>(또는 DODO Ask 앱 DM에 그냥 쓰기)는 Mac이 켜져 있을 때 제미나이(agy, 구독)가 볼트를 <b>읽기만</b> 해서 답합니다. 쓰기·명령 실행·비밀값 파일 읽기는 막혀 있습니다. 둘 다 내 계정·DM에서만 답하고, 답에서 이메일·전화·키 모양 글자를 가리며, 기록엔 질문·답 내용을 남기지 않습니다.</p>
+            <dl><dt>언제</dt><dd>부를 때 (/ask 보통 20초~1분)</dd></dl>
           </article>
           <article class="item">
             <div class="top"><h4>사이트 버전·작업 기록</h4><span class="cost zero">토큰 0</span></div>

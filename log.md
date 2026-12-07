@@ -811,3 +811,6 @@
 
 ## [2026-12-07] output | 개인정보 처리 규칙 (데이터 4등급)
 - [[개인정보 처리 규칙]]: A 공개·B 내 개인정보·C 다른 사람의 개인정보·D 비밀값별로 Slack DM·agy/Claude·무료 Gemini 키·공개 장소에 보내도 되는지 표, Slack 봇 장치 6가지, 기존 알림 점검. CLAUDE.md에 요약·링크
+
+## [2026-12-07] output | Slack 봇 /dodo·/ask
+- `/dodo`: TRACER Supabase Edge Function(항상 켜짐, AI 없음, 읽기 전용) — 상태·처리할 일·사이트·보드. `/ask`: Mac Socket Mode 답변기가 agy(읽기 전용 설정)로 볼트를 읽고 답함. 둘 다 DM·내 계정만, 가리기, 본문 없는 기록. [[알림·감시]] 갱신

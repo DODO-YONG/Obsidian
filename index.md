@@ -74,7 +74,7 @@
 - [[나]] — 사용자 본인 페이지
 - [[에이전트 코드명]] — 007 스타일 코드명 목록: DY-001 SENTINEL · 002 MIRROR · 003 TRACER · 006 SWEEPER · 007 CUPID · 008 SHADOW, 본부 Q-BRANCH (004 TWIN·005 PRIMER는 2026-11-20 삭제, 빈 번호)
 - [[백업 현황]] — 공개 저장소·비공개 저장소(private/)·드라이브(Windows 시절, 중단) 백업 범위, 다른 컴퓨터로 옮기는 법
-- [[알림·감시]] — 자동 작업이 멈추거나 실패하면 알림: Healthchecks(Mac 예약 작업 4개)·UptimeRobot(사이트 2개, 메일)·GitHub Actions site-watch(같은 사이트, Slack)·Search Console 주간 요약, Gmail+Slack(`scripts/notify.py`), 전부 무료
+- [[알림·감시]] — 자동 작업이 멈추거나 실패하면 알림: Healthchecks(Mac 예약 작업 4개)·UptimeRobot(사이트 2개, 메일)·GitHub Actions site-watch(같은 사이트, Slack)·Search Console 주간 요약, Gmail+Slack(`scripts/notify.py`), Slack 봇 `/dodo`(항상 켜짐)·`/ask`(Mac agy 읽기 전용), 전부 무료
 - [[작업 규칙]] — ingest·질문·lint 핵심 절차(해당 작업 때만 읽음)
 - [[페이지 작성 규칙]] — 폴더 위치·파일명·frontmatter·링크 규칙
 - [[Claude·Gemini 협업 작업지시서]] — Claude·agy 일 나누기: 역할·부르는 법·병렬 작업·인수인계
