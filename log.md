@@ -820,3 +820,6 @@
 ## [2026-12-07] output | Slack /ask DM에 Slack 기본 "생각 중" 표시(Agents 켬, 실패 시 진행 메시지)
 
 ## [2026-12-07] output | 개발 보드: Slack /ask 기다리는 화면 완료
+
+## [2026-12-07] output | Midnight Run 학원 페이지 외부 글을 Reviews 한 목록으로 · 도메인 갱신비 예외
+- Shared posts 탭 없애고 Reviews 탭에 합침(딱지 유지), 배포. 도메인(.me, 학생 팩 1년 무료) 받기로·2년째 갱신비 승인, 보드에 연결 할 일 추가.
