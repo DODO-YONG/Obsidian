@@ -789,3 +789,9 @@
 ## [2026-12-07] output | Midnight Run Korea 리뷰 건수 줄 합치기
 - 'teacher reviews · shared elsewhere'로 나뉘던 건수를 'N posts'로 합치고 딱지는 작은 'Shared post'로, [[midnight-run-korea]] 설계 결정에 기록
 - 배포 후 자동 확인 추가: Vercel 배포 성공 상태 → 새 배포본 확인 → 실제 사이트 시험(실제 배포로 자동 실행 성공)
+
+## [2026-12-07] output | Midnight Run Korea 별점 빼고 체크 중심
+- 별점 표시·입력을 없애고 체크 항목·추천 여부를 앞으로(AI가 별점 매기기는 가짜 리뷰라 안 함), [[midnight-run-korea]] 설계 결정에 기록
+
+## [2026-12-07] output | docs/ 캡처 비교 도구 (scripts/docs-shots.sh)
+- 공개 페이지 17개 × 데스크톱·모바일을 고치기 전·후로 찍어 바뀐 화면만 전·후·차이 보고서(`.cache/docs-shots/report.html`, git 제외), 새 스크립트 오류도 표시. 바깥 요청 막고 시각 고정 → 같은 버전끼리 비교 시 차이 0 확인, 약 50초. 작업실 지도·CLAUDE.md 규칙에 추가

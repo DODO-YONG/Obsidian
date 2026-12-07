@@ -46,3 +46,6 @@ agents/ccna-coach/bank/
 
 # Claude·Gemini 협업: 제미나이 초안 작업함(검토 전이라 공개하지 않음)
 wiki/_inbox/
+
+# docs/ 캡처 비교 결과(scripts/docs-shots.sh, 다시 만들 수 있음)
+.cache/
