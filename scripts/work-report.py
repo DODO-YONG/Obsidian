@@ -11,20 +11,18 @@
 요약: 제미나이(agy, 사용자 AI Pro 로그인, 추가 요금 없음). 실패하면 목록 그대로 보낸다.
 저장: private/보고서/ (비공개 저장소 내용이 들어가서 공개 위키에 두지 않음)
 메일: Gmail SMTP + 앱 비밀번호. 값은 볼트 .env 에만(REPORT_GMAIL_USER, REPORT_GMAIL_APP_PASSWORD, REPORT_TO)
+Slack: 요약만 같이 보냄(.env SLACK_WEBHOOK_URL, 없으면 건너뜀). 보내기는 scripts/notify.py
 """
 import datetime as dt
-import html
 import os
 import re
-import smtplib
 import subprocess
 import sys
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gcal_today  # noqa: E402
+from notify import load_env, send_mail, send_slack  # noqa: E402
 
 VAULT = Path(__file__).resolve().parent.parent
 HOME = Path.home()
@@ -39,17 +37,6 @@ LINKS = {  # 커밋이 있으면 보고서에 허브 링크를 단다(그래프 
 }
 OUT = VAULT / "private" / "보고서"
 SKIP = re.compile(r"^(vault backup|private 백업|Merge )", re.I)  # 자동 백업 커밋은 뺀다
-
-
-def load_env():
-    env = {}
-    f = VAULT / ".env"
-    if f.exists():
-        for line in f.read_text(encoding="utf-8").splitlines():
-            m = re.match(r"\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$", line)
-            if m:
-                env[m.group(1)] = m.group(2).strip().strip('"').strip("'")
-    return env
 
 
 def commits(repo, start, end):
@@ -134,50 +121,8 @@ def summarize(kind, start, end, raw):
     return None, False
 
 
-def md_to_html(md):
-    """메일용 아주 간단한 변환(제목·목록·굵게). 다크 배경."""
-    out, in_ul = [], False
-    for line in md.splitlines():
-        s = html.escape(line)
-        s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
-        s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
-        li = re.match(r"\s*(?:[-*]|\d+\.)\s+(.*)", s)
-        if li:
-            if not in_ul:
-                out.append("<ul>"); in_ul = True
-            out.append(f"<li>{li.group(1)}</li>")
-            continue
-        if in_ul:
-            out.append("</ul>"); in_ul = False
-        h = re.match(r"(#{1,4})\s+(.*)", s)
-        if h:
-            n = min(len(h.group(1)) + 1, 4)
-            out.append(f"<h{n}>{h.group(2)}</h{n}>")
-        elif s.strip():
-            out.append(f"<p>{s}</p>")
-    if in_ul:
-        out.append("</ul>")
-    style = ("body{background:#15161a;color:#e6e6e6;font-family:-apple-system,sans-serif;line-height:1.6;"
-             "padding:20px;max-width:680px}h1,h2,h3,h4{color:#fff;margin:18px 0 6px}"
-             "code{background:#2a2c33;padding:1px 4px;border-radius:4px}li{margin:3px 0}"
-             "hr{border:0;border-top:1px solid #333}")
-    return f"<html><head><style>{style}</style></head><body style='background:#15161a;color:#e6e6e6'>{''.join(out)}</body></html>"
-
-
 def send(subject, md, env):
-    user, pw = env.get("REPORT_GMAIL_USER"), env.get("REPORT_GMAIL_APP_PASSWORD", "").replace(" ", "")
-    to = env.get("REPORT_TO") or user
-    if not (user and pw):
-        print("⚠️ .env에 REPORT_GMAIL_USER / REPORT_GMAIL_APP_PASSWORD 가 없어 메일은 건너뜀", file=sys.stderr)
-        return False
-    msg = MIMEMultipart("alternative")
-    msg["Subject"], msg["From"], msg["To"] = subject, user, to
-    msg.attach(MIMEText(md, "plain", "utf-8"))
-    msg.attach(MIMEText(md_to_html(md), "html", "utf-8"))
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
-        s.login(user, pw)
-        s.sendmail(user, [to], msg.as_string())
-    return True
+    return send_mail(subject, md, env)
 
 
 def report(kind, day, mail=True):
@@ -231,6 +176,12 @@ def report(kind, day, mail=True):
     print("저장:", path)
     if mail and send(title, mail_md, load_env()):
         print("메일 보냄:", title)
+    if mail:  # Slack엔 요약만(원본 기록은 메일·private/보고서에)
+        try:
+            if send_slack(title, f"{body}\n\n📓 <{link}|공개 작업 일지>", load_env()):
+                print("Slack 보냄:", title)
+        except Exception as ex:  # noqa: BLE001
+            print("⚠️ Slack 보내기 실패:", ex, file=sys.stderr)
 
 
 def main():
@@ -242,6 +193,8 @@ def main():
         report("daily", day, mail)
         if day.weekday() == 6:  # 일요일 밤엔 주간도
             report("weekly", day, mail)
+            if mail:  # Midnight Run 검색 유입 주간 요약(Search Console, 키 없으면 건너뜀)
+                subprocess.run([sys.executable, str(VAULT / "scripts" / "gsc-weekly.py")])
         # 공개 작업 일지 사이트(docs/journal) 갱신·푸시 — 공개 저장소 기록만 씀
         subprocess.run([sys.executable, str(VAULT / "scripts" / "journal-site.py"), "auto", "--push"])
     elif kind in ("daily", "weekly", "morning"):
