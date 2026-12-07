@@ -795,3 +795,7 @@
 
 ## [2026-12-07] output | docs/ 캡처 비교 도구 (scripts/docs-shots.sh)
 - 공개 페이지 17개 × 데스크톱·모바일을 고치기 전·후로 찍어 바뀐 화면만 전·후·차이 보고서(`.cache/docs-shots/report.html`, git 제외), 새 스크립트 오류도 표시. 바깥 요청 막고 시각 고정 → 같은 버전끼리 비교 시 차이 0 확인, 약 50초. 작업실 지도·CLAUDE.md 규칙에 추가
+
+## [2026-12-07] output | 포트폴리오 개발 환경·소개 페이지 갱신
+- `docs/map.html`: 제미나이 병렬 작업, 읽기 전용 MCP, LOOKOUT 자동 시험·배포 후 실제 사이트 확인, 자동 백업 카드 추가, 파이프라인에 6단계(배포 후 확인), DY-010 LOOKOUT 추가
+- `docs/index.html`: 에이전트 7종·LOOKOUT 카드, 3주차 이력(11-26~12-07), 로드맵을 개발 보드에 맞춤 · `README.md`: LOOKOUT 지도·목록, 스크립트 표(gdrive 백업·gemini.sh·docs-shots)

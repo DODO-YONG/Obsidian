@@ -61,6 +61,13 @@ flowchart LR
   end
   W --> SH
 
+  subgraph LO["DY-010 LOOKOUT · Midnight Run Korea 원어민 교사 학원 리뷰 (상시 운영 · 비공개 저장소)"]
+    direction TB
+    LO1["🔎 학원 검색·지도<br/>정부 등록 명단 · 정적 페이지 2,356개"] --> LO2["✍️ 태그 + 자유 글로 리뷰<br/>익명 글은 운영자 확인 후 게시"]
+    LO2 --> LO3["🗄️ Vercel + Supabase (무료)<br/>자동 승인 · 메일 대기열 · 배포 후 실제 사이트 확인"]
+  end
+  W --> LO
+
   classDef base fill:#f3f4f6,stroke:#9ca3af,color:#374151
   class W,T base
   style SA fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
@@ -69,6 +76,7 @@ flowchart LR
   style LH fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
   style HL fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
   style SH fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+  style LO fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
 ```
 
 <sub>색: 🟨 기획 · 🟦 초기 버전·개발중 · 🟩 완료 · DY-004·005는 정리돼 빈 번호</sub>
@@ -83,6 +91,7 @@ flowchart LR
 | 🧹 DY-006 **SWEEPER** | 홈 폴더 정리 도우미. 다운로드·데스크탑 현황과 휴지통 후보, 흩어진 문서를 위키 `raw/`로 모으기, 폴더를 종류별로 정리. 스캔은 코드(사용량 0), 옮기기·지우기는 터미널에서 직접 승인·휴지통만 | 🟦 초기 버전 | [agents/laptop-helper](agents/laptop-helper) | [위키](wiki/projects/laptop-helper/laptop-helper.md) |
 | 💗 DY-007 **CUPID** | Heartline: 내 취향대로 만드는 나만의 가상 연인 웹앱. 성격·말투·호칭·관계를 정하고(프리셋 6종·실시간 미리보기), 최대 5명을 바꿔 가며 메신저처럼 톡해요. 부가로 영어 모드(교정 카드) | 🟦 초기 버전 | [agents/heartline](agents/heartline) · [**앱**](https://dodo-yong.github.io/Obsidian/heartline/) | [위키](wiki/projects/heartline/heartline.md) · [PRD](wiki/projects/heartline/topics/Heartline%20PRD_261119.md) · [**PRD 페이지**](https://dodo-yong.github.io/Obsidian/heartline/prd.html) · [체크리스트](https://dodo-yong.github.io/Obsidian/heartline/checklist.html) · [테스트](https://dodo-yong.github.io/Obsidian/heartline/tests.html) · [발표](https://dodo-yong.github.io/Obsidian/heartline/deck.html) |
 | 🎧 DY-008 **SHADOW** | 영어 섀도잉 코치(내 Mac 전용). 유튜브 주소를 넣으면 소리를 내려받아 문장 단위로 나누고, 문장을 듣고 **Space를 누르는 동안 녹음 → 떼면 바로 재생**. 원본과 내 **억양 곡선**, Whisper가 **알아들은 단어**를 비교하고 녹음은 날짜별로 쌓임. 모두 로컬·추가 비용 0원 | 🟦 초기 버전 · 개인용 | [agents/shadowing-coach](agents/shadowing-coach) · [**열기**](https://dodo-yong.github.io/Obsidian/shadow/) | [위키](wiki/projects/shadowing-coach/shadowing-coach.md) |
+| ⚖️ DY-010 **LOOKOUT** | Midnight Run Korea: 한국 원어민 교사를 위한 학원 검색·리뷰 사이트. 정부 등록 학원 명단으로 지점마다 페이지, 리뷰는 태그 몇 번 + 자유 글, 익명 글은 운영자가 읽고 게시. 가입 자동 승인·메일 대기열, 배포 직후 실제 사이트 읽기 전용 시험 | 🟦 상시 운영 · 공개 | 비공개 저장소 · [**사이트**](https://midnightrunkorea.vercel.app/) | [위키](wiki/projects/midnight-run-korea/midnight-run-korea.md) |
 
 ## 🧠 TRACER 쓰는 법
 
@@ -123,6 +132,9 @@ private/                비공개 — 이 저장소에서 제외, 별도 비공�
 
 | 스크립트 | 하는 일 |
 |---|---|
+| `scripts/backup-gdrive.sh` | 볼트 전체(`.env` 포함)를 구글 드라이브에 1시간마다 복사(rclone, 바뀐·지운 파일은 `_archive/날짜`에 보관). 예약은 `scripts/com.dodo-yong.obsidian-gdrive-backup.plist` |
+| `scripts/gemini.sh` | 제미나이(agy) 부르기. 같은 권한으로 반영·커밋, `-w`로 실시간 보기, `-d`로 허락된 비공개 저장소에서 작업 |
+| `scripts/docs-shots.sh` | 공개 사이트 고치기 전·후 화면 캡처 비교(데스크톱·모바일), 바뀐 페이지만 보고서로 → `.cache/docs-shots/report.html` |
 | `scripts/backup-private.sh` | `private/`를 비공개 저장소에 백업 (푸시 전 비공개 여부 확인) |
 | `scripts/bump-site-version.sh` | 공개 사이트 버전 올리기 (자동 새로고침용, `tracer-how.*?v=` 포함) + 아래 git log 상자 갱신 |
 | `scripts/work-report.py` | 매일 밤 10시 작업 보고 메일(일요일엔 주간 보고 함께). 커밋·log를 모아 제미나이가 요약, Gmail 앱 비밀번호로 발송. 예약은 `scripts/com.dodo-yong.work-report.plist`(launchd) |
