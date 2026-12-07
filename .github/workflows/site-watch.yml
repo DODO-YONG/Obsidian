@@ -1,0 +1,49 @@
+# 사이트 감시 → Slack: Midnight Run Korea와 TRACER(/api/health)를 10분마다 열어 보고,
+# 안 열리게 됐을 때와 복구됐을 때만 Slack(내 DM)으로 알린다. Mac이 꺼져 있어도 돈다.
+# 공개 저장소라 GitHub Actions 무료. UptimeRobot(5분, 메일)은 그대로 두고 이것은 Slack 쪽.
+# 필요: Secrets → SLACK_WEBHOOK_URL (DODO Alerts 앱 웹훅), Variables → TRACER_URL(이미 있음)
+# 상태(지난번 정상/다운)는 Actions 캐시로 다음 실행에 넘긴다. 직접 실행 시 test=true면 연결 확인 메시지 한 통.
+# 참고: GitHub 예약 실행은 몇 분씩 늦게 돌 때가 있다.
+name: site-watch
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Slack 연결 확인 메시지 보내기"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: site-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - name: 지난 상태 불러오기
+        uses: actions/cache/restore@v4
+        with:
+          path: .site-watch-state.json
+          key: site-watch-state-${{ github.run_id }}
+          restore-keys: site-watch-state-
+      - name: 사이트 확인
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          TRACER_URL: ${{ vars.TRACER_URL }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then echo "SLACK_WEBHOOK_URL 비밀값이 없어 건너뜀"; exit 0; fi
+          if [ "${{ inputs.test }}" = "true" ]; then python3 scripts/site-watch.py --test; fi
+          python3 scripts/site-watch.py .site-watch-state.json
+      - name: 상태 저장
+        if: always() && hashFiles('.site-watch-state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .site-watch-state.json
+          key: site-watch-state-${{ github.run_id }}
