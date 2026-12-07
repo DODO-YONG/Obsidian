@@ -788,3 +788,4 @@
 
 ## [2026-12-07] output | Midnight Run Korea 리뷰 건수 줄 합치기
 - 'teacher reviews · shared elsewhere'로 나뉘던 건수를 'N posts'로 합치고 딱지는 작은 'Shared post'로, [[midnight-run-korea]] 설계 결정에 기록
+- 배포 후 자동 확인 추가: Vercel 배포 성공 상태 → 새 배포본 확인 → 실제 사이트 시험(실제 배포로 자동 실행 성공)
