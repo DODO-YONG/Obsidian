@@ -66,8 +66,10 @@ async function gitLog(): Promise<string> {
   } catch { return ""; }
 }
 
+const pickModel = (q: string) => /자세히|자세하게|깊게/.test(q) ? DEEP : FAST;
+
 async function askAgy(q: string): Promise<{ text: string; model: string; status: string }> {
-  const model = /자세히|자세하게|깊게/.test(q) ? DEEP : FAST;
+  const model = pickModel(q);
   const stop = paidGuard();
   if (stop) return { text: `⛔ ${stop}`, model, status: "guard" };
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
@@ -114,19 +116,66 @@ const finalText = (q: string, a: { text: string; model: string }, secs: number) 
   return `${t}\n\n_${a.model} · ${secs.toFixed(0)}초 · 읽기 전용_`;
 };
 
-// 한 번에 하나씩(구독 한도 아끼기)
+// ---- 기다리는 동안 보이는 진행 표시 ------------------------------------
+// 지난 기록(~/mcp-runs/slack-ask.log)에서 같은 모델의 최근 성공 10건 중앙값 = "보통 걸리는 시간"
+function estimate(model: string): number {
+  try {
+    const xs = Deno.readTextFileSync(LOG).trim().split("\n")
+      .map((l) => l.split("\t")).filter((c) => c[2] === model && c[3] === "ok")
+      .slice(-10).map((c) => parseInt(c[4])).filter((n) => n > 0).sort((a, b) => a - b);
+    if (xs.length) return Math.max(10, xs[Math.floor(xs.length / 2)]);
+  } catch { /* 기록이 없으면 기본값 */ }
+  return model === DEEP ? 90 : 40;
+}
+
+const STAGES: [number, string][] = [ // 예상 시간 대비 비율 → 단계 문구(agy 내부 단계를 실제로 알 수는 없어 시간 기준 안내)
+  [0, "📂 볼트에서 관련 파일 찾는 중"], [0.3, "📖 파일 읽는 중"], [0.65, "✍️ 답 정리하는 중"],
+  [1, "⌛ 평소보다 오래 걸려요, 조금만 더"], [2.5, "🐢 많이 늦어지고 있어요 (최대 4분)"],
+];
+export function progressText(secs: number, est: number, model: string): string {
+  const r = secs / est;
+  const stage = STAGES.filter(([k]) => r >= k).pop()![1];
+  const n = Math.min(9, Math.floor(r * 10)); // 끝나기 전엔 90%까지만 채움
+  const bar = "▰".repeat(n) + "▱".repeat(10 - n);
+  return `${stage}…\n\`${bar}\` ${Math.round(secs)}초 · 보통 ${est}초쯤\n_${model} · 읽기 전용_`;
+}
+const queuedText = (ahead: number) => `⏳ 앞의 질문 ${ahead}개가 끝나면 바로 시작해요. (한 번에 하나씩 답해요)`;
+
+// 주기적으로 진행 표시를 고친다. stop()은 마지막 고침이 끝날 때까지 기다려서, 최종 답을 덮어쓰지 않게 한다.
+function ticker(everyMs: number, update: (secs: number) => Promise<unknown>, maxTimes = Infinity) {
+  const t0 = Date.now();
+  let stopped = false, times = 0, inflight: Promise<unknown> = Promise.resolve();
+  const id = setInterval(() => {
+    if (stopped || times >= maxTimes) return;
+    times++;
+    inflight = inflight.then(() => stopped ? undefined : update((Date.now() - t0) / 1000)).catch(() => {});
+  }, everyMs);
+  return { t0, stop: async () => { stopped = true; clearInterval(id); await inflight; } };
+}
+
+// 한 번에 하나씩(구독 한도 아끼기). inFlight = 기다리는 것 + 하고 있는 것
 let chain: Promise<void> = Promise.resolve();
-const enqueue = (job: () => Promise<void>) => { chain = chain.then(job).catch((e) => console.error(e)); };
+let inFlight = 0;
+const enqueue = (job: () => Promise<void>) => {
+  inFlight++;
+  chain = chain.then(job).catch((e) => console.error(e)).finally(() => { inFlight--; });
+};
 
 function handleDM(ev: Record<string, string>) {
   if (ev.user !== OWNER || ev.channel_type !== "im" || ev.subtype || ev.bot_id || !ev.text?.trim()) return;
+  const model = pickModel(ev.text), est = estimate(model), ahead = inFlight;
+  // 자리표시 메시지는 줄 서기 전에 바로 올린다(받았다는 걸 즉시 보이게)
+  const phP = api("chat.postMessage", { channel: ev.channel, text: ahead ? queuedText(ahead) : progressText(0, est, model) });
   enqueue(async () => {
-    const t0 = Date.now();
-    const ph = await api("chat.postMessage", { channel: ev.channel, text: "🤔 생각 중… (agy가 볼트를 읽고 있어요)" });
-    const a = await askAgy(ev.text);
-    const secs = (Date.now() - t0) / 1000;
+    const ph = await phP;
+    const upd = (text: string) => ph.ok ? api("chat.update", { channel: ev.channel, ts: ph.ts, text }) : Promise.resolve();
+    if (ahead) await upd(progressText(0, est, model));
+    const tk = ticker(5000, (s) => upd(progressText(s, est, model)));
+    let a;
+    try { a = await askAgy(ev.text); } finally { await tk.stop(); }
+    const secs = (Date.now() - tk.t0) / 1000;
     const text = finalText(ev.text, a, secs);
-    if (ph.ok) await api("chat.update", { channel: ev.channel, ts: ph.ts, text });
+    if (ph.ok) await upd(text);
     else await api("chat.postMessage", { channel: ev.channel, text });
     log("dm", a.model, a.status, secs);
   });
@@ -137,15 +186,21 @@ function handleSlash(p: Record<string, string>): Record<string, unknown> {
   if (!p.channel_id?.startsWith("D")) return { response_type: "ephemeral", text: "DM에서만 답해요. 봇 DM이나 나와의 DM에서 다시 입력해 주세요." };
   const q = (p.text ?? "").trim();
   if (!q) return { response_type: "ephemeral", text: "`/ask 질문` 처럼 써 주세요. 예: `/ask 이번 주에 뭐 했지?` · 길게 보려면 질문에 '자세히'를 넣어요. 봇 DM에 그냥 써도 돼요." };
+  const model = pickModel(q), est = estimate(model), ahead = inFlight;
+  const head = `> ${scrub(q).slice(0, 200)}\n`;
+  const reply = (text: string) => fetch(p.response_url, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ response_type: "ephemeral", replace_original: true, text: head + text }) });
   enqueue(async () => {
-    const t0 = Date.now();
-    const a = await askAgy(q);
-    const secs = (Date.now() - t0) / 1000;
-    await fetch(p.response_url, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ response_type: "ephemeral", replace_original: true, text: `> ${scrub(q).slice(0, 200)}\n${finalText(q, a, secs)}` }) });
+    // response_url은 30분 안에 5번까지만 쓸 수 있다 → 진행 표시 3번(15초 간격) + 최종 답 1번
+    const tk = ticker(15000, (s) => reply(progressText(s, est, model)), ahead ? 2 : 3);
+    if (ahead) await reply(progressText(0, est, model));
+    let a;
+    try { a = await askAgy(q); } finally { await tk.stop(); }
+    const secs = (Date.now() - tk.t0) / 1000;
+    await reply(finalText(q, a, secs));
     log("slash", a.model, a.status, secs);
   });
-  return { response_type: "ephemeral", text: "🤔 생각 중… (보통 20초~1분)" };
+  return { response_type: "ephemeral", text: head + (ahead ? queuedText(ahead) : progressText(0, est, model)) };
 }
 
 async function connect() {
@@ -173,8 +228,12 @@ async function connect() {
 if (import.meta.main) {
   const i = Deno.args.indexOf("--once");
   if (i >= 0) { // 시험: Slack 없이 agy 답만 확인
+    const q = Deno.args[i + 1] ?? "지금 개발 보드 맨 위 할 일은?";
+    const model = pickModel(q), est = estimate(model);
+    const tk = ticker(5000, async (s) => console.log(progressText(s, est, model).split("\n").slice(0, 2).join("  ")));
     const t0 = Date.now();
-    const a = await askAgy(Deno.args[i + 1] ?? "지금 개발 보드 맨 위 할 일은?");
+    const a = await askAgy(q);
+    await tk.stop();
     console.log(finalText("", a, (Date.now() - t0) / 1000));
     log("once", a.model, a.status, (Date.now() - t0) / 1000);
     Deno.exit(0);
