@@ -799,3 +799,6 @@
 ## [2026-12-07] output | 포트폴리오 개발 환경·소개 페이지 갱신
 - `docs/map.html`: 제미나이 병렬 작업, 읽기 전용 MCP, LOOKOUT 자동 시험·배포 후 실제 사이트 확인, 자동 백업 카드 추가, 파이프라인에 6단계(배포 후 확인), DY-010 LOOKOUT 추가
 - `docs/index.html`: 에이전트 7종·LOOKOUT 카드, 3주차 이력(11-26~12-07), 로드맵을 개발 보드에 맞춤 · `README.md`: LOOKOUT 지도·목록, 스크립트 표(gdrive 백업·gemini.sh·docs-shots)
+
+## [2026-12-07] output | 알림·감시 연결 (Slack·Healthchecks·UptimeRobot·Search Console)
+- `scripts/notify.py`(Gmail+Slack 공통 입구, work-report 메일 함수 이동·Slack 요약 추가) · `scripts/hc-run.sh`(launchd 작업 4개 감쌈, 성공·실패 신호만) · `scripts/gsc-weekly.py`(외부 라이브러리 없이 서비스 계정 서명, 일요일 밤) · 작업실 지도 '알림·감시' 카드 · [[알림·감시]] 새 페이지
