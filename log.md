@@ -758,3 +758,6 @@
 
 ## [2026-12-03] output | Midnight Run Korea 가입 자동 승인 + 메일
 - [[fair-work]] 기준 4개 자동 승인·애매하면 운영자 알림, 메일 대기열·Edge Function, Supabase 적용·배포
+
+## [2026-12-07] output | Midnight Run Korea 가입 메일 켜기
+- [[fair-work]] 사이트 Gmail 앱 비밀번호 저장(사용자), 대기열 2통 발송 확인
