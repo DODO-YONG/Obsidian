@@ -785,3 +785,6 @@
 
 ## [2026-12-07] output | Midnight Run Korea 실제 사이트 확인 시험(읽기 전용)
 - `e2e/prod` 6개를 실제 배포·DB에 돌림(DB 쓰기·GA4·로그인 막음), 로컬 `npm run prod` + 주 1회 Actions, [[midnight-run-korea]] 설계 결정에 기록
+
+## [2026-12-07] output | Midnight Run Korea 리뷰 건수 줄 합치기
+- 'teacher reviews · shared elsewhere'로 나뉘던 건수를 'N posts'로 합치고 딱지는 작은 'Shared post'로, [[midnight-run-korea]] 설계 결정에 기록
