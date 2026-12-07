@@ -808,3 +808,6 @@
 
 ## [2026-12-07] output | 사이트 감시 → Slack (GitHub Actions site-watch)
 - `.github/workflows/site-watch.yml` + `scripts/site-watch.py`: Midnight Run·TRACER 10분마다, 다운·복구 바뀔 때만 Slack, 30초 재확인, 상태는 Actions 캐시. 비밀값 GitHub Secrets `SLACK_WEBHOOK_URL`. 작업실 지도 카드 추가 — [[알림·감시]]
+
+## [2026-12-07] output | 개인정보 처리 규칙 (데이터 4등급)
+- [[개인정보 처리 규칙]]: A 공개·B 내 개인정보·C 다른 사람의 개인정보·D 비밀값별로 Slack DM·agy/Claude·무료 Gemini 키·공개 장소에 보내도 되는지 표, Slack 봇 장치 6가지, 기존 알림 점검. CLAUDE.md에 요약·링크
