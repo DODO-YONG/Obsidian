@@ -778,3 +778,6 @@
 
 ## [2026-12-07] output | Midnight Run Korea 운영 MCP (읽기 전용 조회 함수 3개 + 전용 계정)
 - [[midnight-run-korea]] 설계 결정에 추가. 서버는 저장소 밖 `~/mcp-runs/mrk_ops`, DB 패치는 비공개 앱 저장소
+
+## [2026-12-07] output | Midnight Run Korea 자동 시험: 중복 실행 취소·문서만 바뀐 푸시 건너뜀·실패 시 스크린샷·trace
+- 비공개 저장소 Actions 한도 절약, [[midnight-run-korea]] 설계 결정에 기록
