@@ -816,3 +816,5 @@
 - `/dodo`: TRACER Supabase Edge Function(항상 켜짐, AI 없음, 읽기 전용) — 상태·처리할 일·사이트·보드. `/ask`: Mac Socket Mode 답변기가 agy(읽기 전용 설정)로 볼트를 읽고 답함. 둘 다 DM·내 계정만, 가리기, 본문 없는 기록. [[알림·감시]] 갱신
 
 ## [2026-12-07] output | Slack /ask 기다리는 동안 진행 표시(단계·막대·경과 초·대기 순번)
+
+## [2026-12-07] output | Slack /ask DM에 Slack 기본 "생각 중" 표시(Agents 켬, 실패 시 진행 메시지)

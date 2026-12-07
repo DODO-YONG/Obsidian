@@ -161,23 +161,40 @@ const enqueue = (job: () => Promise<void>) => {
   chain = chain.then(job).catch((e) => console.error(e)).finally(() => { inFlight--; });
 };
 
+// Slack 기본 "입력 중" 표시(앱 이름 옆 "생각 중…"). 앱에 Agents & AI Apps가 켜져 있어야 되고,
+// 안 되면(ok:false) 아래 진행 메시지 방식으로 돌아간다. 답을 스레드에 보내면 Slack이 자동으로 끈다.
+// 2분 지나면 저절로 사라지므로 60초마다 다시 건다.
+const LOADING = ["볼트에서 관련 파일 찾는 중…", "파일 읽는 중…", "답 정리하는 중…", "조금만 더 기다려 주세요…"];
+const setStatus = (channel: string, thread: string, status: string, loading = LOADING) =>
+  api("assistant.threads.setStatus", { channel_id: channel, thread_ts: thread, status, ...(status ? { loading_messages: loading } : {}) });
+
 function handleDM(ev: Record<string, string>) {
   if (ev.user !== OWNER || ev.channel_type !== "im" || ev.subtype || ev.bot_id || !ev.text?.trim()) return;
   const model = pickModel(ev.text), est = estimate(model), ahead = inFlight;
-  // 자리표시 메시지는 줄 서기 전에 바로 올린다(받았다는 걸 즉시 보이게)
-  const phP = api("chat.postMessage", { channel: ev.channel, text: ahead ? queuedText(ahead) : progressText(0, est, model) });
+  const thread = ev.thread_ts ?? ev.ts;
+  const nativeP = setStatus(ev.channel, thread, "is thinking…",
+    ahead ? [`앞의 질문 ${ahead}개가 끝나면 시작해요…`] : LOADING).then((j) => !!j.ok);
+  // 기본 표시가 안 되면 자리표시 메시지를 줄 서기 전에 바로 올린다(받았다는 걸 즉시 보이게)
+  const phP = nativeP.then((native) => native ? null
+    : api("chat.postMessage", { channel: ev.channel, text: ahead ? queuedText(ahead) : progressText(0, est, model) }));
   enqueue(async () => {
-    const ph = await phP;
-    const upd = (text: string) => ph.ok ? api("chat.update", { channel: ev.channel, ts: ph.ts, text }) : Promise.resolve();
-    if (ahead) await upd(progressText(0, est, model));
-    const tk = ticker(5000, (s) => upd(progressText(s, est, model)));
+    const native = await nativeP, ph = await phP;
+    const upd = (text: string) => ph?.ok ? api("chat.update", { channel: ev.channel, ts: ph.ts, text }) : Promise.resolve();
+    if (native && ahead) await setStatus(ev.channel, thread, "is thinking…");
+    else if (ahead) await upd(progressText(0, est, model));
+    const tk = native
+      ? ticker(60000, () => setStatus(ev.channel, thread, "is thinking…"))
+      : ticker(5000, (s) => upd(progressText(s, est, model)));
     let a;
     try { a = await askAgy(ev.text); } finally { await tk.stop(); }
     const secs = (Date.now() - tk.t0) / 1000;
     const text = finalText(ev.text, a, secs);
-    if (ph.ok) await upd(text);
+    if (native) {
+      const r = await api("chat.postMessage", { channel: ev.channel, thread_ts: thread, text });
+      if (!r.ok) await setStatus(ev.channel, thread, ""); // 답이 못 갔으면 표시라도 끈다
+    } else if (ph?.ok) await upd(text);
     else await api("chat.postMessage", { channel: ev.channel, text });
-    log("dm", a.model, a.status, secs);
+    log(native ? "dm-native" : "dm", a.model, a.status, secs);
   });
 }
 
