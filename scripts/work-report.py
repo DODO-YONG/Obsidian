@@ -34,7 +34,7 @@ REPOS = {  # 보고서에 보이는 이름 → 저장소 폴더
     "Tracer Route 앱": HOME / "Tracer-Route",
 }  # 소개팅 앱(~/dating)은 보류 중이라 뺌. 다시 시작하면 넣는다
 LINKS = {  # 커밋이 있으면 보고서에 허브 링크를 단다(그래프 연결용)
-    "Midnight Run Korea": "[[fair-work]]",
+    "Midnight Run Korea": "[[midnight-run-korea]]",
     "Tracer Route 앱": "[[ccna-coach]]",
 }
 OUT = VAULT / "private" / "보고서"

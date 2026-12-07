@@ -440,7 +440,7 @@
 - 돈·재미 아이디어 각 10개, 경쟁 확인 후 사용자 선택. [[language-exchange]] 허브와 [[언어교환 앱 기획_261126]] 새로 만듦
 
 ## [2026-11-26] query | 외국인 노동자(원어민 교사 중심) 부당 대우 조사 → 사업장 확인·권리 앱 기획
-- Claude 원문 확인 + agy 조사 2건(교사·그 밖의 비자). [[fair-work]] 허브, [[외국인 노동자 부당 대우 조사_261126]], [[원어민 교사 앱 기획_261126]] 새로 만듦
+- Claude 원문 확인 + agy 조사 2건(교사·그 밖의 비자). [[midnight-run-korea]] 허브, [[외국인 노동자 부당 대우 조사_261126]], [[원어민 교사 앱 기획_261126]] 새로 만듦
 
 ## [2026-11-26] query | 원어민 교사 앱: 공개 데이터 조사(체불 명단·국민연금 가입 사업장·학원 정보)
 - [[원어민 교사 앱 기획_261126]]에 "공개 데이터" 칸 추가
@@ -449,40 +449,40 @@
 - 나이스 영어 학원 17,251곳, 국민연금과 맞는 곳 2.8% → 검색 바탕은 나이스. Tokyo Jon 블랙리스트(곧 닫을 예정)·ESL Whitelist Korea 확인
 
 ## [2026-11-26] query | 원어민 교사 앱: 범위 줄임(평가·리뷰만)·웹 먼저 결정·1단계 개발 명세
-- [[원어민 교사 앱 기획_261126]] 개발 명세 추가, [[fair-work]] 결정 기록
+- [[원어민 교사 앱 기획_261126]] 개발 명세 추가, [[midnight-run-korea]] 결정 기록
 
 ## [2026-11-26] query | 원어민 교사 앱: 리뷰를 첫 공개에 함께, 법률 검토 빼기
-- [[원어민 교사 앱 기획_261126]] 단계·개발 명세 고침, [[fair-work]] 결정 기록, 보드 갱신
+- [[원어민 교사 앱 기획_261126]] 단계·개발 명세 고침, [[midnight-run-korea]] 결정 기록, 보드 갱신
 
 ## [2026-11-26] query | 원어민 교사 앱 이름: Midnight Run Korea
-- 교사 은어 midnight run + Korea(이름만으로는 영화·단체와 겹침). [[fair-work]]·[[원어민 교사 앱 기획_261126]]·보드·홈·index 갱신
+- 교사 은어 midnight run + Korea(이름만으로는 영화·단체와 겹침). [[midnight-run-korea]]·[[원어민 교사 앱 기획_261126]]·보드·홈·index 갱신
 
 ## [2026-11-26] query | 원어민 교사 앱 코드명: DY-010 LOOKOUT
-- [[에이전트 코드명]] 표 추가, [[fair-work]]·[[원어민 교사 앱 기획_261126]]·보드·홈 갱신
+- [[에이전트 코드명]] 표 추가, [[midnight-run-korea]]·[[원어민 교사 앱 기획_261126]]·보드·홈 갱신
 
 ## [2026-11-26] query | 원어민 교사 앱: 연락 창구·수익·저장소 결정
-- 요청 양식 + 새 Gmail · 당분간 무료 · 새 비공개 저장소. [[fair-work]]·[[원어민 교사 앱 기획_261126]]·보드 갱신
+- 요청 양식 + 새 Gmail · 당분간 무료 · 새 비공개 저장소. [[midnight-run-korea]]·[[원어민 교사 앱 기획_261126]]·보드 갱신
 
 ## [2026-11-26] query | 원어민 교사 앱 기획 다듬기: 영어 검색·리뷰 1건부터·가짜 리뷰
-- [[원어민 교사 앱 기획_261126]]·[[fair-work]]·index 갱신
+- [[원어민 교사 앱 기획_261126]]·[[midnight-run-korea]]·index 갱신
 
 ## [2026-11-26] query | 원어민 교사 앱 기획 다듬기 2: 체크 5개·삭제 요청 기준표·학원만·첫 리뷰
-- [[원어민 교사 앱 기획_261126]]·[[fair-work]] 갱신
+- [[원어민 교사 앱 기획_261126]]·[[midnight-run-korea]] 갱신
 
 ## [2026-11-26] query | 원어민 교사 앱 기획 다듬기 3: 별점 2개·재직 정보 안 받음·상호 연결 안 함
-- [[원어민 교사 앱 기획_261126]]·[[fair-work]] 갱신
+- [[원어민 교사 앱 기획_261126]]·[[midnight-run-korea]] 갱신
 
 ## [2026-11-26] query | 원어민 교사 앱 기획 다듬기 4: 공개 숫자 범위·고치기·신고·통계
-- [[원어민 교사 앱 기획_261126]]·[[fair-work]] 갱신
+- [[원어민 교사 앱 기획_261126]]·[[midnight-run-korea]] 갱신
 
 ## [2026-11-26] query | 원어민 교사 앱 화면: 평가는 안쪽, 로그인한 사람만
-- 학원 페이지 그림 2개로 확인. [[원어민 교사 앱 기획_261126]]·[[fair-work]] 갱신
+- 학원 페이지 그림 2개로 확인. [[원어민 교사 앱 기획_261126]]·[[midnight-run-korea]] 갱신
 
 ## [2026-11-26] query | 원어민 교사 앱: 리뷰 쓰기 화면 확정, 기본틀 개발 시작
 - [[원어민 교사 앱 기획_261126]] 갱신
 
 ## [2026-11-26] output | 원어민 교사 앱 기본틀 개발(비공개 저장소)·지도 결정
-- 데이터·화면·DB·지도 기본틀. 지도는 같은 색 핀 + 리뷰 수·별점. [[원어민 교사 앱 기획_261126]]·[[fair-work]]·보드·홈·index 갱신
+- 데이터·화면·DB·지도 기본틀. 지도는 같은 색 핀 + 리뷰 수·별점. [[원어민 교사 앱 기획_261126]]·[[midnight-run-korea]]·보드·홈·index 갱신
 
 ## [2026-11-26] query | 원어민 교사 앱: 'Teacher market' 참고 화면 기록
 - [[원어민 교사 앱 기획_261126]] '나중에 참고'
@@ -494,7 +494,7 @@
 - [[원어민 교사 앱 기획_261126]] 개발 현황·보드 갱신
 
 ## [2026-11-26] output | 원어민 교사 앱: 가입 승인제(질문 4개·운영자 승인)
-- [[원어민 교사 앱 기획_261126]]·[[fair-work]] 갱신
+- [[원어민 교사 앱 기획_261126]]·[[midnight-run-korea]] 갱신
 
 ## [2026-11-26] output | 원어민 교사 앱 배포(Vercel)·지도 좌표 2만 곳
 - [[원어민 교사 앱 기획_261126]]·보드 갱신
@@ -509,13 +509,13 @@
 - [[원어민 교사 앱 초기 홍보 전략_261126]] 작성(Reddit·Facebook 규칙, 단계별 로드맵, 영문 초안), `index.md` 갱신
 
 ## [2026-11-26] output | 원어민 교사 앱: 가입 안전·초대 코드 1단계 결정 및 DB 패치 (앱)
-- [[fair-work]] 설계 결정 갱신(신분 노출 0 약속 + 1인 3회 초대 코드 + 영문 맥락 질문 + 브라우저 언어 관리자 참고 배지), `db/patches/2026_11_26_member_invites_and_hints.sql`·`db/test/invites.test.js` 작성 및 통과
+- [[midnight-run-korea]] 설계 결정 갱신(신분 노출 0 약속 + 1인 3회 초대 코드 + 영문 맥락 질문 + 브라우저 언어 관리자 참고 배지), `db/patches/2026_11_26_member_invites_and_hints.sql`·`db/test/invites.test.js` 작성 및 통과
 
 ## [2026-11-26] query | 경쟁 사이트 분석: ESL Whitelist Korea (앱)
 - [[경쟁 사이트 분석_ESL Whitelist Korea_261126]] 작성(`eslwhitelistkorea.com/app/map` 탐색, 가져올 UX 5가지·우리 우위 4가지), `index.md` 갱신
 
 ## [2026-11-26] lint | 원어민 교사 앱: agy 추가 작업 검토·수정
-- [[원어민 교사 앱 기획_261126]] 개발 현황(국민연금 오연결 57곳 바로잡음·초대 코드 빈틈·화면, Tokyo Jon 본문 ⚠️ 모순), [[경쟁 사이트 분석_ESL Whitelist Korea_261126]] Claude 교차 확인, [[원어민 교사 앱 초기 홍보 전략_261126]] 초안 고침, [[fair-work]]·보드 갱신
+- [[원어민 교사 앱 기획_261126]] 개발 현황(국민연금 오연결 57곳 바로잡음·초대 코드 빈틈·화면, Tokyo Jon 본문 ⚠️ 모순), [[경쟁 사이트 분석_ESL Whitelist Korea_261126]] Claude 교차 확인, [[원어민 교사 앱 초기 홍보 전략_261126]] 초안 고침, [[midnight-run-korea]]·보드 갱신
 
 ## [2026-11-26] output | 원어민 교사 앱: 앱 인수인계 메모 반영(비자 질문·리뷰 고지·소개 페이지·공개 자료 연결·협업 규칙 6-2)
 - [[원어민 교사 앱 기획_261126]] 개발 현황, 보드 갱신, 작업지시서 6-1·6-2
@@ -527,19 +527,19 @@
 - [[원어민 교사 앱 기획_261126]]·보드 갱신
 
 ## [2026-11-26] output | 원어민 교사 앱: 디자인(파비콘 색)·검색 다듬기·지역별 둘러보기·로그인 메뉴
-- [[원어민 교사 앱 기획_261126]]·[[fair-work]] 갱신
+- [[원어민 교사 앱 기획_261126]]·[[midnight-run-korea]] 갱신
 
 ## [2026-11-26] output | 원어민 교사 앱: 초대 링크 흐름·초대 메시지 다듬기
 - [[원어민 교사 앱 기획_261126]]·[[원어민 교사 앱 초기 홍보 전략_261126]] 갱신
 
 ## [2026-11-26] output | 원어민 교사 앱: 이름 뜻 설명·초대 흐름 배포
-- [[fair-work]] 설계 결정 갱신
+- [[midnight-run-korea]] 설계 결정 갱신
 
 ## [2026-11-26] output | 원어민 교사 앱: 초대 링크 한도·취소, 건의사항(Feedback) 페이지
-- [[fair-work]] 갱신, Supabase 패치 2개 적용
+- [[midnight-run-korea]] 갱신, Supabase 패치 2개 적용
 
 ## [2026-11-27] query | 원어민 교사 앱: 남은 기능 정리(리크루터·학원 계정·근무 사진 안 함, 알림 보류, 홍보는 완성 뒤, 배지 모노그램)
-- [[fair-work]]·[[원어민 교사 앱 기획_261126]]·보드 갱신
+- [[midnight-run-korea]]·[[원어민 교사 앱 기획_261126]]·보드 갱신
 
 ## [2026-11-27] output | 원어민 교사 앱: 체인 배지(중립색 글자 모노그램) 배포
 - [[원어민 교사 앱 기획_261126]] 개발 현황·보드 갱신
@@ -630,67 +630,67 @@
 ## [2026-11-28] output | 원어민 교사 앱 못 찾은 검색어 → 다른 이름 연결
 
 ## [2026-11-28] output | 원어민 교사 앱 My posts
-- 계정 메뉴 'My posts' 화면(내 리뷰·면접 후기·라운지·다른 이름과 상태). DB 함수 1개 Supabase 적용. 시험 agy(DB 8·화면 8), 전체 화면 151개 통과. [[fair-work]] · [[개발 보드]]
+- 계정 메뉴 'My posts' 화면(내 리뷰·면접 후기·라운지·다른 이름과 상태). DB 함수 1개 Supabase 적용. 시험 agy(DB 8·화면 8), 전체 화면 151개 통과. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-28] output | 원어민 교사 앱 정정 요청 답장 틀
-- 관리자 정정 요청 카드에 영어 답장 틀 6개(복사·메일 앱 열기). DB 변경 없음. 시험 agy 화면 6개, 전체 157개 통과. [[fair-work]] · [[개발 보드]]
+- 관리자 정정 요청 카드에 영어 답장 틀 6개(복사·메일 앱 열기). DB 변경 없음. 시험 agy 화면 6개, 전체 157개 통과. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-28] output | 원어민 교사 앱 빠진 학원 건의 → 학원 연결
-- 관리자 건의사항에서 '학원 없음·틀림' 건의를 학원에 연결(다른 이름 승인 포함)·명단에 없음·영어 답장 메일. DB 함수 1개 Supabase 적용. 시험 agy(DB 8·화면 7), 전체 화면 164개 통과. [[fair-work]] · [[개발 보드]]
+- 관리자 건의사항에서 '학원 없음·틀림' 건의를 학원에 연결(다른 이름 승인 포함)·명단에 없음·영어 답장 메일. DB 함수 1개 Supabase 적용. 시험 agy(DB 8·화면 7), 전체 화면 164개 통과. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-28] output | 원어민 교사 앱 관리자 처리 기록
-- 서버 트리거로 운영자 변경 자동 기록(16개 표)·'처리 기록' 탭·'답장 보냄 표시'. Supabase 적용(트리거 16개 확인). 시험 agy(DB 10·화면 7), 전체 화면 171개 통과. 관리자 빈틈·사이트 기능 후보 모두 끝. [[fair-work]] · [[개발 보드]]
+- 서버 트리거로 운영자 변경 자동 기록(16개 표)·'처리 기록' 탭·'답장 보냄 표시'. Supabase 적용(트리거 16개 확인). 시험 agy(DB 10·화면 7), 전체 화면 171개 통과. 관리자 빈틈·사이트 기능 후보 모두 끝. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-28] output | 원어민 교사 앱 지점 모르는 외부 자료
-- 큰 지명만 있는 외부 글을 시·도+학원 이름으로 연결, 홈 검색 결과 'Branch not known'에 표시(본문은 승인 회원만). Supabase 적용·실서버 함수 확인. 시험 agy(DB 6·화면 7), 관련 화면 시험 37개 통과. [[fair-work]] · [[개발 보드]]
+- 큰 지명만 있는 외부 글을 시·도+학원 이름으로 연결, 홈 검색 결과 'Branch not known'에 표시(본문은 승인 회원만). Supabase 적용·실서버 함수 확인. 시험 agy(DB 6·화면 7), 관련 화면 시험 37개 통과. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-29] output | 원어민 교사 앱 로그인 없이 쓰기·리뷰 미리보기
-- 비회원도 리뷰·면접 후기를 익명으로 보냄(운영자 '공개' 뒤 보임, 도배 제한). 승인 전엔 리뷰 제목+140자 미리보기, 전체는 로그인+승인. 관리자 '익명 확인 대기'. Supabase 적용·실서버 함수 확인. 시험 agy(DB 9·화면 7, 옛 시험 4개 갱신), 화면 185개 통과. [[fair-work]] · [[개발 보드]]
+- 비회원도 리뷰·면접 후기를 익명으로 보냄(운영자 '공개' 뒤 보임, 도배 제한). 승인 전엔 리뷰 제목+140자 미리보기, 전체는 로그인+승인. 관리자 '익명 확인 대기'. Supabase 적용·실서버 함수 확인. 시험 agy(DB 9·화면 7, 옛 시험 4개 갱신), 화면 185개 통과. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-29] output | 원어민 교사 앱 임시 공개 스위치
-- 친구 시험용으로 로그인 없이 리뷰 전부 읽기(DB 스위치 open_read, 켜짐). 쓰기·Lounge는 그대로. Supabase 적용·실사이트 확인(로그아웃 상태로 리뷰 목록 보임). 시험 Claude DB 6·agy 화면 6, 전체 191 통과. 끄는 일은 개발 보드에. [[fair-work]] · [[개발 보드]]
+- 친구 시험용으로 로그인 없이 리뷰 전부 읽기(DB 스위치 open_read, 켜짐). 쓰기·Lounge는 그대로. Supabase 적용·실사이트 확인(로그아웃 상태로 리뷰 목록 보임). 시험 Claude DB 6·agy 화면 6, 전체 191 통과. 끄는 일은 개발 보드에. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-30] output | 원어민 교사 앱 방문 통계(GA4) 연결 (앱)
-- Midnight Run Korea에 Google Analytics 4(`G-N250EY8REN`) 도입 및 배포(`c4028c4`). 외부 `web/ga.js`(운영 도메인 전용·초대 코드 제거·광고 개인화/Google Signals 끔), 공개 HTML 13개(`admin.html` 제외)·정적 학원 페이지 2,356개에 GA4 최소 CSP 허용, `about.html` 개인정보 안내 수정. GA4 Data Redaction(`code`) 설정. `generate_seo_pages.py --self-test` 및 Playwright E2E 22/22 통과. [[fair-work]] · [[개발 보드]]
+- Midnight Run Korea에 Google Analytics 4(`G-N250EY8REN`) 도입 및 배포(`c4028c4`). 외부 `web/ga.js`(운영 도메인 전용·초대 코드 제거·광고 개인화/Google Signals 끔), 공개 HTML 13개(`admin.html` 제외)·정적 학원 페이지 2,356개에 GA4 최소 CSP 허용, `about.html` 개인정보 안내 수정. GA4 Data Redaction(`code`) 설정. `generate_seo_pages.py --self-test` 및 Playwright E2E 22/22 통과. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-30] output | 원어민 교사 앱 개인정보 안내 보강 및 Search Console 사이트 계정 인증 (앱)
-- `about.html`에 GA4 분석 쿠키·수집 항목·차단 방법 명시(`50495ae`, `about_design.spec.js` 8/8 통과). `midnightrunkorea@gmail.com` Search Console 소유권 확인 파일(`web/googlebdf50b084bf3e85c.html`) 추가·배포(`68ae29e`) 및 URL 접두어 인증 완료(`/sitemap.xml` 2,359쪽 확인). [[fair-work]] · [[개발 보드]]
+- `about.html`에 GA4 분석 쿠키·수집 항목·차단 방법 명시(`50495ae`, `about_design.spec.js` 8/8 통과). `midnightrunkorea@gmail.com` Search Console 소유권 확인 파일(`web/googlebdf50b084bf3e85c.html`) 추가·배포(`68ae29e`) 및 URL 접두어 인증 완료(`/sitemap.xml` 2,359쪽 확인). [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-30] output | 일지 자동 요약에 원어민 교사 앱(Midnight Run Korea) 이름 추가
 - `scripts/journal-site.py` 프로젝트 이름 목록(한·영)에 추가. 11/29 일지에서 "영어 학습 앱"으로 잘못 요약된 문제 방지.
 
 ## [2026-11-30] output | 원어민 교사 앱 검색 노출용 리뷰 미리보기
-- 학원 정적 페이지 2,356개에 회원 리뷰 미리보기(제목+140자, 숨김 제외) 추가, 리뷰 있는 학원은 페이지 생성, 매일 자동 갱신 작업(`seo-reviews.yml`) 추가. 생성기 자체 시험 통과·수동 실행 성공·실사이트 확인. 지금 공개 리뷰는 내용 있는 것이 0건이라 미리보기는 아직 없음. [[fair-work]] · [[개발 보드]]
+- 학원 정적 페이지 2,356개에 회원 리뷰 미리보기(제목+140자, 숨김 제외) 추가, 리뷰 있는 학원은 페이지 생성, 매일 자동 갱신 작업(`seo-reviews.yml`) 추가. 생성기 자체 시험 통과·수동 실행 성공·실사이트 확인. 지금 공개 리뷰는 내용 있는 것이 0건이라 미리보기는 아직 없음. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-30] output | 원어민 교사 앱 검색엔진 정리(canonical·noindex·구조화 데이터·IndexNow)
-- 대표 주소·동적 화면 noindex·학원 페이지 Microdata 보강·IndexNow 2,360쪽 알림·매일 자동 알림. 생성기 자체 시험·CI 통과·실사이트 확인. 구글 색인 1쪽(제출 3일째). 빙 웹마스터 등록(메타 태그 소유 확인)·sitemap 제출 완료. [[fair-work]] · [[개발 보드]]
+- 대표 주소·동적 화면 noindex·학원 페이지 Microdata 보강·IndexNow 2,360쪽 알림·매일 자동 알림. 생성기 자체 시험·CI 통과·실사이트 확인. 구글 색인 1쪽(제출 3일째). 빙 웹마스터 등록(메타 태그 소유 확인)·sitemap 제출 완료. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-30] output | 원어민 교사 앱 임시 공개 끔
-- 친구 시험용 `open_read` 스위치 끔(Supabase). 비회원은 미리보기만, 전체 글은 로그인+승인. 로그아웃 상태로 화면·DB 확인. [[fair-work]] · [[개발 보드]]
+- 친구 시험용 `open_read` 스위치 끔(Supabase). 비회원은 미리보기만, 전체 글은 로그인+승인. 로그아웃 상태로 화면·DB 확인. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-30] output | 원어민 교사 앱 비회원 리뷰 맛보기·지도 리뷰 우선
-- 비회원도 리뷰 목록·학원 리뷰·지도 Has reviews를 보고, 리뷰 상세는 앞 300자+로그인 안내. 지도 목록 리뷰 있는 학원 먼저. DB 함수 2개 Supabase 적용. 시험 agy DB 6·화면 4, 화면 195 통과, 실사이트 확인. [[fair-work]] · [[개발 보드]]
+- 비회원도 리뷰 목록·학원 리뷰·지도 Has reviews를 보고, 리뷰 상세는 앞 300자+로그인 안내. 지도 목록 리뷰 있는 학원 먼저. DB 함수 2개 Supabase 적용. 시험 agy DB 6·화면 4, 화면 195 통과, 실사이트 확인. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-30] output | 원어민 교사 앱 기존 외부 글 비회원 맛보기·Reviews 전체 공개
-- 비회원도 Reviews 전체 목록(리뷰 1 + 외부 글 120건)·학원 Elsewhere 목록·지도 건수를 보고, 글 상세는 앞 300자+로그인 안내. DB 함수 3개 Supabase 적용. 시험 agy, 화면 199 통과, 실사이트 확인. [[fair-work]] · [[개발 보드]]
+- 비회원도 Reviews 전체 목록(리뷰 1 + 외부 글 120건)·학원 Elsewhere 목록·지도 건수를 보고, 글 상세는 앞 300자+로그인 안내. DB 함수 3개 Supabase 적용. 시험 agy, 화면 199 통과, 실사이트 확인. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-30] output | 원어민 교사 앱 학원 Reviews 탭 외부 글·로그인 버그 고침
-- 비회원 Reviews 탭에 외부 글 맛보기 함께(리뷰 0건 학원도 목록). 로그인 돌아올 주소의 # 표시 때문에 로그인이 안 읽히던 버그 고침(시험 추가). 화면 203 통과, 실사이트 확인. [[fair-work]] · [[개발 보드]]
+- 비회원 Reviews 탭에 외부 글 맛보기 함께(리뷰 0건 학원도 목록). 로그인 돌아올 주소의 # 표시 때문에 로그인이 안 읽히던 버그 고침(시험 추가). 화면 203 통과, 실사이트 확인. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-11-30] output | 원어민 교사 앱 지도 목록 글 많은 순
-- 지도 목록을 학원별 리뷰+외부 글 수 많은 순으로. DB 함수 1개 Supabase 적용. 화면 206 통과, 실사이트 확인. [[fair-work]] · [[개발 보드]]
+- 지도 목록을 학원별 리뷰+외부 글 수 많은 순으로. DB 함수 1개 Supabase 적용. 화면 206 통과, 실사이트 확인. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-12-01] output | 원어민 교사 앱 외부 글 일괄 학원 연결
-- 외부 글 176건: agy(neon-high)가 학원 명단·본문 대조로 후보 추천 → Claude가 지정번호 전수 대조 → Supabase 일괄 적용(연결 144·해당 없음 19, 확신 낮음 8건은 관리자 검수 대기). 지점 모름 이름 Twinkle·Altiora 정리. [[fair-work]]
+- 외부 글 176건: agy(neon-high)가 학원 명단·본문 대조로 후보 추천 → Claude가 지정번호 전수 대조 → Supabase 일괄 적용(연결 144·해당 없음 19, 확신 낮음 8건은 관리자 검수 대기). 지점 모름 이름 Twinkle·Altiora 정리. [[midnight-run-korea]]
 
 ## [2026-12-01] query | 원어민 교사 앱 정정 요청 처리 원칙
-- 명예훼손(영어 글 포함)·임시조치(정보통신망법 44조의2) 정리 → 7일 안 답·확인 중 임시 가림·사실이면 유지·외부 글은 더 빨리 가림·차분한 말투·사이트 Gmail로 홍보 계정. [[fair-work]]
+- 명예훼손(영어 글 포함)·임시조치(정보통신망법 44조의2) 정리 → 7일 안 답·확인 중 임시 가림·사실이면 유지·외부 글은 더 빨리 가림·차분한 말투·사이트 Gmail로 홍보 계정. [[midnight-run-korea]]
 
 ## [2026-12-01] query | 원어민 교사 앱 외부 글 공개 방식 결정
-- 외부 글은 원 운영자 허락 없이 지금 방식 그대로 공개·홍보(사용자 결정). 문제 제기 시 앞부분+링크로 바꾸거나 내림. [[fair-work]]
+- 외부 글은 원 운영자 허락 없이 지금 방식 그대로 공개·홍보(사용자 결정). 문제 제기 시 앞부분+링크로 바꾸거나 내림. [[midnight-run-korea]]
 
 ## [2026-12-01] output | 원어민 교사 앱 가입 질문 3 '빠른 확인'
-- 부정 의문문 자유 답(check_answer) + 서버 판정 → 관리자 '⚠ 3번 답'(참고만). DB 시험 통과·Supabase 적용, 화면 시험은 agy(24개 통과), 배포 확인. [[fair-work]] · [[개발 보드]]
+- 부정 의문문 자유 답(check_answer) + 서버 판정 → 관리자 '⚠ 3번 답'(참고만). DB 시험 통과·Supabase 적용, 화면 시험은 agy(24개 통과), 배포 확인. [[midnight-run-korea]] · [[개발 보드]]
 
 ## [2026-12-02] output | TRACER 소개 페이지에 안드로이드 비공개 테스트 참여 안내
 - `docs/ccna/about.html`: "출시 예정"·QR 자리 → 테스트 참여 버튼·3단계 카드(영·한), FAQ·맺음말도 "지금 테스터로 받기"로. 기존 모집 페이지 `docs/tracer-route/#join`으로 연결, 그 페이지에 `?lang=` 지원 추가.
@@ -712,55 +712,55 @@
 ## [2026-12-02] lint | 위키 A/B 실험 결과 파일 2개 삭제(`wiki/shared/output/`)
 
 ## [2026-12-02] output | Midnight Run Korea 소개 페이지: 만든 이유·게시 방식·정정 요청 즉시 가림
-- [[fair-work]] 설계 결정 추가. 처벌 면제 약속은 쓰지 않고, 정정 요청은 바로 가린 뒤 사실이면 다시 공개로 합침
+- [[midnight-run-korea]] 설계 결정 추가. 처벌 면제 약속은 쓰지 않고, 정정 요청은 바로 가린 뒤 사실이면 다시 공개로 합침
 
 ## [2026-12-02] lint | Midnight Run Korea 사이트 문구·위키 모순 정리
-- 사이트 문구를 실제 동작에 맞추고, [[fair-work]] 허브·기획서의 옛 결정(임시 공개 켜짐·운영자 판단 없음·Tokyo Jon 탭·최대 30일 가림·Vercel 통계)에 바뀜 표시
+- 사이트 문구를 실제 동작에 맞추고, [[midnight-run-korea]] 허브·기획서의 옛 결정(임시 공개 켜짐·운영자 판단 없음·Tokyo Jon 탭·최대 30일 가림·Vercel 통계)에 바뀜 표시
 
 ## [2026-12-02] output | Midnight Run Korea 리뷰 빠르게 쓰기(태그 + 자유 글)
-- [[fair-work]] 설계 결정 추가. 👍6·👎8 태그, Anything else 글(선택), 제목 비우면 자동, Add more 접기. DB 패치 Supabase 적용, 배포 `085286a`
+- [[midnight-run-korea]] 설계 결정 추가. 👍6·👎8 태그, Anything else 글(선택), 제목 비우면 자동, Add more 접기. DB 패치 Supabase 적용, 배포 `085286a`
 
 ## [2026-12-02] output | Midnight Run Korea About 페이지 나눔
-- [[fair-work]] 설계 결정 추가. About / How reviews work / Privacy, 학원용 원칙은 정정 요청 화면으로
+- [[midnight-run-korea]] 설계 결정 추가. About / How reviews work / Privacy, 학원용 원칙은 정정 요청 화면으로
 
 ## [2026-12-02] output | Midnight Run Korea 머리 메뉴에 How it works
-- [[fair-work]] 소개(About)와 사용법(How it works)을 메뉴에서 따로
+- [[midnight-run-korea]] 소개(About)와 사용법(How it works)을 메뉴에서 따로
 
 ## [2026-12-02] output | Midnight Run Korea 첫 페이지에 만든 이유
-- [[fair-work]] 홈에 Why this exists 칸, About 문구 a few teachers
+- [[midnight-run-korea]] 홈에 Why this exists 칸, About 문구 a few teachers
 
 ## [2026-12-02] output | Midnight Run Korea 첫 페이지 정리
-- [[fair-work]] 홈을 검색→지역→Why 세 덩어리로, About 카드는 링크 한 줄로
+- [[midnight-run-korea]] 홈을 검색→지역→Why 세 덩어리로, About 카드는 링크 한 줄로
 
 ## [2026-12-02] output | Midnight Run Korea 대우·지시 태그·빈도·예시 도우미
-- [[fair-work]] 가스라이팅·불합리한 지시를 행동 단위 태그로, 세 묶음 18개, 빈도, 예시 틀
+- [[midnight-run-korea]] 가스라이팅·불합리한 지시를 행동 단위 태그로, 세 묶음 18개, 빈도, 예시 틀
 
 ## [2026-12-02] output | Midnight Run Korea 블랙리스트 협박 태그
-- [[fair-work]] 🗣️ 묶음에 threatened_blacklist 추가
+- [[midnight-run-korea]] 🗣️ 묶음에 threatened_blacklist 추가
 
 ## [2026-12-02] output | Midnight Run Korea 달빛·구름 태그와 달 모양 요약
-- [[fair-work]] 좋은 점 15개, 금빛 달빛·라벤더 구름, 학원 페이지 달 모양 요약
+- [[midnight-run-korea]] 좋은 점 15개, 금빛 달빛·라벤더 구름, 학원 페이지 달 모양 요약
 
 ## [2026-12-03] lint | Midnight Run Korea 소개 문구 컨셉 점검
-- [[fair-work]] 모든 페이지 소개 글 대조, 어긋난 7곳(로그인 문구·가입 부탁·Privacy·by teachers·gaslighting·달 요약·Feedback 링크) 고쳐 배포
+- [[midnight-run-korea]] 모든 페이지 소개 글 대조, 어긋난 7곳(로그인 문구·가입 부탁·Privacy·by teachers·gaslighting·달 요약·Feedback 링크) 고쳐 배포
 
 ## [2026-12-03] output | Midnight Run Korea 외부 자료 확신 낮은 8건 검수
-- [[fair-work]] 지점 모름 4·연결 1·해당 없음 3, Supabase 적용, 검수 대기 0
+- [[midnight-run-korea]] 지점 모름 4·연결 1·해당 없음 3, Supabase 적용, 검수 대기 0
 
 ## [2026-12-03] output | Midnight Run Korea 실제 계정 가입 시험
-- [[fair-work]] 시험 리뷰 삭제, 두 번째 계정으로 초대 링크 가입 → 바로 승인 확인
+- [[midnight-run-korea]] 시험 리뷰 삭제, 두 번째 계정으로 초대 링크 가입 → 바로 승인 확인
 
 ## [2026-12-03] output | Midnight Run Korea 홍보 글 초안 갱신
 - [[원어민 교사 앱 초기 홍보 전략_261126]] 레딧 운영진 문의·소개글·노조 메일 초안, 지인 초대 문구 30초·태그로
 
 ## [2026-12-03] output | Midnight Run Korea About에 흩어진 정보를 한곳에 문단
-- [[fair-work]] About 문단 배포, [[원어민 교사 앱 초기 홍보 전략_261126]] 레딧 소개 글에 같은 뜻 한 줄
+- [[midnight-run-korea]] About 문단 배포, [[원어민 교사 앱 초기 홍보 전략_261126]] 레딧 소개 글에 같은 뜻 한 줄
 
 ## [2026-12-03] output | Midnight Run Korea 가입 자동 승인 + 메일
-- [[fair-work]] 기준 4개 자동 승인·애매하면 운영자 알림, 메일 대기열·Edge Function, Supabase 적용·배포
+- [[midnight-run-korea]] 기준 4개 자동 승인·애매하면 운영자 알림, 메일 대기열·Edge Function, Supabase 적용·배포
 
 ## [2026-12-07] output | Midnight Run Korea 가입 메일 켜기
-- [[fair-work]] 사이트 Gmail 앱 비밀번호 저장(사용자), 대기열 2통 발송 확인
+- [[midnight-run-korea]] 사이트 Gmail 앱 비밀번호 저장(사용자), 대기열 2통 발송 확인
 
 ## [2026-12-07] output | 일일 보고서에서 보류 항목 빼기
 - `scripts/work-report.py`: 개발 보드의 `(보류)` 할 일은 보고서 "남은 할 일"에 넣지 않음(그래프에 보류 프로젝트가 매일 이어지던 문제)
@@ -771,4 +771,7 @@
 - 개발 보드의 소개팅 앱 줄 6개도 `[[dating]]` 링크를 글자로 바꿈(보류 중 그래프 연결 정리)
 
 ## [2026-12-07] output | 일일 보고서에 Midnight Run Korea 커밋 포함
-- `scripts/work-report.py`: 모으는 저장소에 `~/midnight-run-korea` 추가, 보류 중인 소개팅 앱 저장소는 뺌. 커밋 묶음 제목에 허브 링크(Midnight Run → [[fair-work]], Tracer Route → [[ccna-coach]])를 달아 그래프에 이어지게 함. `docs/map.html` 설명 갱신
+- `scripts/work-report.py`: 모으는 저장소에 `~/midnight-run-korea` 추가, 보류 중인 소개팅 앱 저장소는 뺌. 커밋 묶음 제목에 허브 링크(Midnight Run → [[midnight-run-korea]], Tracer Route → [[ccna-coach]])를 달아 그래프에 이어지게 함. `docs/map.html` 설명 갱신
+
+## [2026-12-07] output | 허브 이름 fair-work → midnight-run-korea
+- 폴더·허브 `wiki/projects/midnight-run-korea/`로 옮김(별칭 fair-work 남김), 위키·log·보드·index·홈·코드명·보고서 스크립트의 링크와 경로를 모두 바꿈. 지난 커밋 제목 글자는 그대로

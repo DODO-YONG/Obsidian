@@ -1,12 +1,13 @@
 ---
 type: topic
 tags: [프로젝트허브, 앱, 노동, 외국인]
-project: fair-work
+aliases: [fair-work, Midnight Run Korea]
+project: midnight-run-korea
 상태: 개발중
 date: 2026-11-26
 ---
 
-# ⚖️ fair-work — 외국인 노동자 사업장 평가·리뷰 앱 (기획)
+# ⚖️ Midnight Run Korea — 외국인 노동자 사업장 평가·리뷰 앱
 
 상위: [[00_홈]]
 

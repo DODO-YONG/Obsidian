@@ -1,7 +1,7 @@
 ---
 type: topic
-tags: [fair-work, 경쟁분석, 벤치마킹, 지도UX]
-project: fair-work
+tags: [midnight-run-korea, 경쟁분석, 벤치마킹, 지도UX]
+project: midnight-run-korea
 date: 2026-11-26
 작성: gemini
 검토상태: 미확인
@@ -9,7 +9,7 @@ date: 2026-11-26
 
 # 🔍 경쟁 사이트 분석: ESL Whitelist Korea (`eslwhitelistkorea.com`)
 
-상위: [[fair-work]]
+상위: [[midnight-run-korea]]
 
 - 대상: `https://eslwhitelistkorea.com/app/map` (2026-11-26 읽기 전용 탐색)
 - 목적: **Midnight Run Korea**의 지도·검색·리뷰 UX 설계 참고 및 차별화 포인트 도출 (추후 Claude의 별도 확인 결과와 교차 비교 예정)
