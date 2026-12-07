@@ -802,3 +802,6 @@
 
 ## [2026-12-07] output | 알림·감시 연결 (Slack·Healthchecks·UptimeRobot·Search Console)
 - `scripts/notify.py`(Gmail+Slack 공통 입구, work-report 메일 함수 이동·Slack 요약 추가) · `scripts/hc-run.sh`(launchd 작업 4개 감쌈, 성공·실패 신호만) · `scripts/gsc-weekly.py`(외부 라이브러리 없이 서비스 계정 서명, 일요일 밤) · 작업실 지도 '알림·감시' 카드 · [[알림·감시]] 새 페이지
+
+## [2026-12-07] output | Midnight Run 관리자 '처리할 일' 알림
+- `scripts/mrk-admin-alert.py`: 아침 요약(메일+Slack)·30분마다 늘었을 때만 Slack, 건수·링크만, 읽기 전용 `ops_reader`로 `ops.todo_today()`만. `ops_reader` DB 비밀번호 누락 발견·설정(운영 MCP도 복구). Slack에서 직접 처리하는 기능은 보류(보드 '다음') — [[알림·감시]]

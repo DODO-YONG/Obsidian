@@ -199,6 +199,10 @@ def main():
         subprocess.run([sys.executable, str(VAULT / "scripts" / "journal-site.py"), "auto", "--push"])
     elif kind in ("daily", "weekly", "morning"):
         report(kind, day, mail)
+        if kind == "morning" and mail:  # Midnight Run 관리자 '처리할 일' 요약(건수·링크만, 읽기 전용 계정)
+            venv_py = HOME / "mcp-runs" / ".venv" / "bin" / "python"
+            if venv_py.exists():
+                subprocess.run([str(venv_py), str(VAULT / "scripts" / "mrk-admin-alert.py"), "daily"])
     else:
         sys.exit(__doc__)
 

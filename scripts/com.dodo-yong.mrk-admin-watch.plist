@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.dodo-yong.mrk-admin-watch</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>/Users/mj/Obsidian/scripts/hc-run.sh</string>
+		<string>mrk-admin-watch</string>
+		<string>/Users/mj/mcp-runs/.venv/bin/python</string>
+		<string>/Users/mj/Obsidian/scripts/mrk-admin-alert.py</string>
+		<string>watch</string>
+	</array>
+	<key>StartInterval</key>
+	<integer>1800</integer>
+	<key>WorkingDirectory</key>
+	<string>/Users/mj/Obsidian</string>
+	<key>StandardOutPath</key>
+	<string>/tmp/mrk-admin-watch.log</string>
+	<key>StandardErrorPath</key>
+	<string>/tmp/mrk-admin-watch.log</string>
+</dict>
+</plist>
