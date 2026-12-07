@@ -775,3 +775,6 @@
 
 ## [2026-12-07] output | 허브 이름 fair-work → midnight-run-korea
 - 폴더·허브 `wiki/projects/midnight-run-korea/`로 옮김(별칭 fair-work 남김), 위키·log·보드·index·홈·코드명·보고서 스크립트의 링크와 경로를 모두 바꿈. 지난 커밋 제목 글자는 그대로
+
+## [2026-12-07] output | Midnight Run Korea 운영 MCP (읽기 전용 조회 함수 3개 + 전용 계정)
+- [[midnight-run-korea]] 설계 결정에 추가. 서버는 저장소 밖 `~/mcp-runs/mrk_ops`, DB 패치는 비공개 앱 저장소
