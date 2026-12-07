@@ -36,6 +36,13 @@
       }
     },
     {
+      "query": "path:wiki/projects/midnight-run-korea OR tag:#midnight-run",
+      "color": {
+        "a": 1,
+        "rgb": 15485081
+      }
+    },
+    {
       "query": "path:private",
       "color": {
         "a": 1,
