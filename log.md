@@ -782,3 +782,6 @@
 ## [2026-12-07] output | Midnight Run Korea 자동 시험: 중복 실행 취소·문서만 바뀐 푸시 건너뜀·실패 시 스크린샷·trace
 - 비공개 저장소 Actions 한도 절약, [[midnight-run-korea]] 설계 결정에 기록
 - 실패 기록으로 홈 검색 두 번 도는 버그 발견·수정(Read 글이 닫힘)
+
+## [2026-12-07] output | Midnight Run Korea 실제 사이트 확인 시험(읽기 전용)
+- `e2e/prod` 6개를 실제 배포·DB에 돌림(DB 쓰기·GA4·로그인 막음), 로컬 `npm run prod` + 주 1회 Actions, [[midnight-run-korea]] 설계 결정에 기록
