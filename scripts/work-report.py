@@ -80,6 +80,7 @@ def board_next(limit=8):
     if not f.exists():
         return []
     items = re.findall(r"^\s*- \[ \] (.+)$", f.read_text(encoding="utf-8"), re.M)
+    items = [i for i in items if not i.lstrip().startswith("(보류)")]  # 보류 항목은 보고서에 안 넣음
     return items[:limit]
 
 
