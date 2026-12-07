@@ -805,3 +805,6 @@
 
 ## [2026-12-07] output | Midnight Run 관리자 '처리할 일' 알림
 - `scripts/mrk-admin-alert.py`: 아침 요약(메일+Slack)·30분마다 늘었을 때만 Slack, 건수·링크만, 읽기 전용 `ops_reader`로 `ops.todo_today()`만. `ops_reader` DB 비밀번호 누락 발견·설정(운영 MCP도 복구). Slack에서 직접 처리하는 기능은 보류(보드 '다음') — [[알림·감시]]
+
+## [2026-12-07] output | 사이트 감시 → Slack (GitHub Actions site-watch)
+- `.github/workflows/site-watch.yml` + `scripts/site-watch.py`: Midnight Run·TRACER 10분마다, 다운·복구 바뀔 때만 Slack, 30초 재확인, 상태는 Actions 캐시. 비밀값 GitHub Secrets `SLACK_WEBHOOK_URL`. 작업실 지도 카드 추가 — [[알림·감시]]

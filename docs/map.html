@@ -13,13 +13,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232C4BD6'/%3E%3Cpath d='M9 11l5 5-5 5M16 22h7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261207151701">
+<link rel="stylesheet" href="style.css?v=20261207152514">
 <script>
 /* 기본은 어두운 화면. 직접 고른 값이 있으면 그것을 따른다. */
 try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 /* 새 버전 자동 확인 (scripts/bump-site-version.sh) */
 (function () {
-  var SITE_V = '20261207151701';
+  var SITE_V = '20261207152514';
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.v || j.v === SITE_V) return;
     var k = 'site-reloaded-' + j.v;
@@ -256,6 +256,12 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
             <dl><dt>언제</dt><dd>매일 아침 6시 17분</dd></dl>
           </article>
           <article class="item">
+            <div class="top"><h4>사이트 감시 → Slack</h4><span class="cost zero">토큰 0</span></div>
+            <span class="path">.github/workflows/site-watch.yml · scripts/site-watch.py</span>
+            <p>LOOKOUT 사이트와 TRACER 상태 확인 주소를 열어 보고, 안 열리게 됐을 때와 복구됐을 때만 Slack으로 알립니다(한 번 실패는 30초 뒤 다시 확인). 내 Mac이 꺼져 있어도 돕니다. 메일 쪽은 UptimeRobot이 5분마다 따로 봅니다.</p>
+            <dl><dt>언제</dt><dd>10분마다 (GitHub 예약 실행이라 몇 분 늦을 수 있음)</dd></dl>
+          </article>
+          <article class="item">
             <div class="top"><h4>사이트 버전·작업 기록</h4><span class="cost zero">토큰 0</span></div>
             <span class="path">scripts/bump-site-version.sh · update-site-log.py</span>
             <p>공개 페이지를 고치면 버전을 올려 예전 화면이 남지 않게 하고, 소개 페이지 맨 위 기록 상자를 실제 커밋으로 다시 만듭니다.</p>
@@ -276,7 +282,7 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
           <article class="item">
             <div class="top"><h4>알림·감시</h4><span class="cost zero">토큰 0</span></div>
             <span class="path">scripts/notify.py · hc-run.sh · gsc-weekly.py · mrk-admin-alert.py · Healthchecks.io · UptimeRobot (모두 무료 플랜)</span>
-            <p>알림은 Gmail과 Slack(내 DM) 두 곳으로 보냅니다. Mac 예약 작업(보고서·백업 4개)은 시작과 끝을 Healthchecks.io에 알려서, 제때 안 돌거나 실패하면 메일·Slack이 옵니다(로그 내용은 보내지 않고 성공·실패만). UptimeRobot이 LOOKOUT 사이트와 TRACER 상태 확인 주소를 5분마다 열어 보고, 안 열리면 메일을 보냅니다. 일요일 밤엔 LOOKOUT의 구글 검색 유입(클릭·노출·상위 검색어, 읽기 전용 계정)을 지난주와 비교해 보냅니다. LOOKOUT 관리자의 '처리할 일'(가입 승인 대기·신고·정정 요청 등)은 아침에 요약하고, 30분마다 확인해 늘었을 때만 Slack으로 알립니다(운영 MCP와 같은 읽기 전용 계정, 건수와 관리자 화면 링크만). 회원 정보는 어디에도 보내지 않습니다.</p>
+            <p>알림은 Gmail과 Slack(내 DM) 두 곳으로 보냅니다. Mac 예약 작업(보고서·백업 4개)은 시작과 끝을 Healthchecks.io에 알려서, 제때 안 돌거나 실패하면 메일·Slack이 옵니다(로그 내용은 보내지 않고 성공·실패만). UptimeRobot이 LOOKOUT 사이트와 TRACER 상태 확인 주소를 5분마다 열어 보고, 안 열리면 메일을 보냅니다(Slack 쪽은 '사이트 감시 → Slack'). 일요일 밤엔 LOOKOUT의 구글 검색 유입(클릭·노출·상위 검색어, 읽기 전용 계정)을 지난주와 비교해 보냅니다. LOOKOUT 관리자의 '처리할 일'(가입 승인 대기·신고·정정 요청 등)은 아침에 요약하고, 30분마다 확인해 늘었을 때만 Slack으로 알립니다(운영 MCP와 같은 읽기 전용 계정, 건수와 관리자 화면 링크만). 회원 정보는 어디에도 보내지 않습니다.</p>
             <dl><dt>언제</dt><dd>예약 작업마다 · 5분마다 · 30분마다 · 아침 7시 30분 · 일요일 밤 10시</dd></dl>
           </article>
           <article class="item">
