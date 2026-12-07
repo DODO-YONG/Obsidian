@@ -6,7 +6,7 @@
         python3 scripts/work-report.py morning [YYYY-MM-DD] [--no-mail]  # 아침 보고: 어제 한 일 + 오늘 할 일
         python3 scripts/work-report.py auto                              # 매일 밤 자동 실행용: 오늘 일일 + 일요일이면 주간
 
-모으는 것: 볼트·소개팅 앱(~/dating)·Tracer Route(~/Tracer-Route) 커밋, log.md 항목, 개발 보드 다음 할 일.
+모으는 것: 볼트·Midnight Run Korea(~/midnight-run-korea)·Tracer Route(~/Tracer-Route) 커밋, log.md 항목, 개발 보드 다음 할 일.
 아침 보고엔 구글 캘린더 오늘 일정도(.env GCAL_ICS_URL, scripts/gcal_today.py).
 요약: 제미나이(agy, 사용자 AI Pro 로그인, 추가 요금 없음). 실패하면 목록 그대로 보낸다.
 저장: private/보고서/ (비공개 저장소 내용이 들어가서 공개 위키에 두지 않음)
@@ -30,8 +30,12 @@ VAULT = Path(__file__).resolve().parent.parent
 HOME = Path.home()
 REPOS = {  # 보고서에 보이는 이름 → 저장소 폴더
     "위키·에이전트(볼트)": VAULT,
-    "소개팅 앱": HOME / "dating",
+    "Midnight Run Korea": HOME / "midnight-run-korea",
     "Tracer Route 앱": HOME / "Tracer-Route",
+}  # 소개팅 앱(~/dating)은 보류 중이라 뺌. 다시 시작하면 넣는다
+LINKS = {  # 커밋이 있으면 보고서에 허브 링크를 단다(그래프 연결용)
+    "Midnight Run Korea": "[[fair-work]]",
+    "Tracer Route 앱": "[[ccna-coach]]",
 }
 OUT = VAULT / "private" / "보고서"
 SKIP = re.compile(r"^(vault backup|private 백업|Merge )", re.I)  # 자동 백업 커밋은 뺀다
@@ -90,7 +94,7 @@ def collect(start, end):
         cs = commits(repo, start, end)
         total += len(cs)
         if cs:
-            parts.append(f"### {name} ({len(cs)}건)\n" + "\n".join(f"- {w} {s}" for w, s in cs))
+            parts.append(f"### {name} ({len(cs)}건) {LINKS.get(name, '')}".rstrip() + "\n" + "\n".join(f"- {w} {s}" for w, s in cs))
     logs = log_entries(start, end)
     if logs:
         parts.append(f"### 위키 log.md ({len(logs)}건)\n" + "\n".join(f"- {l}" for l in logs))

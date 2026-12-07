@@ -15,12 +15,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232C4BD6'/%3E%3Cpath d='M9 11l5 5-5 5M16 22h7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261202103442">
-<link rel="stylesheet" href="tracer-how.css?v=20261202103442">
+<link rel="stylesheet" href="style.css?v=20261207095059">
+<link rel="stylesheet" href="tracer-how.css?v=20261207095059">
 <script>
 /* 새 버전 자동 확인: 브라우저가 예전 페이지를 보여 주면 한 번만 새로고침 (scripts/bump-site-version.sh) */
 (function () {
-  var SITE_V = '20261202103442';
+  var SITE_V = '20261207095059';
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.v || j.v === SITE_V) return;
     var k = 'site-reloaded-' + j.v;
@@ -78,27 +78,19 @@
         <div><span class="prompt">$</span> git log --oneline --reverse</div>
         <!-- gitlog:start -->
         <ol>
-          <li class="day"># 11-17 ~ 11-29 · 12일 · 363 commits (접음)</li>
-          <li class="day"># 14일차 · 11-30 · 12 commits</li>
-          <li><span class="h">fd7d7c0</span><span class="t">10:59</span><span class="m">원어민 교사 앱 방문 통계(GA4) 연결 기록</span></li>
-          <li><span class="h">6c11f77</span><span class="t">11:27</span><span class="m">원어민 교사 앱 개인정보 안내 보강·Search Console 인증 기록</span></li>
-          <li><span class="h">8d6f743</span><span class="t">11:36</span><span class="m">일지 자동 요약 프로젝트 목록에 Midnight Run Korea 추가</span></li>
-          <li><span class="h">e9a9b67</span><span class="t">16:46</span><span class="m">원어민 교사 앱 검색 노출용 리뷰 미리보기 기록</span></li>
-          <li class="more">… 외 8개 (잡음·작은 수정 포함)</li>
-          <li class="day"># 15일차 · 12-01 · 7 commits</li>
-          <li><span class="h">878d1f1</span><span class="t">09:48</span><span class="m">자동 백업: 2026-12-01 09:48</span></li>
-          <li><span class="h">1db2272</span><span class="t">10:03</span><span class="m">원어민 교사 앱 외부 글 일괄 학원 연결 기록</span></li>
-          <li><span class="h">a2a9fb6</span><span class="t">10:59</span><span class="m">원어민 교사 앱 정정 요청 처리 원칙 기록</span></li>
-          <li><span class="h">99c2d65</span><span class="t">11:00</span><span class="m">원어민 교사 앱 정정 원칙에서 법률 상담 안내 뺌</span></li>
-          <li class="more">… 외 3개 (잡음·작은 수정 포함)</li>
-          <li class="day"># 16일차 · 12-02 · 6 commits</li>
-          <li><span class="h">43a11f2</span><span class="t">09:15</span><span class="m">TRACER 소개 페이지에 안드로이드 비공개 테스트 참여 안내</span></li>
-          <li><span class="h">78ced7a</span><span class="t">10:11</span><span class="m">GitHub 프로필에 LabQ 경력 추가</span></li>
-          <li><span class="h">9d44513</span><span class="t">10:13</span><span class="m">GitHub 프로필: 링크드인에만 있던 경력·세부 내용 추가</span></li>
-          <li><span class="h">cd5ff1a</span><span class="t">10:27</span><span class="m">GitHub 프로필: LabQ 업무 설명 추가</span></li>
+          <li class="day"># 11-17 ~ 12-04 · 17일 · 413 commits (접음)</li>
+          <li class="day"># 19일차 · 12-05 · 1 commits</li>
+          <li><span class="h">4100d22</span><span class="t">22:01</span><span class="m">일지: 2026-12-05 자동 갱신</span></li>
+          <li class="day"># 20일차 · 12-06 · 1 commits</li>
+          <li><span class="h">1fd8435</span><span class="t">22:03</span><span class="m">일지: 2026-12-06 자동 갱신</span></li>
+          <li class="day"># 21일차 · 12-07 · 6 commits</li>
+          <li><span class="h">b19fd02</span><span class="t">09:04</span><span class="m">fair-work: 가입 메일 켜기 완료(앱 비밀번호 저장·대기열 발송)</span></li>
+          <li><span class="h">fb78743</span><span class="t">09:26</span><span class="m">work-report: 개발 보드</span></li>
+          <li><span class="h">dac9bfa</span><span class="t">09:31</span><span class="m">작업 규칙: 코드 작업(버그 재현 먼저·완료 보고 3분할) 추가</span></li>
+          <li><span class="h">7d6cc93</span><span class="t">09:35</span><span class="m">코드 작업 규칙을 CLAUDE.md 핵심으로 이동(작업 규칙.md는 원래대로)</span></li>
           <li class="more">… 외 2개 (잡음·작은 수정 포함)</li>
         </ol>
-        <div class="tail">388 commits · 15 days<span class="cursor" aria-hidden="true"></span></div>
+        <div class="tail">421 commits · 20 days<span class="cursor" aria-hidden="true"></span></div>
         <!-- gitlog:end -->
       </div>
     </figure>
@@ -493,6 +485,6 @@
   }
 })();
 </script>
-<script src="tracer-how.js?v=20261202103442" defer></script>
+<script src="tracer-how.js?v=20261207095059" defer></script>
 </body>
 </html>

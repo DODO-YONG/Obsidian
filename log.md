@@ -769,3 +769,6 @@
 
 ## [2026-12-07] output | 코드 작업 규칙(버그 재현·완료 보고 3분할)을 작업 규칙.md → CLAUDE.md 핵심으로 이동(규칙 파일은 거의 안 읽혀서)
 - 개발 보드의 소개팅 앱 줄 6개도 `[[dating]]` 링크를 글자로 바꿈(보류 중 그래프 연결 정리)
+
+## [2026-12-07] output | 일일 보고서에 Midnight Run Korea 커밋 포함
+- `scripts/work-report.py`: 모으는 저장소에 `~/midnight-run-korea` 추가, 보류 중인 소개팅 앱 저장소는 뺌. 커밋 묶음 제목에 허브 링크(Midnight Run → [[fair-work]], Tracer Route → [[ccna-coach]])를 달아 그래프에 이어지게 함. `docs/map.html` 설명 갱신
