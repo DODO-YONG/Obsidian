@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316120E'/%3E%3Ccircle cx='20' cy='12' r='6' fill='%23F2C66D'/%3E%3C/svg%3E">
 <script>
 (function () {
-  var SITE_V = '20261208151754';
+  var SITE_V = '20261208151825';
   fetch('../version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.v || j.v === SITE_V) return;
     var k = 'site-reloaded-' + j.v;
@@ -396,7 +396,7 @@ a{color:inherit}
 <div class="flow">
 <div class="node"><div class="th"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><p class="t">공공 데이터</p></div><p class="s">명단 3종 수집</p></div>
 <p class="arr">→</p>
-<div class="node key"><div class="th"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><p class="t">GitHub Actions</p></div><p class="s">n8n 대신 코드로 PR 생성</p></div>
+<div class="node key"><div class="th"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><p class="t">GitHub Actions</p></div><p class="s">변경 요청(PR) 생성</p></div>
 <p class="arr">→</p>
 <div class="node"><div class="th"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p class="t">내가 확인</p></div><p class="s">합치면 바로 배포</p></div>
 </div>
