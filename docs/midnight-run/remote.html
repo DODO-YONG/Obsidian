@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>발표 리모컨</title>
+<meta name="theme-color" content="#16120E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316120E'/%3E%3Ccircle cx='20' cy='12' r='6' fill='%23F2C66D'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0A0806;color:#F5EEE2;font-family:-apple-system,'Noto Sans KR',sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+body{display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#A89A86}
+#dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7a6a58;margin-right:6px;vertical-align:1px}
+#dot.on{background:#7FD99A}
+#info{margin:14px 0;padding:14px 16px;background:#16120E;border:1px solid #3D3228;border-radius:16px}
+#num{font:700 28px/1 ui-monospace,monospace;color:#F2C66D}
+#steps{font-size:12px;color:#A89A86;margin-left:8px}
+#title{margin-top:8px;font-size:17px;font-weight:700;line-height:1.35}
+#nexttitle{margin-top:6px;font-size:13px;color:#A89A86}
+#pad{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
+button{all:unset;display:flex;align-items:center;justify-content:center;border-radius:20px;font-weight:700;cursor:pointer;touch-action:manipulation}
+#next{flex:3;background:#F2C66D;color:#16120E;font-size:30px}
+#prev{flex:1;background:#2A221B;color:#F5EEE2;font-size:20px;border:1px solid #3D3228}
+button:active{transform:scale(.98);filter:brightness(.9)}
+#err{display:none;margin-top:30vh;text-align:center;color:#A89A86;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="top"><span><span id="dot"></span><span id="conn">연결 중…</span></span><span>Midnight Run 발표</span></div>
+<div id="info"><span id="num">– / –</span><span id="steps"></span><div id="title">발표 화면을 기다리는 중</div><div id="nexttitle"></div></div>
+<div id="pad"><button id="next" aria-label="다음">다음 →</button><button id="prev" aria-label="이전">← 이전</button></div>
+<div id="err">발표 화면의 📱 버튼을 눌러 나온<br>QR로 다시 들어와 주세요.</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  var RT_URL = 'https://whhaograptcbjhmdeagm.supabase.co', RT_KEY = 'sb_publishable_TDUFfrNpEMUE4xmfZr2RkA_8ivTwE6R'; // 공개용 키 allow-secret
+  var r = location.hash.slice(1).replace(/[^a-z0-9]/g, '');
+  if (!r) { document.getElementById('pad').style.display = document.getElementById('info').style.display = 'none'; document.getElementById('err').style.display = 'block'; return; }
+  var $ = function (id) { return document.getElementById(id); };
+  var sb = window.supabase.createClient(RT_URL, RT_KEY, { auth: { persistSession: false } });
+  var ch = sb.channel('deck-' + r, { config: { broadcast: { self: false } } });
+  var got = false;
+  function send(a, extra) {
+    var p = { a: a }; for (var k in extra || {}) p[k] = extra[k];
+    ch.send({ type: 'broadcast', event: 'cmd', payload: p });
+  }
+  ch.on('broadcast', { event: 'state' }, function (m) {
+    var s = m.payload || {}; got = true;
+    $('dot').classList.add('on'); $('conn').textContent = '발표 화면과 연결됨';
+    $('num').textContent = (s.i + 1) + ' / ' + s.n;
+    $('steps').textContent = s.steps ? '단계 ' + s.step + '/' + s.steps : '';
+    $('title').textContent = s.title || '';
+    $('nexttitle').textContent = s.next ? '다음: ' + s.next : '마지막 장';
+  }).subscribe(function (st) {
+    if (st === 'SUBSCRIBED') { $('conn').textContent = '발표 화면 찾는 중…'; send('hello'); }
+    else { $('dot').classList.remove('on'); $('conn').textContent = '다시 연결 중…'; }
+  });
+  // 발표 화면을 못 찾으면 몇 초마다 다시 인사
+  setInterval(function () { if (!got) send('hello'); }, 3000);
+  function buzz() { if (navigator.vibrate) navigator.vibrate(15); }
+  $('next').onclick = function () { buzz(); send('next'); };
+  $('prev').onclick = function () { buzz(); send('prev'); };
+  // 폰 화면이 꺼지지 않게(지원 브라우저만)
+  function lock() { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () {}); }
+  lock(); document.addEventListener('visibilitychange', function () { if (!document.hidden) { lock(); send('hello'); } });
+})();
+</script>
+</body>
+</html>

@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316120E'/%3E%3Ccircle cx='20' cy='12' r='6' fill='%23F2C66D'/%3E%3C/svg%3E">
 <script>
 (function () {
-  var SITE_V = '20261208152837';
+  var SITE_V = '20261208160926';
   fetch('../version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.v || j.v === SITE_V) return;
     var k = 'site-reloaded-' + j.v;
@@ -323,7 +323,16 @@ a{color:inherit}
 #hud button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;color:#F5EEE2}
 #hud button:hover,#hud button:focus-visible{background:#3D3228}
 #hud.idle{opacity:0}
-@media print{#hud{display:none}}
+@media print{#hud,#rc{display:none}}
+#rc{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,8,6,.8);z-index:50;font-family:'Noto Sans KR',sans-serif}
+#rc.open{display:flex}
+#rc .box{background:#16120E;border:1px solid #3D3228;border-radius:20px;padding:28px 32px;text-align:center;color:#F5EEE2;max-width:360px}
+#rc .qr{background:#fff;border-radius:12px;padding:12px;display:inline-block;margin:14px 0}
+#rc .qr img{display:block;width:220px;height:220px;image-rendering:pixelated}
+#rc a{color:#F2C66D;word-break:break-all;font:500 12px/1.4 'JetBrains Mono',monospace}
+#rc .st{margin-top:10px;font-size:13px;color:#A89A86}
+#rc button{all:unset;cursor:pointer;margin-top:16px;padding:8px 18px;border-radius:999px;background:#3D3228;color:#F5EEE2;font-size:14px}
+#rcbtn.live{color:#7FD99A}
 </style>
 </head>
 <body>
@@ -579,8 +588,16 @@ a{color:inherit}
 </section>
 </main>
 <nav id="hud" aria-label="슬라이드 넘기기">
-<button id="prev" aria-label="이전">←</button><span id="num">1 / 7</span><button id="next" aria-label="다음">→</button><button id="fs" aria-label="전체 화면">⤢</button>
+<button id="prev" aria-label="이전">←</button><span id="num">1 / 7</span><button id="next" aria-label="다음">→</button><button id="fs" aria-label="전체 화면">⤢</button><button id="rcbtn" aria-label="폰으로 넘기기">📱</button>
 </nav>
+<div id="rc" role="dialog" aria-label="폰 리모컨 연결"><div class="box">
+<div style="font-weight:700;font-size:18px">폰으로 슬라이드 넘기기</div>
+<div style="font-size:13px;color:#A89A86;margin-top:6px">폰 카메라로 QR을 찍으세요</div>
+<div class="qr"><img id="rcqr" alt="리모컨 QR"></div><div><a id="rclink" target="_blank" rel="noopener"></a></div>
+<div class="st" id="rcst">연결 준비 중…</div><button id="rcclose">닫기</button>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 (function () {
   var stage = document.getElementById('stage');
@@ -606,14 +623,49 @@ a{color:inherit}
     cur = i; step = s || 0; setFrags(i, step);
     document.getElementById('num').textContent = (i + 1) + ' / ' + S.length;
     history.replaceState(null, '', '#' + (i + 1));
+    sendState();
   }
-  function next() { var total = setFrags(cur, step); if (step < total) { step++; setFrags(cur, step); } else if (cur < S.length - 1) show(cur + 1, 0); }
-  function prev() { if (step > 0) { step--; setFrags(cur, step); } else if (cur > 0) { show(cur - 1, 0); step = setFrags(cur, 99); setFrags(cur, step); } }
+  function next() { var total = setFrags(cur, step); if (step < total) { step++; setFrags(cur, step); sendState(); } else if (cur < S.length - 1) show(cur + 1, 0); }
+  function prev() { if (step > 0) { step--; setFrags(cur, step); sendState(); } else if (cur > 0) { show(cur - 1, 0); step = setFrags(cur, 99); setFrags(cur, step); sendState(); } }
+
+  // ---- 폰 리모컨: Supabase 실시간 방송(DB 안 씀, 슬라이드 번호만 오감). 방 번호를 아는 폰만 조종 가능
+  var RT_URL = 'https://whhaograptcbjhmdeagm.supabase.co', RT_KEY = 'sb_publishable_TDUFfrNpEMUE4xmfZr2RkA_8ivTwE6R'; // 공개용 키(브라우저에 원래 실리는 값) allow-secret
+  var ch = null, phones = 0;
+  function title(i) { var h = S[i].querySelector('h1,h2,h3'); return h ? h.textContent.replace(/\s+/g, ' ').trim().slice(0, 80) : ''; }
+  function sendState() {
+    if (!ch) return;
+    ch.send({ type: 'broadcast', event: 'state', payload: { i: cur, n: S.length, step: step, steps: setFrags(cur, step), title: title(cur), next: cur + 1 < S.length ? title(cur + 1) : '' } });
+  }
+  function room() {
+    var r; try { r = sessionStorage.getItem('deck-room'); } catch (e) {}
+    if (!r) { r = Array.from(crypto.getRandomValues(new Uint8Array(6)), function (b) { return 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]; }).join(''); try { sessionStorage.setItem('deck-room', r); } catch (e) {} }
+    return r;
+  }
+  function rcStatus(t) { document.getElementById('rcst').textContent = t; }
+  function openRemote() {
+    var r = room(), url = location.href.replace(/deck\.html.*$/, 'remote.html') + '#' + r;
+    document.getElementById('rc').classList.add('open');
+    var a = document.getElementById('rclink'); a.href = url; a.textContent = url;
+    if (window.qrcode) { var q = qrcode(0, 'M'); q.addData(url); q.make(); document.getElementById('rcqr').src = q.createDataURL(6, 2); }
+    if (ch) return;
+    if (!window.supabase) return rcStatus('연결 도구를 불러오지 못했어요(인터넷 확인)');
+    var sb = window.supabase.createClient(RT_URL, RT_KEY, { auth: { persistSession: false } });
+    ch = sb.channel('deck-' + r, { config: { broadcast: { self: false } } });
+    ch.on('broadcast', { event: 'cmd' }, function (m) {
+      var p = m.payload || {};
+      if (p.a === 'next') next(); else if (p.a === 'prev') prev();
+      else if (p.a === 'goto') show(p.i | 0); else if (p.a === 'hello') { phones++; rcStatus('📱 폰 연결됨'); document.getElementById('rcbtn').classList.add('live'); setTimeout(function () { document.getElementById('rc').classList.remove('open'); }, 800); }
+      sendState();
+    }).subscribe(function (st) { rcStatus(st === 'SUBSCRIBED' ? (phones ? '📱 폰 연결됨' : '폰을 기다리는 중…') : '연결 상태: ' + st); });
+  }
+  document.getElementById('rcbtn').onclick = function (e) { e.stopPropagation(); openRemote(); };
+  document.getElementById('rc').addEventListener('click', function (e) { e.stopPropagation(); if (e.target.id === 'rc' || e.target.id === 'rcclose') this.classList.remove('open'); });
   addEventListener('keydown', function (e) {
     if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); prev(); }
     else if (e.key === 'Home') show(0); else if (e.key === 'End') show(S.length - 1);
     else if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'r' || e.key === 'R') openRemote();
   });
   stage.addEventListener('click', function (e) { if (e.target.closest('a')) return; (e.clientX < innerWidth / 3 ? prev : next)(); });
   var tx = null;
