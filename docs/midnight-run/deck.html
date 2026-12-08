@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316120E'/%3E%3Ccircle cx='20' cy='12' r='6' fill='%23F2C66D'/%3E%3C/svg%3E">
 <script>
 (function () {
-  var SITE_V = '20261208151825';
+  var SITE_V = '20261208152837';
   fetch('../version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.v || j.v === SITE_V) return;
     var k = 'site-reloaded-' + j.v;
@@ -305,6 +305,15 @@ section.cover{justify-content:center; padding:128px; overflow:hidden;}
 .lane .when.tech{font-size:30px; font-weight:700; letter-spacing:.01em;}
 .lane .when.tech .ses{font-size:24px; color:var(--mute); font-weight:400;}
 
+/* 마지막 장: Q&A·감사 인사 */
+.qna h1{font-size:120px;}
+.qna .sub{font-size:44px; font-weight:700; color:var(--ink); margin:0 0 48px;}
+.qna .links{display:flex; flex-direction:column; gap:14px; margin:0 0 56px; animation:rise .6s ease-out .2s both;}
+.qna .lk{display:flex; align-items:baseline; gap:24px;}
+.qna .lk .k{width:160px; font-size:26px; color:var(--mute); margin:0;}
+.qna .lk .v{font-family:'JetBrains Mono','Courier New',monospace; font-size:30px; font-weight:700; color:var(--gold); margin:0;}
+.qna .by .url{color:var(--body); font-family:'Noto Sans KR', Arial, sans-serif; font-weight:500;}
+
 /* ---- 웹 보기용 ---- */
 #stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none}
 #stage>section.on{display:flex}
@@ -375,7 +384,7 @@ a{color:inherit}
 <a class="pill" href="https://midnightrunkorea.me">midnightrunkorea.me</a>
 </div>
 </div>
-<p class="foot"><span>주변 원어민 선생님들에게 직접 들은 이야기 · 숫자는 12월 8일 사이트 기준</span><span class="pg">2 / 6</span></p>
+<p class="foot"><span>주변 원어민 선생님들에게 직접 들은 이야기 · 숫자는 12월 8일 사이트 기준</span><span class="pg">2 / 7</span></p>
 </section>
 <section id="architecture" class="alt" data-transition="fade">
 <p class="eyebrow">02 · 작동 구조</p>
@@ -432,7 +441,7 @@ a{color:inherit}
 </div>
 </div>
 </div>
-<p class="foot"><span>운영비 0원: Vercel·Supabase·GitHub Actions 모두 무료 플랜</span><span class="pg">3 / 6</span></p>
+<p class="foot"><span>운영비 0원: Vercel·Supabase·GitHub Actions 모두 무료 플랜</span><span class="pg">3 / 7</span></p>
 </section>
 <section id="evidence" data-transition="fade">
 <p class="eyebrow">직접 써 보기</p>
@@ -466,7 +475,7 @@ a{color:inherit}
 </div>
 </div>
 </div>
-<p class="foot"><span>12월 8일 실제 사이트 · 다른 사이트에 올라온 글, 학원 이름은 가림</span><span class="pg">4 / 6</span></p>
+<p class="foot"><span>12월 8일 실제 사이트 · 다른 사이트에 올라온 글, 학원 이름은 가림</span><span class="pg">4 / 7</span></p>
 </section>
 <section id="troubleshooting">
 <p class="eyebrow">만들면서 배운 것</p>
@@ -508,7 +517,7 @@ a{color:inherit}
 </div>
 </div>
 </div>
-<p class="foot"><span>버그 기록은 앱 저장소에 보관</span><span class="pg">5 / 6</span></p>
+<p class="foot"><span>버그 기록은 앱 저장소에 보관</span><span class="pg">5 / 7</span></p>
 </section>
 <section id="journal" class="alt">
 <p class="eyebrow">작업 일지 · GitHub에 매일 남긴 기록</p>
@@ -551,11 +560,26 @@ a{color:inherit}
 <div class="phase key"><p class="pd">11.26 – 12.03</p><h3>Midnight Run Korea</h3><p>첫 배포 뒤 후기·커뮤니티, 검색 등록, 비회원 둘러보기, 정정 요청 원칙</p></div>
 <div class="phase"><p class="pd">12.07 – 12.08</p><h3>운영을 자동으로</h3><p>사이트 감시·Slack 알림 봇, 체크형 리뷰로 개편, 새 도메인 연결</p></div>
 </div>
-<p class="foot"><span>GitHub 커밋 기록 · 작업 일지 dodo-yong.github.io/Obsidian/journal</span><span class="pg">6 / 6</span></p>
+<p class="foot"><span>GitHub 커밋 기록 · 작업 일지 dodo-yong.github.io/Obsidian/journal</span><span class="pg">6 / 7</span></p>
+</section>
+<section id="qna" class="cover qna">
+<div class="moon" style="background:#251E17"></div>
+<div class="moon2" style="background:#F2C66D"></div>
+<p class="eyebrow">Q&amp;A</p>
+<h1>궁금한 점,<br><span class="hl">물어봐 주세요</span></h1>
+<p class="sub">들어 주셔서 감사합니다.</p>
+<div class="links">
+<div class="lk"><p class="k">사이트</p><p class="v">midnightrunkorea.me</p></div>
+<div class="lk"><p class="k">발표자료</p><p class="v">dodo-yong.github.io/Obsidian/midnight-run/deck.html</p></div>
+</div>
+<div class="by">
+<p class="name">정성용</p>
+<p class="url">Check before you sign</p>
+</div>
 </section>
 </main>
 <nav id="hud" aria-label="슬라이드 넘기기">
-<button id="prev" aria-label="이전">←</button><span id="num">1 / 6</span><button id="next" aria-label="다음">→</button><button id="fs" aria-label="전체 화면">⤢</button>
+<button id="prev" aria-label="이전">←</button><span id="num">1 / 7</span><button id="next" aria-label="다음">→</button><button id="fs" aria-label="전체 화면">⤢</button>
 </nav>
 <script>
 (function () {
