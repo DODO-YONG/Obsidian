@@ -844,3 +844,6 @@
 
 ## [2026-12-08] query | Midnight Run Safari 엔진(WebKit) 휴대폰 점검
 - iPhone 13 흉내 7단계 정상, 콘솔 오류는 빠른 이동 때 끊긴 요청·캡처 도구 스타일뿐(사이트 문제 아님).
+
+## [2026-12-08] output | Midnight Run Safari 끊긴 요청 콘솔 오류 정리
+- 떠나기 직전 받는 중인 요청 취소, WebKit·Chromium 재현 0건, 화면 시험 248 통과·배포.
