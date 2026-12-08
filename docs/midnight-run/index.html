@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Midnight Run Korea 발표</title>
+<meta name="description" content="Midnight Run Korea 발표: 풀고 싶었던 문제 · 결과와 시연 · 배운 점.">
+<meta property="og:title" content="Midnight Run Korea 발표">
+<meta property="og:description" content="원어민 영어 교사가 계약 전에 학원을 확인하는 사이트">
+<meta name="theme-color" content="#0B0F17">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0F17'/%3E%3Ccircle cx='20' cy='12' r='6' fill='%23F2A65A'/%3E%3Ccircle cx='23' cy='10' r='5' fill='%230B0F17'/%3E%3C/svg%3E">
+<script>
+(function () {
+  var SITE_V = '20261208091248';
+  fetch('../version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.v || j.v === SITE_V) return;
+    var k = 'site-reloaded-' + j.v;
+    try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) { return; }
+    location.replace(location.pathname + '?v=' + j.v + location.hash);
+  }).catch(function () {});
+})();
+</script>
+<style>
+:root{
+  --bg:#0B0F17; --bg2:#121826; --card:#161D2C; --line:#263044; --ink:#EEF1F6; --ink2:#A3ADC0; --ink3:#6F7A90;
+  --amber:#F2A65A; --amber-soft:rgba(242,166,90,.13); --red:#F07167; --ok:#5CC9AE;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05070B;overflow:hidden}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all}
+#stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center center;background:radial-gradient(90% 110% at 100% 0%,#1B2438,var(--bg) 60%);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.slide{position:absolute;inset:0;padding:64px 88px 70px;display:none;flex-direction:column}
+.slide.on{display:flex;animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.k{font-size:20px;font-weight:800;letter-spacing:.1em;color:var(--amber)}
+.who{font-size:21px;color:var(--ink2);margin:10px 0 0}
+h1{font-size:92px;line-height:1.05;margin:14px 0 6px;letter-spacing:-.03em}
+h1 em,h2 em{font-style:normal;color:var(--amber)}
+h2{font-size:56px;line-height:1.15;margin:12px 0 8px;letter-spacing:-.02em}
+.sub{font-size:28px;color:var(--ink2);margin:0}
+.foot{position:absolute;left:88px;right:88px;bottom:26px;display:flex;justify-content:space-between;font-size:17px;color:var(--ink3)}
+
+/* 1장 */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.col3{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 26px}
+.col3 h3{font-size:36px;margin:0 0 4px;letter-spacing:-.02em}
+.col3 h3 b{color:var(--amber);margin-right:8px}
+.col3 .hook{font-size:22px;color:var(--ink);font-weight:600;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.col3 ul{margin:0;padding-left:20px;font-size:17.5px;line-height:1.55;color:var(--ink2)}
+.col3 li{margin-bottom:5px}
+.punch{margin-top:26px;display:flex;align-items:baseline;gap:28px}
+.punch b{font-size:44px;letter-spacing:-.02em}
+.punch b em{font-style:normal;color:var(--red)}
+.punch small{font-size:18px;color:var(--ink3);max-width:520px;line-height:1.45}
+
+/* 2장 */
+.s2{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;margin-top:22px;flex:1;min-height:0}
+.quotes{display:flex;flex-direction:column;gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:16px;padding:16px 22px}
+.q .tg{font-size:16px;font-weight:800;color:var(--red);letter-spacing:.04em}
+.q p{font-size:23px;line-height:1.45;margin:6px 0 6px;font-weight:600}
+.q i{display:block;font-size:14.5px;color:var(--ink3);line-height:1.45;font-style:italic}
+.q .src{font-size:14.5px;color:var(--ink3);margin-top:4px}
+.demo{background:var(--amber-soft);border:2px solid var(--amber);border-radius:24px;padding:24px 26px;display:flex;flex-direction:column}
+.demo h3{font-size:30px;margin:0 0 14px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;font-size:20px;line-height:1.4}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--amber);color:#1A1206;font-weight:800;display:grid;place-items:center;font-size:18px}
+.steps b{display:block;font-size:22px}
+.steps span{color:var(--ink2);font-size:17.5px}
+.steps code{font-family:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 7px;color:var(--amber)}
+.go{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;padding-top:18px}
+.go a{font-size:21px;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 22px;background:var(--amber);color:#1A1206}
+.go a.alt{background:transparent;color:var(--amber);border:2px solid var(--amber)}
+.stats{display:flex;gap:26px;margin-top:16px;font-size:18px;color:var(--ink2)}
+.stats b{display:block;font-size:40px;color:var(--ink);letter-spacing:-.02em}
+
+/* 3장 */
+.s3{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;margin-top:30px}
+.flow{display:flex;flex-direction:column;gap:14px}
+.fl{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 24px}
+.fl .ic{font-size:40px;flex:none;width:56px;text-align:center}
+.fl b{display:block;font-size:26px}
+.fl span{font-size:19px;color:var(--ink2);line-height:1.45}
+.fl.bad{border-color:var(--red)}.fl.bad b{color:var(--red)}
+.fl.good{border-color:var(--ok)}.fl.good b{color:var(--ok)}
+.lesson{background:var(--amber-soft);border:2px solid var(--amber);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:20px}
+.lesson .big{font-size:34px;font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.lesson .big em{font-style:normal;color:var(--amber)}
+.next{border-top:1px solid rgba(242,166,90,.35);padding-top:18px}
+.next .k{font-size:17px}
+.next p{font-size:23px;margin:8px 0 0;line-height:1.45}
+.next small{display:block;font-size:17px;color:var(--ink2);margin-top:6px}
+.thanks{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
+.thanks b{font-size:46px}
+.thanks a{font-size:26px;font-weight:700;color:var(--amber);text-decoration:none}
+
+/* 화면 도구 */
+#bar{position:fixed;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.08)}
+#bar i{display:block;height:100%;background:var(--amber);width:0;transition:width .3s}
+#hud{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;font:600 13px Pretendard,sans-serif;color:#A3ADC0;opacity:.25;transition:opacity .2s}
+#hud:hover{opacity:1}
+#hud button{font:inherit;background:#161D2C;color:#EEF1F6;border:1px solid #263044;border-radius:8px;padding:5px 9px;cursor:pointer}
+#notes{position:fixed;left:16px;right:16px;bottom:22px;max-width:980px;margin:0 auto;background:rgba(8,11,17,.95);color:#EEF1F6;border:1px solid #263044;border-radius:16px;padding:16px 20px;font:17px/1.65 Pretendard,sans-serif;display:none;z-index:9}
+#notes.on{display:block}
+#notes b{color:#F2A65A}
+#notes .meta{display:flex;justify-content:space-between;font-size:13px;color:#A3ADC0;margin-bottom:6px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 문제 -->
+  <section class="slide" data-sec="45초" data-note="밤 12시. 짐 가방 하나 들고, 아무에게도 말하지 않고 공항으로 갑니다. [1초] 원어민 영어 선생님들은 이걸 <b>'미드나잇 런'</b>이라고 부릅니다.<br>이들은 한국이 좋아서 왔습니다. 그런데 학원은,<br><b>버티게 합니다.</b> 쉬는 시간 10분에 화장실은 하나뿐입니다.<br><b>입을 막습니다.</b> 문제를 말하면 &quot;한국에선 원래 다 이렇게 해&quot;, 옮기려 하면 &quot;블랙리스트에 올리겠다&quot;.<br><b>떠날 땐 빼앗습니다.</b> 마지막 월급이 방값·청소비로 깎여 몇십만 원만 남습니다.<br>제 원어민 친구들도 대부분 그렇게 떠났습니다. [1초] <b>한국을 사랑해서 온 사람들이, 한국을 미워하며 떠납니다.</b> [2초]<br>계약 전에 알았다면 달라졌을 겁니다. 그래서 만들었습니다. <b>Midnight Run Korea</b>입니다.">
+    <div class="k">1 · 내가 풀고 싶었던 문제</div>
+    <p class="who">한국에 온 원어민 영어 선생님 — 본국 대학 졸업 · 교사 자격 보유 · 자국보다 낮은 월급에도 <b style="color:var(--ink)">한국이 좋아서</b> 온 사람들</p>
+    <h1>밤 12시, <em>짐 가방 하나.</em></h1>
+    <p class="sub">아무에게도 말하지 않고 공항으로 — <i>Midnight Run</i></p>
+
+    <div class="three">
+      <div class="col3">
+        <h3><b>①</b>버티게 하고</h3>
+        <p class="hook">쉬는 시간 10분, 화장실은 1개</p>
+        <ul>
+          <li>수업 중엔 아이들 곁을 못 떠나, 10분 동안 선생님 여럿이 화장실 1개를 나눠 씀</li>
+          <li>과도한 업무</li>
+          <li>수업 소품을 자기 돈으로 구매 — 요청해도 학원은 잘 안 사 줌</li>
+          <li>학부모의 고소·협박: 다른 아이를 괴롭힌 아이를 제지했는데 경찰이 오고, CCTV에서 그 장면만 찾아냄</li>
+          <li>학원은 원생 한 명도 잃지 않으려 책임을 원어민에게 떠넘기고 내보냄</li>
+        </ul>
+      </div>
+      <div class="col3">
+        <h3><b>②</b>입을 막고</h3>
+        <p class="hook">"블랙리스트에 올리겠다"</p>
+        <ul>
+          <li>"한국에선 원래 다 이렇게 해" — 계속되는 가스라이팅과 눈치 주기</li>
+          <li>E-2 비자가 학원에 묶임</li>
+          <li>옮기려 하면 블랙리스트 협박</li>
+          <li>이직하려면 전 원장의 동의서가 필요 → 없으면 취업도 비자 갱신도 어려움 → 귀국</li>
+          <li>원어민 커뮤니티는 학원도 구인하려고 지켜봄 → 신분이 드러날까 봐 말을 못 함</li>
+        </ul>
+      </div>
+      <div class="col3">
+        <h3><b>③</b>떠날 땐 빼앗는다</h3>
+        <p class="hook">마지막 월급, 몇십만 원</p>
+        <ul>
+          <li>계약 기간을 못 채우면 방값 3개월치 공제</li>
+          <li>"방을 더럽게 썼다"며 청소비 공제</li>
+          <li>마지막 월급 대부분을 떼고 몇십만 원만 지급</li>
+          <li>미리 알리고 정식으로 그만둬도 월급을 제대로 주지 않음</li>
+          <li>월급 250~290만 원, 과외·화상 수업보다 적음 → 싸게 붙잡아 두는 구조</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="punch">
+      <b>한국이 좋아서 왔다가, <em>한국을 미워하며 떠납니다.</em></b>
+      <small>떠난 사람들의 경험은 온라인에 퍼져 한국의 이미지를 해치지만, 방송은 "한국이 좋아요"만 보여 줍니다.</small>
+    </div>
+    <div class="foot"><span>Midnight Run Korea</span><span>PBL 09 · 2026.12</span></div>
+  </section>
+
+  <!-- 2 결과·시연 -->
+  <section class="slide" data-sec="75초" data-note="이런 글이 실제로 올라와 있습니다. [왼쪽 세 글 가리키기] 영어 빼고 다 시키고, 이직 동의서를 안 써 줘 모두 귀국하고, 직접 청소했는데 청소비를 떼 갑니다.<br>직접 보여 드리겠습니다. [<b>지도에서 시연 시작</b> 클릭 → 새 탭]<br>① 학원 이름이나 동네로 찾습니다. [목록·핀에서 Open]<br>② 학원 페이지 [<b>Overview</b> 탭] 교육청 등록, <b>국민연금 가입 38명</b>, 정부 임금체불 명단까지 나옵니다. National Pension이 국민연금입니다.<br>③ [<b>Reviews</b> 탭] 여기서 일한 교사가 직접 남긴 글이 6개 있습니다. [글 하나 열기]<br>④ [메뉴 <b>Reviews</b>] 지금까지 <b>212개 글, 148곳</b>이 월급·계약·비자 같은 주제별로 모였습니다.<br>계약 전에 30초면 확인할 수 있고, 이 사이트는 학원에서 돈을 한 푼도 받지 않습니다.">
+    <div class="k">2 · 실제 결과와 시연</div>
+    <h2>계약 전에, <em>30초면 확인합니다</em></h2>
+    <p class="sub">교육청에 등록된 영어 학원 2만여 곳 · 지점별 한 페이지 · 학원에서 돈을 받지 않는 독립 사이트</p>
+
+    <div class="s2">
+      <div class="quotes">
+        <div class="q">
+          <span class="tg">① 버티게 하고 · 업무</span>
+          <p>"영어 선생님인데, 영어 빼고 다 해요. 학원 청소, 아이들 약 먹이기, 셔틀 같이 타기, 화장실 다녀온 아이 뒤처리까지."</p>
+          <i>"You do every other job BUT teach English. … Clean the school … Administer medicine to the kids … Help the kids wipe after using the toilet"</i>
+          <div class="src">경기 · 영어 유치부 · 2024년 10월</div>
+        </div>
+        <div class="q">
+          <span class="tg">② 입을 막고 · 비자</span>
+          <p>"6명을 해고하면서 이직 동의서를 한 장도 써 주지 않았어요. 해고된 사람들은 모두 본국으로 돌아갈 수밖에 없었어요."</p>
+          <i>"They didn't grant a single release letter so all those fired had no choice but to return to their home countries."</i>
+          <div class="src">경기 · 2024년 4월</div>
+        </div>
+        <div class="q">
+          <span class="tg">③ 떠날 땐 빼앗는다 · 월급</span>
+          <p>"계약이 끝나자 줘야 할 돈을 주지 않았고, 집주인과 제가 4시간 동안 직접 청소했는데도 청소비를 떼 갔어요."</p>
+          <i>"…charged me a cleaning fee for the apartment, despite the fact that the landlady and I spent 4 hours cleaning out the apartment ourselves."</i>
+          <div class="src">전북 · 2024년 5월</div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <h3>▶ 시연 — midnightrunkorea.me</h3>
+        <ol class="steps">
+          <li><div><b>지도에서 학원 찾기</b><span>Map 검색칸에 <code>아메리칸스템</code> → 핀과 목록 → Open</span></div></li>
+          <li><div><b>공개 기록 확인</b><span>Overview 탭: 교육청 등록 · 국민연금(National Pension) 가입 38명 · 정부 임금체불 명단</span></div></li>
+          <li><div><b>교사 후기 읽기</b><span>Reviews 탭: 이 학원 후기 6개 → 글 하나 열기</span></div></li>
+          <li><div><b>주제별로 모아 보기</b><span>메뉴 Reviews: 월급 · 계약 · 집 · 비자 · 관리</span></div></li>
+        </ol>
+        <div class="stats">
+          <div><b>212</b>교사 후기</div>
+          <div><b>148</b>학원</div>
+          <div><b>0원</b>학원에서 받는 돈</div>
+        </div>
+        <div class="go">
+          <a href="https://midnightrunkorea.me/map.html?q=%EC%95%84%EB%A9%94%EB%A6%AC%EC%B9%B8%EC%8A%A4%ED%85%9C" target="_blank" rel="noopener">지도에서 시연 시작 ↗</a>
+          <a class="alt" href="https://midnightrunkorea.me/reviews.html" target="_blank" rel="noopener">전체 후기 ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>후기 원문은 교사들이 공개 사이트에 올린 글 · 학원 이름은 가림 · 숫자는 2026-12-08 기준</span><span>2 / 3</span></div>
+  </section>
+
+  <!-- 3 배운 점 -->
+  <section class="slide" data-sec="30초" data-note="오늘 AI 경찰 세 명에게 검사를 받고 고쳤더니, 자동 시험은 <b>통과</b>라고 했습니다.<br>그런데 제 휴대폰 화면으로 직접 보니, 고친 안내 문구가 <b>화면 아래 1728픽셀</b>, 아무도 못 보는 곳에 있었습니다. 시험이 '숨겨지지 않았다'만 확인했기 때문입니다.<br><b>AI가 통과라고 해도, 마지막 확인은 사용자 눈으로.</b> 이걸 배웠습니다.<br>다음 한 걸음은 영어 이름으로도 학원을 찾게 하는 것입니다. 시연 준비 중에 'American STEM Prep'으로는 안 찾아지는 걸 발견했습니다. 감사합니다.">
+    <div class="k">3 · 배운 점과 다음 한 걸음</div>
+    <h2>AI는 <em>"통과"</em>라고 했지만</h2>
+
+    <div class="s3">
+      <div class="flow">
+        <div class="fl"><div class="ic">🚓</div><div><b>AI 경찰 3명의 검사</b><span>긴 검색어를 넣으면 휴대폰 화면이 10배로 넘침 · 빈 칸으로 검색하면 반응 없음</span></div></div>
+        <div class="fl good"><div class="ic">✅</div><div><b>고친 뒤 자동 시험 5/5 통과</b><span>고치기 전 4개 실패 → 고친 뒤 모두 통과, 기존 시험도 그대로 통과</span></div></div>
+        <div class="fl bad"><div class="ic">👀</div><div><b>내 휴대폰으로 보니 — 안 보임</b><span>빈 칸 안내 문구가 화면 아래 1728px에 떠 있었음. 시험은 '숨김 아님'만 확인했던 것</span></div></div>
+        <div class="fl good"><div class="ic">🔧</div><div><b>검색칸 바로 아래로 옮기고, 시험도 강화</b><span>'실제 화면 안에 보이는지'까지 검사하도록 바꿈</span></div></div>
+      </div>
+      <div class="lesson">
+        <div class="big">AI가 통과라고 해도,<br><em>마지막 확인은 사용자 눈으로.</em></div>
+        <div class="next">
+          <div class="k">다음 한 걸음</div>
+          <p>영어 이름으로도 학원 찾기</p>
+          <small>시연 준비 중 발견: "American STEM Prep"으로는 안 나오고, 한글 "아메리칸스템"으로만 찾아짐</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="thanks">
+      <b>감사합니다</b>
+      <a href="https://midnightrunkorea.me" target="_blank" rel="noopener">midnightrunkorea.me ↗</a>
+    </div>
+  </section>
+</div>
+<div id="bar"><i></i></div>
+<div id="notes"><div class="meta"><span id="nMeta"></span><span id="nTime">00:00</span></div><div id="nText"></div></div>
+<div id="hud"><span id="pg">1 / 3</span><button id="bPrev" aria-label="이전">◀</button><button id="bNext" aria-label="다음">▶</button><button id="bNotes">메모 N</button><button id="bFull">전체화면 F</button></div>
+
+<script>
+(function () {
+  var slides = [].slice.call(document.querySelectorAll('.slide')), cur = 0, stage = document.getElementById('stage');
+  function fit() { var s = Math.min(innerWidth / 1600, innerHeight / 900) * (document.fullscreenElement ? 1 : 0.96); stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')'; }
+  addEventListener('resize', fit); fit();
+  var t0 = null;
+  function go(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle('on', k === cur); });
+    document.getElementById('pg').textContent = (cur + 1) + ' / ' + slides.length;
+    document.querySelector('#bar i').style.width = ((cur + 1) / slides.length * 100) + '%';
+    document.getElementById('nText').innerHTML = slides[cur].dataset.note || '';
+    document.getElementById('nMeta').textContent = (cur + 1) + '번 슬라이드 · 약 ' + (slides[cur].dataset.sec || '');
+    if (history.replaceState) history.replaceState(null, '', '#' + (cur + 1));
+    if (!t0) { t0 = Date.now(); setInterval(function () { var s = Math.floor((Date.now() - t0) / 1000); document.getElementById('nTime').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000); }
+  }
+  function toggleNotes() { document.getElementById('notes').classList.toggle('on'); }
+  function full() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); setTimeout(fit, 200); }
+  document.addEventListener('fullscreenchange', fit);
+  addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) > -1) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) > -1) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'f' || e.key === 'F') full();
+  });
+  stage.addEventListener('click', function (e) {
+    if (e.target.closest('a, button')) return;
+    var r = stage.getBoundingClientRect(); go(e.clientX > r.left + r.width / 2 ? cur + 1 : cur - 1);
+  });
+  var sx = null;
+  addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
+  document.getElementById('bPrev').onclick = function () { go(cur - 1); };
+  document.getElementById('bNext').onclick = function () { go(cur + 1); };
+  document.getElementById('bNotes').onclick = toggleNotes;
+  document.getElementById('bFull').onclick = full;
+  var h = parseInt((location.hash || '').slice(1), 10);
+  go(isNaN(h) ? 0 : h - 1);
+  if (/notes=1/.test(location.search)) toggleNotes();
+})();
+</script>
+</body>
+</html>
