@@ -838,3 +838,6 @@
 
 ## [2026-12-08] output | Midnight Run 콘솔 오류 0건(GA4 CSP)
 - CSP img-src에 www.googletagmanager.com 허용, 지도 페이지 변형 따로 수정, 실사이트 3종 페이지 확인.
+
+## [2026-12-08] query | PBL 09 발표 전 작업 전체 재확인(Midnight Run)
+- 가이드·요청문 대조, 자동 점검·링크·이상한 입력 이상 없음, 검수 3줄·발표 초안 추가.
