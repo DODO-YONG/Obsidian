@@ -860,3 +860,4 @@
 
 ## [2026-12-08] output | Midnight Run 데모데이 발표자료 공개 페이지
 - 슬라이드 말투 통일·표지 추가·발표자 노트 삭제 후 `docs/midnight-run/deck.html`로 공개(버전 스크립트 목록에 추가). [[midnight-run-korea]]
+- 예전 발표 페이지 `docs/midnight-run/index.html` 삭제(사용자).
