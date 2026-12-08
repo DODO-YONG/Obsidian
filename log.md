@@ -826,3 +826,6 @@
 
 ## [2026-12-08] output | Midnight Run Korea 내 도메인 midnightrunkorea.me 연결
 - Namecheap(학생 팩)·Vercel·DNS·옛 주소 308·Supabase 로그인 주소·메일 함수·Search Console·감시 스크립트.
+
+## [2026-12-08] query | Midnight Run 1라운드 점검(PBL 09 경찰 AI 3인)
+- 코드·공개 사이트만 읽기 전용 점검, 반려 TOP 3(긴 검색어 모바일 넘침·빈 검색 무반응·옛 별점 고지)과 통과 조건. 보드 '다음'에 고칠 일 추가.
