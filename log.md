@@ -832,3 +832,9 @@
 
 ## [2026-12-08] output | Midnight Run 검색 방어(PBL 09 2라운드)
 - 1라운드 TOP 2(긴 검색어 모바일 넘침·빈 검색 무반응) 최소 수정·화면 시험(agy)·배포. 3순위(하단 ratings 문구)는 보드에 남김.
+
+## [2026-12-08] output | Midnight Run 첫 30초 마감·1~3교시 재검토(PBL 09 3교시)
+- 불러오는 중·실패 안내, 고지 문구 정리, 데모 준비·캡처. Claude·agy 재검토로 2라운드 빈 칸 안내가 휴대폰 화면 밖이던 것 등 고침, 시험 248 통과·배포.
+
+## [2026-12-08] output | Midnight Run 콘솔 오류 0건(GA4 CSP)
+- CSP img-src에 www.googletagmanager.com 허용, 지도 페이지 변형 따로 수정, 실사이트 3종 페이지 확인.
