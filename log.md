@@ -823,3 +823,6 @@
 
 ## [2026-12-07] output | Midnight Run 학원 페이지 외부 글을 Reviews 한 목록으로 · 도메인 갱신비 예외
 - Shared posts 탭 없애고 Reviews 탭에 합침(딱지 유지), 배포. 도메인(.me, 학생 팩 1년 무료) 받기로·2년째 갱신비 승인, 보드에 연결 할 일 추가.
+
+## [2026-12-08] output | Midnight Run Korea 내 도메인 midnightrunkorea.me 연결
+- Namecheap(학생 팩)·Vercel·DNS·옛 주소 308·Supabase 로그인 주소·메일 함수·Search Console·감시 스크립트.

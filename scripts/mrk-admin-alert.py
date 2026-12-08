@@ -24,7 +24,7 @@ from notify import notify  # noqa: E402
 RUNS = Path.home() / "mcp-runs"
 STATE = RUNS / "admin-alert-state.json"
 LOG = RUNS / "mcp_calls.log"
-ADMIN_URL = "https://midnightrunkorea.vercel.app/admin.html"
+ADMIN_URL = "https://midnightrunkorea.me/admin.html"
 KST = timezone(timedelta(hours=9))
 # watch 에서 '늘어나면 바로 알림' 대상(급한 것). 나머지는 아침 요약에만.
 URGENT = ("members_pending", "board_reports_open", "reports_last_7d", "corrections_new")

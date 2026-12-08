@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from notify import send_slack  # noqa: E402
 
 SITES = {
-    "Midnight Run Korea": "https://midnightrunkorea.vercel.app/",
+    "Midnight Run Korea": "https://midnightrunkorea.me/",
     "TRACER": (os.environ.get("TRACER_URL") or "https://tracer-eosin.vercel.app").rstrip("/") + "/api/health",
 }
 KST = timezone(timedelta(hours=9))

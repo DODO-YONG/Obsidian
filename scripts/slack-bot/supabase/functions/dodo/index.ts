@@ -5,9 +5,9 @@
 // 배포: supabase functions deploy dodo --no-verify-jwt --project-ref <TRACER>  (Slack이 부르므로 JWT 검사 끔, 대신 Slack 서명 검사)
 import postgres from "npm:postgres@3.4.5";
 
-const ADMIN_URL = "https://midnightrunkorea.vercel.app/admin.html";
+const ADMIN_URL = "https://midnightrunkorea.me/admin.html";
 const SITES: [string, string][] = [
-  ["Midnight Run Korea", "https://midnightrunkorea.vercel.app/"],
+  ["Midnight Run Korea", "https://midnightrunkorea.me/"],
   ["TRACER", "https://tracer-eosin.vercel.app/api/health"],
 ];
 const BOARD_RAW = "https://raw.githubusercontent.com/DODO-YONG/Obsidian/main/wiki/%EA%B0%9C%EB%B0%9C%20%EB%B3%B4%EB%93%9C.md";

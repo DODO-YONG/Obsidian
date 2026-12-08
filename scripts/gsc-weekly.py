@@ -9,7 +9,7 @@
       상위 검색어·상위 페이지 10개씩. 검색어 집계라 회원 개인정보는 없다.
 인증: 구글 클라우드 서비스 계정(무료) JSON 키. 키 파일은 저장소 밖에 두고 경로만 .env 에:
         GSC_SA_KEY_FILE=~/.config/dodo-yong/gsc-service-account.json
-        GSC_SITE=https://midnightrunkorea.vercel.app/      (생략하면 이 값)
+        GSC_SITE=sc-domain:midnightrunkorea.me      (생략하면 이 값)
       서비스 계정 이메일을 Search Console 속성의 사용자(제한된 권한)로 추가해야 읽힌다.
 외부 라이브러리 없이 동작(서명은 macOS 기본 openssl).
 """
@@ -31,7 +31,7 @@ from notify import load_env, notify  # noqa: E402
 SCOPE = "https://www.googleapis.com/auth/webmasters.readonly"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 API = "https://searchconsole.googleapis.com/webmasters/v3/sites/{site}/searchAnalytics/query"
-DEFAULT_SITE = "https://midnightrunkorea.vercel.app/"
+DEFAULT_SITE = "sc-domain:midnightrunkorea.me"  # 2026-12-08 새 도메인 속성(옛 vercel.app은 308로 넘어감)
 LAG_DAYS = 3
 
 
