@@ -857,3 +857,6 @@
 
 ## [2026-12-08] output | Midnight Run 발표 4장에 명예훼손 대비 추가
 - 운영자 판단 기준표를 실제 발표자료 4장 대본 예상 질문에 넣음(화면은 그대로). [[midnight-run-korea]]
+
+## [2026-12-08] output | Midnight Run 데모데이 발표자료 공개 페이지
+- 슬라이드 말투 통일·표지 추가·발표자 노트 삭제 후 `docs/midnight-run/deck.html`로 공개(버전 스크립트 목록에 추가). [[midnight-run-korea]]
