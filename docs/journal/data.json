@@ -1,6 +1,37 @@
 {
  "days": [
   {
+   "headline": "발표용으로 열었던 Midnight Run Korea 공개를 끄고 기록했습니다.",
+   "projects": [
+    {
+     "name": "Midnight Run Korea",
+     "emoji": "🔒",
+     "items": [
+      "발표를 위해 잠시 열어 두었던 앱의 공개 보기 설정을 다시 껐습니다.",
+      "변경된 상태를 개발 보드와 프로젝트 허브, 작업 일지에 정리해 남겼습니다."
+     ]
+    }
+   ],
+   "learned": "",
+   "date": "2026-12-09",
+   "weekday": "수",
+   "commits": 1,
+   "en": {
+    "headline": "Turned off temporary public access for Midnight Run Korea after the presentation and documented the update.",
+    "projects": [
+     {
+      "name": "Midnight Run Korea",
+      "emoji": "🔒",
+      "items": [
+       "Disabled the app's public view setting that had been temporarily enabled for the presentation.",
+       "Documented the updated status in the development board, project hub, and work log."
+      ]
+     }
+    ],
+    "learned": ""
+   }
+  },
+  {
    "headline": "Midnight Run Korea 새 도메인 연결과 데모데이 발표 준비 완료",
    "projects": [
     {
@@ -1021,95 +1052,91 @@
  ],
  "weeks": [
   {
-   "title": "서비스 개편과 감시·발표 준비",
+   "title": "Midnight Run 발표와 운영 자동화",
    "summary": [
-    "Midnight Run Korea의 리뷰를 체크 항목 중심으로 개편하고, 새 도메인 연결과 공개 데모데이 발표자료 제작까지 마쳤습니다.",
-    "사이트 이상 여부를 10분마다 자동 확인해 슬랙으로 알려주는 감시 체계와, 답변 진행 상황을 보여주는 슬랙 봇을 새로 붙였습니다.",
-    "개인정보 4등급 기준과 AI 보안·안전 규칙을 정리하고, 포트폴리오와 작업 보고서를 현재 구성에 맞게 다듬었습니다."
+    "원어민 교사 앱인 Midnight Run Korea의 리뷰 화면을 체크 중심으로 개편하고 새 도메인을 연결해 데모데이 발표까지 마쳤습니다.",
+    "웹사이트 장애를 10분마다 자동 확인하고 메신저로 알려 주는 감시 체계와 진행 상태를 보여 주는 질문 봇을 구축했습니다.",
+    "개인정보 4등급 기준과 AI 안전·코드 작업 규칙을 정비해 여러 프로젝트를 더 안전하게 운영할 틀을 마련했습니다."
    ],
    "projects": [
     {
      "name": "Midnight Run Korea",
-     "emoji": "🚀",
-     "outcome": "체크 중심 리뷰와 새 도메인, 스마트폰 리모컨이 달린 공개 발표자료까지 갖춘 상태로 서비스를 운영하고 소개할 수 있게 되었습니다.",
+     "emoji": "🏃",
+     "outcome": "체크 중심 리뷰와 새 도메인, 스마트폰 리모컨 발표자료까지 갖춰 데모데이 시연과 실제 운영 준비를 마쳤습니다.",
      "items": [
-      "가입 안내 메일 발송을 켜고, 홈 화면에서 검색이 두 번 실행되던 오류를 고쳤습니다.",
-      "별점 대신 체크 항목 중심으로 리뷰 화면을 개편하고, 나뉘어 있던 글과 리뷰를 한 목록으로 합쳐 반영했습니다.",
-      "새 도메인을 연결해 검색 기록과 상태 감시를 연동하고, 관리자가 처리할 일을 아침 요약과 30분 간격 알림으로 받아보게 했습니다.",
-      "관리자 리뷰 삭제 기능을 정리하고, 배포 뒤 실제 사이트를 읽기 전용으로 자동 확인하는 흐름을 세웠습니다.",
-      "데모데이 발표자료를 공개 웹페이지로 만들고, 명예훼손 대비 내용과 스마트폰 QR 리모컨으로 슬라이드를 넘기는 기능을 더했습니다."
+      "회원가입 안내 메일 발송을 켜고, 홈 검색이 두 번 실행되던 오류를 고쳤습니다.",
+      "별점 대신 체크 항목 중심으로 리뷰 방식을 바꾸고, 나뉘어 있던 게시글과 리뷰를 한 목록으로 합쳤습니다.",
+      "새 도메인(midnightrunkorea.me)을 연결하고 관리자 리뷰 삭제 기능과 처리할 일 요약 알림을 붙였습니다.",
+      "데모데이 발표자료를 공개 웹페이지로 만들고, 스마트폰으로 QR 코드를 찍어 슬라이드를 실시간으로 넘기는 리모컨을 추가했습니다.",
+      "발표를 마친 뒤 임시로 열어 두었던 공개 읽기 설정을 다시 닫았습니다."
      ]
     },
     {
      "name": "작업실·위키",
      "emoji": "🛠️",
-     "outcome": "사이트 이상 알림과 슬랙 봇으로 운영 상태를 바로 확인하고, 강화된 안전·개인정보 규칙 아래에서 일할 수 있게 되었습니다.",
+     "outcome": "자동 감시 알림과 메신저 봇, 안전 규칙을 갖춰 혼자서도 여러 사이트를 안정적으로 관리할 수 있게 되었습니다.",
      "items": [
-      "사이트가 멈추거나 복구될 때만 10분마다 자동 확인해 슬랙으로 알려주는 감시 알림을 연결했습니다.",
-      "항상 바로 답하는 명령과 AI에게 묻는 명령을 나눈 슬랙 봇을 만들고, 답을 기다리는 동안 진행 단계와 막대·대기 순번을 보여주게 했습니다.",
-      "웹 페이지를 고치기 전과 후 화면을 나란히 비교해 보고서로 만드는 캡처 비교 도구를 추가했습니다.",
-      "개인정보를 4등급으로 나누는 처리 규칙과, 읽은 자료 속 명령을 따르지 않는 보안 규칙·앱 공통 안전 규칙을 정리했습니다.",
-      "포트폴리오 소개 페이지와 프로필 링크, 주간 보고서 구성을 현재 진행 중인 프로젝트에 맞게 정비했습니다."
+      "10분마다 사이트 접속 상태를 확인해 문제가 생기거나 복구될 때만 메신저로 알리는 자동 감시를 연결했습니다.",
+      "메신저에서 바로 쓰는 항상 켜진 명령과 읽기 전용 질문 기능을 만들고, 답을 기다리는 동안 진행 단계와 대기 순번을 보여 주도록 개선했습니다.",
+      "웹 화면을 고치기 전과 후를 나란히 비교해 주는 화면 캡처 도구를 만들고, 포트폴리오 소개 페이지와 프로젝트 안내 링크를 최신 상태로 맞췄습니다.",
+      "개인정보를 4등급으로 나누어 외부 전송 기준을 세우고, 코드 작업 순서와 AI 안전 규칙을 문서에 반영했습니다."
      ]
     }
    ],
    "decisions": [
-    "Midnight Run Korea 리뷰는 별점을 없애고 체크 항목 중심으로 단순화하기로 했습니다.",
-    "자동 시험은 한도를 아끼면서 실패 기록을 남기고, 배포 후에는 실제 사이트를 읽기 전용으로 확인하기로 했습니다.",
-    "개인정보를 4등급으로 나누어 외부로 보낼 수 있는 범위를 정하고, 관리자 알림에는 건수와 링크만 담기로 했습니다.",
-    "코드 작업은 오류 재현을 먼저 하고 완료 보고를 세 부분으로 나누며, 보류 중인 프로젝트는 주간 보고서에서 빼기로 했습니다."
+    "리뷰는 별점 대신 체크 항목 중심으로 바꾸고, 관련 글을 하나의 목록으로 통합하기로 했습니다.",
+    "배포 뒤에는 실제 사이트를 읽기 전용으로 자동 확인하고, 자동 시험은 사용 한도를 아끼며 실패 기록만 남기기로 했습니다.",
+    "개인정보를 4등급으로 분류해 보낼 수 있는 곳을 제한하고, 관리자 알림에는 건수와 링크만 담기로 했습니다.",
+    "AI가 읽은 외부 자료 속 명령은 따르지 않도록 막고, 버그를 고칠 때는 먼저 문제를 재현한 뒤 수정하는 작업 규칙을 정했습니다."
    ],
    "next": [
-    "공개 웹페이지로 만든 발표자료와 스마트폰 리모컨으로 데모데이 발표를 진행합니다.",
-    "새 도메인과 슬랙 감시 알림을 통해 Midnight Run Korea 운영 상태를 계속 점검합니다.",
-    "정리한 안전 규칙과 화면 비교 도구를 앞으로의 앱·웹 수정 작업에 적용합니다."
+    "새 도메인으로 연결한 주간 검색 보고와 자동 감시 알림이 안정적으로 동작하는지 점검하기",
+    "발표를 마친 Midnight Run Korea의 보드에 남은 후속 작업과 운영 관리 이어가기"
    ],
    "start": "2026-12-07",
    "end": "2026-12-13",
-   "commits": 56,
+   "commits": 57,
    "en": {
     "projects": [
      {
       "name": "Midnight Run Korea",
-      "emoji": "🚀",
-      "outcome": "Prepared the service for live operation and presentation with checklist-based reviews, a new domain, and a public slide deck controlled via smartphone.",
+      "emoji": "🏃",
+      "outcome": "Completed Demo Day presentation and production launch readiness with checklist-based reviews, a new domain, and a smartphone-controlled slide deck.",
       "items": [
-       "Enabled onboarding emails and fixed a bug causing home screen searches to execute twice.",
-       "Redesigned the review screen around checklist items instead of star ratings and merged separate posts and reviews into a single list.",
-       "Connected a new domain with search tracking and status monitoring, and set up morning summaries and 30-minute notifications for pending admin tasks.",
-       "Streamlined admin review deletion and established an automated read-only verification flow for the live site after deployment.",
-       "Built the Demo Day presentation as a public web page, adding defamation-risk safeguards and a smartphone QR remote to advance slides."
+       "Enabled sign-up confirmation emails and fixed a bug causing home page searches to run twice.",
+       "Replaced star ratings with checklist-based reviews and merged separate posts and reviews into a single list.",
+       "Connected the new domain (midnightrunkorea.me) and added admin review deletion along with summary notifications for pending tasks.",
+       "Published the Demo Day presentation as a public web page with a QR-code smartphone remote for advancing slides in real time.",
+       "Closed the temporary public read-access settings after the presentation."
       ]
      },
      {
       "name": "Workshop & Wiki",
       "emoji": "🛠️",
-      "outcome": "Enabled instant operational visibility through downtime alerts and a Slack bot while working under strengthened safety and privacy rules.",
+      "outcome": "Built automated monitoring alerts, a messenger bot, and safety guidelines to reliably manage multiple sites solo.",
       "items": [
-       "Set up automated 10-minute health checks that send Slack alerts only when a site goes down or recovers.",
-       "Built a Slack bot separating instant commands from AI queries, displaying progress stages, a progress bar, and queue position while waiting for responses.",
-       "Added a screenshot comparison tool that generates side-by-side before-and-after reports for web page edits.",
-       "Defined a 4-tier personal data handling policy, security rules against following instructions embedded in read content, and shared app safety guidelines.",
-       "Updated the portfolio intro page, profile links, and weekly report structure to reflect active projects."
+       "Set up automated monitoring that checks site availability every 10 minutes and sends messenger alerts only on outages or recovery.",
+       "Added always-on commands and read-only Q&A directly in messenger, displaying progress stages and queue position while waiting for responses.",
+       "Built a screenshot tool for side-by-side before-and-after web UI comparisons and updated the portfolio overview page and project links.",
+       "Defined a 4-tier personal data classification for external transmission rules and documented coding workflows and AI safety guidelines."
       ]
      }
     ],
-    "title": "Service Redesign, Monitoring, and Demo Preparation",
+    "title": "Midnight Run Demo Day & Operations Automation",
     "summary": [
-     "Redesigned Midnight Run Korea reviews around checklist items, connected a new domain, and built a public Demo Day presentation.",
-     "Added automated 10-minute Slack downtime monitoring and a Slack bot that displays response progress.",
-     "Established a 4-tier privacy standard alongside AI security and safety rules, and aligned the portfolio and work reports with active projects."
+     "Redesigned reviews around checklists, connected a new domain, and completed the Demo Day presentation for Midnight Run Korea, an app for native English teachers.",
+     "Built an automated monitoring system checking site outages every 10 minutes with messenger alerts, plus a Q&A bot with live progress indicators.",
+     "Established a 4-tier personal data policy along with AI safety and coding workflow rules to operate multiple projects more safely."
     ],
     "decisions": [
-     "Removed star ratings from Midnight Run Korea reviews to simplify them around checklist items.",
-     "Configured automated tests to conserve usage limits while logging failures, and restricted post-deployment live site checks to read-only.",
-     "Classified personal data into 4 tiers to define external sharing boundaries, and limited admin alerts to item counts and links.",
-     "Standardized coding workflows to reproduce bugs first and structure completion reports into three parts, while excluding paused projects from weekly reports."
+     "Decided to replace star ratings with checklist-based reviews and consolidate related posts into a single list.",
+     "Decided to run automated read-only checks on live sites after deployment, logging only failures during automated tests to conserve usage limits.",
+     "Decided to classify personal data into 4 tiers to restrict outbound destinations and include only counts and links in admin alerts.",
+     "Set rules to prevent AI from following instructions embedded in external content and to always reproduce bugs before fixing them."
     ],
     "next": [
-     "Deliver the Demo Day presentation using the public web slide deck and smartphone remote.",
-     "Continue monitoring Midnight Run Korea operations via the new domain and Slack alerts.",
-     "Apply the new safety rules and screenshot comparison tool to upcoming app and web updates."
+     "Verify that weekly search reports and automated monitoring alerts run reliably on the new domain",
+     "Continue follow-up tasks on the project board and ongoing operations for Midnight Run Korea post-Demo Day"
     ]
    }
   },
@@ -1447,5 +1474,5 @@
    }
   }
  ],
- "updated": "2026-12-08 22:02"
+ "updated": "2026-12-09 22:01"
 }
