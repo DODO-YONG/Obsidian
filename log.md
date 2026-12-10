@@ -867,3 +867,6 @@
 
 ## [2026-12-09] output | Midnight Run 발표용 공개 끄기
 - `open_read` 끔(대시보드 SQL), MCP로 false 확인. 사이트는 발표 전 상태로. [[midnight-run-korea]]
+
+## [2026-12-10] output | Slack 연결 전부 끊기
+- Slack 앱 4개(DODO·DODO Alerts·DODO Ask·Healthchecks.io) 제거, Healthchecks Slack 연동 삭제, `.env` SLACK 값 주석, launchd `slack-ask` 내림, Actions `site-watch` 끔. 알림은 메일만. [[알림·감시]]·[[개발 보드]]·`docs/map.html` 갱신.

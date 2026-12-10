@@ -13,13 +13,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232C4BD6'/%3E%3Cpath d='M9 11l5 5-5 5M16 22h7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261208160926">
+<link rel="stylesheet" href="style.css?v=20261210100947">
 <script>
 /* 기본은 어두운 화면. 직접 고른 값이 있으면 그것을 따른다. */
 try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 /* 새 버전 자동 확인 (scripts/bump-site-version.sh) */
 (function () {
-  var SITE_V = '20261208160926';
+  var SITE_V = '20261210100947';
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.v || j.v === SITE_V) return;
     var k = 'site-reloaded-' + j.v;
@@ -256,15 +256,15 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
             <dl><dt>언제</dt><dd>매일 아침 6시 17분</dd></dl>
           </article>
           <article class="item">
-            <div class="top"><h4>사이트 감시 → Slack</h4><span class="cost zero">토큰 0</span></div>
+            <div class="top"><h4>사이트 감시 → Slack (꺼짐)</h4><span class="cost zero">토큰 0</span></div>
             <span class="path">.github/workflows/site-watch.yml · scripts/site-watch.py</span>
-            <p>LOOKOUT 사이트와 TRACER 상태 확인 주소를 열어 보고, 안 열리게 됐을 때와 복구됐을 때만 Slack으로 알립니다(한 번 실패는 30초 뒤 다시 확인). 내 Mac이 꺼져 있어도 돕니다. 메일 쪽은 UptimeRobot이 5분마다 따로 봅니다.</p>
+            <p><b>2026-12-10부터 꺼 둠</b>(Slack 연결을 모두 끊음). 사이트 감시는 UptimeRobot 메일이 맡습니다. 켜 두었을 때는 LOOKOUT 사이트와 TRACER 상태 확인 주소를 열어 보고, 안 열리게 됐을 때와 복구됐을 때만 Slack으로 알립니다(한 번 실패는 30초 뒤 다시 확인). 내 Mac이 꺼져 있어도 돕니다. 메일 쪽은 UptimeRobot이 5분마다 따로 봅니다.</p>
             <dl><dt>언제</dt><dd>10분마다 (GitHub 예약 실행이라 몇 분 늦을 수 있음)</dd></dl>
           </article>
           <article class="item">
-            <div class="top"><h4>Slack 봇 /dodo · /ask</h4><span class="cost zero">Claude 토큰 0</span></div>
+            <div class="top"><h4>Slack 봇 /dodo · /ask (꺼짐)</h4><span class="cost zero">Claude 토큰 0</span></div>
             <span class="path">scripts/slack-bot/supabase/functions/dodo · scripts/slack-bot/ask.ts · com.dodo-yong.slack-ask.plist · agy-settings-readonly.json</span>
-            <p>Slack 내 DM에서 부르는 도우미 두 개입니다. <b>/dodo</b>는 무료 서버 함수(TRACER Supabase)라 Mac이 꺼져 있어도 답합니다: 자동 작업 상태, LOOKOUT 관리자 처리할 일 건수, 사이트가 열리는지, 개발 보드. AI 없이 정해진 것만 읽습니다. <b>/ask</b>(또는 DODO Ask 앱 DM에 그냥 쓰기)는 Mac이 켜져 있을 때 제미나이(agy, 구독)가 볼트를 <b>읽기만</b> 해서 답합니다. 쓰기·명령 실행·비밀값 파일 읽기는 막혀 있습니다. 둘 다 내 계정·DM에서만 답하고, 답에서 이메일·전화·키 모양 글자를 가리며, 기록엔 질문·답 내용을 남기지 않습니다.</p>
+            <p><b>2026-12-10부터 꺼 둠</b>(Slack 앱 제거). 코드는 남아 있어 앱을 다시 설치하면 켤 수 있습니다. Slack 내 DM에서 부르는 도우미 두 개였습니다. <b>/dodo</b>는 무료 서버 함수(TRACER Supabase)라 Mac이 꺼져 있어도 답합니다: 자동 작업 상태, LOOKOUT 관리자 처리할 일 건수, 사이트가 열리는지, 개발 보드. AI 없이 정해진 것만 읽습니다. <b>/ask</b>(또는 DODO Ask 앱 DM에 그냥 쓰기)는 Mac이 켜져 있을 때 제미나이(agy, 구독)가 볼트를 <b>읽기만</b> 해서 답합니다. 쓰기·명령 실행·비밀값 파일 읽기는 막혀 있습니다. 둘 다 내 계정·DM에서만 답하고, 답에서 이메일·전화·키 모양 글자를 가리며, 기록엔 질문·답 내용을 남기지 않습니다.</p>
             <dl><dt>언제</dt><dd>부를 때 (/ask 보통 20초~1분)</dd></dl>
           </article>
           <article class="item">
@@ -282,13 +282,13 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
           <article class="item">
             <div class="top"><h4>작업 보고 메일</h4><span class="cost zero">Claude 토큰 0</span></div>
             <span class="path">scripts/work-report.py · journal-site.py · gcal_today.py · profile-readme.py · com.dodo-yong.work-report.plist · com.dodo-yong.morning-report.plist</span>
-            <p>볼트·Midnight Run Korea·Tracer Route의 커밋과 위키 로그를 모아 제미나이가 쉬운 말로 요약하고, 내 Gmail로 보냅니다. 일요일엔 한 주 보고서도 함께 옵니다. 요약이 안 되면 목록 그대로 보냅니다. 보고서 파일은 공개 저장소에 올라가지 않습니다. 이어서 공개 저장소 기록만으로 <a href="journal/">작업 일지</a>(일자별·주별, 한국어·영어)를 갱신해 올리고, GitHub 프로필(영문 이력서)의 최근 작업 칸도 바꿉니다. 메일에는 일지 링크가 함께 갑니다. 아침에는 구글 캘린더 오늘 일정과 어제 한 일, 오늘 할 일(개발 보드 위쪽·기다리는 일·직접 해야 할 일)을 따로 보냅니다. 요약은 Slack에도 함께 옵니다.</p>
+            <p>볼트·Midnight Run Korea·Tracer Route의 커밋과 위키 로그를 모아 제미나이가 쉬운 말로 요약하고, 내 Gmail로 보냅니다. 일요일엔 한 주 보고서도 함께 옵니다. 요약이 안 되면 목록 그대로 보냅니다. 보고서 파일은 공개 저장소에 올라가지 않습니다. 이어서 공개 저장소 기록만으로 <a href="journal/">작업 일지</a>(일자별·주별, 한국어·영어)를 갱신해 올리고, GitHub 프로필(영문 이력서)의 최근 작업 칸도 바꿉니다. 메일에는 일지 링크가 함께 갑니다. 아침에는 구글 캘린더 오늘 일정과 어제 한 일, 오늘 할 일(개발 보드 위쪽·기다리는 일·직접 해야 할 일)을 따로 보냅니다. (2026-12-10부터 Slack으로는 보내지 않습니다.)</p>
             <dl><dt>언제</dt><dd>매일 밤 10시, 아침 보고는 매일 아침 7시 30분 (Mac이 잠들어 있었으면 깨어날 때)</dd></dl>
           </article>
           <article class="item">
             <div class="top"><h4>알림·감시</h4><span class="cost zero">토큰 0</span></div>
             <span class="path">scripts/notify.py · hc-run.sh · gsc-weekly.py · mrk-admin-alert.py · Healthchecks.io · UptimeRobot (모두 무료 플랜)</span>
-            <p>알림은 Gmail과 Slack(내 DM) 두 곳으로 보냅니다. Mac 예약 작업(보고서·백업 4개)은 시작과 끝을 Healthchecks.io에 알려서, 제때 안 돌거나 실패하면 메일·Slack이 옵니다(로그 내용은 보내지 않고 성공·실패만). UptimeRobot이 LOOKOUT 사이트와 TRACER 상태 확인 주소를 5분마다 열어 보고, 안 열리면 메일을 보냅니다(Slack 쪽은 '사이트 감시 → Slack'). 일요일 밤엔 LOOKOUT의 구글 검색 유입(클릭·노출·상위 검색어, 읽기 전용 계정)을 지난주와 비교해 보냅니다. LOOKOUT 관리자의 '처리할 일'(가입 승인 대기·신고·정정 요청 등)은 아침에 요약하고, 30분마다 확인해 늘었을 때만 Slack으로 알립니다(운영 MCP와 같은 읽기 전용 계정, 건수와 관리자 화면 링크만). 회원 정보는 어디에도 보내지 않습니다.</p>
+            <p>알림은 <b>Gmail로만</b> 보냅니다(2026-12-10 Slack 연결을 모두 끊음, 아래 설명의 Slack 부분은 꺼져 있음). Mac 예약 작업(보고서·백업 4개)은 시작과 끝을 Healthchecks.io에 알려서, 제때 안 돌거나 실패하면 메일·Slack이 옵니다(로그 내용은 보내지 않고 성공·실패만). UptimeRobot이 LOOKOUT 사이트와 TRACER 상태 확인 주소를 5분마다 열어 보고, 안 열리면 메일을 보냅니다(Slack 쪽은 '사이트 감시 → Slack'). 일요일 밤엔 LOOKOUT의 구글 검색 유입(클릭·노출·상위 검색어, 읽기 전용 계정)을 지난주와 비교해 보냅니다. LOOKOUT 관리자의 '처리할 일'(가입 승인 대기·신고·정정 요청 등)은 아침에 요약하고, 30분마다 확인해 늘었을 때만 Slack으로 알립니다(운영 MCP와 같은 읽기 전용 계정, 건수와 관리자 화면 링크만). 회원 정보는 어디에도 보내지 않습니다.</p>
             <dl><dt>언제</dt><dd>예약 작업마다 · 5분마다 · 30분마다 · 아침 7시 30분 · 일요일 밤 10시</dd></dl>
           </article>
           <article class="item">
