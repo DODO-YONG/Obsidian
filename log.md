@@ -870,3 +870,6 @@
 
 ## [2026-12-10] output | Slack 연결 전부 끊기
 - Slack 앱 4개(DODO·DODO Alerts·DODO Ask·Healthchecks.io) 제거, Healthchecks Slack 연동 삭제, `.env` SLACK 값 주석, launchd `slack-ask` 내림, Actions `site-watch` 끔. 알림은 메일만. [[알림·감시]]·[[개발 보드]]·`docs/map.html` 갱신.
+
+## [2026-12-10] output | Slack 남은 것 삭제
+- Supabase `dodo` 함수·비밀값 3개, GitHub Secret `SLACK_WEBHOOK_URL` 삭제. [[알림·감시]]
