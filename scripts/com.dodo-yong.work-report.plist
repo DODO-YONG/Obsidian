@@ -21,6 +21,7 @@
 		<string>/opt/homebrew/bin/python3</string>
 		<string>/Users/mj/Obsidian/scripts/work-report.py</string>
 		<string>auto</string>
+		<string>--no-mail</string>
 	</array>
 	<key>StandardErrorPath</key>
 	<string>/Users/mj/Obsidian/private/보고서/work-report.log</string>
