@@ -873,3 +873,6 @@
 
 ## [2026-12-10] output | Slack 남은 것 삭제
 - Supabase `dodo` 함수·비밀값 3개, GitHub Secret `SLACK_WEBHOOK_URL` 삭제. [[알림·감시]]
+
+## [2026-12-10] output | Healthchecks 메일은 실패할 때만
+- 메일 연동 UP 알림 끔, Slack 계정 메일 알림 끔. [[알림·감시]]
