@@ -4,6 +4,7 @@
   사용: python3 scripts/work-report.py daily [YYYY-MM-DD] [--no-mail]
         python3 scripts/work-report.py weekly [YYYY-MM-DD] [--no-mail]   # 그 날짜가 속한 주(월~일)
         python3 scripts/work-report.py morning [YYYY-MM-DD] [--no-mail]  # 아침 보고: 어제 한 일 + 오늘 할 일
+        python3 scripts/work-report.py auto [--no-mail] [--no-gsc]      # 밤 자동: 일일(+일요일 주간·검색 요약 메일)
         python3 scripts/work-report.py auto                              # 매일 밤 자동 실행용: 오늘 일일 + 일요일이면 주간
 
 모으는 것: 볼트·Midnight Run Korea(~/midnight-run-korea)·Tracer Route(~/Tracer-Route) 커밋, log.md 항목, 개발 보드 다음 할 일.
@@ -193,7 +194,9 @@ def main():
         report("daily", day, mail)
         if day.weekday() == 6:  # 일요일 밤엔 주간도
             report("weekly", day, mail)
-            if mail:  # Midnight Run 검색 유입 주간 요약(Search Console, 키 없으면 건너뜀)
+            # Midnight Run 검색 유입 주간 요약(Search Console, 키 없으면 건너뜀).
+            # 보고 메일을 꺼도(--no-mail) 이건 따로 보낸다. 끄려면 --no-gsc.
+            if "--no-gsc" not in sys.argv:
                 subprocess.run([sys.executable, str(VAULT / "scripts" / "gsc-weekly.py")])
         # 공개 작업 일지 사이트(docs/journal) 갱신·푸시 — 공개 저장소 기록만 씀
         subprocess.run([sys.executable, str(VAULT / "scripts" / "journal-site.py"), "auto", "--push"])
