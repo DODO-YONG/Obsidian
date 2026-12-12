@@ -30,8 +30,8 @@ Before tech I spent three years in retail management in South Korea, then moved 
 
 **E-Land World — SPAO** (a major Korean fast-fashion brand) · Assistant Manager · Sep 2016 – Sep 2019
 - **New-store opening & customer service manager:** opened a new store and reached about US$70K (₩100M) in sales in the first week.
-- **Store manager:** grew men's suit sales 30% year over year.
-- **Online channel sales:** reached about US$210K (₩300M) in monthly sales.
+- **Bundang Ori store (2018–2019):** achieved 30% year-over-year sales growth.
+- **Gangnam store online orders:** fulfilled same-day online orders with one coworker, up to about US$210K (₩300M) in monthly sales.
 - Day-to-day floor management: staff leadership, store operations, and visual merchandising.
 - Left to change careers into data and technology.
 
