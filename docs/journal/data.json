@@ -1120,47 +1120,47 @@
  ],
  "weeks": [
   {
-   "title": "원어민 교사 앱 발표와 알림 단순화",
+   "title": "원어민 앱 발표와 알림 체계 정리",
    "summary": [
-    "원어민 교사 앱 Midnight Run Korea의 리뷰 화면을 체크 중심으로 개편하고 새 웹 주소를 연결했다.",
-    "데모데이 발표자료를 웹에 공개하고 스마트폰 리모컨 기능까지 더해 발표를 마친 뒤 임시 공개 설정을 닫았다.",
-    "작업실의 안전·개인정보 규칙을 다듬고, 슬랙 알림을 모두 정리해 메일 중심의 단순한 알림 체계로 바꿨다."
+    "Midnight Run Korea의 리뷰 방식을 체크 중심으로 개편하고 새 도메인을 연결해 데모데이 발표까지 마쳤습니다.",
+    "작업실 전반의 안전 규칙과 개인정보 분류 기준을 세우고, 화면 수정 전후를 비교하는 도구와 포트폴리오 소개도 최신 상태로 맞췄습니다.",
+    "한때 연결했던 슬랙 알림과 봇을 모두 정리해 꼭 필요한 소식만 메일로 받도록 알림 체계를 단순화했습니다."
    ],
    "projects": [
     {
      "name": "Midnight Run Korea",
-     "emoji": "🌙",
-     "outcome": "리뷰 화면을 체크 중심으로 다듬고 새 주소와 발표자료까지 갖춰 실제 시연을 마쳤다.",
+     "emoji": "🏃",
+     "outcome": "체크 중심의 리뷰와 새 도메인을 갖춘 상태로 데모데이 발표를 무사히 마쳤습니다.",
      "items": [
-      "가입 안내 메일이 대기열을 거쳐 정상 발송되도록 설정을 마쳤다.",
-      "리뷰를 별점 대신 체크 항목 중심으로 바꾸고 흩어져 있던 공유 글과 리뷰를 한 목록으로 합쳤다.",
-      "홈 화면에서 검색이 두 번 실행되던 오류를 고치고 관리자 리뷰 삭제 기능을 정리했다.",
-      "새 웹 주소(midnightrunkorea.me)에 맞춰 사이트 감시, 주간 검색 보고, 소개 링크를 연결했다.",
-      "데모데이 발표자료를 공개 웹페이지로 올리고 QR코드로 스마트폰에서 넘기는 리모컨 기능을 추가한 뒤, 발표 후 임시 공개를 해제했다."
+      "별점 대신 체크 항목 중심으로 리뷰 화면을 개편하고 공유 글과 리뷰를 한 목록으로 합쳐 반영했습니다.",
+      "회원가입 안내 메일 자동 발송을 켜고 홈 검색이 두 번 실행되는 오류를 바로잡았습니다.",
+      "새 도메인을 연결해 사이트 정상 여부 감시와 주간 검색 보고가 함께 돌아가도록 설정했습니다.",
+      "데모데이 발표자료를 공개 웹페이지로 만들고, 스마트폰으로 넘길 수 있는 QR 리모컨 기능까지 붙였습니다.",
+      "발표를 마친 뒤 임시로 열어 두었던 공개 설정을 닫고 관리자용 리뷰 삭제 기능도 정리했습니다."
      ]
     },
     {
      "name": "작업실·위키",
      "emoji": "🛠️",
-     "outcome": "안전 규칙을 세우고 알림을 메일 중심으로 단순화해 운영 부담을 줄였다.",
+     "outcome": "안전 규칙을 강화하고 분산돼 있던 알림을 메일 하나로 모아 관리 부담을 줄였습니다.",
      "items": [
-      "오류 재현 후 수정 원칙, 외부 문서 속 명령 차단, 앱 공통 안전 점검, 개인정보 4등급 분류 규칙을 정했다.",
-      "화면을 고치기 전과 후를 캡처해 비교하는 보고서 도구를 만들고 포트폴리오 소개 페이지를 최신 구성에 맞췄다.",
-      "사이트 감시와 알림 체계를 구축한 뒤 슬랙 연동을 모두 정리해, 아침 작업 보고와 장애 점검·일요일 검색 요약만 메일로 받도록 바꿨다.",
-      "외부 프로필의 프로젝트 링크를 바로 읽을 수 있는 안내 문서로 바꾸고 경력 문구를 사실에 맞게 바로잡았다."
+      "버그를 고칠 때 먼저 문제를 재현하고 결과를 세 부분으로 나눠 보고하는 작업 규칙과 앱 공통 안전 규칙을 세웠습니다.",
+      "읽은 외부 자료에 섞인 지시는 따르지 않도록 막는 안전장치와 4단계 개인정보 처리 기준을 마련했습니다.",
+      "웹 페이지를 고치기 전과 후의 화면을 자동으로 찍어 비교해 주는 도구를 만들고 포트폴리오 소개도 최신 구성에 맞췄습니다.",
+      "슬랙 알림과 질문 봇을 시험 적용해 본 뒤, 연동과 워크스페이스를 모두 정리해 아침 작업 보고와 장애 알림만 메일로 받도록 바꿨습니다.",
+      "공개 프로필의 경력 문구를 사실에 맞게 고치고, 일부 프로젝트 링크를 바로 읽을 수 있는 소개 문서로 바꿨습니다."
      ]
     }
    ],
    "decisions": [
-    "리뷰는 별점 대신 체크 항목 중심으로 받고, 공유 글과 리뷰를 한 목록으로 합치기로 했다.",
-    "배포 뒤 읽기 전용 자동 점검으로 실제 사이트 상태를 확인하고, 시험 횟수를 아끼되 실패 기록은 남기기로 했다.",
-    "개인정보를 4등급으로 나누고, 읽은 자료 속 명령은 따르지 않는 규칙을 작업실 기본 안전 수칙으로 정했다.",
-    "슬랙 연동과 봇을 모두 정리하고, 필요한 알림만 메일로 받는 단순한 방식을 쓰기로 했다.",
-    "보류 중인 프로젝트는 작업 보고에서 빼고 실제 진행 중인 일 중심으로 기록하기로 했다."
+    "Midnight Run Korea 리뷰는 별점 대신 체크 항목 중심으로 운영하고 공유 글과 한 목록에 모으기로 정했습니다.",
+    "배포 뒤 실제 사이트가 정상인지 자동으로 확인하고, 자동 시험 한도를 아끼면서 실패 기록만 남기기로 했습니다.",
+    "외부 문서 속 지시는 실행하지 않도록 막고, 개인정보는 4등급으로 나눠 보낼 수 있는 곳을 제한하기로 했습니다.",
+    "알림 채널을 슬랙에서 메일로 단일화해, 작업 보고는 아침에만 보내고 사이트 점검 알림은 문제가 생겼을 때만 받기로 정했습니다."
    ],
    "next": [
-    "새 주소에 연결한 사이트 감시 알림과 일요일 검색 요약 메일이 제대로 도착하는지 확인하기",
-    "메일 중심으로 바꾼 아침 작업 보고와 장애 점검 알림을 안정적으로 운영하기"
+    "메일 하나로 정리한 아침 작업 보고와 장애 알림, 일요일 검색 요약이 의도대로 오는지 확인합니다.",
+    "설계 방향을 잡은 Midnight Run Korea 운영 도우미 도구와 남은 할 일을 이어서 진행합니다."
    ],
    "start": "2026-12-07",
    "end": "2026-12-13",
@@ -1169,44 +1169,44 @@
     "projects": [
      {
       "name": "Midnight Run Korea",
-      "emoji": "🌙",
-      "outcome": "Refined the review screen around checklists, connected the new domain, and completed the live demo with web-hosted slides.",
+      "emoji": "🏃",
+      "outcome": "Completed the Demo Day presentation with check-based reviews and a new domain in place.",
       "items": [
-       "Configured onboarding emails to queue and deliver reliably.",
-       "Replaced star ratings with checklist-based reviews and merged scattered shared posts and reviews into a single list.",
-       "Fixed a bug where home screen search triggered twice and cleaned up the admin review deletion feature.",
-       "Connected site monitoring, weekly search reports, and profile links to the new domain (midnightrunkorea.me).",
-       "Published the demo day slides as a public web page with a QR-code smartphone remote control, then disabled temporary public access after the presentation."
+       "Redesigned the review screen around checklist items instead of star ratings and merged shared posts and reviews into a single list.",
+       "Enabled automated signup welcome emails and fixed a bug causing home search to run twice.",
+       "Connected a new domain and configured uptime monitoring alongside weekly search reports.",
+       "Published the Demo Day slide deck as a public web page with a QR-based smartphone remote control.",
+       "Closed temporary public access settings after the presentation and refined the admin review deletion feature."
       ]
      },
      {
       "name": "Workshop & Wiki",
       "emoji": "🛠️",
-      "outcome": "Reduced operational overhead by establishing safety rules and simplifying notifications to email.",
+      "outcome": "Strengthened safety rules and consolidated scattered notifications into email to reduce maintenance overhead.",
       "items": [
-       "Established core rules: reproduce bugs before fixing, ignore instructions embedded in external documents, run shared app safety checks, and classify personal data into four tiers.",
-       "Built a before-and-after screenshot comparison report tool for UI changes and updated the portfolio overview page to reflect the latest setup.",
-       "Set up site monitoring and alerts, removed all Slack integrations, and switched to email-only delivery for morning work reports, outage checks, and Sunday search summaries.",
-       "Updated external profile project links to direct readable overview documents and corrected career wording for accuracy."
+       "Established shared app safety rules and a bug-fixing workflow requiring issue reproduction first and three-part result reports.",
+       "Added safeguards to ignore instructions embedded in external content and established a four-tier personal data handling standard.",
+       "Built an automated before-and-after screenshot comparison tool for web page edits and updated the portfolio overview to match the latest setup.",
+       "Piloted Slack notifications and a Q&A bot, then removed all integrations and the workspace so only morning work reports and outage alerts arrive via email.",
+       "Corrected career descriptions on the public profile for accuracy and replaced select project links with directly readable overview documents."
       ]
      }
     ],
-    "title": "Native Teacher App Demo and Notification Simplification",
+    "title": "Native-Speaker App Presentation and Notification Cleanup",
     "summary": [
-     "Redesigned the review screen of the native teacher app Midnight Run Korea around checklists and connected its new web domain.",
-     "Published the demo day presentation online with smartphone remote control, completed the demo, and closed temporary public access afterward.",
-     "Refined workshop safety and privacy rules and removed all Slack notifications in favor of a simpler email-based alert system."
+     "Redesigned Midnight Run Korea reviews around checklist items, connected a new domain, and completed the Demo Day presentation.",
+     "Established workspace-wide safety rules and personal data classification standards, built a before-and-after UI comparison tool, and updated the portfolio overview.",
+     "Removed previously connected Slack notifications and bots, simplifying alerts so only essential updates arrive via email."
     ],
     "decisions": [
-     "Decided to collect checklist-based reviews instead of star ratings and merge shared posts and reviews into a single list.",
-     "Decided to verify live site status after deployments with automated read-only checks, conserving test runs while keeping failure logs.",
-     "Established a four-tier personal data classification and a rule against following instructions embedded in read materials as baseline workshop safety standards.",
-     "Removed all Slack integrations and bots in favor of receiving only essential alerts via email.",
-     "Excluded paused projects from work reports to focus records on active work."
+     "Decided to run Midnight Run Korea reviews around checklist items instead of star ratings and combine them with shared posts in a single list.",
+     "Decided to automatically verify live site health after deployment and record only failures to conserve automated test quotas.",
+     "Decided to block execution of instructions embedded in external documents and classify personal data into four tiers to restrict where it can be sent.",
+     "Decided to consolidate notifications from Slack to email, sending work reports only in the morning and site check alerts only when issues occur."
     ],
     "next": [
-     "Verify that site monitoring alerts and Sunday search summary emails connected to the new domain arrive properly.",
-     "Stably operate the email-based morning work reports and outage check alerts."
+     "Verify that the consolidated email morning work reports, outage alerts, and Sunday search summaries arrive as intended.",
+     "Continue building the designed Midnight Run Korea operations helper tool and remaining tasks."
     ]
    }
   },
@@ -1544,5 +1544,5 @@
    }
   }
  ],
- "updated": "2026-12-12 22:01"
+ "updated": "2026-12-13 22:01"
 }
