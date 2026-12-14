@@ -28,7 +28,7 @@ Before tech I spent three years in retail management in South Korea, then moved 
 **Deepnoid** (Korean medical-imaging AI company) · Contract · Feb 2021 – Mar 2021
 - Collected and prepared data for the clinical research team.
 
-**E-Land World — SPAO** (a major Korean fast-fashion brand) · Assistant Manager · Sep 2016 – Sep 2019
+**E-Land World — SPAO** (a major Korean fast-fashion brand) · Floor Manager · Sep 2016 – Oct 2019
 - **New-store opening & customer service manager:** opened a new store and reached about US$70K (₩100M) in sales in the first week.
 - **Bundang Ori store (2018–2019):** managed the men's suit section, growing its sales 30% year over year.
 - **Gangnam store online orders:** fulfilled same-day online orders with one coworker, up to about US$210K (₩300M) in monthly sales.
