@@ -1,6 +1,37 @@
 {
  "days": [
   {
+   "headline": "깃허브 프로필에 적힌 과거 경력 정보를 정확하게 바로잡은 하루였습니다.",
+   "projects": [
+    {
+     "name": "작업실·위키",
+     "emoji": "📝",
+     "items": [
+      "깃허브 프로필에 적힌 SPAO 경력의 직함을 플로어 매니저(Floor Manager)로 바로잡았습니다.",
+      "해당 경력의 퇴사 시점을 2019년 10월로 정확하게 수정했습니다."
+     ]
+    }
+   ],
+   "learned": "",
+   "date": "2026-12-14",
+   "weekday": "월",
+   "commits": 1,
+   "en": {
+    "headline": "Corrected past work experience details on the GitHub profile.",
+    "projects": [
+     {
+      "name": "Workshop & Wiki",
+      "emoji": "📝",
+      "items": [
+       "Corrected the job title for the SPAO role on the GitHub profile to Floor Manager.",
+       "Updated the end date for that role to October 2019."
+      ]
+     }
+    ],
+    "learned": ""
+   }
+  },
+  {
    "headline": "GitHub 프로필의 경력과 매출 문구를 사실에 맞게 바로잡은 하루",
    "projects": [
     {
@@ -1120,6 +1151,61 @@
  ],
  "weeks": [
   {
+   "title": "공개 프로필의 경력 정보 바로잡기",
+   "summary": [
+    "이번 주에는 공개 개발자 프로필(GitHub)에 적힌 과거 경력 정보를 사실에 맞게 바로잡았습니다.",
+    "SPAO 근무 이력에서 직함을 Floor Manager로 수정하고, 퇴사 시점을 2019년 10월로 정정했습니다.",
+    "기록된 작업은 프로필 이력 정비 한 건으로, 외부에 공개되는 기본 정보의 정확도를 다진 한 주였습니다."
+   ],
+   "projects": [
+    {
+     "name": "작업실·위키",
+     "emoji": "📝",
+     "outcome": "공개 프로필을 방문한 사람이 정확한 직함과 퇴사 시점을 확인할 수 있게 되었습니다.",
+     "items": [
+      "공개 개발자 프로필(GitHub)의 SPAO 경력 직함을 Floor Manager로 정정",
+      "SPAO 퇴사 시점을 2019년 10월로 수정해 재직 기간 표기를 바로잡음"
+     ]
+    }
+   ],
+   "decisions": [
+    "공개 프로필의 SPAO 직함 표기를 Floor Manager로 정정해 반영하기로 함",
+    "SPAO 퇴사 시점을 2019년 10월로 확정해 경력 정보에 기재하기로 함"
+   ],
+   "next": [
+    "공개 프로필의 다른 경력 항목에도 사실과 다른 표기가 없는지 추가 점검"
+   ],
+   "start": "2026-12-14",
+   "end": "2026-12-20",
+   "commits": 1,
+   "en": {
+    "projects": [
+     {
+      "name": "Workshop & Wiki",
+      "emoji": "📝",
+      "outcome": "Visitors to the public profile can now see an accurate job title and end date.",
+      "items": [
+       "Corrected the SPAO job title to Floor Manager on the public developer profile (GitHub).",
+       "Updated the SPAO end date to October 2019 to accurately reflect the employment period."
+      ]
+     }
+    ],
+    "title": "Correcting Career Information on Public Profile",
+    "summary": [
+     "This week, I corrected past career details listed on my public developer profile (GitHub) for accuracy.",
+     "I updated the job title for my SPAO experience to Floor Manager and corrected the end date to October 2019.",
+     "This profile update was the sole recorded task, focusing on ensuring the accuracy of publicly shared background information."
+    ],
+    "decisions": [
+     "Decided to update the SPAO job title on the public profile to Floor Manager.",
+     "Confirmed October 2019 as the SPAO end date and recorded it in the career history."
+    ],
+    "next": [
+     "Review other career entries on the public profile for any remaining factual inaccuracies."
+    ]
+   }
+  },
+  {
    "title": "원어민 앱 발표와 알림 체계 정리",
    "summary": [
     "Midnight Run Korea의 리뷰 방식을 체크 중심으로 개편하고 새 도메인을 연결해 데모데이 발표까지 마쳤습니다.",
@@ -1544,5 +1630,5 @@
    }
   }
  ],
- "updated": "2026-12-13 22:01"
+ "updated": "2026-12-14 22:01"
 }
