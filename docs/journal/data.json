@@ -1151,29 +1151,29 @@
  ],
  "weeks": [
   {
-   "title": "공개 프로필의 경력 정보 바로잡기",
+   "title": "GitHub 프로필 경력 정보 바로잡기",
    "summary": [
-    "이번 주에는 공개 개발자 프로필(GitHub)에 적힌 과거 경력 정보를 사실에 맞게 바로잡았습니다.",
-    "SPAO 근무 이력에서 직함을 Floor Manager로 수정하고, 퇴사 시점을 2019년 10월로 정정했습니다.",
-    "기록된 작업은 프로필 이력 정비 한 건으로, 외부에 공개되는 기본 정보의 정확도를 다진 한 주였습니다."
+    "이번 주에는 공개 개발자 프로필인 GitHub 소개 페이지의 경력 정보를 사실에 맞게 바로잡았다.",
+    "SPAO 근무 당시 직함을 Floor Manager(매장 관리자)로 고치고, 퇴사 시점도 2019년 10월로 정확히 수정했다.",
+    "그 밖의 프로젝트 작업은 기록되지 않고 기본 프로필 정비에 집중한 한 주였다."
    ],
    "projects": [
     {
      "name": "작업실·위키",
      "emoji": "📝",
-     "outcome": "공개 프로필을 방문한 사람이 정확한 직함과 퇴사 시점을 확인할 수 있게 되었습니다.",
+     "outcome": "공개 프로필을 방문한 사람에게 과거 경력의 직함과 기간이 사실대로 정확하게 전달된다.",
      "items": [
-      "공개 개발자 프로필(GitHub)의 SPAO 경력 직함을 Floor Manager로 정정",
-      "SPAO 퇴사 시점을 2019년 10월로 수정해 재직 기간 표기를 바로잡음"
+      "GitHub 프로필에 적힌 SPAO 직함을 Floor Manager(매장 관리자)로 정정했다.",
+      "SPAO 퇴사 시점을 2019년 10월로 수정해 경력 기간을 맞췄다."
      ]
     }
    ],
    "decisions": [
-    "공개 프로필의 SPAO 직함 표기를 Floor Manager로 정정해 반영하기로 함",
-    "SPAO 퇴사 시점을 2019년 10월로 확정해 경력 정보에 기재하기로 함"
+    "공개 프로필의 SPAO 직함 표기를 Floor Manager로 바로잡기로 했다.",
+    "SPAO 퇴사 시점 표기를 2019년 10월로 통일해 기록하기로 했다."
    ],
    "next": [
-    "공개 프로필의 다른 경력 항목에도 사실과 다른 표기가 없는지 추가 점검"
+    "다른 공개 소개 글에도 경력 직함과 퇴사 시점이 같은 기준으로 맞는지 확인하기"
    ],
    "start": "2026-12-14",
    "end": "2026-12-20",
@@ -1183,25 +1183,25 @@
      {
       "name": "Workshop & Wiki",
       "emoji": "📝",
-      "outcome": "Visitors to the public profile can now see an accurate job title and end date.",
+      "outcome": "Visitors to the public profile now see accurate job titles and employment dates for past work experience.",
       "items": [
-       "Corrected the SPAO job title to Floor Manager on the public developer profile (GitHub).",
+       "Corrected the SPAO job title on the GitHub profile to Floor Manager.",
        "Updated the SPAO end date to October 2019 to accurately reflect the employment period."
       ]
      }
     ],
-    "title": "Correcting Career Information on Public Profile",
+    "title": "Correcting Career Details on the GitHub Profile",
     "summary": [
-     "This week, I corrected past career details listed on my public developer profile (GitHub) for accuracy.",
-     "I updated the job title for my SPAO experience to Floor Manager and corrected the end date to October 2019.",
-     "This profile update was the sole recorded task, focusing on ensuring the accuracy of publicly shared background information."
+     "Corrected the career details on the public GitHub profile page for factual accuracy.",
+     "Updated the SPAO job title to Floor Manager and corrected the end date to October 2019.",
+     "No other project work was logged this week, with the focus solely on maintaining the base profile."
     ],
     "decisions": [
-     "Decided to update the SPAO job title on the public profile to Floor Manager.",
-     "Confirmed October 2019 as the SPAO end date and recorded it in the career history."
+     "Decided to correct the SPAO job title on the public profile to Floor Manager.",
+     "Decided to standardize the SPAO end date as October 2019."
     ],
     "next": [
-     "Review other career entries on the public profile for any remaining factual inaccuracies."
+     "Verify that career titles and end dates match the same standard across other public bios."
     ]
    }
   },
@@ -1630,5 +1630,5 @@
    }
   }
  ],
- "updated": "2026-12-14 22:01"
+ "updated": "2026-12-15 22:02"
 }
