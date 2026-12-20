@@ -1151,30 +1151,28 @@
  ],
  "weeks": [
   {
-   "title": "깃허브 프로필 경력 정보 바로잡기",
+   "title": "깃허브 프로필 경력 정보 정정",
    "summary": [
-    "이번 주에는 깃허브 프로필에 적힌 과거 경력 정보를 정확하게 바로잡았습니다.",
-    "SPAO 근무 이력의 직함을 Floor Manager로 고치고, 퇴사 시점을 2019년 10월로 정정했습니다.",
-    "기록된 작업은 이 한 건뿐으로, 다른 프로젝트 변경 없이 프로필 정보 정비만 진행한 한 주였습니다."
+    "이번 주에는 깃허브 프로필에 적힌 이전 직장 경력 정보를 사실에 맞게 바로잡았습니다.",
+    "SPAO에서 맡았던 직함을 Floor Manager로 수정하고, 퇴사 시점도 2019년 10월로 정정했습니다.",
+    "그 외 다른 프로젝트의 기능 개발이나 변경 기록은 없었습니다."
    ],
    "projects": [
     {
      "name": "작업실·위키",
      "emoji": "📝",
-     "outcome": "깃허브 프로필을 보는 사람에게 정확한 과거 경력 직함과 근무 기간을 보여줄 수 있게 되었습니다.",
+     "outcome": "깃허브 프로필에서 SPAO 근무 당시의 정확한 직함과 퇴사 시점을 확인할 수 있게 되었습니다.",
      "items": [
-      "깃허브 프로필의 SPAO 경력 직함을 Floor Manager로 정정",
-      "SPAO 경력의 퇴사 시점을 2019년 10월로 수정"
+      "깃허브 프로필의 SPAO 직함을 Floor Manager로 수정",
+      "SPAO 퇴사 시점을 2019년 10월로 정정"
      ]
     }
    ],
    "decisions": [
-    "깃허브 프로필의 SPAO 경력 직함을 Floor Manager로 표기하기로 정정",
-    "SPAO 경력의 퇴사 시점을 2019년 10월 기준으로 반영하기로 확정"
+    "깃허브 프로필의 SPAO 직함 표기를 Floor Manager로 정리",
+    "SPAO 퇴사 시점을 2019년 10월로 확정해 반영"
    ],
-   "next": [
-    "프로필의 나머지 경력 정보에도 어긋난 부분이 없는지 필요할 때 점검"
-   ],
+   "next": [],
    "start": "2026-12-14",
    "end": "2026-12-20",
    "commits": 1,
@@ -1183,26 +1181,24 @@
      {
       "name": "Workshop & Wiki",
       "emoji": "📝",
-      "outcome": "Ensured GitHub profile visitors see the accurate past job title and employment period.",
+      "outcome": "The GitHub profile now accurately reflects the job title and departure date from SPAO.",
       "items": [
-       "Corrected the SPAO job title on the GitHub profile to Floor Manager",
-       "Updated the SPAO employment end date to October 2019"
+       "Updated the SPAO job title on the GitHub profile to Floor Manager",
+       "Corrected the SPAO departure date to October 2019"
       ]
      }
     ],
-    "title": "Correcting GitHub Profile Work History",
+    "title": "Corrected GitHub Profile Career History",
     "summary": [
-     "Corrected past work history details on the GitHub profile this week.",
-     "Updated the SPAO job title to Floor Manager and revised the end date to October 2019.",
-     "This was the only recorded task for the week, focusing solely on profile maintenance with no changes to other projects."
+     "Corrected past employment details on the GitHub profile for accuracy this week.",
+     "Updated the job title at SPAO to Floor Manager and corrected the departure date to October 2019.",
+     "No feature development or changes were recorded for other projects."
     ],
     "decisions": [
-     "Updated the SPAO role title on the GitHub profile to Floor Manager",
-     "Confirmed October 2019 as the SPAO employment end date"
+     "Standardized the SPAO job title on the GitHub profile to Floor Manager",
+     "Confirmed and reflected the SPAO departure date as October 2019"
     ],
-    "next": [
-     "Review the remaining career details on the profile for any discrepancies as needed"
-    ]
+    "next": []
    }
   },
   {
@@ -1630,5 +1626,5 @@
    }
   }
  ],
- "updated": "2026-12-19 22:00"
+ "updated": "2026-12-20 22:01"
 }
