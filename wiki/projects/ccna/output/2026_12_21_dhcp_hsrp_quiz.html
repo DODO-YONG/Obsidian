@@ -539,7 +539,9 @@ function topoSVG(T,q,st){
   });
   const D=T.nodes.map(n=>dev(n,T.badNode===n.id)).join('');
   const xs=T.nodes.map(n=>n.x),ys=T.nodes.map(n=>n.y);
-  const vx=Math.min(...xs)-110,vy=Math.min(...ys)-48,vw=Math.max(...xs)+150-vx,vh=Math.max(...ys)+72-vy;
+  const lw=n=>Math.max((n.n||'').length*9.5,(n.s||'').length*7)+8;
+  const bx=T.nodes.map(n=>n.lp==='l'?[n.x-56-lw(n),n.x+60]:n.lp==='r'?[n.x-60,n.x+56+lw(n)]:[n.x-Math.max(60,lw(n)/2),n.x+Math.max(60,lw(n)/2)]);
+  const vx=Math.min(...bx.map(b=>b[0]))-12,vy=Math.min(...ys)-48,vw=Math.max(...bx.map(b=>b[1]))+12-vx,vh=Math.max(...T.nodes.map(n=>n.y+(n.lp==='b'?72:44)))-vy;
   return `<svg class="topo" viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Network topology"><defs>
 <linearGradient id="gR" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f69d6"/><stop offset="1" stop-color="#173f92"/></linearGradient>
 <linearGradient id="gS" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2c62c9"/><stop offset="1" stop-color="#18397f"/></linearGradient>

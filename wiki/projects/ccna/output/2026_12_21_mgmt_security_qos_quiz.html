@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장비 보안·관리·QoS 실전 문제</title>
+<meta name="claude:search" content="CCNA 200-301 security threats, device hardening, network management, and QoS practice with a study mode and a timed exam mode that imitates the Pearson VUE screen. Sixteen items cover attack vectors and mitigations, IDS/IPS and stateful firewalls, IPsec ESP tunnel mode, AAA (TACACS+ vs RADIUS), enable secret, VTY access-class, SSHv2, NTP, Syslog severity levels, SNMPv2c/v3, and QoS (VoIP SLA metrics, CoS/DSCP EF 46, trust boundaries, LLQ, and policing vs shaping), including two CLI Simlets and a Sim where you configure SSHv2 remote access on R1. English exam wording with Korean explanations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#111c44;--panel2:#16234f;--line:#26366e;--ink:#e9eefc;--sub:#a3b2dc;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c;--on:#1c1a00;--mono:"Red Hat Mono",ui-monospace,Menlo,monospace;--code:#1d2b5e;--exbg:#070d26;--exink:#d7e2ff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+body.exam{color-scheme:light;--bg:#e6eaf0;--panel:#fff;--panel2:#f2f4f8;--line:#c3cad5;--ink:#15181e;--sub:#4b5463;--yel:#1d4f91;--on:#fff;--code:#eef1f5;--exbg:#fff;--exink:#15181e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+body.exam{font-family:Arial,"Red Hat Text",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+code{font-family:var(--mono);font-size:.92em;background:var(--code);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+header{padding:18px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line)}
+body.exam header{background:#1d3557;color:#fff;border:0;padding:12px max(3vw,16px);align-items:center}
+h1{font:800 clamp(26px,3.4vw,40px)/1.05 "Red Hat Display",sans-serif;margin:0}
+body.exam h1{font:700 17px/1.3 Arial,sans-serif}
+header p{margin:6px 0 0;color:var(--sub);font-size:15px}
+body.exam header p{color:#c9d6ea;margin:2px 0 0;font-size:13px}
+.stats{display:flex;gap:20px;align-items:baseline}
+.stat b{display:block;font:800 28px/1 "Red Hat Display",sans-serif}
+.stat span{font-size:13px;color:var(--sub)}
+body.exam .stat b{font:700 20px/1.1 Arial;color:#fff}
+body.exam .stat span{color:#c9d6ea}
+.stat b.warn{color:#ffb4a6}
+#map{display:flex;flex-wrap:wrap;gap:6px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);background:#0d1840}
+#map:empty{display:none}
+#map button{min-width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px;padding:0 8px}
+#map button.cur{outline:2px solid var(--yel);outline-offset:1px}
+#map button.ok{background:#16484f;border-color:var(--teal)}
+#map button.part{background:#4a4416;border-color:#c9b84a}
+#map button.no{background:#4a1d1a;border-color:var(--red)}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);max-width:1400px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.left{padding:18px max(3vw,16px);border-right:1px solid var(--line)}
+@media(max-width:900px){.left{border-right:0;border-bottom:1px solid var(--line)}}
+.right{padding:18px max(3vw,16px) 32px}
+.one{grid-column:1/-1;max-width:1000px;margin:0 auto;width:100%}
+body.exam .right,body.exam .left{background:#fff}
+body.exam main{margin:16px auto;border:1px solid var(--line);max-width:1300px}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--sub)}
+.tag.t{color:var(--yel);border-color:#5d5a2a}
+.topo{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 30%,#14215a,#0b1433 70%);border:1px solid var(--line);border-radius:14px}
+body.exam .topo{background:#fff;border-radius:0}
+.hit{cursor:pointer}
+.hit:hover rect,.hit:focus rect{stroke:var(--yel);stroke-width:2}
+.hit:focus{outline:none}
+.ex{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--exbg)}
+body.exam .ex{border-radius:0}
+.ex h3{margin:0;font:600 13px/1 "Red Hat Text";color:var(--sub);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel2);display:flex;gap:8px;align-items:center}
+.ex pre{margin:0;padding:12px 14px;font:13.5px/1.6 var(--mono);color:var(--exink);overflow-x:auto;white-space:pre}
+.ex pre .e{color:#ff8a76} body.exam .ex pre .e{color:inherit}
+.qno{font:800 15px/1 "Red Hat Display";color:var(--yel);letter-spacing:.02em}
+body.exam .qno{font:700 14px Arial;color:var(--sub)}
+.stem{font-size:17px;line-height:1.65;margin:8px 0 14px}
+.how{font-size:14px;color:var(--sub);margin:-6px 0 12px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border-radius:12px;border:1px solid var(--line);background:var(--panel);min-height:48px;line-height:1.5}
+body.exam .opt{border-radius:4px}
+.opt:hover:not(:disabled){border-color:#4a5fb0;background:var(--panel2)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:600;font-size:14px;background:var(--code)}
+.opt.sel{border-color:var(--yel)} .opt.sel .k{background:var(--yel);color:var(--on)}
+.opt.ok{border-color:var(--teal);background:#103c43} .opt.ok .k{background:var(--teal);color:#05282b}
+.opt.no{border-color:var(--red);background:#401a18} .opt.no .k{background:var(--red)}
+.opt pre{margin:0;font:13.5px/1.5 var(--mono);white-space:pre;overflow-x:auto}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:600}
+body.exam .btn{border-radius:3px}
+.btn.p{background:var(--yel);color:var(--on);border-color:var(--yel)}
+.btn:focus-visible,.opt:focus-visible,#map button:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible,.slot:focus-visible,.dv:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px}
+.err{color:#ff8a76;font-size:14px;min-height:20px;margin-top:6px} body.exam .err{color:#b3261e}
+.fb{margin-top:14px;border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:var(--panel)}
+.fb.ok{border-color:var(--teal)} .fb.no{border-color:var(--red)} .fb.part{border-color:#c9b84a}
+.fb b.r{font:800 17px "Red Hat Display"} .fb.ok b.r{color:var(--teal)} .fb.no b.r{color:#ff8a76} .fb.part b.r{color:#e6d36a}
+.fb p{margin:8px 0 0}
+.fb .key{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--yel);font-size:15px}
+.fb ul{margin:8px 0 0;padding-left:20px}
+.pool,.slots{display:grid;gap:10px}
+.pool{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:14px;min-height:50px;padding:10px;border:1px dashed var(--line);border-radius:12px}
+.chip{padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14.5px;text-align:left;min-height:44px;line-height:1.4}
+.chip.pick{border-color:var(--yel);outline:1px solid var(--yel)}
+.chip.ok{border-color:var(--teal)} .chip.no{border-color:var(--red)}
+.slots{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.slot{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel2);min-height:120px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.slot.over{border-color:var(--yel)}
+.slot h4{margin:0 0 2px;font:700 15px "Red Hat Display"}
+.ord{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:o}
+.ord li{display:flex;gap:10px;align-items:center;padding:8px 8px 8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);counter-increment:o}
+.ord li::before{content:counter(o);font-weight:700;color:var(--yel);width:18px}
+.ord li code{flex:1;background:none;padding:0;font-size:14.5px}
+.ord li.ok{border-color:var(--teal)} .ord li.no{border-color:var(--red)}
+.ord button{width:44px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel2)}
+.trace{width:100%;border-collapse:collapse;font-size:14.5px}
+.trace th,.trace td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.trace th{color:var(--sub);font-weight:500;font-size:13px}
+select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:15px "Red Hat Text";min-height:40px;width:100%}
+select.ok{border-color:var(--teal)} select.no{border-color:var(--red)}
+.scroll{overflow-x:auto}
+.cons{background:#03060f;border:1px solid #2a3a6e;border-radius:12px;overflow:hidden;margin-top:14px;color:#d8e1f7}
+body.exam .cons{border-radius:0;border-color:#555}
+.cons .bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#0e1631;border-bottom:1px solid #2a3a6e;align-items:center}
+.cons .bar span{font-size:13px;color:#93a3cf;margin-right:4px}
+.dv{min-height:36px;padding:4px 14px;border-radius:6px;border:1px solid #33457f;background:#16224a;color:#d8e1f7;font:600 14px var(--mono)}
+.dv.on{background:#d8e1f7;color:#0b1433}
+.cons pre{margin:0;padding:10px 12px;height:300px;overflow:auto;font:13px/1.5 var(--mono);white-space:pre}
+.cons label{display:flex;gap:6px;align-items:center;padding:8px 12px;border-top:1px solid #1e2a55;font:14px var(--mono)}
+.cons input{flex:1;background:transparent;border:0;color:#fff;font:16px var(--mono);padding:4px 0;outline:none}
+.subq{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.subq .stem{font-size:16px;margin:4px 0 8px}
+.res{max-width:900px;margin:0 auto;padding:28px max(4vw,16px)}
+.res h2{font:800 clamp(28px,4vw,44px)/1.05 "Red Hat Display";margin:0 0 6px}
+.bars{display:grid;gap:10px;margin:22px 0}
+.bar2{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
+.bar2 .tr{height:12px;border-radius:6px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}
+.bar2 .tr i{display:block;height:100%;background:var(--teal)}
+.gauge{position:relative;height:18px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);margin:18px 0 6px;overflow:hidden}
+.gauge i{position:absolute;inset:0 auto 0 0;background:var(--teal)}
+.gauge s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--yel)}
+.wl{display:grid;gap:8px}
+.wl button{text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);min-height:44px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
+.mode{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel);display:flex;flex-direction:column;gap:10px}
+.mode h3{margin:0;font:800 24px/1.1 "Red Hat Display"}
+.mode ul{margin:0;padding-left:20px;color:var(--sub)}
+.mode .btn{margin-top:auto;align-self:flex-start}
+.mock{border:1px solid var(--line);border-radius:10px;overflow:hidden;font:12px Arial,sans-serif;background:#fff;color:#15181e}
+.mock div:first-child{background:#1d3557;color:#fff;padding:6px 10px;display:flex;justify-content:space-between}
+.mock div:last-child{padding:10px;line-height:1.5}
+#modal{position:fixed;inset:0;background:rgba(10,15,25,.55);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:9}
+#modal.open{display:flex}
+#modal .box{background:#fff;color:#15181e;width:min(900px,100%);border:1px solid #888;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#modal .hd{display:flex;justify-content:space-between;align-items:center;background:#1d3557;color:#fff;padding:6px 6px 6px 12px;font:700 14px Arial}
+#modal .hd button{background:#fff;color:#1d3557;border:0;min-height:36px;padding:0 14px;border-radius:3px;font-weight:700}
+#modal .bd{padding:14px}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="hTitle">장비 보안·관리·QoS 실전 문제</h1>
+    <p id="hSub">CCNA 200-301 · 강의 12 · 지문과 보기는 시험처럼 영어, 해설은 한국어</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+<nav id="map" aria-label="문제 목록"></nav>
+<div id="app"></div>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Exhibit"><div class="box"><div class="hd"><span>Exhibit</span><button id="mClose">Close</button></div><div class="bd" id="mBody"></div></div></div>
+
+<script>
+{
+const VC={10:'#5b7cff',20:'#4fc1c6',30:'#f7e463',40:'#ff7ad9',99:'#9aa6c8'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- topology templates ---------- */
+function vpnT(o){
+  return{nodes:[
+    {id:'NET',t:'cloud',x:380,y:45,n:'Internet',lp:'r'},
+    {id:'R1',t:o.fw?'firewall':'router',x:180,y:175,n:o.r1n||'R1 (HQ)',s:o.r1s||'203.0.113.2',lp:'l'},
+    {id:'R2',t:'router',x:580,y:175,n:o.r2n||'R2 (Branch)',s:o.r2s||'198.51.100.2',lp:'r'},
+    {id:'HQ',t:o.ids?'server':'pc',x:180,y:320,n:o.hqn||'HQ-Host',s:o.hqs||'10.1.1.10/24',lp:'b'},
+    {id:'BR',t:'pc',x:580,y:320,n:o.brn||'Branch-Host',s:o.brs||'10.2.2.10/24',lp:'b'}],
+  links:[
+    {a:'R1',b:'NET',pa:'Gi0/1',k:'routed',v:[],bad:o.bad==='wan'},
+    {a:'R2',b:'NET',pa:'Gi0/1',k:'routed',v:[],bad:o.bad==='wan'},
+    {a:'R1',b:'HQ',pa:'Gi0/0',k:'routed',v:[],mid:o.hqm||'10.1.1.0/24'},
+    {a:'R2',b:'BR',pa:'Gi0/0',k:'routed',v:[],mid:'10.2.2.0/24'}],badNode:o.badNode};
+}
+function mgmtT(o){
+  return{nodes:[
+    {id:'R1',t:'router',x:250,y:90,n:'R1',s:o.r1s||'10.0.0.1/24',lp:'l'},
+    {id:'SRV',t:'server',x:540,y:90,n:o.srvn||'Mgmt-Srv',s:o.srvs||'10.0.1.100/24',lp:'b'},
+    {id:'SW1',t:'switch',x:250,y:230,n:'SW1',s:o.sws||'SVI 10.0.0.2/24',lp:'l'},
+    {id:'ADM',t:'pc',x:120,y:360,n:o.admn||'Admin-PC',s:o.adms||'10.0.0.10/24',lp:'b'},
+    {id:'PC2',t:'pc',x:380,y:360,n:o.pc2n||'Guest-PC',s:o.pc2s||'10.0.0.25/24',lp:'b'}],
+  links:[
+    {a:'R1',b:'SRV',pa:'Gi0/1',pb:'NIC',k:'routed',v:[],bad:o.bad==='srv'},
+    {a:'R1',b:'SW1',pa:'Gi0/0',pb:'Gi0/1',k:'access',v:[99],mid:o.lanm||'10.0.0.0/24',bad:o.bad==='lan'},
+    {a:'SW1',b:'ADM',pa:'Fa0/1',k:'access',v:[99]},
+    {a:'SW1',b:'PC2',pa:'Fa0/2',k:'access',v:[99],bad:o.bad==='pc2'}],badNode:o.badNode};
+}
+function qosT(o){
+  return{nodes:[
+    {id:'R1',t:'router',x:250,y:95,n:'R1',s:o.r1s||'CE WAN Edge',lp:'l'},
+    {id:'ISP',t:'router',x:540,y:95,n:o.ispn||'ISP-PE',s:o.isps||'20-Mbps CIR',lp:'b'},
+    {id:'SW1',t:'switch',x:250,y:235,n:'SW1',s:o.sws||'Access Switch',lp:'l'},
+    {id:'PH',t:'phone',x:120,y:365,n:o.phn||'IP-Phone',s:o.phs||'DSCP EF / CoS 5',lp:'b'},
+    {id:'PC',t:'pc',x:380,y:365,n:o.pcn||'PC-A',s:o.pcs||'Untrusted data',lp:'b'}],
+  links:[
+    {a:'R1',b:'ISP',pa:'Gi0/1',pb:'Gi0/0',k:'routed',v:[],bad:o.bad==='wan'},
+    {a:'R1',b:'SW1',pa:'Gi0/0',pb:'Gi0/1',k:'trunk',v:[10,20],mid:o.lanm||'1 Gbps LAN'},
+    {a:'SW1',b:'PH',pa:'Fa0/1',k:'access',v:[20]},
+    {a:'SW1',b:'PC',pa:'Fa0/2',k:'access',v:[10],bad:o.bad==='pc'}],badNode:o.badNode};
+}
+
+/* ---------- simlet device outputs ---------- */
+const SA={
+R1:{
+'show ip interface brief':`Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     10.0.0.1        YES manual up                    up
+GigabitEthernet0/1     10.0.1.1        YES manual up                    up
+GigabitEthernet0/2     10.0.2.1        YES manual down                  down`,
+'show running-config':`Building configuration...
+
+hostname R1
+!
+enable secret 9 $9$k8Vz2q$4LpN9mR1xT5aBcDeFgHiJkLmNoPqRsTuVwXyZ
+service password-encryption
+!
+ip domain-name corp.local
+ip ssh version 2
+!
+username admin privilege 15 secret 9 $9$r2Wm7p$9QaZ8wSxEdCrFvTgByHnUjMiKoLp123456789
+!
+interface GigabitEthernet0/0
+ description Management LAN
+ ip address 10.0.0.1 255.255.255.0
+!
+interface GigabitEthernet0/1
+ description Management Services Subnet
+ ip address 10.0.1.1 255.255.255.0
+!
+interface GigabitEthernet0/2
+ description Branch Uplink
+ ip address 10.0.2.1 255.255.255.0
+!
+logging host 10.0.1.100
+logging trap errors
+logging buffered informational
+!
+access-list 10 permit 10.0.0.10
+!
+ntp server 10.0.1.200
+!
+line con 0
+ logging synchronous
+line vty 0 15
+ access-class 10 in
+ exec-timeout 15 0
+ logging synchronous
+ login local
+ transport input ssh
+!
+end`,
+'show ip ssh':`SSH Enabled - version 2.0
+Authentication timeout: 120 secs; Authentication retries: 3
+Minimum expected Diffie Hellman key size : 1024 bits
+IOS Keys in SECSH format(ssh-rsa, base64 encoded): R1.corp.local
+Modulus Size : 2048 bits`,
+'show ssh':`Connection Version Mode Encryption  Hmac         State                 Username
+0          2.0     IN   aes128-cbc  hmac-sha1    Session started       admin
+0          2.0     OUT  aes128-cbc  hmac-sha1    Session started       admin`,
+'show clock':`*00:21:14.519 UTC Mon Mar 1 1993`,
+'show ntp status':`Clock is unsynchronized, stratum 16, no reference clock
+nominal freq is 250.0000 Hz, actual freq is 250.0000 Hz, precision is 2**18
+reference time is 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1900)
+clock offset is 0.0000 msec, root delay is 0.00 msec
+root dispersion is 0.00 msec, peer dispersion is 0.00 msec`,
+'show ntp associations':`  address         ref clock       st   when   poll reach  delay  offset   disp
+ ~10.0.1.200      .INIT.          16      -     64     0  0.000   0.000 16000.
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured`,
+'show logging':`Syslog logging: enabled (0 messages dropped, 0 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+
+No Active Message Discriminator.
+No Inactive Message Discriminator.
+
+    Console logging: level debugging, 14 messages logged, xml disabled,
+                     filtering disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level informational, 14 messages logged, xml disabled,
+                     filtering disabled
+    Exception Logging: size (4096 bytes)
+    Count and timestamp logging messages: disabled
+    Persistent logging: disabled
+    Trap logging: level errors, 2 message lines logged
+        Logging to 10.0.1.100  (udp port 514, audit disabled,
+              link up),
+              2 message lines logged,
+              0 message lines rate-limited,
+              0 message lines dropped-by-MD,
+              xml disabled, sequence number disabled
+              filtering disabled
+
+Log Buffer (8192 bytes):
+*Mar  1 00:14:22.108: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to down
+*Mar  1 00:14:23.108: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/2, changed state to down
+*Mar  1 00:18:05.331: %SYS-5-CONFIG_I: Configured from console by admin on vty0 (10.0.0.10)`,
+'show access-lists':`Standard IP access list 10
+    10 permit 10.0.0.10 (8 matches)`,
+'show ip access-lists':`Standard IP access list 10
+    10 permit 10.0.0.10 (8 matches)`,
+'show arp':`Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.0.0.1                -   0011.2233.4401  ARPA   GigabitEthernet0/0
+Internet  10.0.0.2                4   0011.2233.5599  ARPA   GigabitEthernet0/0
+Internet  10.0.0.10               1   0050.56aa.0010  ARPA   GigabitEthernet0/0
+Internet  10.0.1.1                -   0011.2233.4402  ARPA   GigabitEthernet0/1
+Internet  10.0.1.100              2   0050.56aa.0100  ARPA   GigabitEthernet0/1`},
+SW1:{
+'show ip interface brief':`Interface              IP-Address      OK? Method Status                Protocol
+FastEthernet0/1        unassigned      YES unset  up                    up
+FastEthernet0/2        unassigned      YES unset  up                    up
+GigabitEthernet0/1     unassigned      YES unset  up                    up
+Vlan1                  unassigned      YES unset  administratively down down
+Vlan99                 10.0.0.2        YES manual up                    up`,
+'show running-config':`Building configuration...
+
+hostname SW1
+!
+enable secret 9 $9$p4Tx1v$8MnB7vCxZlKjHgFdSaPoIuYtReWq123456789
+!
+ip domain-name corp.local
+ip ssh version 2
+!
+username admin privilege 15 secret 9 $9$u6Yz3k$2WsX3eDc4rFv5tGb6yHn7uJm8iK9oLp0qAz12
+!
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 99
+!
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 99
+!
+interface GigabitEthernet0/1
+ switchport mode access
+ switchport access vlan 99
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ ip address 10.0.0.2 255.255.255.0
+!
+ip default-gateway 10.0.0.1
+!
+logging host 10.0.1.100
+logging trap notifications
+!
+ntp server 10.0.1.100
+!
+line con 0
+ logging synchronous
+line vty 0 15
+ login local
+ transport input ssh
+!
+end`,
+'show ip ssh':`SSH Disabled - version 2.0
+%Please create RSA keys (of at least 768 bits size) to enable SSH v2.
+Authentication timeout: 120 secs; Authentication retries: 3`,
+'show clock':`14:21:18.204 UTC Mon Dec 21 2026`,
+'show ntp status':`Clock is synchronized, stratum 3, reference is 10.0.1.100
+nominal freq is 250.0000 Hz, actual freq is 249.9998 Hz, precision is 2**18
+reference time is EFADE182.341A9FBE (14:20:50.203 UTC Mon Dec 21 2026)
+clock offset is 0.1120 msec, root delay is 1.42 msec
+root dispersion is 0.95 msec, peer dispersion is 0.84 msec`,
+'show ntp associations':`  address         ref clock       st   when   poll reach  delay  offset   disp
+*~10.0.1.100      216.239.35.0     2     28     64   377  1.420   0.112  0.841
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured`,
+'show logging':`Syslog logging: enabled (0 messages dropped, 0 messages rate-limited, 0 flushes, 0 overruns)
+    Console logging: level debugging, 6 messages logged
+    Monitor logging: level debugging, 0 messages logged
+    Buffer logging:  level debugging, 6 messages logged
+    Trap logging: level notifications, 6 message lines logged
+        Logging to 10.0.1.100  (udp port 514, audit disabled, link up)
+
+Log Buffer (4096 bytes):
+Dec 21 14:05:11.102: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan99, changed state to up`}
+};
+
+const SB_PMAP=` GigabitEthernet0/1
+
+  Service-policy output: WAN-QOS
+
+    Class-map: VOICE (match-all)
+      0 packets, 0 bytes
+      5 minute offered rate 0000 bps, drop rate 0000 bps
+      Match: ip dscp af31 (26)
+      Priority: 33% (3300 kbps), burst bytes 82500, b/w exceed drops: 0
+
+    Class-map: SIGNALING (match-all)
+      1420 packets, 198800 bytes
+      5 minute offered rate 4000 bps, drop rate 0000 bps
+      Match: ip dscp cs3 (24)
+      Queueing
+      queue limit 64 packets
+      (queue depth/total drops/no-buffer drops) 0/0/0
+      (pkts output/bytes output) 1420/198800
+      bandwidth 5% (500 kbps)
+
+    Class-map: class-default (match-any)
+      984512 packets, 1184209100 bytes
+      5 minute offered rate 9680000 bps, drop rate 412000 bps
+      Match: any
+      Queueing
+      queue limit 64 packets
+      (queue depth/total drops/no-buffer drops) 64/18420/0
+      (pkts output/bytes output) 966092/1162104300
+        fair-queue: per-flow queue limit 16 packets`;
+
+const SB={
+R1:{
+'show ip interface brief':`Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     10.10.10.1      YES manual up                    up
+GigabitEthernet0/0.10  10.10.10.1      YES manual up                    up
+GigabitEthernet0/0.20  10.10.20.1      YES manual up                    up
+GigabitEthernet0/1     203.0.113.2     YES manual up                    up`,
+'show running-config':`Building configuration...
+
+hostname R1
+!
+ip domain-name corp.local
+ip ssh version 2
+!
+username admin privilege 15 secret 9 $9$k1Lm2n$3OpQrStUvWxYzAbCdEfGhIjKlMnOpQrStUvWx
+!
+class-map match-all VOICE
+ match ip dscp af31
+class-map match-all SIGNALING
+ match ip dscp cs3
+!
+policy-map WAN-QOS
+ class VOICE
+  priority percent 33
+ class SIGNALING
+  bandwidth percent 5
+ class class-default
+  fair-queue
+!
+interface GigabitEthernet0/0
+ no ip address
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.10.10.1 255.255.255.0
+!
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 10.10.20.1 255.255.255.0
+!
+interface GigabitEthernet0/1
+ description 10-Mbps WAN to ISP-PE
+ bandwidth 10000
+ ip address 203.0.113.2 255.255.255.252
+ service-policy output WAN-QOS
+!
+access-list 10 permit 10.10.10.10
+!
+snmp-server group NMS-GRP v3 auth
+!
+line con 0
+ logging synchronous
+line vty 0 15
+ access-class 10 in
+ login local
+ transport input ssh
+!
+end`,
+'show class-map':` Class Map match-any class-default (id 0)
+   Match any
+
+ Class Map match-all VOICE (id 1)
+   Match ip dscp af31 (26)
+
+ Class Map match-all SIGNALING (id 2)
+   Match ip dscp cs3 (24)`,
+'show policy-map':`  Policy Map WAN-QOS
+    Class VOICE
+      Strict Priority
+      Bandwidth 33 (%)
+    Class SIGNALING
+      Bandwidth 5 (%)
+    Class class-default
+      Flow based Fair Queueing`,
+'show policy-map interface':SB_PMAP,
+'show policy-map interface gigabitethernet0/1':SB_PMAP,
+'show snmp':`Chassis: FTX2140A0BC
+248 SNMP packets input
+    0 Bad SNMP version errors
+    0 Unknown community name
+    0 Illegal operation for community name supplied
+248 SNMP packets output
+    0 Too big errors (Maximum packet size 1500)
+    0 No such name errors
+SNMP logging: disabled`,
+'show snmp group':`groupname: NMS-GRP                          security model:v3 auth
+contextname: <no context specified>         storage-type: nonvolatile
+readview : v1default                        writeview: <no writeview specified>
+notifyview: <no notifyview specified>
+row status: active`,
+'show snmp user':`User name: nmsadmin
+Engine ID: 800000090300001122334401
+storage-type: nonvolatile        active
+Authentication Protocol: SHA
+Privacy Protocol: None
+Group-name: NMS-GRP`,
+'show access-lists':`Standard IP access list 10
+    10 permit 10.10.10.10 (42 matches)`,
+'show ip access-lists':`Standard IP access list 10
+    10 permit 10.10.10.10 (42 matches)`,
+'show ip ssh':`SSH Enabled - version 2.0
+Authentication timeout: 120 secs; Authentication retries: 3
+Minimum expected Diffie Hellman key size : 1024 bits
+IOS Keys in SECSH format(ssh-rsa, base64 encoded): R1.corp.local
+Modulus Size : 2048 bits`,
+'show ssh':`Connection Version Mode Encryption  Hmac         State                 Username
+0          2.0     IN   aes128-cbc  hmac-sha1    Session started       admin
+0          2.0     OUT  aes128-cbc  hmac-sha1    Session started       admin`}
+};
+
+/* ---------- questions ---------- */
+const Q=[
+{id:'t1',topic:'Security threats & IPsec',type:'match',topo:null,
+ cats:['Phishing (Social Engineering)','DDoS / Botnet','IP Spoofing'],
+ items:[
+  ['Manipulates users via deceptive emails into revealing credentials',0],
+  ['Best mitigated through ongoing user security awareness training',0],
+  ['Uses C2-controlled zombie hosts to flood a target (e.g., TCP SYN flood)',1],
+  ['Mitigated with inline IPS anomaly detection and cloud traffic scrubbing',1],
+  ['Forges source IP addresses to impersonate hosts or trigger reflection',2],
+  ['Mitigated on routers by verifying source reachability with uRPF',2]],
+ stem:'Drag each attack characteristic or primary mitigation to the matching security threat.',
+ how:'카드를 끌어다 놓거나, 카드를 누른 뒤 상자를 누르세요.',
+ e:'<b>Phishing(사회공학)</b>은 기술적 장비만으로는 막기 어려워 <b>보안 인식 교육</b>과 이메일 보안(Cisco ESA), MFA가 핵심 방어예요. <b>DDoS</b>는 C2 서버가 조종하는 좀비 PC(<b>Botnet</b>)로 TCP SYN Flood 등을 일으키며 IPS·방화벽 연결 오프로드로 대응해요. <b>IP Spoofing</b>은 출발지 IP를 위조하는 공격으로, 수신 인터페이스로 역경로 도달이 가능한지 검사하는 <b>uRPF</b>(L2 ARP 위조는 DAI)로 막아요.',
+ key:'Phishing → 보안 인식 교육 · DDoS/Botnet → IPS/스크러빙 · IP Spoofing → uRPF'},
+{id:'t2',topic:'Security threats & IPsec',type:'mc',topo:vpnT({fw:true,ids:true,r1n:'Appliance-B',r1s:'Inline perimeter',hqn:'Sensor-A',hqs:'SPAN port copy',hqm:'Mirrored copy'}),
+ ex:{t:'Security Architecture Notes',c:'Sensor-A: Receives a mirrored SPAN copy of LAN traffic and sends\n          signature alerts to the SIEM, but cannot drop packets.\nAppliance-B: Sits inline at the Internet edge, tracks active sessions in a\n             connection table to permit return traffic automatically, and\n             blocks Layer 7 exploit payloads in real time.'},
+ stem:'Refer to the exhibit. Which security device roles correspond to Sensor-A and Appliance-B?',
+ o:['Sensor-A is an IDS; Appliance-B is a stateful NGFW with inline IPS','Sensor-A is an IPS; Appliance-B is a stateless packet-filtering ACL','Sensor-A is a stateful firewall; Appliance-B is an out-of-band IDS','Sensor-A is an NMS; Appliance-B is a stateless ACL using the established keyword'],a:0,
+ e:'트래픽 복사본(SPAN)을 옆에서 받아 <b>경보(Alert)</b>만 보내면 <b>IDS</b>, 경로에 <b>직렬(Inline)</b>로 들어가 L7 공격을 실시간 차단하면 <b>IPS</b>예요. 또한 연결 상태 테이블(Connection Table)로 내부에서 시작된 세션의 응답 트래픽을 자동 허용하는 장비는 <b>Stateful Firewall / NGFW</b>예요. 라우터 ACL은 상태 테이블이 없는 Stateless 필터이며, <code>established</code> 키워드도 TCP ACK/RST 플래그만 볼 뿐 세션을 추적하지 않아요.',
+ key:'IDS = 복사본 감시·경보 / IPS = 직렬(Inline) 차단 / Stateful FW = 연결 테이블 유지'},
+{id:'t3',topic:'Security threats & IPsec',type:'mc',topo:vpnT({}),
+ ex:{t:'Site-to-Site VPN Policy',c:'HQ (10.1.1.0/24) and Branch (10.2.2.0/24) connect across the Internet.\nThe VPN between R1 (203.0.113.2) and R2 (198.51.100.2) must:\n  1. Encrypt payload data for confidentiality (AES)\n  2. Verify packet integrity, origin authenticity, and anti-replay\n  3. Hide the original internal 10.x.x.x IP headers inside new public IP headers'},
+ stem:'Refer to the exhibit. Which IPsec protocol and mode must be selected for IKE Phase 2 to satisfy all three requirements?',
+ o:['ESP in Tunnel Mode','ESP in Transport Mode','AH in Tunnel Mode','AH in Transport Mode'],a:0,
+ e:'기밀성(<b>암호화</b>)까지 제공하려면 인증·무결성만 제공하는 AH가 아니라 <b>ESP(Encapsulating Security Payload)</b>를 써야 해요. 또한 원본 사설 IP 헤더(<code>10.x.x.x</code>)까지 통째로 암호화하고 바깥에 새 공인 IP 헤더를 붙이는 Site-to-Site 기본 방식은 <b>Tunnel Mode</b>예요. Transport Mode는 페이로드만 암호화하고 원본 IP 헤더를 그대로 노출해요(주로 GRE over IPsec이나 호스트 간 통신에 사용).',
+ key:'IPsec Site-to-Site 표준 = ESP(암호화+무결성+인증) + Tunnel Mode(원본 IP 헤더까지 보호)'},
+{id:'a1',topic:'Device hardening & AAA',type:'match',topo:null,
+ cats:['TACACS+','RADIUS'],
+ items:[
+  ['Uses TCP port 49',0],
+  ['Encrypts the entire AAA packet body',0],
+  ['Separates AAA functions for granular per-command CLI authorization',0],
+  ['Uses UDP ports 1812/1813 (or 1645/1646)',1],
+  ['Encrypts only the password field in the access-request packet',1],
+  ['Combines authentication and authorization (IETF standard for user access)',1]],
+ stem:'Drag each protocol characteristic to TACACS+ or RADIUS.',
+ how:'카드를 끌어다 놓거나, 카드를 누른 뒤 상자를 누르세요.',
+ e:'<b>TACACS+</b>는 <b>TCP 49</b>를 쓰고 <b>패킷 본문 전체를 암호화</b>하며 Authentication·Authorization·Accounting을 완전히 분리해 라우터/스위치의 명령어 단위 CLI 권한 제어(Device Administration)에 적합해요. <b>RADIUS</b>는 개방 표준(IETF)으로 <b>UDP 1812/1813</b>을 쓰고 <b>비밀번호만 암호화</b>하며 인증과 인가가 결합돼 있어 802.1X·Wi-Fi·VPN 같은 사용자 망 접속(Network Access)에 주로 써요.',
+ key:'TACACS+ = TCP 49·전체 암호화·A/A/A 분리·장비 관리 / RADIUS = UDP 1812/1813·비밀번호만 암호화·망 접속'},
+{id:'a2',topic:'Device hardening & AAA',type:'mc',topo:null,
+ ex:{t:'R1# show running-config (excerpt)',c:'service password-encryption\n!\n<span class="e">enable secret 9 $9$nh3K8z$7QvY2mP0xR1aBcDeFgHiJkLmNoPqRsTuVwXyZ</span>\nenable password 7 0822455D0A16\n!\naaa new-model\n<span class="e">aaa authentication login default group TAC-ISE local</span>\n!\nline console 0\n password 7 121A0C041104'},
+ stem:'Refer to the exhibit. Which statement accurately describes how R1 handles passwords and login authentication?',
+ o:['enable secret always overrides enable password, and R1 uses the local user database only if the TAC-ISE servers fail to respond','Administrators can enter either the enable password or the enable secret to enter privileged EXEC mode','service password-encryption converts Type 7 passwords into irreversible hashes stronger than enable secret','If a reachable TAC-ISE server rejects an invalid password, R1 automatically retries the login against the local database'],a:0,
+ e:'<code>enable secret</code>(해시 저장)과 <code>enable password</code>가 함께 있으면 언제나 <b><code>enable secret</code>이 우선</b>해요. <code>service password-encryption</code>이 만드는 Type 7은 쉽게 복호화되는 단순 난독화이지 강력한 해시가 아니에요. 또한 <code>group TAC-ISE local</code>에서 <code>local</code> 폴백은 AAA 서버에 <b>네트워크 장애로 응답이 없을 때만</b> 동작하며, 서버가 살아 있는데 비밀번호가 틀려 거부(Reject)된 경우에는 로컬 DB로 넘어가지 않아요.',
+ key:'enable secret > enable password · Type 7 = 약한 난독화 · AAA local = 서버 무응답 시 백업'},
+{id:'a3',topic:'Device hardening & AAA',type:'cli',topo:mgmtT({badNode:'PC2',bad:'pc2'}),
+ pre:'R1# configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.\nR1(config)# access-list 10 permit host 10.0.0.10\nR1(config)# line vty 0 15\nR1(config-line)# login local\nR1(config-line)# transport input ssh',
+ ex:{t:'Requirement',c:'Only Admin-PC (10.0.0.10) matched by ACL 10 may open\ninbound SSH sessions to R1 VTY lines 0 through 15.'},
+ stem:'Refer to the exhibit. Enter the VTY line configuration command that applies ACL 10 to restrict incoming remote management connections.',
+ prompt:'R1(config-line)#',ok:[/^access-c(l(a(s(s)?)?)?)?\s+10\s+in$/],ans:'access-class 10 in',
+ how:'아래 터미널에 명령을 입력하고 Enter를 누르세요.',
+ e:'VTY 라인에 ACL을 걸 때는 물리/논리 인터페이스용 명령인 <code>ip access-group</code>이 아니라 <b><code>access-class &lt;ACL&gt; in</code></b>을 써야 해요. 시험에서 가장 자주 나오는 명령어 함정이에요.',
+ key:'인터페이스 ACL = ip access-group / VTY 라인 ACL = access-class <ACL> in'},
+{id:'s1',topic:'Device management',type:'simlet',topo:mgmtT({srvs:'NTP & Syslog 10.0.1.100',badNode:'SW1',bad:'srv'}),dev:SA,
+ stem:'Refer to the topology. Mgmt-Srv (10.0.1.100) acts as both the NTP server and the Syslog server (UDP 514). Admin-PC (10.0.0.10) can connect to R1 (10.0.0.1) via SSHv2, but SSHv2 connections to SW1 (10.0.0.2) fail. In addition, R1 log entries have unsynchronized timestamps starting with *, and Mgmt-Srv is not receiving %LINEPROTO-5-UPDOWN messages from R1. Use the console on R1 and SW1 to answer the questions.',
+ subs:[
+  {s:'Why do SSHv2 connections from Admin-PC to SW1 (10.0.0.2) fail?',
+   o:['RSA keys of at least 768 bits have not been generated on SW1','SW1 is missing ip default-gateway 10.0.0.1','SW1 VTY lines are configured with transport input telnet','SW1 still uses the default hostname Switch'],a:0,
+   e:'SW1에서 <code>show ip ssh</code>를 치면 <b><code>SSH Disabled - version 2.0</code></b>와 함께 <code>%Please create RSA keys (of at least 768 bits size) to enable SSH v2.</code>가 나와요. 호스트명(<code>SW1</code>)·도메인(<code>corp.local</code>)·로컬 계정·<code>ip default-gateway 10.0.0.1</code>·<code>transport input ssh</code>는 모두 설정돼 있지만 <code>crypto key generate rsa modulus 2048</code>을 실행하지 않았어요.'},
+  {s:'Why is R1\'s clock unsynchronized (stratum 16) while SW1 is synchronized?',
+   o:['R1 points to ntp server 10.0.1.200 instead of 10.0.1.100','R1 GigabitEthernet0/1 is administratively shut down','ACL 10 on R1 blocks incoming UDP port 123 packets','Mgmt-Srv is at stratum 16 and cannot serve time'],a:0,
+   e:'R1 <code>show ntp associations</code>를 보면 <code>~10.0.1.200</code>이 <b><code>.INIT.</code> / <code>st 16</code> / <code>reach 0</code></b> 상태예요. 반면 R1 <code>show arp</code>와 SW1 <code>show ntp associations</code>(<code>*~10.0.1.100</code>, stratum 2 → SW1 stratum 3)에서 실제 서버 주소는 <b>10.0.1.100</b>이에요. Stratum 16은 미동기화 상태를 뜻해요.'},
+  {s:'Why do %LINEPROTO-5-UPDOWN events appear in R1\'s local buffer but not on the external Syslog server 10.0.1.100?',
+   o:['Trap logging on R1 is set to level errors (0–3), excluding severity 5 notifications','No logging host IP address is configured on R1','terminal monitor has not been enabled on R1','Buffer logging is set to informational, which blocks external UDP 514 messages'],a:0,
+   e:'R1 <code>show logging</code>을 보면 <code>Buffer logging: level informational</code>(0~6)이라 레벨 5인 <code>%LINEPROTO-5-UPDOWN</code>이 로컬 RAM 버퍼에는 남지만, 외부 서버로 보내는 <b><code>Trap logging: level errors</code></b>는 레벨 <b>0~3</b>까지만 전송해요. 레벨 5(Notice)까지 보내려면 <code>logging trap notifications</code>(또는 <code>informational</code>)로 높여야 해요.'}],
+ key:'show ip ssh(RSA 키 확인) · show ntp associations(st 16 = 미동기화) · show logging(Buffer vs Trap 레벨)'},
+{id:'m1',topic:'Device management',type:'order',topo:null,
+ stem:'Place the Syslog severity levels in order from the MOST severe condition (top, lowest severity number) to the LEAST severe condition (bottom, highest severity number).',
+ how:'화살표로 줄을 옮겨 심각도가 가장 높은 것부터 낮은 순서로 맞추세요.',
+ items:['Emergency','Critical','Warning','Notice','Debugging'],start:[3,0,4,1,2],
+ e:'Syslog 심각도는 <b>숫자가 작을수록 더 위급</b>해요. 8단계 전체 순서는 <b>0 Emergency → 1 Alert → 2 Critical → 3 Error → 4 Warning → 5 Notice(Notifications) → 6 Informational → 7 Debugging</b>이에요(앞글자 암기: <b>E-A-C-E-W-N-I-D</b>).',
+ key:'0 Emergency · 1 Alert · 2 Critical · 3 Error · 4 Warning · 5 Notice · 6 Info · 7 Debug'},
+{id:'m2',topic:'Device management',type:'mc',topo:null,
+ ex:{t:'R1# show running-config | include logging',c:'logging host 10.0.1.100\n<span class="e">logging trap warning</span>\nlogging buffered debugging\n\nR1# show logging | include UPDOWN\n*Dec 21 14:22:09.412: %LINK-<span class="e">3</span>-UPDOWN: Interface Gi0/2, changed state to down\n*Dec 21 14:22:10.412: %LINEPROTO-<span class="e">5</span>-UPDOWN: Line protocol on Interface Gi0/2, changed state to down'},
+ stem:'Refer to the exhibit. An engineer connects to R1 over SSH to watch real-time logs while Gi0/2 goes down and generates the two messages shown. Which statement is true?',
+ o:['Only %LINK-3-UPDOWN is sent to 10.0.1.100, and the engineer must run terminal monitor in privileged EXEC mode to view live logs over SSH','Both messages are sent to 10.0.1.100 because logging trap warning forwards severity levels 4 through 7','Only %LINEPROTO-5-UPDOWN is sent to 10.0.1.100 because higher severity numbers represent more critical events','Live Syslog messages appear automatically on SSH VTY sessions whenever logging synchronous is configured'],a:0,
+ e:'<code>%FACILITY-SEVERITY-MNEMONIC</code> 형식에서 <code>%LINK-3-UPDOWN</code>은 레벨 <b>3(Error)</b>, <code>%LINEPROTO-5-UPDOWN</code>은 레벨 <b>5(Notice)</b>예요. <code>logging trap warning</code>(레벨 4)은 <b>0~4</b>만 외부 서버로 보내므로 레벨 3만 전송돼요. 또한 콘솔과 달리 VTY(SSH/Telnet) 원격 세션은 실시간 로그 출력이 기본 꺼져 있어서 특권 모드에서 <b><code>terminal monitor</code></b>를 쳐야 해요(<code>logging synchronous</code>는 입력 중인 명령 줄이 로그에 깨지지 않게 해 줄 뿐이에요).',
+ key:'logging trap N → 0~N 전송 · VTY 실시간 로그 켜기 = terminal monitor'},
+{id:'m3',topic:'Device management',type:'multi',n:2,topo:null,
+ stem:'Which two statements accurately describe SNMP operations and security versions? (Choose two.)',
+ o:['SNMP agents send unsolicited Trap and Inform messages to the NMS on UDP port 162','SNMPv3 configured with the priv keyword (authPriv) provides both authentication and packet encryption','SNMP managers poll agent MIB variables using Get requests on UDP port 162','SNMPv2c encrypts community strings such as public and private with AES by default','SNMP Trap notifications require an acknowledgment from the NMS, whereas Inform requests are unacknowledged'],a:[0,1],
+ e:'NMS(Manager)가 Agent의 MIB를 조회·변경(<code>Get</code>/<code>GetBulk</code>/<code>Set</code>)할 때는 <b>UDP 161</b>, Agent가 NMS로 능동 알림(<code>Trap</code>/<code>Inform</code>)을 보낼 때는 <b>UDP 162</b>를 써요. <code>Trap</code>은 비확인(unacknowledged), <code>Inform</code>은 NMS 확인 응답(ACK)을 받아요. SNMPv1/v2c의 Community String은 평문이라 취약하고, <b>SNMPv3 <code>priv</code>(<code>authPriv</code>)</b>가 SHA 인증과 AES 암호화를 모두 제공해요.',
+ key:'Get/Set = UDP 161 · Trap/Inform = UDP 162 · Inform만 ACK · 권장 = SNMPv3 authPriv'},
+{id:'q1',topic:'QoS',type:'multi',n:2,topo:null,
+ stem:'Which two statements match Cisco QoS design recommendations for real-time VoIP voice payload traffic? (Choose two.)',
+ o:['One-way latency should be 150 ms or less, jitter 30 ms or less, and packet loss 1% or less','Voice payload packets should be marked with Layer 3 DSCP EF (46) and Layer 2 CoS 5','Layer 2 CoS uses a 6-bit field in the IPv4 header that survives across Layer 3 router hops','Voice payload should be marked with DSCP CS1 (8) to enter the strict priority queue','One-way latency up to 400 ms and jitter up to 100 ms provide toll-quality voice calls'],a:[0,1],
+ e:'실시간 음성(VoIP) 단방향 품질 기준은 <b>Latency ≤ 150 ms, Jitter ≤ 30 ms, Loss ≤ 1%</b>예요. 마킹은 L2 802.1Q 트렁크 헤더(3비트, 라우터 통과 시 제거됨)에서 <b>CoS 5</b>, L3 IP 헤더(6비트, 종단 간 유지)에서 <b>DSCP EF(십진수 46)</b>를 써요. 참고로 통화 시그널링은 CoS 3 / DSCP CS3(24), 영상은 AF41(34), 덜 중요한 Scavenger 트래픽이 CS1(8)이에요.',
+ key:'Voice 기준: ≤150 ms · ≤30 ms · ≤1% · CoS 5(L2 3bit) · DSCP EF 46(L3 6bit)'},
+{id:'q2',topic:'QoS',type:'mc',topo:qosT({badNode:'PC',bad:'pc'}),
+ ex:{t:'Access Layer Audit',c:'IP-Phone on SW1 Fa0/1 marks voice frames with CoS 5 / DSCP EF (46).\nPC-A on SW1 Fa0/2 is controlled by a local user who modified OS settings\nto mark bulk file transfers with DSCP EF (46).'},
+ stem:'Refer to the exhibit. How should the QoS trust boundary be enforced in this campus network?',
+ o:['Configure SW1 to trust QoS markings from IP-Phone on Fa0/1, while resetting untrusted PC-A traffic on Fa0/2 to CoS 0 / DSCP 0','Trust all CoS and DSCP markings from both IP-Phone and PC-A until packets reach ISP-PE','Strip all QoS markings on SW1 Fa0/1 so R1 treats VoIP and bulk data equally','Rely exclusively on Layer 2 CoS markings end-to-end across R1 and ISP-PE without DSCP'],a:0,
+ e:'<b>Trust Boundary(신뢰 경계)</b>는 보통 <b>액세스 스위치</b>에 두어요. Cisco IP Phone이 보내는 마킹(CoS 5 / DSCP EF)은 신뢰해 유지하되, 사용자가 임의로 EF를 찍어 우선 큐를 독점할 수 있는 일반 PC 포트는 신뢰하지 않고 기본값(<b>CoS 0 / DSCP 0</b>)으로 초기화하거나 ACL·NBAR로 출발지 가까운 곳에서 다시 분류·마킹해야 해요.',
+ key:'Trust Boundary = 액세스 스위치(IP Phone은 trust, 일반 PC 마킹은 0으로 재마킹)'},
+{id:'q3',topic:'QoS',type:'mc',topo:qosT({bad:'wan'}),
+ ex:{t:'WAN Link Behavior',c:'R1 Gi0/1 connects to ISP-PE Gi0/0 over a 1-Gbps physical port with a 20-Mbps CIR.\nISP-PE immediately drops any inbound frames above 20 Mbps, causing TCP retransmissions.\nThe engineer wants R1 to hold temporary bursts in a queue and smooth output to 20 Mbps.'},
+ stem:'Refer to the exhibit. Which QoS mechanism is ISP-PE applying inbound, and which mechanism should the engineer configure outbound on R1?',
+ o:['ISP-PE is policing (drops or re-marks excess traffic); R1 should configure shaping (buffers bursts in queues)','ISP-PE is shaping (drops excess traffic); R1 should configure policing (buffers bursts in queues)','Both routers should configure inbound policing because policing eliminates packet drops','R1 should configure inbound shaping on Gi0/1 to buffer bursts before sending them to the WAN'],a:0,
+ e:'초과 트래픽을 버퍼링 없이 즉시 <b>드롭(Drop) 또는 재마킹(Re-mark)</b>하는 것은 <b>Policing</b>(주로 통신사 PE Inbound SLA 단속, 드롭 시 TCP 재전송 발생)이에요. 반대로 초과 버스트를 <b>큐에 버퍼링(Buffer)</b>해 계약 속도(CIR)에 맞춰 매끄럽게 내보내는 것은 <b>Shaping</b>(주로 고객 CE WAN 포트 Outbound에 Nested LLQ와 함께 적용, 대기 지연 증가 가능)이에요.',
+ key:'Policing = 초과분 즉시 Drop/Re-mark(주로 Inbound) · Shaping = 버퍼링 평활화(주로 CE Outbound)'},
+{id:'q4',topic:'QoS',type:'click',topo:qosT({r1s:'MQC Shaping + LLQ'}),
+ hits:['SW1:Fa0/1','SW1:Gi0/1','R1:Gi0/0','R1:Gi0/1'],a:'R1:Gi0/1',
+ ex:{t:'R1 MQC Configuration',c:'policy-map WAN-EDGE\n class class-default\n  shape average 20000000\n  service-policy LLQ-VOICE\n\n! R1 connects the 1-Gbps LAN to the ISP 20-Mbps WAN CIR.'},
+ stem:'Refer to the exhibit. On which interface must service-policy output WAN-EDGE be applied so that R1 shapes outbound WAN traffic to 20 Mbps and prioritizes voice packets?',
+ how:'토폴로지의 포트 이름표를 누르거나 아래 버튼에서 고르세요.',
+ lab:{'SW1:Fa0/1':'SW1 Fa0/1','SW1:Gi0/1':'SW1 Gi0/1','R1:Gi0/0':'R1 Gi0/0','R1:Gi0/1':'R1 Gi0/1'},
+ e:'큐잉(CBWFQ/LLQ)과 Traffic Shaping은 혼잡이 생기는 <b>병목 출구 인터페이스(Outbound)</b>에서 동작해요. 1 Gbps LAN에서 20 Mbps WAN으로 나가는 병목인 <b>R1 Gi0/1</b>에 <code>service-policy output WAN-EDGE</code>를 적용해야 통신사 폴리서에 잘리기 전에 음성을 최우선 전송하고 버스트를 평활화할 수 있어요.',
+ key:'MQC 순서: class-map → policy-map → WAN 출구 인터페이스에 service-policy output'},
+{id:'s2',topic:'QoS',type:'simlet',topo:qosT({r1s:'WAN Edge & Agent',isps:'10-Mbps WAN',lanm:'VLAN 10 / 20',phs:'10.10.20.50 (DSCP EF)',pcn:'Mgmt LAN',pcs:'.10 Admin / .25 Backup / .100 NMS'}),dev:SB,
+ stem:'Refer to the topology. R1 connects the campus LAN (VLAN 10 management 10.10.10.0/24 and VLAN 20 voice 10.10.20.0/24) to a 10-Mbps WAN link on Gi0/1. Users report three issues: (1) VoIP calls (marked DSCP EF by IP phones) suffer audio drops during heavy data transfers, (2) SNMPv3 packets for user nmsadmin are not encrypted, and (3) Backup-Admin (10.10.10.25) cannot SSH to R1 while Admin-PC (10.10.10.10) can. Use the R1 console to answer the questions.',
+ subs:[
+  {s:'Why are VoIP voice payload packets being dropped on R1 Gi0/1 despite the WAN-QOS policy?',
+   o:['Class-map VOICE matches DSCP AF31 (26) instead of EF (46), so voice packets fall into class-default','Policy-map WAN-QOS is applied inbound instead of outbound on Gi0/1','Class VOICE is configured with bandwidth percent instead of priority percent','Class SIGNALING is dropping CS3 packets due to queue exhaustion'],a:0,
+   e:'<code>show policy-map interface g0/1</code>(또는 <code>show class-map</code>)을 보면 <code>Class-map: VOICE</code>가 <code>ip dscp af31 (26)</code>로 잘못 매칭돼 <b><code>0 packets, 0 bytes</code></b>예요. 그 결과 IP Phone이 보낸 <b>DSCP EF(46)</b> 음성 패킷이 전부 <code>class-default</code>(18,420 drops)로 빠져 드롭되고 있어요. <code>class-map VOICE</code> 안에서 <code>match ip dscp ef</code>로 고쳐야 해요.'},
+  {s:'Why are SNMPv3 messages for user nmsadmin authenticated with SHA but not encrypted?',
+   o:['Group NMS-GRP uses security model v3 auth (authNoPriv), leaving Privacy Protocol set to None','R1 has SNMPv2c community strings overriding SNMPv3','Group NMS-GRP is configured with v3 noauth','SNMPv3 AES encryption requires TCP port 162'],a:0,
+   e:'<code>show snmp group</code>에서 <code>security model:v3 auth</code>(<code>authNoPriv</code>)로 설정돼 있고, <code>show snmp user</code>에서도 <code>Authentication Protocol: SHA</code>, <b><code>Privacy Protocol: None</code></b>으로 나와요. 인증과 AES 암호화를 모두 쓰려면 그룹을 <b><code>snmp-server group NMS-GRP v3 priv</code></b>(<code>authPriv</code>)로 만들고 사용자에 <code>priv aes 128 &lt;키&gt;</code>를 지정해야 해요.'},
+  {s:'Why is Backup-Admin (10.10.10.25) unable to SSH to R1 while Admin-PC (10.10.10.10) succeeds?',
+   o:['access-class 10 in on the VTY lines permits only 10.10.10.10, denying 10.10.10.25 implicitly','VTY lines 5 through 15 are configured with transport input telnet','ACL 10 is applied to GigabitEthernet0/0.10 with ip access-group 10 in','R1 is running SSH version 1.5, which rejects SSHv2 connections'],a:0,
+   e:'<code>show running-config</code>와 <code>show access-lists</code>를 보면 VTY 0~15에 <code>access-class 10 in</code>이 걸려 있는데, ACL 10에는 <code>10 permit 10.10.10.10 (42 matches)</code> 한 줄뿐이에요. 마지막의 암묵적 거부(implicit deny) 때문에 <code>10.10.10.25</code>의 SSH 접속이 차단돼요.'}],
+ key:'show policy-map interface(매칭 패킷 0 확인) · show snmp group/user(v3 priv = authPriv) · show access-lists'},
+{id:'sim',topic:'Device hardening & AAA',type:'sim',topo:mgmtT({r1s:'Gi0/0 10.0.0.1/24'}),
+ stem:'Configure the router (currently using the default hostname Router) for secure SSH access on GigabitEthernet0/0 (10.0.0.1/24). Set the hostname to R1 and the IP domain name to corp.local. Generate a 2048-bit RSA key pair. Create a local user named admin with the encrypted secret CiscoSSH1. Configure all VTY lines (0 through 15) to authenticate against the local user database and accept only SSH connections. Save the configuration when you are done.',
+ how:'콘솔에서 직접 설정하세요. <code>?</code>로 명령 목록, <code>show ip ssh</code>, <code>show running-config</code>로 확인할 수 있어요.',
+ e:'정석 설정 순서: <code>enable</code> → <code>configure terminal</code> → <code>hostname R1</code> → <code>ip domain-name corp.local</code> → <code>crypto key generate rsa modulus 2048</code> (권장: <code>ip ssh version 2</code>) → <code>username admin secret CiscoSSH1</code> → <code>line vty 0 15</code> → <code>login local</code> → <code>transport input ssh</code> → <code>end</code> → <code>copy running-config startup-config</code>. 기본 호스트명(<code>Router</code>) 상태이거나 <code>ip domain-name</code>이 없으면 RSA 키 생성이 거부돼요.',
+ key:'SSH 설정 = hostname + ip domain-name + RSA 키(2048) + username secret + line vty 0 15(login local · transport input ssh)'}
+];
+
+/* ---------- topology drawing ---------- */
+let EXAM=false;
+function dev(n,bad){
+  const g=bad&&!EXAM?'<ellipse cx="0" cy="4" rx="56" ry="38" fill="none" stroke="#e8452c" stroke-width="2.5" stroke-dasharray="6 5" class="pulse"/>':'';
+  const c=EXAM?{rt:'#9aa1ab',rb:'#5d646e',rd:'#3d434b',st:'#b7bdc6',sf:'#6b7280',sd:'#4b5059',ln:'#222',sc:'#cfd5dd',scr:'#8d96a3'}:{rt:'#5b8ff0',rb:'url(#gR)',rd:'#0f2b66',st:'#6b9cff',sf:'url(#gS)',sd:'#122f6b',ln:'#a9c6ff',sc:'#2f5fbf',scr:'#4f8cff'};
+  let b='';
+  if(n.t==='router')b=`<ellipse cx="0" cy="14" rx="38" ry="12" fill="${c.rd}"/><rect x="-38" y="-4" width="76" height="18" fill="${c.rb}"/><ellipse cx="0" cy="-4" rx="38" ry="12" fill="${c.rt}" stroke="${EXAM?'#555':'#a9c6ff'}" stroke-width="1"/>
+   <path d="M-28 -4h12M28 -4h-12M-6 -13l-6 -3M6 5l6 3" stroke="#fff" stroke-width="2.2" stroke-linecap="round" marker-end="url(#wa)"/>`;
+  else if(n.t==='firewall')b=`<rect x="-36" y="-18" width="72" height="36" rx="4" fill="${EXAM?'#7a828e':'#b83b2b'}" stroke="${EXAM?'#444':'#ffb4a6'}" stroke-width="1.2"/><path d="M-36 -6h72M-36 6h72M-12 -18v12M12 -18v12M0 -6v12M-24 -6v12M24 -6v12M-12 6v12M12 6v12" stroke="${EXAM?'#d8dde4':'#ffd7cf'}" stroke-width="1.1" opacity=".85"/>`;
+  else if(n.t==='switch'||n.t==='l3')b=`<polygon points="-46,-6 -30,-20 46,-20 30,-6" fill="${c.st}"/><rect x="-46" y="-6" width="76" height="26" fill="${c.sf}"/><polygon points="30,-6 46,-20 46,6 30,20" fill="${c.sd}"/>
+   <path d="M-28 -10h20M18 -16h-20" stroke="#fff" stroke-width="2" stroke-linecap="round" marker-end="url(#wa)"/>
+   ${n.t==='l3'?`<circle cx="-8" cy="7" r="8" fill="${c.rd}" stroke="${c.ln}"/><text x="-8" y="7" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#fff">L3</text>`:`<g fill="${c.sc}">${[-38,-28,-18,-8,2,12].map(x=>`<rect x="${x}" y="4" width="6" height="4" rx="1"/>`).join('')}</g>`}`;
+  else if(n.t==='pc')b=`<rect x="-26" y="-24" width="52" height="34" rx="4" fill="${EXAM?'#e4e7ec':'#1b2a55'}" stroke="${EXAM?'#444':'#a9c6ff'}"/><rect x="-21" y="-19" width="42" height="24" rx="2" fill="${c.sc}"/><path d="M-21 -19h42v8c-14 4-28 0-42 6z" fill="${c.scr}" opacity=".6"/><rect x="-5" y="10" width="10" height="7" fill="${EXAM?'#777':'#33467f'}"/><rect x="-16" y="17" width="32" height="5" rx="2" fill="${EXAM?'#555':'#4a5d99'}"/>`;
+  else if(n.t==='phone')b=`<rect x="-24" y="-20" width="48" height="40" rx="6" fill="${EXAM?'#cfd5dd':'#1f356e'}" stroke="${EXAM?'#444':'#a9c6ff'}"/><rect x="-20" y="-23" width="11" height="46" rx="5" fill="${EXAM?'#7a828e':'#3965c4'}" stroke="${EXAM?'#444':'#a9c6ff'}"/><rect x="-5" y="-15" width="24" height="14" rx="2" fill="${c.sc}"/><g fill="${EXAM?'#555':'#a9c6ff'}">${[-3,5,13].flatMap(x=>[4,11].map(y=>`<rect x="${x}" y="${y}" width="5" height="4" rx="1"/>`)).join('')}</g>`;
+  else if(n.t==='server')b=`<rect x="-20" y="-28" width="40" height="54" rx="4" fill="${EXAM?'#9aa1ab':'#2c62c9'}" stroke="${EXAM?'#444':'#a9c6ff'}"/><rect x="-14" y="-20" width="28" height="5" rx="1" fill="${EXAM?'#e4e7ec':'#a9c6ff'}"/><rect x="-14" y="-11" width="28" height="5" rx="1" fill="${EXAM?'#e4e7ec':'#a9c6ff'}"/><circle cx="9" cy="16" r="3" fill="${EXAM?'#333':'#4fc1c6'}"/>`;
+  else if(n.t==='printer')b=`<rect x="-26" y="-8" width="52" height="24" rx="4" fill="${EXAM?'#9aa1ab':'#2c62c9'}" stroke="${EXAM?'#444':'#a9c6ff'}"/><rect x="-16" y="-22" width="32" height="15" fill="${EXAM?'#fff':'#e9eefc'}" stroke="${EXAM?'#444':'#a9c6ff'}"/><rect x="-16" y="10" width="32" height="12" fill="${EXAM?'#fff':'#e9eefc'}" stroke="${EXAM?'#444':'#a9c6ff'}"/>`;
+  else if(n.t==='cloud')b=`<g fill="${EXAM?'#f1f3f6':'#24366f'}" stroke="${EXAM?'#666':'#5b73bd'}"><ellipse cx="-22" cy="4" rx="22" ry="15"/><ellipse cx="20" cy="4" rx="24" ry="16"/><ellipse cx="0" cy="-8" rx="24" ry="17"/></g><ellipse cx="0" cy="4" rx="34" ry="12" fill="${EXAM?'#f1f3f6':'#24366f'}"/>`;
+  const lx=n.lp==='r'?56:n.lp==='l'?-56:0,ly=n.lp==='b'?44:-4,an=n.lp==='r'?'start':n.lp==='l'?'end':'middle';
+  const lab=`<text x="${lx}" y="${ly}" text-anchor="${an}" font-family="${EXAM?'Arial':'Red Hat Display'}" font-weight="800" font-size="16" fill="${EXAM?'#111':'#fff'}">${esc(n.n)}</text>`+(n.s?`<text x="${lx}" y="${ly+17}" text-anchor="${an}" font-size="12.5" fill="${EXAM?'#333':'#a3b2dc'}">${esc(n.s)}</text>`:'');
+  return `<g transform="translate(${n.x},${n.y})">${g}${b}${lab}</g>`;
+}
+function pill(x,y,t,hit,col){
+  const w=t.length*7.4+16;
+  const inner=`<rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="${EXAM?2:6}" fill="${EXAM?'#fff':'#0a1230'}" stroke="${col||(EXAM?'#666':'#3a4c8c')}" stroke-width="1"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="${EXAM?'Arial':'Red Hat Mono'}" font-size="12" fill="${EXAM?'#111':'#e9eefc'}">${esc(t)}</text>`;
+  return hit?`<g class="hit" tabindex="0" role="button" aria-label="${esc(hit.replace(':',' '))}" data-hit="${esc(hit)}">${inner}</g>`:inner;
+}
+function topoSVG(T,q,st){
+  if(!T)return '';
+  const N={};T.nodes.forEach(n=>N[n.id]=n);
+  let L='',P='';
+  T.links.forEach(l=>{
+    const A=N[l.a],B=N[l.b];
+    if(l.bad&&!EXAM)L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#e8452c" stroke-width="16" opacity=".28" stroke-linecap="round" class="pulse"/>`;
+    if(EXAM)L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#222" stroke-width="${l.k==='trunk'?3:1.6}"/>`;
+    else if(l.k==='trunk'){
+      L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#2a3a75" stroke-width="9" stroke-linecap="round"/>`;
+      const n=l.v.length,d=9;
+      l.v.forEach((v,i)=>L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${VC[v]||'#ccc'}" stroke-width="4" stroke-dasharray="${d} ${d*(n-1)}" stroke-dashoffset="${-i*d}"/>`);
+    }else{
+      const c=l.k==='routed'?'#d7e2ff':(VC[l.v[0]]||'#ccc');
+      L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>`;
+    }
+    const at=t=>[A.x+(B.x-A.x)*t,A.y+(B.y-A.y)*t];
+    const isClick=q&&q.type==='click';
+    const hitOf=(node,port)=>isClick&&!st&&q.hits.includes(node+':'+port)?node+':'+port:null;
+    const colOf=(node,port)=>{const id=node+':'+port;if(!st||!isClick||EXAM)return null;if(id===q.a)return '#4fc1c6';if(id===st.v)return '#e8452c';return null};
+    if(l.pa){const[x,y]=at(.3);P+=pill(x,y,l.pa,hitOf(l.a,l.pa),colOf(l.a,l.pa));}
+    if(l.pb){const[x,y]=at(.7);P+=pill(x,y,l.pb,hitOf(l.b,l.pb),colOf(l.b,l.pb));}
+    const toPc=l.k==='access'&&(B.t==='pc'||B.t==='phone');
+    if(l.mid||l.k==='access'){const[x,y]=at(toPc?.66:.5);const t=l.k==='access'?(toPc?'':'access ')+'VLAN '+l.v[0]:l.mid;const dx=toPc?(B.x<A.x?-12:12):16;
+      P+=`<text x="${x+dx}" y="${y}" text-anchor="${dx<0?'end':'start'}" dominant-baseline="central" font-size="12.5" font-weight="600" fill="${EXAM?'#333':l.k==='access'?VC[l.v[0]]:'#a3b2dc'}">${esc(t)}</text>`;}
+  });
+  const D=T.nodes.map(n=>dev(n,T.badNode===n.id)).join('');
+  const xs=T.nodes.map(n=>n.x),ys=T.nodes.map(n=>n.y);
+  const lw=n=>Math.max((n.n||'').length*9.5,(n.s||'').length*7)+8;
+  const bx=T.nodes.map(n=>n.lp==='l'?[n.x-56-lw(n),n.x+60]:n.lp==='r'?[n.x-60,n.x+56+lw(n)]:[n.x-Math.max(60,lw(n)/2),n.x+Math.max(60,lw(n)/2)]);
+  const vx=Math.min(...bx.map(b=>b[0]))-12,vy=Math.min(...ys)-48,vw=Math.max(...bx.map(b=>b[1]))+12-vx,vh=Math.max(...T.nodes.map(n=>n.y+(n.lp==='b'?72:44)))-vy;
+  return `<svg class="topo" viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Network topology"><defs>
+<linearGradient id="gR" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f69d6"/><stop offset="1" stop-color="#173f92"/></linearGradient>
+<linearGradient id="gS" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2c62c9"/><stop offset="1" stop-color="#18397f"/></linearGradient>
+<marker id="wa" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L6 3L0 6z" fill="#fff"/></marker></defs>${L}${D}${P}</svg>`;
+}
+
+/* ---------- CLI helpers ---------- */
+const pm=(inp,pat)=>{const a=inp,p=pat.split(' ');return a.length===p.length&&p.every((t,k)=>a[k]&&t.startsWith(a[k]))};
+function normIf(s){
+  s=s.replace(/\s+/g,'');const m=/^([a-z-]+)(\d+(?:\/\d+)*)(\.\d+)?$/i.exec(s);if(!m)return null;
+  const w=m[1].toLowerCase();
+  const full=['gigabitethernet','fastethernet','serial','vlan','loopback'].find(f=>f.startsWith(w));if(!full)return null;
+  return({gigabitethernet:'GigabitEthernet',fastethernet:'FastEthernet',serial:'Serial',vlan:'Vlan',loopback:'Loopback'})[full]+m[2]+(m[3]||'');
+}
+function filt(out,f){
+  if(!f)return out;
+  const t=f.trim().split(/\s+/),k=(t.shift()||'').toLowerCase();let arg=t.join(' ');
+  const ni=normIf(arg);if(ni)arg=ni;
+  const re=new RegExp(arg.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+  const L=out.split('\n');
+  if('include'.startsWith(k))return L.filter(l=>re.test(l)).join('\n');
+  if('exclude'.startsWith(k))return L.filter(l=>!re.test(l)).join('\n');
+  if('begin'.startsWith(k)){const i=L.findIndex(l=>re.test(l));return i<0?'':L.slice(i).join('\n')}
+  if('section'.startsWith(k)){const r=[];let on=false;L.forEach(l=>{if(!/^\s/.test(l))on=re.test(l);if(on)r.push(l)});return r.join('\n')}
+  return '% Invalid input detected at \'^\' marker.';
+}
+function simletExec(D,line){
+  const [base,...pp]=line.split('|');const tk=base.trim().split(/\s+/).filter(Boolean).map(t=>{const n=/\d/.test(t)&&normIf(t);return n?n.toLowerCase():t});
+  if(!tk.length)return '';
+  if(line.trim()==='?')return 'Available commands:\n'+Object.keys(D).map(k=>'  '+k).join('\n')+'\n  (pipe filters: | include, | section, | begin)';
+  if(pm(tk,'terminal length 0'))return '';
+  if(tk.length>2&&'show'.startsWith(tk[0])&&'running-config'.startsWith(tk[1])&&'interface'.startsWith(tk[2]||'x')){const ni=normIf(tk.slice(3).join(''));if(!ni||!D['show running-config'])return '% Incomplete command.';const r=[];let on=false;D['show running-config'].split('\n').forEach(l=>{if(!/^\s/.test(l))on=l==='interface '+ni;if(on)r.push(l)});return r.length?'Building configuration...\n\n'+r.join('\n')+'\nend':'% Invalid input detected at \'^\' marker.'}
+  const k=Object.keys(D).find(c=>pm(tk,c));
+  if(!k)return 'conf t enable'.includes(tk[0])&&tk[0].length>1?'% This console is read-only for this question. Use show commands.':'% Invalid input detected at \'^\' marker.';
+  return filt(D[k],pp.join('|'));
+}
+/* section filter with $ anchor */
+const _f=filt;
+
+/* ---------- mini IOS for the Sim (SSHv2 hardening on R1) ---------- */
+function newRouter(){
+  return{m:'user',host:'Router',dom:'',rsa:0,sshVer:0,sshTo:120,sshRet:3,askMod:false,enSec:'',svcEnc:false,users:{},acls:[],lineSel:null,
+    con:{login:'none',pw:'',sync:false,to:[10,0]},
+    vty:Array.from({length:16},()=>({login:'line',pw:'',ti:'all',acl:'',sync:false,to:[10,0]})),saved:false};
+}
+const fakeHash=s=>{let h=0x5f3759df;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return '$9$mG1q$'+h.toString(36)+s.length.toString(36)+'x9Kp2Lw'};
+const fakeT7=s=>Array.from(s,c=>((c.charCodeAt(0)^0x5a)&255).toString(16).padStart(2,'0').toUpperCase()).join('');
+function prompt(r){
+  if(r.askMod)return 'How many bits in the modulus [512]: ';
+  return r.host+({user:'>',priv:'#',conf:'(config)#',line:'(config-line)#',if:'(config-if)#'})[r.m];
+}
+function vtySig(v){return JSON.stringify([v.login,v.pw,v.ti,v.acl,v.sync,v.to])}
+function rShowRun(r){
+  let o='Building configuration...\n\n';
+  if(r.svcEnc)o+='service password-encryption\n!\n';
+  o+='hostname '+r.host+'\n!\n';
+  if(r.enSec)o+='enable secret 9 '+fakeHash(r.enSec)+'\n!\n';
+  if(r.dom)o+='ip domain-name '+r.dom+'\n';
+  if(r.sshVer)o+='ip ssh version '+r.sshVer+'\n';
+  if(r.sshTo!==120)o+='ip ssh time-out '+r.sshTo+'\n';
+  if(r.sshRet!==3)o+='ip ssh authentication-retries '+r.sshRet+'\n';
+  if(r.dom||r.sshVer||r.sshTo!==120||r.sshRet!==3)o+='!\n';
+  Object.keys(r.users).sort().forEach(u=>{const x=r.users[u];
+    o+='username '+u+(x.priv!=null?' privilege '+x.priv:'')+(x.type==='secret'?' secret 9 '+fakeHash(x.pw):' password '+(r.svcEnc?'7 '+fakeT7(x.pw):'0 '+x.pw))+'\n'});
+  if(Object.keys(r.users).length)o+='!\n';
+  o+='interface GigabitEthernet0/0\n ip address 10.0.0.1 255.255.255.0\n!\ninterface GigabitEthernet0/1\n ip address 10.0.1.1 255.255.255.0\n!\n';
+  r.acls.forEach(a=>o+=a+'\n');if(r.acls.length)o+='!\n';
+  o+='line con 0\n';
+  if(r.con.to[0]!==10||r.con.to[1]!==0)o+=' exec-timeout '+r.con.to[0]+' '+r.con.to[1]+'\n';
+  if(r.con.pw)o+=' password '+(r.svcEnc?'7 '+fakeT7(r.con.pw):r.con.pw)+'\n';
+  if(r.con.sync)o+=' logging synchronous\n';
+  if(r.con.login==='local')o+=' login local\n';else if(r.con.login==='line'&&r.con.pw)o+=' login\n';
+  let s=0;
+  while(s<16){
+    let e=s;while(e+1<16&&vtySig(r.vty[e+1])===vtySig(r.vty[s]))e++;
+    const v=r.vty[s];
+    o+='line vty '+s+(e>s?' '+e:'')+'\n';
+    if(v.acl)o+=' access-class '+v.acl+' in\n';
+    if(v.to[0]!==10||v.to[1]!==0)o+=' exec-timeout '+v.to[0]+' '+v.to[1]+'\n';
+    if(v.pw)o+=' password '+(r.svcEnc?'7 '+fakeT7(v.pw):v.pw)+'\n';
+    if(v.sync)o+=' logging synchronous\n';
+    if(v.login==='local')o+=' login local\n';else if(v.login==='line')o+=' login\n';else o+=' no login\n';
+    if(v.ti!=='all')o+=' transport input '+v.ti+'\n';
+    s=e+1;
+  }
+  return o+'!\nend';
+}
+function rShowSsh(r){
+  if(!r.rsa)return `SSH Disabled - version ${r.sshVer===2?'2.0':'1.99'}\n%Please create RSA keys (of at least 768 bits size) to enable SSH v2.\nAuthentication timeout: ${r.sshTo} secs; Authentication retries: ${r.sshRet}`;
+  if(r.rsa<768)return `SSH ${r.sshVer===2?'Disabled - version 2.0':'Enabled - version 1.5'}\n%Please create RSA keys (of at least 768 bits size) to enable SSH v2.\nAuthentication timeout: ${r.sshTo} secs; Authentication retries: ${r.sshRet}`;
+  const ver=r.sshVer===2?'2.0':r.sshVer===1?'1.5':'1.99';
+  return `SSH Enabled - version ${ver}\nAuthentication timeout: ${r.sshTo} secs; Authentication retries: ${r.sshRet}\nMinimum expected Diffie Hellman key size : 1024 bits\nIOS Keys in SECSH format(ssh-rsa, base64 encoded): ${r.host}.${r.dom}\nModulus Size : ${r.rsa} bits`;
+}
+function genRsa(r,n){
+  if(!(n>=360&&n<=4096))return '% Invalid modulus size. Choose a value between 360 and 4096.';
+  r.rsa=n;
+  return `% Generating ${n} bit RSA keys, keys will be non-exportable...\n[OK] (elapsed time was 1 seconds)\n`+
+    (n>=768?'*Dec 21 10:00:05.120: %SSH-5-ENABLED: SSH '+(r.sshVer===2?'2.0':'1.99')+' has been enabled':'%SSH-5-DISABLED: RSA keys < 768 bits cannot enable SSHv2.');
+}
+function routerExec(r,line){
+  const t=line.trim();
+  const inv="% Invalid input detected at '^' marker.";
+  if(r.askMod){
+    r.askMod=false;
+    const n=t===''?512:+t;
+    if(!Number.isInteger(n))return '% Please enter a valid integer between 360 and 4096.';
+    return genRsa(r,n);
+  }
+  if(!t)return '';
+  const tk=t.split(/\s+/),lk=tk.map(x=>x.toLowerCase());
+  if(t==='?')return 'Available commands depend on mode:\n  user: enable\n  priv: configure terminal, show running-config, show ip ssh, show crypto key mypubkey rsa, show ip interface brief, copy running-config startup-config\n  config: hostname <name>, ip domain-name <domain>, crypto key generate rsa [modulus <360-4096>], ip ssh version 2, username <name> [privilege <0-15>] secret <password>, enable secret <password>, line vty 0 15, exit, end\n  config-line: login local, transport input ssh, access-class <acl> in, exec-timeout <min> [sec], logging synchronous, exit, end';
+  const show=a=>{
+    if(a.length===2&&pm(a,'show running-config'))return rShowRun(r);
+    if(a.length===2&&pm(a,'show startup-config'))return r.saved?r.saved:'startup-config is not present';
+    if(a.length===3&&pm(a,'show ip ssh'))return rShowSsh(r);
+    if(a.length===2&&pm(a,'show ssh'))return '% No SSHv2 server connections running.';
+    if(a.length===5&&pm(a,'show crypto key mypubkey rsa'))return r.rsa?`% Key pair was generated at: 10:00:05 UTC Dec 21 2026\nKey name: ${r.host}.${r.dom}\nKey type: RSA Keys\n Storage Device: not specified\n Usage: General Purpose Key\n Key is not exportable.\n Modulus Size (bits): ${r.rsa}`:'% No RSA keys present.';
+    if(a.length===4&&pm(a,'show ip interface brief'))return 'Interface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0     10.0.0.1        YES manual up                    up\nGigabitEthernet0/1     10.0.1.1        YES manual up                    up';
+    return null;
+  };
+  if(r.m==='user'){
+    if(pm(lk,'enable')){r.m='priv';return ''}
+    const s=show(lk);return s!=null&&!s.startsWith('Building')?s:inv;
+  }
+  if(r.m==='priv'){
+    if(pm(lk,'configure terminal')){r.m='conf';return 'Enter configuration commands, one per line.  End with CNTL/Z.'}
+    if(pm(lk,'disable')){r.m='user';return ''}
+    if(pm(lk,'copy running-config startup-config')||pm(lk,'write memory')||pm(lk,'write')){r.saved=rShowRun(r);return 'Destination filename [startup-config]?\nBuilding configuration...\n[OK]'}
+    if(pm(lk,'terminal monitor')||pm(lk,'terminal length 0'))return '';
+    const s=show(lk);return s!=null?s:inv;
+  }
+  if(lk[0]==='do'){const sv=r.m;r.m='priv';const o=routerExec(r,tk.slice(1).join(' '));r.m=sv;return o}
+  if(pm(lk,'end')){r.m='priv';r.lineSel=null;return ''}
+  if(pm(lk,'exit')){if(r.m==='conf')r.m='priv';else{r.m='conf';r.lineSel=null}return ''}
+  if(r.m==='line'){
+    const targets=r.lineSel==='con'?[r.con]:r.vty.slice(r.lineSel[0],r.lineSel[1]+1);
+    if(pm(lk,'login local')){targets.forEach(v=>v.login='local');return ''}
+    if(lk.length===1&&'login'.startsWith(lk[0])&&lk[0].length>=2){
+      targets.forEach(v=>v.login='line');
+      return targets.some(v=>!v.pw)?"% Login disabled on line, until 'password' is set":'';
+    }
+    if(pm(lk,'no login')){targets.forEach(v=>v.login='none');return ''}
+    if(lk[0]&&'password'.startsWith(lk[0])&&lk[0].length>=2&&tk.length>=2){
+      const pw=tk[1]==='0'&&tk[2]?tk[2]:tk[1];targets.forEach(v=>v.pw=pw);return '';
+    }
+    if(lk.length>=3&&pm(lk.slice(0,2),'transport input')){
+      const rest=lk.slice(2);
+      if(rest.length===1&&'ssh'.startsWith(rest[0])){targets.forEach(v=>v.ti='ssh');return ''}
+      if(rest.length===1&&'telnet'.startsWith(rest[0])){targets.forEach(v=>v.ti='telnet');return ''}
+      if(rest.length===1&&'all'.startsWith(rest[0])){targets.forEach(v=>v.ti='all');return ''}
+      if(rest.length===1&&'none'.startsWith(rest[0])){targets.forEach(v=>v.ti='none');return ''}
+      if(rest.length===2&&rest.every(w=>'ssh'.startsWith(w)||'telnet'.startsWith(w))){targets.forEach(v=>v.ti='all');return ''}
+      return inv;
+    }
+    if(lk.length===3&&'access-class'.startsWith(lk[0])&&lk[0].startsWith('access-c')&&'in'.startsWith(lk[2])){
+      targets.forEach(v=>v.acl=tk[1]);return '';
+    }
+    if(lk[0]&&'exec-timeout'.startsWith(lk[0])&&lk[0].length>=4&&(lk.length===2||lk.length===3)){
+      const m=+lk[1],s=lk[2]?+lk[2]:0;if(isNaN(m)||isNaN(s)||m<0||s<0)return inv;
+      targets.forEach(v=>v.to=[m,s]);return '';
+    }
+    if(pm(lk,'logging synchronous')){targets.forEach(v=>v.sync=true);return ''}
+    const globalStart=['hostname','ip','crypto','username','enable','service','no','line','access-list','banner','interface'];
+    if(!globalStart.some(g=>g.startsWith(lk[0])&&lk[0].length>=2))return inv;
+    r.m='conf';r.lineSel=null;
+  }
+  if(r.m==='conf'){
+    if(lk.length===2&&'hostname'.startsWith(lk[0])&&lk[0].length>=4){
+      if(!/^[A-Za-z][A-Za-z0-9_-]{0,62}$/.test(tk[1]))return inv;
+      r.host=tk[1];return '';
+    }
+    if((lk.length===3&&'ip'.startsWith(lk[0])&&'domain-name'.startsWith(lk[1])&&lk[1].startsWith('dom'))||
+       (lk.length===4&&'ip'.startsWith(lk[0])&&'domain'.startsWith(lk[1])&&'name'.startsWith(lk[2]))){
+      r.dom=tk[tk.length-1];return '';
+    }
+    if(pm(lk,'no ip domain-lookup')||pm(lk,'no ip domain lookup'))return '';
+    if(lk.length>=4&&pm(lk.slice(0,4),'crypto key generate rsa')){
+      if(r.host==='Router')return '% Please define a hostname other than Router.';
+      if(!r.dom)return '% Please define a domain-name first.';
+      if(lk.length===4){
+        r.askMod=true;
+        return `The name for the keys will be: ${r.host}.${r.dom}\nChoose the size of the key modulus in the range of 360 to 4096 for your\n  General Purpose Keys. Choosing a key modulus greater than 512 may take\n  a few minutes.`;
+      }
+      let idx=4;
+      if(lk[idx]&&('general-keys'.startsWith(lk[idx])||'usage-keys'.startsWith(lk[idx])))idx++;
+      if(lk.length===idx+2&&'modulus'.startsWith(lk[idx])){const n=+lk[idx+1];if(!Number.isInteger(n))return inv;return genRsa(r,n)}
+      return inv;
+    }
+    if(pm(lk,'crypto key zeroize rsa')){r.rsa=0;return '% All RSA keys will be removed.'}
+    if(lk.length===4&&pm(lk.slice(0,3),'ip ssh version')){
+      if(lk[3]!=='1'&&lk[3]!=='2')return inv;
+      if(lk[3]==='2'&&r.rsa>0&&r.rsa<768)return '% Please create RSA keys of at least 768 bits size to enable SSH v2.';
+      r.sshVer=+lk[3];return '';
+    }
+    if(lk.length===4&&pm(lk.slice(0,3),'ip ssh time-out')){const n=+lk[3];if(!(n>=1&&n<=120))return inv;r.sshTo=n;return ''}
+    if(lk.length===4&&pm(lk.slice(0,3),'ip ssh authentication-retries')){const n=+lk[3];if(!(n>=0&&n<=5))return inv;r.sshRet=n;return ''}
+    if(lk.length>=3&&'enable'.startsWith(lk[0])&&'secret'.startsWith(lk[1])){
+      r.enSec=tk[2]==='0'&&tk[3]?tk[3]:tk[2];return '';
+    }
+    if(pm(lk,'service password-encryption')){r.svcEnc=true;return ''}
+    if(pm(lk,'no service password-encryption')){r.svcEnc=false;return ''}
+    if(lk[0]&&'username'.startsWith(lk[0])&&lk[0].length>=4&&lk.length>=4){
+      const u=tk[1];let i=2,priv=null;
+      if(lk[i]&&'privilege'.startsWith(lk[i])){priv=+lk[i+1];if(!(priv>=0&&priv<=15))return inv;i+=2}
+      if(lk[i]&&'algorithm-type'.startsWith(lk[i]))i+=2;
+      if(!lk[i])return inv;
+      const isSec='secret'.startsWith(lk[i]),isPw='password'.startsWith(lk[i]);
+      if(!isSec&&!isPw)return inv;
+      i++;if(tk[i]==='0')i++;
+      if(!tk[i]||tk[i+1])return inv;
+      r.users[u]={pw:tk[i],type:isSec?'secret':'password',priv};return '';
+    }
+    if(lk.length===3&&lk[0]==='no'&&'username'.startsWith(lk[1])){delete r.users[tk[2]];return ''}
+    if(lk[0]&&'line'.startsWith(lk[0])&&lk[0].length>=3){
+      if(lk.length===3&&'console'.startsWith(lk[1])&&lk[2]==='0'){r.m='line';r.lineSel='con';return ''}
+      if((lk.length===3||lk.length===4)&&'vty'.startsWith(lk[1])){
+        const a=+lk[2],b=lk[3]!=null?+lk[3]:a;
+        if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b>15||a>b)return inv;
+        r.m='line';r.lineSel=[a,b];return '';
+      }
+      return inv;
+    }
+    if(lk[0]&&'access-list'.startsWith(lk[0])&&lk.length>=4){r.acls.push(tk.join(' '));return ''}
+    if(lk[0]&&'banner'.startsWith(lk[0])&&lk.length>=3)return '';
+    if(lk[0]&&'interface'.startsWith(lk[0])&&lk[0].length>2)return '% Interfaces are already configured and active in this lab.';
+    return inv;
+  }
+  return inv;
+}
+function simChecks(r){
+  const cfg=rShowRun(r);
+  const u=r.users.admin;
+  return[
+   {t:'호스트명 R1 · 도메인 corp.local · RSA 2048비트 키 생성',ok:r.host==='R1'&&r.dom.toLowerCase()==='corp.local'&&r.rsa===2048},
+   {t:'로컬 계정: username admin ... secret CiscoSSH1',ok:!!(u&&u.type==='secret'&&u.pw==='CiscoSSH1')},
+   {t:'line vty 0 15: 로컬 사용자 DB 인증 (login local)',ok:r.vty.every(v=>v.login==='local')},
+   {t:'line vty 0 15: SSH 접속만 허용 (transport input ssh)',ok:r.vty.every(v=>v.ti==='ssh')},
+   {t:'설정 저장 (copy running-config startup-config)',ok:!!r.saved&&r.saved===cfg}];
+}
+
+/* ---------- state ---------- */
+const EXAM_MIN=27;
+let S={mode:null,i:0,A:{study:{},exam:{}},view:'home',deadline:0,finished:false};
+const hot=window.claude&&window.claude.hot;
+function save(){try{localStorage.setItem('mgq1',JSON.stringify(S))}catch(e){}}
+if(hot)hot.snapshot(()=>S);
+const app=document.getElementById('app');
+let tmp={};
+const ANS=()=>S.mode==='study'?S.A.study:S.A.exam;
+const maxPts=q=>q.type==='simlet'?q.subs.length:q.type==='sim'?3:1;
+const TN={mc:'객관식',multi:'Choose two',click:'토폴로지 클릭',match:'Drag and drop',cli:'CLI 입력',trace:'패킷 추적',order:'순서 맞추기',simlet:'Simlet',sim:'Simulation'};
+
+function header(){
+  EXAM=S.mode==='exam'&&S.view==='q';
+  document.body.classList.toggle('exam',EXAM);
+  const st=document.getElementById('stats'),map=document.getElementById('map');
+  if(EXAM){
+    document.getElementById('hTitle').textContent='Cisco 200-301 CCNA · Practice exam';
+    document.getElementById('hSub').textContent='장비 보안 · 관리 · QoS · 시험 모드';
+    st.innerHTML=`<div class="stat"><b>${S.i+1} of ${Q.length}</b><span>Item</span></div><div class="stat"><b id="clock">--:--</b><span>Time remaining</span></div>`;
+    map.innerHTML='';tick();return;
+  }
+  document.getElementById('hTitle').textContent='장비 보안·관리·QoS 실전 문제';
+  document.getElementById('hSub').textContent=S.mode==='review'?'시험 모드 해설 보기 · 내가 고른 답과 정답이 함께 나와요':'CCNA 200-301 · 강의 12 · 지문과 보기는 시험처럼 영어, 해설은 한국어';
+  if(S.view==='home'||!S.mode){st.innerHTML='';map.innerHTML='';return}
+  const A=ANS(),done=Object.keys(A).length,pts=Object.values(A).reduce((s,a)=>s+a.pts,0),mx=Q.reduce((s,q)=>s+maxPts(q),0);
+  st.innerHTML=`<div class="stat"><b>${done}/${Q.length}</b><span>푼 문제</span></div><div class="stat"><b>${Math.round(pts*10)/10}/${mx}</b><span>점수</span></div><div class="stat"><b><button class="btn" data-home="1" style="min-height:36px;padding:4px 12px;font-size:14px">모드 선택</button></b></div>`;
+  map.innerHTML=Q.map((q,k)=>{const a=A[q.id];const c=a?(a.pts>=maxPts(q)?'ok':a.pts>0?'part':'no'):'';return `<button data-go="${k}" class="${k===S.i&&S.view==='q'?'cur ':''}${c}" aria-label="문제 ${k+1}">${q.type==='simlet'?'S'+(k+1):q.type==='sim'?'Sim':k+1}</button>`}).join('')+`<button data-go="res" aria-label="결과">결과</button>`;
+}
+let timer=null;
+function tick(){
+  clearInterval(timer);
+  const f=()=>{const el=document.getElementById('clock');const left=Math.max(0,S.deadline-Date.now());
+    if(el){const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');el.classList.toggle('warn',left<180000)}
+    if(left<=0&&S.mode==='exam'&&!S.finished){finishExam(true)}};
+  f();timer=setInterval(f,1000);
+}
+
+function render(){
+  header();save();
+  if(S.view==='home'||!S.mode)return renderHome();
+  if(S.view==='res')return renderRes();
+  const q=Q[S.i],A=ANS(),st=A[q.id],showFb=S.mode!=='exam';tmp={};
+  const exhibitInModal=EXAM&&!['simlet','sim','click'].includes(q.type);
+  let left=q.topo?topoSVG(q.topo,q,showFb?st:null):'';
+  if(q.ex)left+=`<div class="ex"><h3>${EXAM?'':'<i></i>'}${esc(q.ex.t)}</h3><pre>${q.ex.c}</pre></div>`;
+  let body='';const lock=!!st&&showFb;
+  const exBtn=exhibitInModal&&left?`<button class="btn" id="exBtn" style="margin-bottom:12px">Exhibit</button>`:'';
+  if(q.type==='mc'||q.type==='multi'){
+    body=q.o.map((t,k)=>{let c='';if(lock){const right=q.type==='mc'?k===q.a:q.a.includes(k);const picked=q.type==='mc'?st.v===k:(st.v||[]).includes(k);c=right?'ok':picked?'no':''}
+      return `<button class="opt ${c}" data-o="${k}" ${lock?'disabled':''} aria-pressed="false"><span class="k">${'ABCDE'[k]}</span>${q.code?`<pre>${esc(t)}</pre>`:`<span>${esc(t)}</span>`}</button>`}).join('');
+    if(q.type==='multi'&&!lock&&!EXAM)body+=`<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>`;
+  }else if(q.type==='click'){
+    body=`<div class="how">${q.how}</div><div style="display:flex;flex-wrap:wrap;gap:8px">${q.hits.map(h=>{let c='';if(lock){c=h===q.a?'ok':h===st.v?'no':''}return `<button class="opt ${c}" style="width:auto;margin:0" data-h="${esc(h)}" ${lock?'disabled':''}><span>${esc(q.lab[h])}</span></button>`}).join('')}</div>`;
+  }else if(q.type==='cli'){
+    body=`<div class="how">${q.how}</div><div class="cons"><pre style="height:auto;padding-bottom:0">${esc(q.pre||'')}</pre><label for="cliIn"><span>${esc(q.prompt)}</span><input id="cliIn" autocomplete="off" autocapitalize="off" spellcheck="false" ${lock?'disabled value="'+esc(st.v||'')+'"':''}></label></div>${lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">Enter</button></div>'}`;
+  }else if(q.type==='match'){
+    body=`<div class="how">${q.how}</div><div id="mbox"></div>${lock?'':'<div class="acts"><button class="btn" id="rst">다시 놓기</button>'+(EXAM?'':'<button class="btn p" id="chk">답 확인</button>')+'</div>'}`;
+  }else if(q.type==='order'){
+    body=`<div class="how">${q.how}</div><ol class="ord" id="ord"></ol>${lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>'}`;
+  }else if(q.type==='trace'){
+    body=`<div class="scroll"><table class="trace"><thead><tr><th>Segment</th><th>802.1Q tag</th><th>Destination MAC</th></tr></thead><tbody>${q.rows.map((r,k)=>{
+      const v=lock?st.v[k]:[-1,-1];
+      const sel=(j,opts,name)=>{const c=lock?(v[j]===q.a[k][j]?'ok':'no'):'';return `<select id="tr${k}${name}" class="${c}" ${lock?'disabled':''} aria-label="${esc(r)} ${name}"><option value="-1">Select</option>${opts.map((o,m)=>`<option value="${m}" ${v[j]===m?'selected':''}>${esc(o)}</option>`).join('')}</select>`};
+      return `<tr><td>${esc(r)}</td><td>${sel(0,q.tags,'tag')}</td><td>${sel(1,q.macs,'mac')}</td></tr>`}).join('')}</tbody></table></div>${lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>'}`;
+  }else if(q.type==='simlet'){
+    const devs=Object.keys(q.dev);
+    body=`<div class="how">${EXAM?'Click a device to open its console. Type show commands and press Enter.':'장비를 고르고 show 명령을 직접 치세요. 줄임말(<code>sh ip int br</code>)과 <code>| include</code>, <code>| section</code>도 돼요. <code>?</code>는 명령 목록.'}</div>
+    <div class="cons"><div class="bar"><span>Console</span>${devs.map((d,k)=>`<button class="dv ${k?'':'on'}" data-dv="${d}">${d}</button>`).join('')}</div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">${devs[0]}#</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Console input"></label></div>`+
+    q.subs.map((sq,j)=>`<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':st.v[j]===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${st.v[j]===sq.a?'ok':'no'}" style="margin-top:6px"><p style="margin:0">${sq.e}</p></div>`:''}</div>`).join('')+
+    (lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>');
+  }else if(q.type==='sim'){
+    body=`<div class="how">${q.how}</div><div class="cons"><div class="bar"><span>Console</span><button class="dv on">R1</button></div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">R1&gt;</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="R1 console input" ${lock?'disabled':''}></label></div>${lock||EXAM?'':'<div class="acts"><button class="btn" id="simReset">처음부터</button><button class="btn p" id="chk">채점</button></div>'}`;
+  }
+  body+='<div class="err" id="err"></div>';
+  let fb='';
+  if(lock){
+    let extra='';
+    if(q.type==='cli')extra=`<p>정답 명령: <code>${esc(q.ans)}</code>${st.v?' · 내 입력: <code>'+esc(st.v)+'</code>':''}</p>`;
+    if(q.type==='order'&&st.pts<1)extra='<p>정답 순서: '+q.items.map(t=>`<code>${esc(t)}</code>`).join(' → ')+'</p>';
+    if(q.type==='sim')extra='<ul>'+st.checks.map(c=>`<li>${c.ok?'✔':'✘'} ${esc(c.t)}</li>`).join('')+'</ul>';
+    const cls=st.pts>=maxPts(q)?'ok':st.pts>0?'part':'no';
+    const head=st.v==null&&q.type!=='sim'?'답하지 않았어요':cls==='ok'?'정답이에요':cls==='part'?`부분 정답 (${Math.round(st.pts*10)/10}/${maxPts(q)})`:'틀렸어요';
+    fb=`<div class="fb ${cls}"><b class="r">${head}</b>${extra}${q.type==='simlet'?'':'<p>'+q.e+'</p>'}<div class="key">핵심 · ${esc(q.key)}</div></div>`;
+  }
+  const last=S.i===Q.length-1;
+  const nav=EXAM?`<div class="acts"><span></span><button class="btn p" id="next">${last?'End exam':'Next >'}</button></div>`:
+    `<div class="acts"><button class="btn" id="prev" ${S.i?'':'style="visibility:hidden"'}>← 이전</button><button class="btn ${st?'p':''}" id="next">${last?'결과 보기':'다음 문제 →'}</button></div>`;
+  const tags=EXAM?'':`<div class="tagrow"><span class="tag t">${TN[q.type]}</span><span class="tag">${esc(q.topic)}</span></div>`;
+  const qno=EXAM?`<div class="qno">${TN[q.type]==='Simlet'||TN[q.type]==='Simulation'?TN[q.type]:'Question'}</div>`:`<div class="qno">QUESTION ${S.i+1} OF ${Q.length}</div>`;
+  const leftCol=left&&!exhibitInModal;
+  app.innerHTML=`<main>${leftCol?`<section class="left">${tags}${left}</section>`:''}<section class="right ${leftCol?'':'one'}">${leftCol?'':tags}${qno}<div class="stem">${esc(q.stem)}</div>${exBtn}${body}${fb}${nav}</section></main>`;
+  if(exhibitInModal&&left){document.getElementById('mBody').innerHTML=left;document.getElementById('exBtn').onclick=openModal}
+  bind(q,st,lock);
+}
+function openModal(){const m=document.getElementById('modal');m.classList.add('open');document.getElementById('mClose').focus()}
+function closeModal(){document.getElementById('modal').classList.remove('open');const b=document.getElementById('exBtn');if(b)b.focus()}
+document.getElementById('mClose').onclick=closeModal;
+document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function gradeVal(q,v){
+  if(v==null)return{v:null,pts:0};
+  if(q.type==='mc'||q.type==='click')return{v,pts:v===q.a?1:0};
+  if(q.type==='multi')return{v,pts:v.length===q.a.length&&q.a.every(x=>v.includes(x))?1:0};
+  if(q.type==='cli')return{v,pts:q.ok.some(r=>r.test(v.trim().toLowerCase().replace(/\s+/g,' ')))?1:0};
+  if(q.type==='match')return{v,pts:q.items.every((it,k)=>v[k]===it[1])?1:0};
+  if(q.type==='order')return{v,pts:v.every((x,k)=>x===k)?1:0};
+  if(q.type==='trace')return{v,pts:q.a.every((r,k)=>r[0]===v[k][0]&&r[1]===v[k][1])?1:0};
+  if(q.type==='simlet')return{v,pts:q.subs.filter((s,j)=>v[j]===s.a).length};
+  if(q.type==='sim'){const c=simChecks(v);return{v:null,checks:c,pts:Math.round(c.filter(x=>x.ok).length/c.length*3*10)/10}}
+}
+function record(q,v){const g=gradeVal(q,v);g.ok=g.pts>=maxPts(q);ANS()[q.id]=g}
+function err(t){const e=document.getElementById('err');if(e)e.textContent=t}
+function studyGrade(q,v){record(q,v);render();const f=app.querySelector('.fb');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'})}
+
+function collect(q){
+  const $=id=>document.getElementById(id);
+  if(q.type==='mc'||q.type==='click')return tmp.v??null;
+  if(q.type==='multi')return tmp.sel&&tmp.sel.size?[...tmp.sel].sort():null;
+  if(q.type==='cli'){const v=$('cliIn').value.trim();return v||null}
+  if(q.type==='match')return tmp.place.includes(-1)&&tmp.place.every(x=>x===-1)?null:tmp.place.slice();
+  if(q.type==='order')return tmp.ord.slice();
+  if(q.type==='trace'){const v=q.rows.map((_,k)=>[+$('tr'+k+'tag').value,+$('tr'+k+'mac').value]);return v.every(r=>r[0]<0&&r[1]<0)?null:v}
+  if(q.type==='simlet')return tmp.sub.every(x=>x==null)?null:tmp.sub.slice();
+  if(q.type==='sim')return tmp.r;
+}
+
+function bind(q,st,lock){
+  const $=id=>document.getElementById(id);
+  if(EXAM){$('next').onclick=()=>{record(q,collect(q));if(S.i<Q.length-1){S.i++;render();scrollTo(0,0)}else finishExam(false)}}
+  else{
+    $('prev').onclick=()=>{S.i--;render();scrollTo(0,0)};
+    $('next').onclick=()=>{if(S.i<Q.length-1)S.i++;else S.view='res';render();scrollTo(0,0)};
+  }
+  const exam=EXAM;
+  if(q.type==='simlet'){tmp.sub=lock?st.v.slice():q.subs.map(()=>null);setupConsole(q,lock)}
+  if(q.type==='sim'){tmp.r=newRouter();setupSim(q,lock)}
+  if(q.type==='match'){tmp.place=lock?st.v.slice():q.items.map(()=>-1);drawMatch(q,lock?st:null)}
+  if(q.type==='order'){tmp.ord=lock?st.v.slice():q.start.slice();drawOrd(q,lock?st:null)}
+  if(lock)return;
+  if(q.type==='mc')app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;if(exam){tmp.v=k;app.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('sel',x===b))}else studyGrade(q,k)});
+  if(q.type==='multi'){tmp.sel=new Set();app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;tmp.sel.has(k)?tmp.sel.delete(k):tmp.sel.add(k);b.classList.toggle('sel');b.setAttribute('aria-pressed',tmp.sel.has(k));err('')});
+    if(!exam)$('chk').onclick=()=>{if(tmp.sel.size!==q.n)return err('보기를 정확히 '+q.n+'개 골라 주세요.');studyGrade(q,[...tmp.sel].sort())}}
+  if(q.type==='click'){const pick=h=>{if(exam){tmp.v=h;app.querySelectorAll('[data-h]').forEach(x=>x.classList.toggle('sel',x.dataset.h===h));app.querySelectorAll('[data-hit] rect').forEach(r=>r.setAttribute('stroke',r.parentNode.dataset.hit===h?'#1d4f91':'#666'))}else studyGrade(q,h)};
+    app.querySelectorAll('[data-hit]').forEach(g=>{g.onclick=()=>pick(g.dataset.hit);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.hit)}}});
+    app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>pick(b.dataset.h))}
+  if(q.type==='cli'){const i=$('cliIn');const go=()=>{if(!i.value.trim())return err('명령을 입력해 주세요.');studyGrade(q,i.value.trim())};
+    i.onkeydown=e=>{err('');if(e.key==='Enter'&&!exam)go()};if(!exam)$('chk').onclick=go}
+  if(q.type==='match'){$('rst').onclick=()=>{tmp.place=q.items.map(()=>-1);tmp.pick=null;drawMatch(q,null)};
+    if(!exam)$('chk').onclick=()=>{if(tmp.place.includes(-1))return err('카드를 모두 놓아 주세요.');studyGrade(q,tmp.place.slice())}}
+  if(q.type==='order'&&!exam)$('chk').onclick=()=>studyGrade(q,tmp.ord.slice());
+  if(q.type==='trace'&&!exam){$('chk').onclick=()=>{const v=collect(q);if(!v||v.some(r=>r[0]<0||r[1]<0))return err('모든 칸을 골라 주세요.');studyGrade(q,v)};app.querySelectorAll('select').forEach(s=>s.onchange=()=>err(''))}
+  if(q.type==='simlet'){app.querySelectorAll('[data-sq]').forEach(b=>b.onclick=()=>{const j=+b.dataset.sq,k=+b.dataset.o;tmp.sub[j]=k;app.querySelectorAll(`[data-sq="${j}"]`).forEach(x=>x.classList.toggle('sel',x===b));err('')});
+    if(!exam)$('chk').onclick=()=>{if(tmp.sub.includes(null))return err('질문 '+q.subs.length+'개에 모두 답해 주세요.');studyGrade(q,tmp.sub.slice())}}
+  if(q.type==='sim'&&!exam){$('chk').onclick=()=>studyGrade(q,tmp.r);$('simReset').onclick=()=>{tmp.r=newRouter();setupSim(q,false)}}
+}
+
+function consoleUI(onCmd,getPrompt,greet){
+  const out=document.getElementById('out'),inp=document.getElementById('cin'),pr=document.getElementById('pr');
+  const hist=[];let hp=0;
+  out.textContent=greet;pr.textContent=getPrompt();
+  inp.onkeydown=e=>{
+    if(e.key==='Enter'){const c=inp.value;const p=getPrompt();const o=onCmd(c);out.textContent+=(out.textContent?'\n':'')+p+c+(o?'\n'+o:'');if(c.trim()){hist.push(c);hp=hist.length}inp.value='';pr.textContent=getPrompt();out.scrollTop=out.scrollHeight}
+    else if(e.key==='ArrowUp'){if(hp>0){hp--;inp.value=hist[hp]}e.preventDefault()}
+    else if(e.key==='ArrowDown'){if(hp<hist.length){hp++;inp.value=hist[hp]||''}e.preventDefault()}};
+  return{out,inp,pr};
+}
+function setupConsole(q){
+  let cur=Object.keys(q.dev)[0];const logs={};
+  const ui=consoleUI(c=>simletExec(q.dev[cur],c),()=>cur+'#','');
+  const sw=d=>{logs[cur]=ui.out.textContent;cur=d;ui.out.textContent=logs[d]||'';ui.pr.textContent=d+'#';app.querySelectorAll('[data-dv]').forEach(b=>b.classList.toggle('on',b.dataset.dv===d));ui.inp.focus({preventScroll:true})};
+  app.querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>sw(b.dataset.dv));
+  ui.out.textContent=Object.keys(q.dev)[0]+'# ';ui.out.textContent='';
+}
+function setupSim(q,lock){
+  const r=tmp.r;
+  consoleUI(c=>routerExec(r,c),()=>prompt(r),'Press RETURN to get started.\n');
+  if(lock)document.getElementById('out').textContent='(채점이 끝났어요. 다시 해 보려면 결과 화면에서 "틀린 문제만 다시 풀기"를 누르세요.)';
+}
+
+function drawMatch(q,st){
+  const box=document.getElementById('mbox');const P=tmp.place;
+  const chip=k=>{let c='';if(st)c=P[k]===q.items[k][1]?'ok':'no';else if(tmp.pick===k)c='pick';
+    return `<button class="chip ${c}" data-c="${k}" draggable="${!st}" ${st?'disabled':''}>${esc(q.items[k][0])}</button>`};
+  const pool=q.items.map((_,k)=>k).filter(k=>P[k]===-1);
+  box.innerHTML=(st?'':`<div class="pool" data-s="-1" aria-label="Answer options">${pool.map(chip).join('')||'<span style="color:var(--sub);font-size:14px">모든 카드를 놓았어요.</span>'}</div>`)+
+   `<div class="slots">${q.cats.map((c,s)=>`<div class="slot" data-s="${s}" tabindex="${st?-1:0}" role="button" aria-label="${esc(c)}"><h4>${esc(c)}</h4>${q.items.map((_,k)=>k).filter(k=>P[k]===s).map(chip).join('')}</div>`).join('')}</div>`;
+  if(st)return;
+  box.querySelectorAll('.chip').forEach(b=>{
+    b.onclick=e=>{e.stopPropagation();const k=+b.dataset.c;if(P[k]!==-1){P[k]=-1;tmp.pick=null}else tmp.pick=tmp.pick===k?null:k;err('');drawMatch(q,null)};
+    b.ondragstart=e=>{e.dataTransfer.setData('text/plain',b.dataset.c)}});
+  box.querySelectorAll('[data-s]').forEach(z=>{const s=+z.dataset.s;
+    const drop=k=>{P[k]=s;tmp.pick=null;err('');drawMatch(q,null)};
+    z.onclick=()=>{if(tmp.pick!=null)drop(tmp.pick)};
+    z.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&tmp.pick!=null){e.preventDefault();drop(tmp.pick)}};
+    z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');
+    z.ondrop=e=>{e.preventDefault();z.classList.remove('over');const k=+e.dataTransfer.getData('text/plain');if(!isNaN(k))drop(k)}});
+}
+function drawOrd(q,st){
+  const ol=document.getElementById('ord');const O=tmp.ord;
+  ol.innerHTML=O.map((x,p)=>`<li class="${st?(x===p?'ok':'no'):''}"><code>${esc(q.items[x])}</code>${st?'':`<button data-u="${p}" aria-label="위로" ${p?'':'disabled'}>↑</button><button data-d="${p}" aria-label="아래로" ${p<O.length-1?'':'disabled'}>↓</button>`}</li>`).join('');
+  if(st)return;
+  ol.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const p=+b.dataset.u;[O[p-1],O[p]]=[O[p],O[p-1]];drawOrd(q,null);const n=ol.querySelector(`[data-u="${p-1}"]`)||ol.querySelector(`[data-d="${p-1}"]`);if(n)n.focus()});
+  ol.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const p=+b.dataset.d;[O[p+1],O[p]]=[O[p],O[p+1]];drawOrd(q,null);const n=ol.querySelector(`[data-d="${p+1}"]`)||ol.querySelector(`[data-u="${p+1}"]`);if(n)n.focus()});
+}
+
+function finishExam(timeout){S.finished=true;S.timeout=!!timeout;clearInterval(timer);Q.forEach(q=>{if(!S.A.exam[q.id])S.A.exam[q.id]={v:null,pts:0,ok:false,...(q.type==='sim'?{checks:simChecks(newRouter())}:{})}});S.mode='review';S.view='res';render();scrollTo(0,0)}
+
+function renderHome(){
+  const ex=S.A.exam&&S.finished;
+  app.innerHTML=`<div class="res" style="max-width:1100px"><h2 style="font-size:clamp(26px,3.4vw,38px)">어떻게 풀까요?</h2><p style="color:var(--sub);margin:0">같은 ${Q.length}문제(객관식·드래그 앤 드롭·순서·토폴로지 클릭·CLI 입력·Simlet 2개·Sim 1개)를 두 가지 방식으로 풀 수 있어요.</p>
+  <div class="modes">
+   <div class="mode"><h3>공부 모드</h3><ul><li>답하면 바로 정답과 한국어 해설</li><li>문제 사이를 자유롭게 이동</li><li>문제가 되는 링크·장비를 빨간색으로 표시</li></ul><button class="btn p" id="goStudy">${Object.keys(S.A.study).length?'이어서 풀기':'공부 모드 시작'}</button></div>
+   <div class="mode"><h3>시험 모드</h3><ul><li>${EXAM_MIN}분 제한, 시간이 끝나면 자동 종료</li><li>다음으로 넘기면 돌아갈 수 없음</li><li>끝날 때까지 정답을 보여 주지 않음</li><li>Pearson VUE처럼 흰 화면, 흑백 토폴로지, Exhibit 버튼</li><li>점수는 300~1000 환산(합격선 약 825)</li></ul>
+     <div class="mock"><div><span>Cisco 200-301 CCNA</span><span>Time remaining 26:58</span></div><div>Refer to the exhibit. Which two statements are true? (Choose two.)</div></div>
+     <button class="btn p" id="goExam">${S.mode==='exam'&&!S.finished?'시험 이어서':'시험 모드 시작'}</button>${ex?'<button class="btn" id="goReview">지난 시험 결과 보기</button>':''}</div>
+  </div></div>`;
+  document.getElementById('goStudy').onclick=()=>{S.mode='study';S.view='q';S.i=S.i||0;render();scrollTo(0,0)};
+  document.getElementById('goExam').onclick=()=>{if(!(S.mode==='exam'&&!S.finished)){S.A.exam={};S.i=0;S.finished=false;S.deadline=Date.now()+EXAM_MIN*60000}S.mode='exam';S.view='q';render();scrollTo(0,0)};
+  const gr=document.getElementById('goReview');if(gr)gr.onclick=()=>{S.mode='review';S.view='res';render()};
+}
+
+function renderRes(){
+  const A=ANS(),mx=Q.reduce((s,q)=>s+maxPts(q),0),pts=Object.values(A).reduce((s,a)=>s+a.pts,0);
+  const scaled=Math.round(300+700*pts/mx),review=S.mode==='review';
+  const topics=[...new Set(Q.map(q=>q.topic))].map(t=>{const qs=Q.filter(q=>q.topic===t);const g=qs.reduce((s,q)=>s+(A[q.id]?A[q.id].pts:0),0);const n=qs.reduce((s,q)=>s+maxPts(q),0);return{t,g,n}});
+  const wrong=Q.map((q,k)=>({q,k})).filter(x=>!A[x.q.id]||!A[x.q.id].ok);
+  const pass=scaled>=825;
+  app.innerHTML=`<div class="res"><h2>${review?(S.timeout?'시간이 끝났어요 · ':'')+scaled+' / 1000':Math.round(pts*10)/10+' / '+mx+'점'}</h2>
+  <p style="color:var(--sub);margin:0">${review?(pass?'합격선(약 825)을 넘었어요.':'합격선(약 825)에 '+(825-scaled)+'점 모자라요.')+' 실제 시험의 환산 방식은 공개되지 않아서 이 점수는 참고용이에요.':Object.keys(A).length<Q.length?'아직 안 푼 문제가 '+(Q.length-Object.keys(A).length)+'개 있어요.':'틀린 문제를 다시 풀어 보세요.'}</p>
+  ${review?`<div class="gauge"><i style="width:${(scaled-300)/7}%"></i><s style="left:${(825-300)/7}%"></s></div><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--sub)"><span>300</span><span>합격선 약 825</span><span>1000</span></div>`:''}
+  <div class="bars">${topics.map(x=>`<div class="bar2"><span>${esc(x.t)}</span><span class="tr"><i style="width:${Math.round(x.g/x.n*100)}%"></i></span><span>${Math.round(x.g*10)/10}/${x.n}</span></div>`).join('')}</div>
+  ${wrong.length?`<h3 style="font:700 18px 'Red Hat Display';margin:0 0 10px">${review?'해설 보기 (틀리거나 못 푼 문제)':'다시 볼 문제'}</h3><div class="wl">${wrong.map(x=>`<button data-go="${x.k}"><b>${x.q.type==='sim'?'Sim':'Q'+(x.k+1)}</b> · ${esc(x.q.topic)} · ${esc(TN[x.q.type])}${A[x.q.id]&&A[x.q.id].v!=null||x.q.type==='sim'&&A[x.q.id]?'':' (답 안 함)'}</button>`).join('')}</div>`:''}
+  <div class="acts">${review?'<button class="btn" data-go="0">1번부터 해설 보기</button>':'<button class="btn" id="redo">틀린 문제만 다시 풀기</button>'}<button class="btn" data-home="1">모드 선택으로</button></div></div>`;
+  const rd=document.getElementById('redo');if(rd)rd.onclick=()=>{wrong.forEach(x=>delete A[x.q.id]);S.view='q';S.i=wrong.length?wrong[0].k:0;render()};
+}
+
+document.addEventListener('click',e=>{
+  const h=e.target.closest('[data-home]');if(h){if(S.mode==='review')S.mode=null;S.view='home';render();scrollTo(0,0);return}
+  const b=e.target.closest('[data-go]');if(!b||EXAM)return;const g=b.dataset.go;if(g==='res')S.view='res';else{S.view='q';S.i=+g}render();scrollTo(0,0)});
+
+function start(d){
+  if(d&&d.A)S=Object.assign(S,d);else{try{const s=JSON.parse(localStorage.getItem('mgq1'));if(s&&s.A)S=s}catch(e){}}
+  if(S.mode==='exam'&&!S.finished&&Date.now()>S.deadline){finishExam(true);return}
+  render();
+}
+hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
+}
+</script>
+</body>
+</html>
