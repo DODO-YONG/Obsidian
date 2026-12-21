@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>라우팅 기초 실전 문제</title>
+<meta name="claude:search" content="CCNA 200-301 routing fundamentals and dynamic routing practice with a study mode and a timed exam mode that imitates the Pearson VUE screen. Fifteen items cover longest prefix match, administrative distance, metric, ECMP load balancing, show ip route and Gateway of last resort interpretation, static, summary, default and floating static routes, and IGP concepts including loopback Router ID, passive-interface and wildcard masks. Includes topology click, drag and drop, ordering, CLI entry, two multi-router Simlet consoles and a Sim configuring static, default and floating static routes on R1. English exam wording with Korean explanations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#111c44;--panel2:#16234f;--line:#26366e;--ink:#e9eefc;--sub:#a3b2dc;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c;--on:#1c1a00;--mono:"Red Hat Mono",ui-monospace,Menlo,monospace;--code:#1d2b5e;--exbg:#070d26;--exink:#d7e2ff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+body.exam{color-scheme:light;--bg:#e6eaf0;--panel:#fff;--panel2:#f2f4f8;--line:#c3cad5;--ink:#15181e;--sub:#4b5463;--yel:#1d4f91;--on:#fff;--code:#eef1f5;--exbg:#fff;--exink:#15181e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+body.exam{font-family:Arial,"Red Hat Text",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+code{font-family:var(--mono);font-size:.92em;background:var(--code);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+header{padding:18px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line)}
+body.exam header{background:#1d3557;color:#fff;border:0;padding:12px max(3vw,16px);align-items:center}
+h1{font:800 clamp(26px,3.4vw,40px)/1.05 "Red Hat Display",sans-serif;margin:0}
+body.exam h1{font:700 17px/1.3 Arial,sans-serif}
+header p{margin:6px 0 0;color:var(--sub);font-size:15px}
+body.exam header p{color:#c9d6ea;margin:2px 0 0;font-size:13px}
+.stats{display:flex;gap:20px;align-items:baseline}
+.stat b{display:block;font:800 28px/1 "Red Hat Display",sans-serif}
+.stat span{font-size:13px;color:var(--sub)}
+body.exam .stat b{font:700 20px/1.1 Arial;color:#fff}
+body.exam .stat span{color:#c9d6ea}
+.stat b.warn{color:#ffb4a6}
+#map{display:flex;flex-wrap:wrap;gap:6px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);background:#0d1840}
+#map:empty{display:none}
+#map button{min-width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px;padding:0 8px}
+#map button.cur{outline:2px solid var(--yel);outline-offset:1px}
+#map button.ok{background:#16484f;border-color:var(--teal)}
+#map button.part{background:#4a4416;border-color:#c9b84a}
+#map button.no{background:#4a1d1a;border-color:var(--red)}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);max-width:1400px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.left{padding:18px max(3vw,16px);border-right:1px solid var(--line)}
+@media(max-width:900px){.left{border-right:0;border-bottom:1px solid var(--line)}}
+.right{padding:18px max(3vw,16px) 32px}
+.one{grid-column:1/-1;max-width:1000px;margin:0 auto;width:100%}
+body.exam .right,body.exam .left{background:#fff}
+body.exam main{margin:16px auto;border:1px solid var(--line);max-width:1300px}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--sub)}
+.tag.t{color:var(--yel);border-color:#5d5a2a}
+.topo{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 30%,#14215a,#0b1433 70%);border:1px solid var(--line);border-radius:14px}
+body.exam .topo{background:#fff;border-radius:0}
+.hit{cursor:pointer}
+.hit:hover rect,.hit:focus rect{stroke:var(--yel);stroke-width:2}
+.hit:focus{outline:none}
+.ex{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--exbg)}
+body.exam .ex{border-radius:0}
+.ex h3{margin:0;font:600 13px/1 "Red Hat Text";color:var(--sub);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel2);display:flex;gap:8px;align-items:center}
+.ex pre{margin:0;padding:12px 14px;font:13.5px/1.6 var(--mono);color:var(--exink);overflow-x:auto;white-space:pre}
+.ex pre .e{color:#ff8a76} body.exam .ex pre .e{color:inherit}
+.qno{font:800 15px/1 "Red Hat Display";color:var(--yel);letter-spacing:.02em}
+body.exam .qno{font:700 14px Arial;color:var(--sub)}
+.stem{font-size:17px;line-height:1.65;margin:8px 0 14px}
+.how{font-size:14px;color:var(--sub);margin:-6px 0 12px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border-radius:12px;border:1px solid var(--line);background:var(--panel);min-height:48px;line-height:1.5}
+body.exam .opt{border-radius:4px}
+.opt:hover:not(:disabled){border-color:#4a5fb0;background:var(--panel2)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:600;font-size:14px;background:var(--code)}
+.opt.sel{border-color:var(--yel)} .opt.sel .k{background:var(--yel);color:var(--on)}
+.opt.ok{border-color:var(--teal);background:#103c43} .opt.ok .k{background:var(--teal);color:#05282b}
+.opt.no{border-color:var(--red);background:#401a18} .opt.no .k{background:var(--red)}
+.opt pre{margin:0;font:13.5px/1.5 var(--mono);white-space:pre;overflow-x:auto}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:600}
+body.exam .btn{border-radius:3px}
+.btn.p{background:var(--yel);color:var(--on);border-color:var(--yel)}
+.btn:focus-visible,.opt:focus-visible,#map button:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible,.slot:focus-visible,.dv:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px}
+.err{color:#ff8a76;font-size:14px;min-height:20px;margin-top:6px} body.exam .err{color:#b3261e}
+.fb{margin-top:14px;border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:var(--panel)}
+.fb.ok{border-color:var(--teal)} .fb.no{border-color:var(--red)} .fb.part{border-color:#c9b84a}
+.fb b.r{font:800 17px "Red Hat Display"} .fb.ok b.r{color:var(--teal)} .fb.no b.r{color:#ff8a76} .fb.part b.r{color:#e6d36a}
+.fb p{margin:8px 0 0}
+.fb .key{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--yel);font-size:15px}
+.fb ul{margin:8px 0 0;padding-left:20px}
+.pool,.slots{display:grid;gap:10px}
+.pool{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:14px;min-height:50px;padding:10px;border:1px dashed var(--line);border-radius:12px}
+.chip{padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14.5px;text-align:left;min-height:44px;line-height:1.4}
+.chip.pick{border-color:var(--yel);outline:1px solid var(--yel)}
+.chip.ok{border-color:var(--teal)} .chip.no{border-color:var(--red)}
+.slots{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.slot{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel2);min-height:120px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.slot.over{border-color:var(--yel)}
+.slot h4{margin:0 0 2px;font:700 15px "Red Hat Display"}
+.ord{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:o}
+.ord li{display:flex;gap:10px;align-items:center;padding:8px 8px 8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);counter-increment:o}
+.ord li::before{content:counter(o);font-weight:700;color:var(--yel);width:18px}
+.ord li code{flex:1;background:none;padding:0;font-size:14.5px}
+.ord li.ok{border-color:var(--teal)} .ord li.no{border-color:var(--red)}
+.ord button{width:44px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel2)}
+.trace{width:100%;border-collapse:collapse;font-size:14.5px}
+.trace th,.trace td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.trace th{color:var(--sub);font-weight:500;font-size:13px}
+select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:15px "Red Hat Text";min-height:40px;width:100%}
+select.ok{border-color:var(--teal)} select.no{border-color:var(--red)}
+.scroll{overflow-x:auto}
+.cons{background:#03060f;border:1px solid #2a3a6e;border-radius:12px;overflow:hidden;margin-top:14px;color:#d8e1f7}
+body.exam .cons{border-radius:0;border-color:#555}
+.cons .bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#0e1631;border-bottom:1px solid #2a3a6e;align-items:center}
+.cons .bar span{font-size:13px;color:#93a3cf;margin-right:4px}
+.dv{min-height:36px;padding:4px 14px;border-radius:6px;border:1px solid #33457f;background:#16224a;color:#d8e1f7;font:600 14px var(--mono)}
+.dv.on{background:#d8e1f7;color:#0b1433}
+.cons pre{margin:0;padding:10px 12px;height:300px;overflow:auto;font:13px/1.5 var(--mono);white-space:pre}
+.cons label{display:flex;gap:6px;align-items:center;padding:8px 12px;border-top:1px solid #1e2a55;font:14px var(--mono)}
+.cons input{flex:1;background:transparent;border:0;color:#fff;font:16px var(--mono);padding:4px 0;outline:none}
+.subq{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.subq .stem{font-size:16px;margin:4px 0 8px}
+.res{max-width:900px;margin:0 auto;padding:28px max(4vw,16px)}
+.res h2{font:800 clamp(28px,4vw,44px)/1.05 "Red Hat Display";margin:0 0 6px}
+.bars{display:grid;gap:10px;margin:22px 0}
+.bar2{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
+.bar2 .tr{height:12px;border-radius:6px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}
+.bar2 .tr i{display:block;height:100%;background:var(--teal)}
+.gauge{position:relative;height:18px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);margin:18px 0 6px;overflow:hidden}
+.gauge i{position:absolute;inset:0 auto 0 0;background:var(--teal)}
+.gauge s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--yel)}
+.wl{display:grid;gap:8px}
+.wl button{text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);min-height:44px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
+.mode{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel);display:flex;flex-direction:column;gap:10px}
+.mode h3{margin:0;font:800 24px/1.1 "Red Hat Display"}
+.mode ul{margin:0;padding-left:20px;color:var(--sub)}
+.mode .btn{margin-top:auto;align-self:flex-start}
+.mock{border:1px solid var(--line);border-radius:10px;overflow:hidden;font:12px Arial,sans-serif;background:#fff;color:#15181e}
+.mock div:first-child{background:#1d3557;color:#fff;padding:6px 10px;display:flex;justify-content:space-between}
+.mock div:last-child{padding:10px;line-height:1.5}
+#modal{position:fixed;inset:0;background:rgba(10,15,25,.55);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:9}
+#modal.open{display:flex}
+#modal .box{background:#fff;color:#15181e;width:min(900px,100%);border:1px solid #888;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#modal .hd{display:flex;justify-content:space-between;align-items:center;background:#1d3557;color:#fff;padding:6px 6px 6px 12px;font:700 14px Arial}
+#modal .hd button{background:#fff;color:#1d3557;border:0;min-height:36px;padding:0 14px;border-radius:3px;font-weight:700}
+#modal .bd{padding:14px}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="hTitle">라우팅 기초 실전 문제</h1>
+    <p id="hSub">CCNA 200-301 · 강의 06 · 지문과 보기는 시험처럼 영어, 해설은 한국어</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+<nav id="map" aria-label="문제 목록"></nav>
+<div id="app"></div>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Exhibit"><div class="box"><div class="hd"><span>Exhibit</span><button id="mClose">Close</button></div><div class="bd" id="mBody"></div></div></div>
+
+<script>
+{
+const VC={10:'#5b7cff',20:'#4fc1c6',30:'#f7e463',40:'#ff7ad9',99:'#9aa6c8'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- topology templates ---------- */
+function twoRT(o){
+  const nodes=[
+    {id:'R1',t:'router',x:220,y:155,n:'R1',s:o.r1||'HQ (10.0.12.1)',lp:'l'},
+    {id:'R2',t:'router',x:550,y:155,n:'R2',s:o.r2||'Branch (10.0.12.2)',lp:'r'},
+    {id:'SW1',t:'switch',x:220,y:295,n:'SW1',s:o.lan1||'10.1.1.0/24',lp:'b'},
+    {id:'SW2',t:'switch',x:o.srv?440:550,y:295,n:'SW2',s:o.lan2||'10.2.1.0/24',lp:'b'}];
+  const links=[
+    {a:'R1',b:'R2',pa:'Gi0/0',pb:'Gi0/0',k:'routed',v:[],bad:o.bad==='wan'},
+    {a:'R1',b:'SW1',pa:'Gi0/1',k:'routed',v:[],bad:o.bad==='lan1'},
+    {a:'R2',b:'SW2',pa:'Gi0/1',k:'routed',v:[],bad:o.bad==='lan2'}];
+  if(o.isp){
+    nodes.push({id:'ISP',t:'cloud',x:220,y:25,n:'ISP',s:o.ispS||'203.0.113.2',lp:'r'});
+    links.push({a:'R1',b:'ISP',pa:'Gi0/2',k:'routed',v:[],mid:'203.0.113.0/30',bad:o.bad==='isp'});
+  }
+  if(o.srv){
+    nodes.push({id:'SRV',t:'server',x:660,y:295,n:'Branch-SRV',s:o.srvS||'10.2.2.20/24',lp:'b'});
+    links.push({a:'R2',b:'SRV',pa:'Gi0/2',k:'routed',v:[],bad:o.bad==='srv'});
+  }
+  return{nodes,links,badNode:o.badNode};
+}
+function wanT(o){
+  return{nodes:[
+    {id:'ISP',t:'cloud',x:190,y:40,n:'ISP',s:o.isp||'203.0.113.2',lp:'r'},
+    {id:'R1',t:'router',x:190,y:195,n:'R1',s:o.r1||'HQ router',lp:'l'},
+    {id:'R2',t:'router',x:460,y:85,n:'R2',s:o.r2||'10.0.12.2 (Primary)',lp:'b'},
+    {id:'R3',t:'router',x:460,y:305,n:'R3',s:o.r3||'10.0.13.2 (Backup)',lp:'b'},
+    {id:'BR',t:'switch',x:700,y:195,n:o.brName||'Branch',s:o.br||'10.2.10.0/24 · 10.2.20.0/24',lp:'b'}],
+  links:[
+    {a:'R1',b:'ISP',pa:'Gi0/2',k:'routed',v:[],mid:'203.0.113.0/30',bad:o.bad==='isp'},
+    {a:'R1',b:'R2',pa:'Gi0/0',pb:'Gi0/0',k:'routed',v:[],bad:o.bad==='r2'},
+    {a:'R1',b:'R3',pa:'Gi0/1',pb:'Gi0/0',k:'routed',v:[],bad:o.bad==='r3'},
+    {a:'R2',b:'BR',pa:'Gi0/1',k:'routed',v:[]},
+    {a:'R3',b:'BR',pa:'Gi0/1',k:'routed',v:[]}],badNode:o.badNode};
+}
+function lanClickT(o){
+  return{nodes:[
+    {id:'R1',t:'router',x:340,y:145,n:'R1',s:o.r1||'OSPF Area 0',lp:'l'},
+    {id:'R2',t:'router',x:600,y:60,n:'R2',s:'OSPF neighbor',lp:'r'},
+    {id:'R3',t:'router',x:600,y:230,n:'R3',s:'OSPF neighbor',lp:'r'},
+    {id:'SW1',t:'switch',x:340,y:295,n:'SW1',s:'User LAN 10.10.10.0/24',lp:'b'},
+    {id:'PC-A',t:'pc',x:120,y:295,n:'PC-A',s:'10.10.10.25/24',lp:'b'}],
+  links:[
+    {a:'R1',b:'R2',pa:'Gi0/0',pb:'Gi0/0',k:'routed',v:[]},
+    {a:'R1',b:'R3',pa:'Gi0/1',pb:'Gi0/0',k:'routed',v:[]},
+    {a:'R1',b:'SW1',pa:'Gi0/2',pb:'Gi0/1',k:'access',v:[10],bad:o.bad==='lan'},
+    {a:'SW1',b:'PC-A',pa:'Fa0/1',k:'access',v:[10]}],badNode:o.badNode};
+}
+
+/* ---------- simlet device outputs ---------- */
+const SA={
+R1:{
+'show ip route':`Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       * - candidate default, U - per-user static route
+
+Gateway of last resort is 203.0.113.2 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 203.0.113.2
+      10.0.0.0/8 is variably subnetted, 5 subnets, 4 masks
+C        10.0.12.0/30 is directly connected, GigabitEthernet0/0
+L        10.0.12.1/32 is directly connected, GigabitEthernet0/0
+C        10.1.1.0/24 is directly connected, GigabitEthernet0/1
+L        10.1.1.1/32 is directly connected, GigabitEthernet0/1
+S        10.2.0.0/23 [1/0] via 10.0.12.2
+      203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
+C        203.0.113.0/30 is directly connected, GigabitEthernet0/2
+L        203.0.113.1/32 is directly connected, GigabitEthernet0/2`,
+'show ip route static':`Codes: L - local, C - connected, S - static, * - candidate default
+
+Gateway of last resort is 203.0.113.2 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 203.0.113.2
+      10.0.0.0/8 is variably subnetted, 1 subnets, 1 masks
+S        10.2.0.0/23 [1/0] via 10.0.12.2`,
+'show ip route connected':`      10.0.0.0/8 is variably subnetted, 4 subnets, 3 masks
+C        10.0.12.0/30 is directly connected, GigabitEthernet0/0
+C        10.1.1.0/24 is directly connected, GigabitEthernet0/1
+      203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
+C        203.0.113.0/30 is directly connected, GigabitEthernet0/2`,
+'show ip interface brief':`Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     10.0.12.1       YES manual up                    up
+GigabitEthernet0/1     10.1.1.1        YES manual up                    up
+GigabitEthernet0/2     203.0.113.1     YES manual up                    up`,
+'show running-config':`Building configuration...
+
+hostname R1
+!
+interface GigabitEthernet0/0
+ description Link to R2
+ ip address 10.0.12.1 255.255.255.252
+!
+interface GigabitEthernet0/1
+ description HQ LAN 10.1.1.0/24
+ ip address 10.1.1.1 255.255.255.0
+!
+interface GigabitEthernet0/2
+ description Uplink to ISP
+ ip address 203.0.113.1 255.255.255.252
+!
+ip route 0.0.0.0 0.0.0.0 203.0.113.2
+ip route 10.2.0.0 255.255.254.0 10.0.12.2
+!
+end`,
+'show ip protocols':`*** IP Routing is NSF aware ***`},
+R2:{
+'show ip route':`Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       * - candidate default, U - per-user static route
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 6 subnets, 3 masks
+C        10.0.12.0/30 is directly connected, GigabitEthernet0/0
+L        10.0.12.2/32 is directly connected, GigabitEthernet0/0
+C        10.2.1.0/24 is directly connected, GigabitEthernet0/1
+L        10.2.1.1/32 is directly connected, GigabitEthernet0/1
+C        10.2.2.0/24 is directly connected, GigabitEthernet0/2
+L        10.2.2.1/32 is directly connected, GigabitEthernet0/2`,
+'show ip route static':`Gateway of last resort is not set`,
+'show ip route connected':`      10.0.0.0/8 is variably subnetted, 6 subnets, 3 masks
+C        10.0.12.0/30 is directly connected, GigabitEthernet0/0
+C        10.2.1.0/24 is directly connected, GigabitEthernet0/1
+C        10.2.2.0/24 is directly connected, GigabitEthernet0/2`,
+'show ip interface brief':`Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     10.0.12.2       YES manual up                    up
+GigabitEthernet0/1     10.2.1.1        YES manual up                    up
+GigabitEthernet0/2     10.2.2.1        YES manual up                    up`,
+'show running-config':`Building configuration...
+
+hostname R2
+!
+interface GigabitEthernet0/0
+ description Link to R1
+ ip address 10.0.12.2 255.255.255.252
+!
+interface GigabitEthernet0/1
+ description Branch Users 10.2.1.0/24
+ ip address 10.2.1.1 255.255.255.0
+!
+interface GigabitEthernet0/2
+ description Branch Server LAN 10.2.2.0/24
+ ip address 10.2.2.1 255.255.255.0
+!
+end`,
+'show ip protocols':`*** IP Routing is NSF aware ***`}
+};
+
+const SB={
+R1:{
+'show ip route':`Codes: L - local, C - connected, S - static, R - RIP, D - EIGRP, O - OSPF
+       E2 - OSPF external type 2, * - candidate default
+
+Gateway of last resort is 203.0.113.2 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 203.0.113.2
+      10.0.0.0/8 is variably subnetted, 5 subnets, 3 masks
+C        10.0.12.0/30 is directly connected, GigabitEthernet0/0
+L        10.0.12.1/32 is directly connected, GigabitEthernet0/0
+C        10.0.13.0/30 is directly connected, GigabitEthernet0/1
+L        10.0.13.1/32 is directly connected, GigabitEthernet0/1
+S        10.20.1.0/24 [105/0] via 10.0.13.2
+      172.16.0.0/16 is variably subnetted, 4 subnets, 2 masks
+C        172.16.0.1/32 is directly connected, Loopback0
+O        172.16.0.2/32 [110/2] via 10.0.12.2, 00:18:42, GigabitEthernet0/0
+O        172.16.0.3/32 [110/11] via 10.0.13.2, 00:18:42, GigabitEthernet0/1
+O        172.16.20.0/24 [110/11] via 10.0.13.2, 00:18:42, GigabitEthernet0/1
+                        [110/11] via 10.0.12.2, 00:18:42, GigabitEthernet0/0
+      203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
+C        203.0.113.0/30 is directly connected, GigabitEthernet0/2
+L        203.0.113.1/32 is directly connected, GigabitEthernet0/2`,
+'show ip route static':`Codes: L - local, C - connected, S - static, * - candidate default
+
+Gateway of last resort is 203.0.113.2 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 203.0.113.2
+      10.0.0.0/8 is variably subnetted, 1 subnets, 1 masks
+S        10.20.1.0/24 [105/0] via 10.0.13.2`,
+'show ip route ospf':`      172.16.0.0/16 is variably subnetted, 3 subnets, 2 masks
+O        172.16.0.2/32 [110/2] via 10.0.12.2, 00:18:42, GigabitEthernet0/0
+O        172.16.0.3/32 [110/11] via 10.0.13.2, 00:18:42, GigabitEthernet0/1
+O        172.16.20.0/24 [110/11] via 10.0.13.2, 00:18:42, GigabitEthernet0/1
+                        [110/11] via 10.0.12.2, 00:18:42, GigabitEthernet0/0`,
+'show ip protocols':`*** IP Routing is NSF aware ***
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Router ID 172.16.0.1
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.0.12.0 0.0.0.3 area 0
+    10.0.13.0 0.0.0.3 area 0
+    172.16.0.1 0.0.0.0 area 0
+  Passive Interface(s):
+    Loopback0
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    172.16.0.2           110      00:18:42
+    172.16.0.3           110      00:18:42
+  Distance: (default is 110)`,
+'show ip ospf neighbor':`Neighbor ID     Pri   State           Dead Time   Address         Interface
+172.16.0.2        1   FULL/DR         00:00:34    10.0.12.2       GigabitEthernet0/0
+172.16.0.3        1   FULL/DR         00:00:37    10.0.13.2       GigabitEthernet0/1`,
+'show ip ospf interface brief':`Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0          1     0               172.16.0.1/32      1     LOOP  0/0
+Gi0/1        1     0               10.0.13.1/30       10    BDR   1/1
+Gi0/0        1     0               10.0.12.1/30       1     BDR   1/1`,
+'show ip interface brief':`Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     10.0.12.1       YES manual up                    up
+GigabitEthernet0/1     10.0.13.1       YES manual up                    up
+GigabitEthernet0/2     203.0.113.1     YES manual up                    up
+Loopback0              172.16.0.1      YES manual up                    up`,
+'show running-config':`Building configuration...
+
+hostname R1
+!
+interface Loopback0
+ ip address 172.16.0.1 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description Primary link to R2
+ ip address 10.0.12.1 255.255.255.252
+!
+interface GigabitEthernet0/1
+ description Backup link to R3
+ ip address 10.0.13.1 255.255.255.252
+ ip ospf cost 10
+!
+interface GigabitEthernet0/2
+ description Uplink to ISP
+ ip address 203.0.113.1 255.255.255.252
+!
+router ospf 1
+ passive-interface Loopback0
+ network 10.0.12.0 0.0.0.3 area 0
+ network 10.0.13.0 0.0.0.3 area 0
+ network 172.16.0.1 0.0.0.0 area 0
+!
+ip route 0.0.0.0 0.0.0.0 203.0.113.2
+ip route 10.20.1.0 255.255.255.0 10.0.13.2 105
+!
+end`},
+R2:{
+'show ip route':`Codes: L - local, C - connected, S - static, R - RIP, D - EIGRP, O - OSPF
+       E2 - OSPF external type 2, * - candidate default
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 5 subnets, 3 masks
+C        10.0.12.0/30 is directly connected, GigabitEthernet0/0
+L        10.0.12.2/32 is directly connected, GigabitEthernet0/0
+O        10.0.13.0/30 [110/11] via 10.0.12.1, 00:18:42, GigabitEthernet0/0
+C        10.20.1.0/24 is directly connected, GigabitEthernet0/1
+L        10.20.1.2/32 is directly connected, GigabitEthernet0/1
+      172.16.0.0/16 is variably subnetted, 5 subnets, 2 masks
+O        172.16.0.1/32 [110/2] via 10.0.12.1, 00:18:42, GigabitEthernet0/0
+C        172.16.0.2/32 is directly connected, Loopback0
+O        172.16.0.3/32 [110/12] via 10.0.12.1, 00:18:42, GigabitEthernet0/0
+C        172.16.20.0/24 is directly connected, GigabitEthernet0/2
+L        172.16.20.2/32 is directly connected, GigabitEthernet0/2`,
+'show ip protocols':`*** IP Routing is NSF aware ***
+
+Routing Protocol is "ospf 1"
+  Router ID 172.16.0.2
+  Maximum path: 4
+  Routing for Networks:
+    10.0.12.0 0.0.0.3 area 0
+    10.20.1.0 0.0.0.255 area 0
+    172.16.0.2 0.0.0.0 area 0
+    172.16.20.0 0.0.0.255 area 0
+  Passive Interface(s):
+    GigabitEthernet0/1
+    GigabitEthernet0/2
+    Loopback0
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    172.16.0.1           110      00:18:42
+  Distance: (default is 110)`,
+'show ip ospf neighbor':`Neighbor ID     Pri   State           Dead Time   Address         Interface
+172.16.0.1        1   FULL/BDR        00:00:36    10.0.12.1       GigabitEthernet0/0`,
+'show ip ospf interface brief':`Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0          1     0               172.16.0.2/32      1     LOOP  0/0
+Gi0/2        1     0               172.16.20.2/24     10    DR    0/0
+Gi0/1        1     0               10.20.1.2/24       1     DR    0/0
+Gi0/0        1     0               10.0.12.2/30       1     DR    1/1`,
+'show ip interface brief':`Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     10.0.12.2       YES manual up                    up
+GigabitEthernet0/1     10.20.1.2       YES manual up                    up
+GigabitEthernet0/2     172.16.20.2     YES manual up                    up
+Loopback0              172.16.0.2      YES manual up                    up`,
+'show running-config':`Building configuration...
+
+hostname R2
+!
+interface Loopback0
+ ip address 172.16.0.2 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description Link to R1
+ ip address 10.0.12.2 255.255.255.252
+!
+interface GigabitEthernet0/1
+ description Branch LAN 10.20.1.0/24
+ ip address 10.20.1.2 255.255.255.0
+!
+interface GigabitEthernet0/2
+ description Branch Data 172.16.20.0/24
+ ip address 172.16.20.2 255.255.255.0
+ ip ospf cost 10
+!
+router ospf 1
+ passive-interface GigabitEthernet0/1
+ passive-interface GigabitEthernet0/2
+ passive-interface Loopback0
+ network 10.0.12.0 0.0.0.3 area 0
+ network 10.20.1.0 0.0.0.255 area 0
+ network 172.16.0.2 0.0.0.0 area 0
+ network 172.16.20.0 0.0.0.255 area 0
+!
+end`},
+R3:{
+'show ip route':`Codes: L - local, C - connected, S - static, R - RIP, D - EIGRP, O - OSPF
+       E2 - OSPF external type 2, * - candidate default
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 5 subnets, 3 masks
+O        10.0.12.0/30 [110/11] via 10.0.13.1, 00:18:42, GigabitEthernet0/0
+C        10.0.13.0/30 is directly connected, GigabitEthernet0/0
+L        10.0.13.2/32 is directly connected, GigabitEthernet0/0
+C        10.20.1.0/24 is directly connected, GigabitEthernet0/1
+L        10.20.1.3/32 is directly connected, GigabitEthernet0/1
+      172.16.0.0/16 is variably subnetted, 5 subnets, 2 masks
+O        172.16.0.1/32 [110/11] via 10.0.13.1, 00:18:42, GigabitEthernet0/0
+O        172.16.0.2/32 [110/12] via 10.0.13.1, 00:18:42, GigabitEthernet0/0
+C        172.16.0.3/32 is directly connected, Loopback0
+C        172.16.20.0/24 is directly connected, GigabitEthernet0/2
+L        172.16.20.3/32 is directly connected, GigabitEthernet0/2`,
+'show ip protocols':`*** IP Routing is NSF aware ***
+
+Routing Protocol is "ospf 1"
+  Router ID 172.16.0.3
+  Maximum path: 4
+  Routing for Networks:
+    10.0.13.0 0.0.0.3 area 0
+    10.20.1.0 0.0.0.255 area 0
+    172.16.0.3 0.0.0.0 area 0
+    172.16.20.0 0.0.0.255 area 0
+  Passive Interface(s):
+    GigabitEthernet0/1
+    GigabitEthernet0/2
+    Loopback0
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    172.16.0.1           110      00:18:42
+  Distance: (default is 110)`,
+'show ip ospf neighbor':`Neighbor ID     Pri   State           Dead Time   Address         Interface
+172.16.0.1        1   FULL/BDR        00:00:33    10.0.13.1       GigabitEthernet0/0`,
+'show ip ospf interface brief':`Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0          1     0               172.16.0.3/32      1     LOOP  0/0
+Gi0/2        1     0               172.16.20.3/24     1     DR    0/0
+Gi0/1        1     0               10.20.1.3/24       1     DR    0/0
+Gi0/0        1     0               10.0.13.2/30       10    DR    1/1`,
+'show ip interface brief':`Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     10.0.13.2       YES manual up                    up
+GigabitEthernet0/1     10.20.1.3       YES manual up                    up
+GigabitEthernet0/2     172.16.20.3     YES manual up                    up
+Loopback0              172.16.0.3      YES manual up                    up`,
+'show running-config':`Building configuration...
+
+hostname R3
+!
+interface Loopback0
+ ip address 172.16.0.3 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description Backup link to R1
+ ip address 10.0.13.2 255.255.255.252
+ ip ospf cost 10
+!
+interface GigabitEthernet0/1
+ description Branch LAN 10.20.1.0/24
+ ip address 10.20.1.3 255.255.255.0
+!
+interface GigabitEthernet0/2
+ description Branch Data 172.16.20.0/24
+ ip address 172.16.20.3 255.255.255.0
+!
+router ospf 1
+ passive-interface GigabitEthernet0/1
+ passive-interface GigabitEthernet0/2
+ passive-interface Loopback0
+ network 10.0.13.0 0.0.0.3 area 0
+ network 10.20.1.0 0.0.0.255 area 0
+ network 172.16.0.3 0.0.0.0 area 0
+ network 172.16.20.0 0.0.0.255 area 0
+!
+end`}
+};
+
+/* ---------- questions ---------- */
+const Q=[
+{id:'r1',topic:'Route selection',type:'mc',topo:null,
+ ex:{t:'R1# show ip route',c:'Gateway of last resort is 203.0.113.2 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 203.0.113.2\n      10.0.0.0/8 is variably subnetted, 4 subnets, 4 masks\nS        10.16.0.0/16 [1/0] via 10.0.13.2\nD        10.16.8.0/22 [90/3072] via 10.0.12.2, 00:15:10, GigabitEthernet0/0\n<span class="e">O        10.16.10.0/25 [110/20] via 10.0.14.2, 00:08:44, GigabitEthernet0/1</span>\nR        10.16.10.128/26 [120/3] via 10.0.15.2, 00:00:12, GigabitEthernet0/2'},
+ stem:'Refer to the exhibit. R1 receives a packet destined for 10.16.10.100. To which next-hop IP address does R1 forward the packet?',
+ o:['10.0.13.2','10.0.12.2','10.0.14.2','10.0.15.2'],a:2,
+ e:'라우터는 패킷을 전달할 때 AD나 metric보다 항상 <b>Longest Prefix Match(최장 일치)</b>를 가장 먼저 봐요. 먼저 목적지 <code>10.16.10.100</code>과 실제로 일치하는 경로를 추리면 <code>0.0.0.0/0</code>, <code>10.16.0.0/16</code>, <code>10.16.8.0/22</code>(8.0~11.255), <code>10.16.10.0/25</code>(10.0~10.127) 네 개예요. 마지막 <code>10.16.10.128/26</code>은 /26으로 가장 길어 보이지만 범위가 <b>.128~.191</b>이라 .100이 포함되지 않아요(시험 단골 함정!). 일치하는 경로 중 가장 긴 prefix는 <b>/25</b>이므로 AD가 110(OSPF)이라도 Static(/16, AD 1)과 EIGRP(/22, AD 90)를 이기고 <code>10.0.14.2</code>로 전달해요.',
+ key:'패킷 전달 = 일치하는 경로 중 가장 긴 prefix 우선 (범위 포함 여부 먼저 확인!)'},
+{id:'r2',topic:'Route selection',type:'order',topo:null,
+ ex:{t:'Scenario',c:'A router learns the exact same prefix 172.16.50.0/24 from five different sources.\nAll administrative distances are at their Cisco IOS default values.'},
+ stem:'Put the route sources in order from most preferred (installed first) to least preferred based on default Cisco IOS administrative distance.',
+ how:'화살표로 줄을 옮겨 신뢰도가 높은(AD가 낮은) 순서대로 맞추세요.',
+ items:['Static route','External BGP (eBGP)','Internal EIGRP','OSPF','RIP'],start:[3,0,4,1,2],
+ e:'<b>같은 prefix</b>를 여러 출처에서 받았을 때는 <b>Administrative Distance(AD)</b>가 낮을수록 더 신뢰해 routing table에 넣어요. 기본 AD 순서는 Connected(<b>0</b>) → Static(<b>1</b>) → eBGP(<b>20</b>) → Internal EIGRP(<b>90</b>) → OSPF(<b>110</b>) → IS-IS(115) → RIP(<b>120</b>) → EIGRP external(170) → iBGP(200)예요.',
+ key:'기본 AD: C 0 < S 1 < eBGP 20 < EIGRP 90 < OSPF 110 < RIP 120'},
+{id:'r3',topic:'Routing table',type:'mc',topo:null,
+ ex:{t:'R1# show ip route',c:'Codes: L - local, C - connected, S - static, R - RIP, O - OSPF, D - EIGRP\n       * - candidate default\n\nGateway of last resort is 203.0.113.2 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 203.0.113.2\n      10.0.0.0/8 is variably subnetted, 4 subnets, 3 masks\nC        10.0.0.0/30 is directly connected, GigabitEthernet0/0\nL        10.0.0.1/32 is directly connected, GigabitEthernet0/0\n<span class="e">O        10.5.10.0/24 [110/65] via 10.0.0.2, 00:04:19, GigabitEthernet0/0</span>\nR        10.5.20.0/24 [120/2] via 10.0.0.2, 00:00:08, GigabitEthernet0/0'},
+ stem:'Refer to the exhibit. What do the values 110, 65, and 10.0.0.2 represent in the routing table entry for 10.5.10.0/24?',
+ o:['110 is the OSPF cost, 65 is the administrative distance, and 10.0.0.2 is the local interface IP address','110 is the administrative distance, 65 is the OSPF cost metric, and 10.0.0.2 is the next-hop IP address','110 is the OSPF process ID, 65 is the hop count, and 10.0.0.2 is the neighbor Router ID','110 is the administrative distance, 65 is the hold timer in seconds, and 10.0.0.2 is the destination host'],a:1,
+ e:'대괄호 <code>[110/65]</code>는 항상 <b>[Administrative Distance / Metric]</b> 순서예요. 110은 OSPF의 기본 AD이고, 65는 OSPF의 metric인 누적 <b>cost</b>예요(hop count는 RIP의 metric). <code>via 10.0.0.2</code>는 패킷을 넘길 이웃 라우터의 <b>next-hop IP</b>이고, 맨 끝 <code>GigabitEthernet0/0</code>가 나가는 인터페이스예요. 참고로 <code>C</code>는 직접 연결된 서브넷(/30), <code>L</code>은 IOS 15부터 생기는 내 인터페이스 자신의 IP(/32)예요.',
+ key:'[AD/Metric] via <next-hop>, <경과 시간>, <나가는 인터페이스>'},
+{id:'s1',topic:'Routing table',type:'simlet',topo:twoRT({isp:true,srv:true}),dev:SA,
+ stem:'Refer to the topology. R1 connects HQ (10.1.1.0/24) to the ISP (203.0.113.2) and to R2 at the branch office. R2 has two branch LANs: Branch Users (10.2.1.0/24) and Branch-SRV (10.2.2.0/24, server at 10.2.2.20). HQ hosts cannot communicate with either branch LAN. Use the console on R1 and R2 to answer the questions.',
+ subs:[
+  {s:'When an HQ host (10.1.1.10) sends a packet to Branch-SRV (10.2.2.20), what does R1 do with the packet?',o:['Forwards it to 10.0.12.2 out GigabitEthernet0/0','Drops it immediately and sends an ICMP unreachable message','Forwards it to 203.0.113.2 out GigabitEthernet0/2','Buffers it while waiting for an ARP reply on GigabitEthernet0/0'],a:2,
+   e:'R1의 <code>show ip route</code>를 보면 지사 쪽 정적 요약 경로가 <code>S 10.2.0.0/23 via 10.0.12.2</code>로 잡혀 있어요. <b>/23(255.255.254.0)</b>은 <code>10.2.0.0 ~ 10.2.1.255</code>까지만 포함하므로 <code>10.2.2.20</code>은 일치하지 않아요! 일치하는 다른 구체 경로가 없으니 R1은 default route(<code>S* 0.0.0.0/0 via 203.0.113.2</code>, Gi0/2)를 따라 패킷을 <b>ISP 쪽으로</b> 내보내 버려요.'},
+  {s:'Why does a ping from an HQ host (10.1.1.10) to a Branch Users host (10.2.1.10) fail?',o:['R1 has no route that matches 10.2.1.10','R2 has no route back to 10.1.1.0/24 and no default route, so R2 drops the reply','R2 GigabitEthernet0/1 is administratively shut down','R1 forwards packets for 10.2.1.10 to the ISP router'],a:1,
+   e:'<code>10.2.1.10</code>은 R1의 <code>10.2.0.0/23</code> 안에 들어 있어서 R1 → R2 → 호스트까지 요청(Echo Request)은 정상 도착해요. 하지만 <b>라우팅은 양방향</b>이어야 해요. R2의 <code>show ip route</code>를 보면 connected 경로만 있고 <code>10.1.1.0/24</code>로 돌아갈 경로도, Gateway of last resort(default route)도 없어서 R2가 응답 패킷을 버려요.'},
+  {s:'Which configuration change on R1 replaces the current branch route with a single summary route that covers 10.2.0.0/24 through 10.2.3.0/24 via R2?',o:['no ip route 10.2.0.0 255.255.254.0 10.0.12.2 and ip route 10.2.0.0 255.255.252.0 10.0.12.2','ip route 10.2.0.0 0.0.3.255 10.0.12.2','ip route 10.2.0.0 255.255.252.0 10.0.12.1','ip route 10.2.0.0 255.255.255.0 10.0.12.2 200'],a:0,
+   e:'<code>10.2.0.0/24 ~ 10.2.3.0/24</code> 네 개 서브넷을 하나로 묶는 요약 마스크는 <b>/22(255.255.252.0)</b>예요. 기존 /23 경로를 지우고 /22 경로를 넣으면 10.2.1.0/24와 10.2.2.0/24 모두 R2(<code>10.0.12.2</code>)로 가요. B는 wildcard mask를 썼고(<code>ip route</code>는 일반 서브넷 마스크 사용), C는 이웃이 아니라 자기 인터페이스 IP(.1)를 next-hop으로 적었어요.'}],
+ key:'요약 마스크 범위 실수 + default route = 엉뚱한 곳(ISP)으로 전달 · 양방향 경로 필수'},
+{id:'r4',topic:'Static & default routes',type:'mc',code:true,topo:wanT({r2:'10.0.12.2 (EIGRP)',r3:'10.0.13.2 (Backup)',br:'10.80.0.0/16'}),
+ ex:{t:'R1# show ip route 10.80.0.0',c:'Routing entry for 10.80.0.0/16\n  Known via "eigrp 100", <span class="e">distance 90</span>, metric 30720, type internal\n  Last update from 10.0.12.2 on GigabitEthernet0/0, 00:24:11 ago'},
+ stem:'Refer to the exhibit. R1 currently learns 10.80.0.0/16 from R2 (10.0.12.2) via internal EIGRP. An engineer must configure a floating static route through R3 (10.0.13.2) that will be installed only if the EIGRP route fails. Which command on R1 meets this requirement?',
+ o:['ip route 10.80.0.0 255.255.0.0 10.0.13.2','ip route 10.80.0.0 255.255.0.0 10.0.13.2 85','ip route 10.80.0.0 0.0.255.255 10.0.13.2 100','ip route 10.80.0.0 255.255.0.0 10.0.13.2 100'],a:3,
+ e:'<b>Floating static route(부동 정적 경로)</b>는 주 경로가 살아 있을 때는 숨어 있다가 장애 시에만 올라오도록 <b>주 경로의 AD보다 큰 AD</b>를 지정해요. 주 경로가 internal EIGRP(<b>AD 90</b>)이므로 91~254 사이의 값(예: <b>100</b>)을 줘야 해요. A(기본 AD 1)와 B(AD 85)는 90보다 낮아서 즉시 EIGRP 경로를 밀어내고 주 경로가 돼 버려요. C는 서브넷 마스크 자리에 wildcard mask(<code>0.0.255.255</code>)를 넣은 함정이에요.',
+ key:'Floating static AD > 주 프로토콜 AD (EIGRP 90 → 91 이상, OSPF 110 → 111 이상)'},
+{id:'r5',topic:'Static & default routes',type:'cli',topo:twoRT({isp:true,bad:'isp'}),pre:'R1# configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.',
+ ex:{t:'Addressing & routing status',c:'R1 Gi0/2: 203.0.113.1/30  --->  ISP: 203.0.113.2/30\n\nR1# show ip route | include resort\n<span class="e">Gateway of last resort is not set</span>'},
+ stem:'Refer to the exhibit. Enter the global configuration command on R1 that configures a default static route using the ISP router\'s next-hop IP address.',
+ prompt:'R1(config)#',ok:[/^ip\s+r(o(u(t(e)?)?)?)?\s+0\.0\.0\.0\s+0\.0\.0\.0\s+203\.0\.113\.2$/],ans:'ip route 0.0.0.0 0.0.0.0 203.0.113.2',
+ how:'아래 터미널에 명령을 입력하고 Enter를 누르세요.',
+ e:'IPv4 default static route는 목적지와 마스크를 모두 0으로 둔 <code>ip route 0.0.0.0 0.0.0.0 &lt;next-hop&gt;</code>예요. 설정하면 <code>show ip route</code>에 <b>Gateway of last resort is 203.0.113.2 to network 0.0.0.0</b>과 <code>S* 0.0.0.0/0</code>가 생겨요. <code>0.0.0.0/0</code>은 prefix 길이가 0으로 가장 짧아서 다른 어떤 경로와도 일치하지 않을 때만 마지막으로 쓰여요.',
+ key:'Default route: ip route 0.0.0.0 0.0.0.0 <next-hop> → S* & Gateway of last resort'},
+{id:'r6',topic:'Dynamic routing',type:'match',topo:null,
+ cats:['RIPv2','EIGRP','OSPF'],
+ items:[['Distance-vector IGP using hop count (maximum 15 hops; 16 is unreachable)',0],['Sends periodic updates every 30 seconds to 224.0.0.9; default AD 120',0],['Uses bandwidth and delay by default and supports unequal-cost load balancing',1],['Forms neighbors in the same AS via multicast 224.0.0.10; internal AD 90',1],['Link-state IGP that runs SPF on a full topology map using cost metric',2],['Open-standard IGP with a default administrative distance of 110',2]],
+ stem:'Drag each routing protocol characteristic to the IGP it describes.',
+ how:'카드를 끌어다 놓거나, 카드를 누른 뒤 상자를 누르세요.',
+ e:'<b>RIPv2</b>: Distance Vector, hop count(최대 15), 30초 주기 전체 갱신, 224.0.0.9, AD 120. <b>EIGRP</b>: Advanced Distance Vector, 기본 metric은 <b>bandwidth + delay</b>, 224.0.0.10, 같은 AS 번호 필요, IGP 중 유일하게 <b>unequal-cost</b> 분산 지원, 내부 AD 90. <b>OSPF</b>: 개방 표준 <b>Link State</b>(전체 지도 + SPF 알고리즘), 대역폭 기반 <b>cost</b>, AD 110. 참고로 조직 간 EGP는 현재 <b>BGP</b>뿐이에요.',
+ key:'RIP=hop(120) · EIGRP=BW+delay, unequal-cost(90) · OSPF=link-state, cost(110)'},
+{id:'r7',topic:'Dynamic routing',type:'click',topo:lanClickT({bad:'lan'}),
+ hits:['R1:Gi0/0','R1:Gi0/1','R1:Gi0/2','SW1:Gi0/1'],a:'R1:Gi0/2',
+ ex:{t:'R1# show running-config | section router ospf',c:'router ospf 1\n network 10.0.0.0 0.255.255.255 area 0\n!\n! R1 Gi0/0: 10.0.12.1/30  (to R2)\n! R1 Gi0/1: 10.0.13.1/30  (to R3)\n! R1 Gi0/2: 10.10.10.1/24 (to SW1 User LAN)'},
+ stem:'Refer to the exhibit. R1 must advertise the 10.10.10.0/24 user subnet to R2 and R3, while preventing OSPF hello packets and unauthorized OSPF neighbor adjacencies on the user LAN. On which interface should passive-interface be configured?',
+ how:'토폴로지의 포트 이름표를 누르거나 아래 버튼에서 고르세요.',
+ lab:{'R1:Gi0/0':'R1 Gi0/0','R1:Gi0/1':'R1 Gi0/1','R1:Gi0/2':'R1 Gi0/2','SW1:Gi0/1':'SW1 Gi0/1'},
+ e:'<code>passive-interface</code>는 해당 인터페이스의 <b>서브넷 광고는 유지</b>하면서 <b>hello/라우팅 업데이트 송신과 이웃(adjacency) 형성만 막는</b> 기능이에요. 사용자 PC가 있는 LAN 쪽 라우터 포트(<b>R1 Gi0/2</b>)에 걸어야 보안과 불필요한 트래픽을 모두 잡을 수 있어요. R1 Gi0/0이나 Gi0/1에 걸면 실제 이웃 라우터(R2, R3)와의 OSPF 관계가 끊어지고, SW1은 L2 스위치라 R1의 OSPF 설정 대상이 아니에요.',
+ key:'passive-interface = 서브넷은 광고 + hello/이웃 차단 → 사용자 LAN·loopback 포트에'},
+{id:'r8',topic:'Dynamic routing',type:'multi',n:2,topo:null,
+ stem:'Which two statements accurately describe loopback interfaces and dynamic routing protocol Router ID selection on Cisco IOS routers? (Choose two.)',
+ o:['A loopback interface is a logical interface that stays up as long as the router is operating','A physical interface with a higher IPv4 address takes precedence over a loopback interface for Router ID','An explicitly configured router-id overrides both loopback and physical interface IP addresses','A loopback interface automatically enters down/down when all WAN interfaces lose link','A loopback interface cannot be advertised by dynamic routing protocols if it uses a /32 mask'],a:[0,2],
+ e:'<b>Loopback</b>은 물리 포트가 없는 논리 인터페이스라 라우터가 켜져 있는 한 <b>절대 down되지 않아요</b>. 그래서 물리 포트 장애에 흔들리지 않는 관리 접속, BGP peering, OSPF/EIGRP <b>Router ID</b>에 딱 맞아요. Router ID 우선순위는 ① <b>수동 지정(<code>router-id</code>)</b> → ② 가장 높은 <b>loopback IP</b> → ③ 가장 높은 활성 물리 인터페이스 IP 순서예요(물리 IP가 더 커도 loopback이 이겨요). 보통 /32로 설정해 동적 프로토콜로 잘 광고해요.',
+ key:'Router ID 우선순위: 수동 router-id > 가장 높은 Loopback IP > 가장 높은 물리 IP'},
+{id:'r9',topic:'Route selection',type:'mc',topo:null,
+ ex:{t:'Candidate routes learned by R1 for 192.168.50.0/24',c:'Protocol   Next-Hop    Metric   Default AD\nRIPv2      10.0.1.2    1        120\nOSPF       10.0.2.2    10       110\nOSPF       10.0.3.2    10       110\nOSPF       10.0.4.2    20       110'},
+ stem:'Refer to the exhibit. R1 receives four valid routing updates for the exact same prefix 192.168.50.0/24. Which route or routes does R1 install in its IPv4 routing table by default?',
+ o:['Only the RIPv2 route via 10.0.1.2 because it has the lowest metric (1)','Both OSPF routes via 10.0.2.2 and 10.0.3.2 using equal-cost multi-path (ECMP)','All three OSPF routes via 10.0.2.2, 10.0.3.2, and 10.0.4.2','Only the OSPF route via 10.0.2.2 because the lowest next-hop IP breaks equal-cost ties'],a:1,
+ e:'모두 <code>192.168.50.0/24</code>로 <b>prefix 길이가 같으므로</b> 다음 단계인 <b>AD</b>를 먼저 비교해요: OSPF(<b>110</b>)가 RIPv2(120)보다 낮으므로 RIP 경로는 metric 숫자가 1로 작아 보여도 탈락해요(서로 다른 프로토콜끼리는 metric을 비교할 수 없어요!). 그다음 OSPF 경로 세 개 안에서 <b>metric(cost)</b>이 가장 낮은 10짜리 두 경로(<code>10.0.2.2</code>, <code>10.0.3.2</code>)가 공동 1등이 되어 <b>ECMP(Equal-Cost Multi-Path)</b>로 둘 다 routing table에 올라가 부하를 분산해요(기본 최대 4개). cost 20 경로는 제외돼요.',
+ key:'같은 prefix → 낮은 AD 프로토콜 선택 → 같은 프로토콜 내 최소 metric → 동점이면 모두 ECMP'},
+{id:'s2',topic:'Route selection',type:'simlet',topo:wanT({r1:'HQ (OSPF 1)',r2:'10.0.12.2 (Primary)',r3:'10.0.13.2 (Backup)',br:'10.20.1.0/24 · 172.16.20.0/24',bad:'r3'}),dev:SB,
+ stem:'Refer to the topology. R1, R2, and R3 run OSPF in Area 0. The network design requires R1 to use R2 as the primary OSPF path to the Branch LAN (10.20.1.0/24) and use a floating static route through R3 only if OSPF fails. Branch hosts also need Internet access through R1\'s ISP link. Use the console on R1, R2, and R3 to answer the questions.',
+ subs:[
+  {s:'Why is R1 currently sending traffic for 10.20.1.0/24 through R3 (10.0.13.2) instead of the primary OSPF path through R2?',o:['OSPF adjacency between R1 and R2 is down because Gi0/0 is passive','The static route to 10.20.1.0/24 on R1 has an administrative distance of 105, which beats OSPF (110)','R3 advertises a lower OSPF cost to 10.20.1.0/24 than R2','R2 is missing a network statement for 10.20.1.0/24 under router ospf 1'],a:1,
+   e:'R1에서 <code>show ip route</code>와 <code>show running-config</code>를 보면 <code>ip route 10.20.1.0 255.255.255.0 10.0.13.2 105</code>가 들어 있어요. OSPF의 기본 AD는 <b>110</b>인데 정적 경로의 AD를 <b>105</b>로 주었기 때문에, OSPF 이웃(<code>show ip ospf neighbor</code>에서 R2 FULL)이 멀쩡해도 AD 105가 이겨서 R3 쪽 정적 경로(<code>S [105/0]</code>)가 table을 차지했어요. OSPF 백업이 되려면 AD를 <b>111 이상</b>으로 높여야 해요.'},
+  {s:'How does R1 forward packets destined to the Branch Data subnet 172.16.20.0/24?',o:['It load-balances across Gi0/0 (10.0.12.2) and Gi0/1 (10.0.13.2) because both OSPF paths have cost 11','It uses only Gi0/0 (10.0.12.2) because R1 Gi0/0 has an OSPF cost of 1','It uses only Gi0/1 (10.0.13.2) because 172.16.0.3 is the higher Router ID','It forwards them to 203.0.113.2 using the default route'],a:0,
+   e:'R1의 <code>show ip route</code>에서 <code>172.16.20.0/24</code> 항목을 보면 <code>[110/11] via 10.0.13.2, GigabitEthernet0/1</code>과 <code>[110/11] via 10.0.12.2, GigabitEthernet0/0</code> 두 줄이 함께 올라와 있어요(R1-R2 cost 1 + R2 Gi0/2 cost 10 = <b>11</b>, R1-R3 cost 10 + R3 Gi0/2 cost 1 = <b>11</b>). 누적 cost가 같으므로 <b>ECMP</b>로 두 경로에 분산해요.'},
+  {s:'Hosts in 10.20.1.0/24 can ping 10.0.12.1 on R1, but cannot reach 8.8.8.8 on the Internet. Based on the device outputs, what is the cause?',o:['R1 itself has no default route to the ISP','Gi0/1 on R2 and R3 is configured as passive-interface, which blocks host data traffic','OSPF Maximum path is set to 4 on R2','R2 and R3 have no default route because default-information originate is not configured under OSPF on R1'],a:3,
+   e:'R1에는 <code>S* 0.0.0.0/0 via 203.0.113.2</code>가 있지만, R2와 R3의 <code>show ip route</code>를 보면 <b>Gateway of last resort is not set</b>이에요. R1의 <code>router ospf 1</code> 아래에 <code>default-information originate</code>가 빠져 있어서 내 default route를 OSPF 이웃에게 광고하지 않은 거예요. 참고로 <code>passive-interface</code>는 라우팅 hello만 막을 뿐 일반 호스트 데이터 패킷은 막지 않아요.'}],
+ key:'Floating static AD 실수(105 < 110) · show ip route 두 줄 = ECMP · default-information originate'},
+{id:'r10',topic:'Dynamic routing',type:'mc',topo:null,
+ ex:{t:'R1 interfaces & EIGRP configuration',c:'Interface              IP-Address      Mask\nGigabitEthernet0/0     10.10.1.1       255.255.255.252 (/30)\nGigabitEthernet0/1     10.10.1.5       255.255.255.252 (/30)\nGigabitEthernet0/2     10.10.2.1       255.255.255.0   (/24)\n\nR1(config)# router eigrp 100\nR1(config-router)# <span class="e">network ?</span>'},
+ stem:'Refer to the exhibit. An engineer wants to enable EIGRP AS 100 ONLY on GigabitEthernet0/0 without enabling it on GigabitEthernet0/1 or GigabitEthernet0/2. Which command accomplishes this?',
+ o:['network 10.10.0.0 0.0.255.255','network 10.10.1.0 0.0.0.255','network 10.10.1.0 0.0.0.3','network 10.10.1.0 0.0.0.4'],a:2,
+ e:'라우팅 프로토콜의 <code>network</code> 명령은 "이 주소 범위에 속한 <b>인터페이스에서 프로토콜을 켜고</b> 그 인터페이스의 서브넷을 광고하라"는 뜻이에요. Gi0/0(<code>10.10.1.0/30</code>: .0~.3)만 포함하고 Gi0/1(<code>10.10.1.5</code>)은 빼려면 /30에 해당하는 <b>wildcard mask</b>를 써야 해요. 각 옥텟을 255에서 빼면 <code>255.255.255.255 − 255.255.255.252 = 0.0.0.3</code>이므로 <code>network 10.10.1.0 0.0.0.3</code>이 정답이에요. D의 <code>0.0.0.4</code>는 블록 크기(4)와 헷갈린 대표 오답이고, B는 Gi0/1(.5)까지 함께 켜 버려요.',
+ key:'Wildcard mask = 255 − 서브넷 마스크 (/30 → 0.0.0.3) · network 명령 = 매칭 인터페이스 활성화'},
+{id:'r11',topic:'Static & default routes',type:'multi',n:2,topo:null,
+ stem:'An engineer aggregates four contiguous branch networks (10.4.0.0/24, 10.4.1.0/24, 10.4.2.0/24, and 10.4.3.0/24) into a single summary route on the HQ router. Which two statements are true? (Choose two.)',
+ o:['The exact summary network and mask are 10.4.0.0 255.255.252.0 (/22)','The exact summary network and mask are 10.4.0.0 255.255.248.0 (/21)','Summarization reduces upstream routing table size and isolates topology changes','A /22 summary route takes precedence over a matching /24 route in the same routing table','Summary static routes can be configured only on classful /8, /16, or /24 boundaries'],a:[0,2],
+ e:'세 번째 옥텟 <code>0, 1, 2, 3</code>은 이진수 끝 두 자리만 다르므로 앞 22비트가 공통이에요 → <code>10.4.0.0/22</code>(<code>255.255.252.0</code>). B의 /21(<code>.248.0</code>)은 <code>10.4.0.0 ~ 10.4.7.255</code>까지 8개 서브넷을 잡아 너무 넓어요. 요약 경로를 쓰면 상위 라우터의 <b>table 크기·메모리가 줄고</b>, 하위 링크 장애 시 재계산 범위를 줄여 CPU 부담을 아껴요. D는 틀렸는데, 같은 table에 /24와 /22가 함께 있으면 최장 일치 규칙에 따라 더 구체적인 <b>/24</b>가 항상 우선해요. E처럼 클래스 경계에 맞출 필요도 없어요(CIDR).',
+ key:'4개 연속 /24(0~3) 요약 = /22 (255.255.252.0) · 테이블 축소 및 장애 격리'},
+{id:'r12',topic:'Dynamic routing',type:'mc',topo:null,
+ ex:{t:'R1# show ip protocols',c:'*** IP Routing is NSF aware ***\n\nRouting Protocol is "ospf 10"\n  Router ID 192.168.255.1\n  Number of areas in this router is 1. 1 normal 0 stub 0 nssa\n  Maximum path: 4\n  Routing for Networks:\n    10.0.0.0 0.255.255.255 area 0\n  Passive Interface(s):\n    <span class="e">GigabitEthernet0/2</span>\n    Loopback0\n  Routing Information Sources:\n    Gateway         Distance      Last Update\n    192.168.255.2        110      00:05:31\n  Distance: (default is 110)'},
+ stem:'Refer to the exhibit. Interface GigabitEthernet0/2 is configured with 10.1.50.1/24 and is up/up. Which conclusion can be drawn from the output?',
+ o:['R1 does not advertise 10.1.50.0/24 to OSPF neighbors because Gi0/2 is passive','R1 advertises 10.1.50.0/24 in Area 0, suppresses OSPF hellos on Gi0/2, and supports up to four ECMP paths','All OSPF neighbors must also use process ID 10 before forming an adjacency with R1','OSPF is operating as an EGP with autonomous system number 10 and metric 110'],a:1,
+ e:'Gi0/2(<code>10.1.50.1/24</code>)는 <code>10.0.0.0 0.255.255.255</code> 범위에 속하므로 OSPF Area 0으로 <b>서브넷이 정상 광고</b>돼요. 동시에 <code>Passive Interface(s)</code>에 들어 있으므로 Gi0/2 밖으로는 <b>OSPF hello를 보내지 않아</b> 이웃을 맺지 않고, <code>Maximum path: 4</code>는 기본 최대 4개까지 <b>ECMP</b> 분산을 허용한다는 뜻이에요. C의 OSPF process ID(10)는 라우터 내부에서만 쓰는 값이라 이웃과 달라도 돼요(반면 EIGRP의 AS 번호는 같아야 함). D에서 OSPF는 IGP이고 110은 metric이 아니라 AD예요.',
+ key:'show ip protocols = 프로토콜·Router ID·Maximum path(ECMP)·network·passive·AD 한눈에 확인'},
+{id:'sim',topic:'Static & default routes',type:'sim',topo:wanT({r1:'Configure here',r2:'10.0.12.2 (OSPF)',r3:'10.0.13.2 (Backup)',br:'10.2.10.0/24 · 10.2.20.0/24'}),
+ stem:'Refer to the topology. R1 connects to R2 on Gi0/0 (10.0.12.0/30), R3 on Gi0/1 (10.0.13.0/30), and the ISP on Gi0/2 (203.0.113.0/30). All interfaces are already active, and R1 currently learns 10.2.20.0/24 from R2 via OSPF. Configure R1 using next-hop IP addresses to meet all three requirements: (1) Configure a standard static route to 10.2.10.0/24 via R2 (10.0.12.2). (2) Configure a floating static route to 10.2.20.0/24 via R3 (10.0.13.2) so that it is used only if the OSPF-learned route fails. (3) Configure a default static route toward the ISP (203.0.113.2). Save the configuration when you are done.',
+ how:'콘솔에서 R1에 직접 설정하세요. <code>?</code>로 명령 목록, <code>show ip route</code>, <code>show running-config</code>, <code>ping 10.2.10.10</code>, <code>ping 8.8.8.8</code>로 확인할 수 있어요.',
+ e:'정석 설정: <code>enable</code> → <code>configure terminal</code> → <code>ip route 10.2.10.0 255.255.255.0 10.0.12.2</code>(정적 경로, 기본 AD 1) → <code>ip route 10.2.20.0 255.255.255.0 10.0.13.2 115</code>(부동 정적 경로: OSPF 기본 AD 110보다 큰 111~254 지정. 평상시에는 OSPF 경로가 우선이라 <code>show ip route</code>에 보이지 않고 <code>show running-config</code>에만 보이며, Gi0/0이 내려가면 자동으로 올라와요) → <code>ip route 0.0.0.0 0.0.0.0 203.0.113.2</code>(default route → Gateway of last resort 설정) → <code>end</code> → <code>copy running-config startup-config</code>.',
+ key:'Static(기본 AD 1) + Floating static(AD > 110) + Default(0.0.0.0 0.0.0.0) + 저장'}
+];
+
+/* ---------- topology drawing ---------- */
+let EXAM=false;
+function dev(n,bad){
+  const g=bad&&!EXAM?'<ellipse cx="0" cy="4" rx="56" ry="38" fill="none" stroke="#e8452c" stroke-width="2.5" stroke-dasharray="6 5" class="pulse"/>':'';
+  const c=EXAM?{rt:'#9aa1ab',rb:'#5d646e',rd:'#3d434b',st:'#b7bdc6',sf:'#6b7280',sd:'#4b5059',ln:'#222',sc:'#cfd5dd',scr:'#8d96a3'}:{rt:'#5b8ff0',rb:'url(#gR)',rd:'#0f2b66',st:'#6b9cff',sf:'url(#gS)',sd:'#122f6b',ln:'#a9c6ff',sc:'#2f5fbf',scr:'#4f8cff'};
+  let b='';
+  if(n.t==='router')b=`<ellipse cx="0" cy="14" rx="38" ry="12" fill="${c.rd}"/><rect x="-38" y="-4" width="76" height="18" fill="${c.rb}"/><ellipse cx="0" cy="-4" rx="38" ry="12" fill="${c.rt}" stroke="${EXAM?'#555':'#a9c6ff'}" stroke-width="1"/>
+   <path d="M-28 -4h12M28 -4h-12M-6 -13l-6 -3M6 5l6 3" stroke="#fff" stroke-width="2.2" stroke-linecap="round" marker-end="url(#wa)"/>`;
+  else if(n.t==='switch'||n.t==='l3')b=`<polygon points="-46,-6 -30,-20 46,-20 30,-6" fill="${c.st}"/><rect x="-46" y="-6" width="76" height="26" fill="${c.sf}"/><polygon points="30,-6 46,-20 46,6 30,20" fill="${c.sd}"/>
+   <path d="M-28 -10h20M18 -16h-20" stroke="#fff" stroke-width="2" stroke-linecap="round" marker-end="url(#wa)"/>
+   ${n.t==='l3'?`<circle cx="-8" cy="7" r="8" fill="${c.rd}" stroke="${c.ln}"/><text x="-8" y="7" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#fff">L3</text>`:`<g fill="${c.sc}">${[-38,-28,-18,-8,2,12].map(x=>`<rect x="${x}" y="4" width="6" height="4" rx="1"/>`).join('')}</g>`}`;
+  else if(n.t==='pc')b=`<rect x="-26" y="-24" width="52" height="34" rx="4" fill="${EXAM?'#e4e7ec':'#1b2a55'}" stroke="${EXAM?'#444':'#a9c6ff'}"/><rect x="-21" y="-19" width="42" height="24" rx="2" fill="${c.sc}"/><path d="M-21 -19h42v8c-14 4-28 0-42 6z" fill="${c.scr}" opacity=".6"/><rect x="-5" y="10" width="10" height="7" fill="${EXAM?'#777':'#33467f'}"/><rect x="-16" y="17" width="32" height="5" rx="2" fill="${EXAM?'#555':'#4a5d99'}"/>`;
+  else if(n.t==='server')b=`<rect x="-20" y="-28" width="40" height="54" rx="4" fill="${EXAM?'#9aa1ab':'#2c62c9'}" stroke="${EXAM?'#444':'#a9c6ff'}"/><rect x="-14" y="-20" width="28" height="5" rx="1" fill="${EXAM?'#e4e7ec':'#a9c6ff'}"/><rect x="-14" y="-11" width="28" height="5" rx="1" fill="${EXAM?'#e4e7ec':'#a9c6ff'}"/><circle cx="9" cy="16" r="3" fill="${EXAM?'#333':'#4fc1c6'}"/>`;
+  else if(n.t==='printer')b=`<rect x="-26" y="-8" width="52" height="24" rx="4" fill="${EXAM?'#9aa1ab':'#2c62c9'}" stroke="${EXAM?'#444':'#a9c6ff'}"/><rect x="-16" y="-22" width="32" height="15" fill="${EXAM?'#fff':'#e9eefc'}" stroke="${EXAM?'#444':'#a9c6ff'}"/><rect x="-16" y="10" width="32" height="12" fill="${EXAM?'#fff':'#e9eefc'}" stroke="${EXAM?'#444':'#a9c6ff'}"/>`;
+  else if(n.t==='cloud')b=`<g fill="${EXAM?'#f1f3f6':'#24366f'}" stroke="${EXAM?'#666':'#5b73bd'}"><ellipse cx="-22" cy="4" rx="22" ry="15"/><ellipse cx="20" cy="4" rx="24" ry="16"/><ellipse cx="0" cy="-8" rx="24" ry="17"/></g><ellipse cx="0" cy="4" rx="34" ry="12" fill="${EXAM?'#f1f3f6':'#24366f'}"/>`;
+  const lx=n.lp==='r'?56:n.lp==='l'?-56:0,ly=n.lp==='b'?44:-4,an=n.lp==='r'?'start':n.lp==='l'?'end':'middle';
+  const lab=`<text x="${lx}" y="${ly}" text-anchor="${an}" font-family="${EXAM?'Arial':'Red Hat Display'}" font-weight="800" font-size="16" fill="${EXAM?'#111':'#fff'}">${esc(n.n)}</text>`+(n.s?`<text x="${lx}" y="${ly+17}" text-anchor="${an}" font-size="12.5" fill="${EXAM?'#333':'#a3b2dc'}">${esc(n.s)}</text>`:'');
+  return `<g transform="translate(${n.x},${n.y})">${g}${b}${lab}</g>`;
+}
+function pill(x,y,t,hit,col){
+  const w=t.length*7.4+16;
+  const inner=`<rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="${EXAM?2:6}" fill="${EXAM?'#fff':'#0a1230'}" stroke="${col||(EXAM?'#666':'#3a4c8c')}" stroke-width="1"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="${EXAM?'Arial':'Red Hat Mono'}" font-size="12" fill="${EXAM?'#111':'#e9eefc'}">${esc(t)}</text>`;
+  return hit?`<g class="hit" tabindex="0" role="button" aria-label="${esc(hit.replace(':',' '))}" data-hit="${esc(hit)}">${inner}</g>`:inner;
+}
+function topoSVG(T,q,st){
+  if(!T)return '';
+  const N={};T.nodes.forEach(n=>N[n.id]=n);
+  let L='',P='';
+  T.links.forEach(l=>{
+    const A=N[l.a],B=N[l.b];
+    if(l.bad&&!EXAM)L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#e8452c" stroke-width="16" opacity=".28" stroke-linecap="round" class="pulse"/>`;
+    if(EXAM)L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#222" stroke-width="${l.k==='trunk'?3:1.6}"/>`;
+    else if(l.k==='trunk'){
+      L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#2a3a75" stroke-width="9" stroke-linecap="round"/>`;
+      const n=l.v.length,d=9;
+      l.v.forEach((v,i)=>L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${VC[v]||'#ccc'}" stroke-width="4" stroke-dasharray="${d} ${d*(n-1)}" stroke-dashoffset="${-i*d}"/>`);
+    }else{
+      const c=l.k==='routed'?'#d7e2ff':(VC[l.v[0]]||'#ccc');
+      L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>`;
+    }
+    const at=t=>[A.x+(B.x-A.x)*t,A.y+(B.y-A.y)*t];
+    const isClick=q&&q.type==='click';
+    const hitOf=(node,port)=>isClick&&!st&&q.hits.includes(node+':'+port)?node+':'+port:null;
+    const colOf=(node,port)=>{const id=node+':'+port;if(!st||!isClick||EXAM)return null;if(id===q.a)return '#4fc1c6';if(id===st.v)return '#e8452c';return null};
+    if(l.pa){const[x,y]=at(.3);P+=pill(x,y,l.pa,hitOf(l.a,l.pa),colOf(l.a,l.pa));}
+    if(l.pb){const[x,y]=at(.7);P+=pill(x,y,l.pb,hitOf(l.b,l.pb),colOf(l.b,l.pb));}
+    const toPc=l.k==='access'&&B.t==='pc';
+    if(l.mid||l.k==='access'){const[x,y]=at(toPc?.66:.5);const t=l.k==='access'?(toPc?'':'access ')+'VLAN '+l.v[0]:l.mid;const dx=toPc?(B.x<A.x?-12:12):16;
+      P+=`<text x="${x+dx}" y="${y}" text-anchor="${dx<0?'end':'start'}" dominant-baseline="central" font-size="12.5" font-weight="600" fill="${EXAM?'#333':l.k==='access'?VC[l.v[0]]:'#a3b2dc'}">${esc(t)}</text>`;}
+  });
+  const D=T.nodes.map(n=>dev(n,T.badNode===n.id)).join('');
+  const xs=T.nodes.map(n=>n.x),ys=T.nodes.map(n=>n.y);
+  const lw=n=>Math.max((n.n||'').length*9.5,(n.s||'').length*7)+8;
+  const bx=T.nodes.map(n=>n.lp==='l'?[n.x-56-lw(n),n.x+60]:n.lp==='r'?[n.x-60,n.x+56+lw(n)]:[n.x-Math.max(60,lw(n)/2),n.x+Math.max(60,lw(n)/2)]);
+  const vx=Math.min(...bx.map(b=>b[0]))-12,vy=Math.min(...ys)-48,vw=Math.max(...bx.map(b=>b[1]))+12-vx,vh=Math.max(...T.nodes.map(n=>n.y+(n.lp==='b'?72:44)))-vy;
+  return `<svg class="topo" viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Network topology"><defs>
+<linearGradient id="gR" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f69d6"/><stop offset="1" stop-color="#173f92"/></linearGradient>
+<linearGradient id="gS" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2c62c9"/><stop offset="1" stop-color="#18397f"/></linearGradient>
+<marker id="wa" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L6 3L0 6z" fill="#fff"/></marker></defs>${L}${D}${P}</svg>`;
+}
+
+/* ---------- CLI helpers ---------- */
+const pm=(inp,pat)=>{const a=inp,p=pat.split(' ');return a.length===p.length&&p.every((t,k)=>a[k]&&t.startsWith(a[k]))};
+function normIf(s){
+  s=s.replace(/\s+/g,'');const m=/^([a-z-]+)(\d+(?:\/\d+)*)(\.\d+)?$/i.exec(s);if(!m)return null;
+  const w=m[1].toLowerCase();
+  const full=['gigabitethernet','fastethernet','vlan','loopback'].find(f=>f.startsWith(w));if(!full)return null;
+  return({gigabitethernet:'GigabitEthernet',fastethernet:'FastEthernet',vlan:'Vlan',loopback:'Loopback'})[full]+m[2]+(m[3]||'');
+}
+function filt(out,f){
+  if(!f)return out;
+  const t=f.trim().split(/\s+/),k=(t.shift()||'').toLowerCase();let arg=t.join(' ');
+  const ni=normIf(arg);if(ni)arg=ni;
+  const re=new RegExp(arg.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+  const L=out.split('\n');
+  if('include'.startsWith(k))return L.filter(l=>re.test(l)).join('\n');
+  if('exclude'.startsWith(k))return L.filter(l=>!re.test(l)).join('\n');
+  if('begin'.startsWith(k)){const i=L.findIndex(l=>re.test(l));return i<0?'':L.slice(i).join('\n')}
+  if('section'.startsWith(k)){const r=[];let on=false;L.forEach(l=>{if(!/^\s/.test(l))on=re.test(l);if(on)r.push(l)});return r.join('\n')}
+  return '% Invalid input detected at \'^\' marker.';
+}
+function simletExec(D,line){
+  const [base,...pp]=line.split('|');const tk=base.trim().split(/\s+/).filter(Boolean).map(t=>{const n=/\d/.test(t)&&normIf(t);return n?n.toLowerCase():t});
+  if(!tk.length)return '';
+  if(line.trim()==='?')return 'Available commands:\n'+Object.keys(D).map(k=>'  '+k).join('\n')+'\n  (pipe filters: | include, | section, | begin)';
+  if(pm(tk,'terminal length 0'))return '';
+  if(tk.length>2&&'show'.startsWith(tk[0])&&'running-config'.startsWith(tk[1])&&'interface'.startsWith(tk[2]||'x')){const ni=normIf(tk.slice(3).join(''));if(!ni||!D['show running-config'])return '% Incomplete command.';const r=[];let on=false;D['show running-config'].split('\n').forEach(l=>{if(!/^\s/.test(l))on=l==='interface '+ni;if(on)r.push(l)});return r.length?'Building configuration...\n\n'+r.join('\n')+'\nend':'% Invalid input detected at \'^\' marker.'}
+  const k=Object.keys(D).find(c=>pm(tk,c));
+  if(!k)return 'conf t enable'.includes(tk[0])&&tk[0].length>1?'% This console is read-only for this question. Use show commands.':'% Invalid input detected at \'^\' marker.';
+  return filt(D[k],pp.join('|'));
+}
+/* section filter with $ anchor */
+const _f=filt;
+
+/* ---------- mini IOS for the Sim (Static, floating static & default routes) ---------- */
+function newRouter(){
+  return{
+    m:'user',ctx:null,saved:false,
+    ifs:{
+      'Loopback0':{ip:'172.16.0.1',mask:'255.255.255.255',sh:false,desc:'Router ID'},
+      'GigabitEthernet0/0':{ip:'10.0.12.1',mask:'255.255.255.252',sh:false,desc:'Primary link to R2 (OSPF)'},
+      'GigabitEthernet0/1':{ip:'10.0.13.1',mask:'255.255.255.252',sh:false,desc:'Backup link to R3'},
+      'GigabitEthernet0/2':{ip:'203.0.113.1',mask:'255.255.255.252',sh:false,desc:'Uplink to ISP'}
+    },
+    statics:[]
+  };
+}
+const ipOk=s=>/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.test(s)&&s.split('.').every(x=>+x<256);
+const ipN=s=>s.split('.').reduce((a,x)=>(a*256+ +x)>>>0,0);
+const nIp=n=>[24,16,8,0].map(b=>(n>>>b)&255).join('.');
+function maskLen(m){
+  if(!ipOk(m))return -1;
+  const n=ipN(m);if(n===0)return 0;
+  for(let l=1;l<=32;l++)if(((0xffffffff<<(32-l))>>>0)===n)return l;
+  return -1;
+}
+function prompt(r){return 'R1'+({user:'>',priv:'#',conf:'(config)#',if:'(config-if)#',router:'(config-router)#'})[r.m]}
+function rShowRun(r){
+  let o='Building configuration...\n\nhostname R1\n!\n';
+  ['Loopback0','GigabitEthernet0/0','GigabitEthernet0/1','GigabitEthernet0/2'].forEach(n=>{
+    const i=r.ifs[n];o+='interface '+n+'\n';
+    if(i.desc)o+=' description '+i.desc+'\n';
+    o+=i.ip?' ip address '+i.ip+' '+i.mask+'\n':' no ip address\n';
+    if(i.sh)o+=' shutdown\n';
+    o+='!\n';
+  });
+  o+='router ospf 1\n passive-interface Loopback0\n network 10.0.12.0 0.0.0.3 area 0\n network 172.16.0.1 0.0.0.0 area 0\n!\n';
+  r.statics.forEach(s=>{
+    o+='ip route '+s.net+' '+s.mask+(s.outIf?' '+s.outIf:'')+(s.nh?' '+s.nh:'')+(s.ad!==1?' '+s.ad:'')+'\n';
+  });
+  if(r.statics.length)o+='!\n';
+  return o+'end';
+}
+function resolveOutIf(r,nh,outIf){
+  if(outIf){const i=r.ifs[outIf];return i&&!i.sh&&i.ip?outIf:null}
+  if(!nh)return null;
+  const t=ipN(nh);
+  for(const [n,i] of Object.entries(r.ifs)){
+    if(i.sh||!i.ip)continue;
+    const m=ipN(i.mask);
+    if(((ipN(i.ip)&m)>>>0)===((t&m)>>>0)&&ipN(i.ip)!==t)return n;
+  }
+  return null;
+}
+function buildRib(r){
+  const cand=[];
+  Object.entries(r.ifs).forEach(([n,i])=>{
+    if(i.sh||!i.ip)return;
+    const len=maskLen(i.mask),net=nIp((ipN(i.ip)&ipN(i.mask))>>>0);
+    cand.push({code:'C',net,mask:i.mask,len,ad:0,met:0,nh:null,outIf:n});
+    if(len<32)cand.push({code:'L',net:i.ip,mask:'255.255.255.255',len:32,ad:0,met:0,nh:null,outIf:n});
+  });
+  const g0=r.ifs['GigabitEthernet0/0'];
+  if(g0&&!g0.sh&&g0.ip==='10.0.12.1'&&g0.mask==='255.255.255.252'){
+    cand.push({code:'O',net:'10.2.20.0',mask:'255.255.255.0',len:24,ad:110,met:2,nh:'10.0.12.2',outIf:'GigabitEthernet0/0'});
+  }
+  r.statics.forEach(s=>{
+    if(s.ad>=255)return;
+    const oif=resolveOutIf(r,s.nh,s.outIf);
+    if(!oif)return;
+    cand.push({code:'S',net:s.net,mask:s.mask,len:s.len,ad:s.ad,met:0,nh:s.nh,outIf:oif});
+  });
+  const byPfx={};
+  cand.forEach(c=>{const k=c.net+'/'+c.len;(byPfx[k]=byPfx[k]||[]).push(c)});
+  const rib=[];
+  Object.values(byPfx).forEach(list=>{
+    const minAd=Math.min(...list.map(x=>x.ad));
+    const bestAd=list.filter(x=>x.ad===minAd);
+    const minMet=Math.min(...bestAd.map(x=>x.met));
+    bestAd.filter(x=>x.met===minMet).forEach(x=>rib.push(x));
+  });
+  rib.sort((a,b)=>(a.len===0?-1:b.len===0?1:ipN(a.net)-ipN(b.net))||a.len-b.len);
+  return rib;
+}
+function lookupRib(r,ip){
+  const t=ipN(ip),rib=buildRib(r);
+  let bestLen=-1,hits=[];
+  rib.forEach(e=>{
+    const m=e.len===0?0:((0xffffffff<<(32-e.len))>>>0);
+    if(((t&m)>>>0)===ipN(e.net)){
+      if(e.len>bestLen){bestLen=e.len;hits=[e]}
+      else if(e.len===bestLen)hits.push(e);
+    }
+  });
+  return hits;
+}
+function fmtRoute(e){
+  const pfx=e.net+'/'+e.len;
+  if(e.code==='C'||e.code==='L')return `${e.code}        ${pfx} is directly connected, ${e.outIf}`;
+  if(e.code==='O')return `O        ${pfx} [${e.ad}/${e.met}] via ${e.nh}, 00:09:14, ${e.outIf}`;
+  const star=e.len===0?'*':' ';
+  return `S${star}   ${e.len===0?'0.0.0.0/0':('    '+pfx)} [${e.ad}/0] `+(e.nh?`via ${e.nh}`+(e.outIf&&!e.nh?'':''):`is directly connected, ${e.outIf}`);
+}
+function rShowRoute(r,flt){
+  let rib=buildRib(r);
+  const def=rib.find(e=>e.len===0);
+  const gw=def?(def.nh?`Gateway of last resort is ${def.nh} to network 0.0.0.0`:`Gateway of last resort is 0.0.0.0 to network 0.0.0.0`):'Gateway of last resort is not set';
+  if(flt==='static')rib=rib.filter(e=>e.code==='S');
+  else if(flt==='ospf')rib=rib.filter(e=>e.code==='O');
+  else if(flt==='connected')rib=rib.filter(e=>e.code==='C');
+  const head=`Codes: L - local, C - connected, S - static, R - RIP, D - EIGRP, O - OSPF\n       * - candidate default\n\n${gw}\n`;
+  if(!rib.length)return head.trimEnd();
+  return head+'\n'+rib.map(fmtRoute).join('\n');
+}
+function rShowRouteIp(r,ip){
+  const hits=lookupRib(r,ip);
+  if(!hits.length||(hits[0].len===0&&ip!=='0.0.0.0'))return '% Network not in table';
+  const e=hits[0],proto=e.code==='O'?'ospf 1':e.code==='S'?'static':'connected';
+  return `Routing entry for ${e.net}/${e.len}\n  Known via "${proto}", distance ${e.ad}, metric ${e.met}\n  `+(e.nh?`Routing Descriptor Blocks:\n  * ${e.nh}, via ${e.outIf}`:`Directly connected, via ${e.outIf}`);
+}
+function rBrief(r){
+  let o='Interface              IP-Address      OK? Method Status                Protocol\n';
+  ['GigabitEthernet0/0','GigabitEthernet0/1','GigabitEthernet0/2','Loopback0'].forEach(n=>{
+    const i=r.ifs[n],s=i.sh?'administratively down':'up',p=i.sh?'down':'up';
+    o+=n.padEnd(23)+(i.ip||'unassigned').padEnd(16)+'YES '+(i.ip?'manual ':'unset  ')+s.padEnd(22)+p+'\n';
+  });
+  return o.trimEnd();
+}
+function rPing(r,ip){
+  const head=`Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to ${ip}, timeout is 2 seconds:\n`;
+  const self=Object.values(r.ifs).some(i=>!i.sh&&i.ip===ip);
+  const hits=lookupRib(r,ip);
+  const t=ipN(ip);
+  const inSub=(net,len)=>((t&((0xffffffff<<(32-len))>>>0))>>>0)===ipN(net);
+  let ok=self;
+  if(!ok&&hits.length){
+    const e=hits[0];
+    if(ip==='10.0.12.2'&&e.outIf==='GigabitEthernet0/0')ok=true;
+    else if(ip==='10.0.13.2'&&e.outIf==='GigabitEthernet0/1')ok=true;
+    else if(ip==='203.0.113.2'&&e.outIf==='GigabitEthernet0/2')ok=true;
+    else if(inSub('10.2.10.0',24)&&(e.nh==='10.0.12.2'||e.nh==='10.0.13.2'))ok=true;
+    else if(inSub('10.2.20.0',24)&&(e.nh==='10.0.12.2'||e.nh==='10.0.13.2'))ok=true;
+    else if(!inSub('10.0.0.0',8)&&!inSub('172.16.0.0',12)&&!inSub('192.168.0.0',16)&&e.nh==='203.0.113.2')ok=true;
+  }
+  return head+(ok?'!!!!!\nSuccess rate is 100 percent (5/5), round-trip min/avg/max = 1/1/2 ms':'.....\nSuccess rate is 0 percent (0/5)');
+}
+function routerExec(r,line){
+  const [base,...pp]=line.split('|');
+  const t=base.trim();if(!t)return '';
+  const tk=t.split(/\s+/),lk=tk.map(x=>x.toLowerCase());
+  const inv="% Invalid input detected at '^' marker.";
+  if(t==='?')return 'Available commands depend on mode:\n  user: enable, show ip route, show ip interface brief\n  priv: configure terminal, show ip route [static|ospf|connected|<ip>], show ip protocols, show ip interface brief, show running-config, ping <ip>, copy running-config startup-config\n  config: ip route <prefix> <mask> <next-hop> [distance], no ip route <prefix> <mask> [next-hop], interface <name>, exit, end\n  config-if: shutdown, no shutdown, exit, end';
+  const show=a=>{
+    if(a.length===2&&pm(a,'show running-config'))return rShowRun(r);
+    if(a.length===2&&pm(a,'show startup-config'))return r.saved?r.saved:'startup-config is not present';
+    if(a.length===4&&pm(a,'show ip interface brief'))return rBrief(r);
+    if(a.length===3&&pm(a,'show ip route'))return rShowRoute(r,null);
+    if(a.length===4&&pm(a.slice(0,3),'show ip route')){
+      if('static'.startsWith(a[3]))return rShowRoute(r,'static');
+      if('ospf'.startsWith(a[3]))return rShowRoute(r,'ospf');
+      if('connected'.startsWith(a[3]))return rShowRoute(r,'connected');
+      if(ipOk(a[3]))return rShowRouteIp(r,a[3]);
+    }
+    if(a.length===3&&pm(a,'show ip protocols')){
+      const g0=!r.ifs['GigabitEthernet0/0'].sh;
+      return `Routing Protocol is "ospf 1"\n  Router ID 172.16.0.1\n  Maximum path: 4\n  Routing for Networks:\n    10.0.12.0 0.0.0.3 area 0\n    172.16.0.1 0.0.0.0 area 0\n  Passive Interface(s):\n    Loopback0\n  Routing Information Sources:\n    Gateway         Distance      Last Update\n`+(g0?'    172.16.0.2           110      00:09:14\n':'')+'  Distance: (default is 110)';
+    }
+    if(a.length===4&&pm(a,'show ip ospf neighbor')){
+      const g0=!r.ifs['GigabitEthernet0/0'].sh;
+      return 'Neighbor ID     Pri   State           Dead Time   Address         Interface'+(g0?'\n172.16.0.2        1   FULL/DR         00:00:35    10.0.12.2       GigabitEthernet0/0':'');
+    }
+    return null;
+  };
+  const applyPipe=out=>out!=null&&pp.length?filt(out,pp.join('|')):out;
+  if(r.m==='user'){
+    if(pm(lk,'enable')){r.m='priv';return ''}
+    const s=show(lk);return s!=null&&!s.startsWith('Building')?applyPipe(s):inv;
+  }
+  if(r.m==='priv'){
+    if(pm(lk,'configure terminal')){r.m='conf';return 'Enter configuration commands, one per line.  End with CNTL/Z.'}
+    if(pm(lk,'disable')){r.m='user';return ''}
+    if(pm(lk,'terminal length 0'))return '';
+    if(pm(lk,'copy running-config startup-config')||pm(lk,'write memory')||pm(lk,'write')){r.saved=rShowRun(r);return 'Destination filename [startup-config]?\nBuilding configuration...\n[OK]'}
+    if(lk[0]&&'ping'.startsWith(lk[0])&&lk[0].length>1&&tk[1])return ipOk(tk[1])?rPing(r,tk[1]):'% Unrecognized host or address.';
+    const s=show(lk);return s!=null?applyPipe(s):inv;
+  }
+  if(lk[0]==='do'){const sv=r.m;r.m='priv';const o=routerExec(r,line.trim().slice(2).trim());r.m=sv;return o}
+  if(pm(lk,'end')){r.m='priv';r.ctx=null;return ''}
+  if(pm(lk,'exit')){if(r.m==='conf')r.m='priv';else{r.m='conf';r.ctx=null}return ''}
+  if(r.m==='conf'||r.m==='if'||r.m==='router'){
+    if(lk[0]&&'interface'.startsWith(lk[0])&&lk[0].length>2){
+      const ni=normIf(tk.slice(1).join(''));
+      if(!ni||!r.ifs[ni])return inv;
+      r.ctx=ni;r.m='if';return '';
+    }
+    if(lk[0]&&'router'.startsWith(lk[0])&&lk[0].length>3&&lk.length>=2){
+      if('ospf'.startsWith(lk[1])||'eigrp'.startsWith(lk[1])||'rip'.startsWith(lk[1])){r.m='router';r.ctx=null;return ''}
+      return inv;
+    }
+  }
+  if(r.m==='router'){
+    return '% Dynamic routing protocol configuration is locked in this lab. Configure static routes in global configuration mode.';
+  }
+  if(r.m==='if'){
+    const I=r.ifs[r.ctx];
+    if(pm(lk,'shutdown')){I.sh=true;return `%LINK-5-CHANGED: Interface ${r.ctx}, changed state to administratively down`}
+    if(pm(lk,'no shutdown')){I.sh=false;return `%LINK-5-CHANGED: Interface ${r.ctx}, changed state to up\n%LINEPROTO-5-UPDOWN: Line protocol on Interface ${r.ctx}, changed state to up`}
+    if(lk[0]&&'description'.startsWith(lk[0])&&lk[0].length>3){I.desc=tk.slice(1).join(' ');return ''}
+    if(pm(lk.slice(0,2),'ip address'))return '% Interface IP addresses are preconfigured in this lab.';
+    return inv;
+  }
+  if(r.m==='conf'){
+    if(pm(lk.slice(0,2),'ip route')&&lk.length>=5&&lk.length<=7){
+      const dest=tk[2],mask=tk[3];
+      if(!ipOk(dest))return inv;
+      const len=maskLen(mask);
+      if(len<0)return `% Bad mask ${mask} for address ${dest}`;
+      if(((ipN(dest)&ipN(mask))>>>0)!==ipN(dest))return '%Inconsistent address and mask';
+      let p=4,outIf=null,nh=null,ad=1;
+      const maybeIf=normIf(tk[p]);
+      if(maybeIf){if(!r.ifs[maybeIf])return inv;outIf=maybeIf;p++}
+      if(p<tk.length&&ipOk(tk[p])){nh=tk[p];p++}
+      if(!outIf&&!nh)return inv;
+      if(p<tk.length){
+        if(!/^\d+$/.test(tk[p]))return inv;
+        ad=+tk[p];if(ad<1||ad>255)return inv;p++;
+      }
+      if(p!==tk.length)return inv;
+      if(nh&&Object.values(r.ifs).some(i=>i.ip===nh))return "%Invalid next hop address (it's this router)";
+      const ex=r.statics.find(s=>s.net===dest&&s.mask===mask&&s.nh===nh&&s.outIf===outIf);
+      if(ex)ex.ad=ad;else r.statics.push({net:dest,mask,len,nh,outIf,ad});
+      if(outIf&&!nh&&len===0)return '%Default route without gateway, if not a point-to-point interface, may impact performance';
+      return '';
+    }
+    if(pm(lk.slice(0,3),'no ip route')&&lk.length>=5&&lk.length<=8){
+      const dest=tk[3],mask=tk[4];
+      if(!ipOk(dest)||maskLen(mask)<0)return inv;
+      let p=5,outIf=null,nh=null;
+      if(p<tk.length){const mi=normIf(tk[p]);if(mi){outIf=mi;p++}}
+      if(p<tk.length&&ipOk(tk[p])){nh=tk[p];p++}
+      const before=r.statics.length;
+      r.statics=r.statics.filter(s=>!(s.net===dest&&s.mask===mask&&(!nh||s.nh===nh)&&(!outIf||s.outIf===outIf)));
+      return r.statics.length===before?'%No matching route to delete':'';
+    }
+    if(pm(lk,'ip routing')||pm(lk,'no ip domain-lookup'))return '';
+    if(lk[0]&&'hostname'.startsWith(lk[0])&&lk[0].length>3)return tk[1]==='R1'?'':'% Hostname changes are disabled in this lab.';
+    return inv;
+  }
+  return inv;
+}
+function simChecks(r){
+  const g0=r.ifs['GigabitEthernet0/0'],g1=r.ifs['GigabitEthernet0/1'],g2=r.ifs['GigabitEthernet0/2'];
+  const ifsOk=!g0.sh&&!g1.sh&&!g2.sh;
+  const stOk=ifsOk&&r.statics.some(s=>s.net==='10.2.10.0'&&s.len===24&&s.nh==='10.0.12.2'&&s.ad===1)
+    &&!r.statics.some(s=>s.net==='10.2.10.0'&&s.len===24&&s.nh!=='10.0.12.2'&&s.ad===1);
+  const flOk=ifsOk&&r.statics.some(s=>s.net==='10.2.20.0'&&s.len===24&&s.nh==='10.0.13.2'&&s.ad>110&&s.ad<255)
+    &&!r.statics.some(s=>s.net==='10.2.20.0'&&s.len===24&&s.ad<=110);
+  const dfOk=ifsOk&&r.statics.some(s=>s.net==='0.0.0.0'&&s.len===0&&s.nh==='203.0.113.2'&&s.ad<255);
+  const cfg=rShowRun(r);
+  return[
+   {t:'정적 경로: 10.2.10.0/24 → next-hop 10.0.12.2 (기본 AD 1)',ok:stOk},
+   {t:'부동 정적 경로(백업): 10.2.20.0/24 → next-hop 10.0.13.2, AD 111~254 (OSPF 110보다 큼)',ok:flOk},
+   {t:'기본 경로(default route): 0.0.0.0/0 → next-hop 203.0.113.2',ok:dfOk},
+   {t:'설정 저장(copy running-config startup-config)',ok:!!r.saved&&r.saved===cfg}];
+}
+
+/* ---------- state ---------- */
+const EXAM_MIN=25;
+let S={mode:null,i:0,A:{study:{},exam:{}},view:'home',deadline:0,finished:false};
+const hot=window.claude&&window.claude.hot;
+function save(){try{localStorage.setItem('rtq1',JSON.stringify(S))}catch(e){}}
+if(hot)hot.snapshot(()=>S);
+const app=document.getElementById('app');
+let tmp={};
+const ANS=()=>S.mode==='study'?S.A.study:S.A.exam;
+const maxPts=q=>q.type==='simlet'?q.subs.length:q.type==='sim'?3:1;
+const TN={mc:'객관식',multi:'Choose two',click:'토폴로지 클릭',match:'Drag and drop',cli:'CLI 입력',trace:'패킷 추적',order:'순서 맞추기',simlet:'Simlet',sim:'Simulation'};
+
+function header(){
+  EXAM=S.mode==='exam'&&S.view==='q';
+  document.body.classList.toggle('exam',EXAM);
+  const st=document.getElementById('stats'),map=document.getElementById('map');
+  if(EXAM){
+    document.getElementById('hTitle').textContent='Cisco 200-301 CCNA · Practice exam';
+    document.getElementById('hSub').textContent='Routing fundamentals · 시험 모드';
+    st.innerHTML=`<div class="stat"><b>${S.i+1} of ${Q.length}</b><span>Item</span></div><div class="stat"><b id="clock">--:--</b><span>Time remaining</span></div>`;
+    map.innerHTML='';tick();return;
+  }
+  document.getElementById('hTitle').textContent='라우팅 기초 실전 문제';
+  document.getElementById('hSub').textContent=S.mode==='review'?'시험 모드 해설 보기 · 내가 고른 답과 정답이 함께 나와요':'CCNA 200-301 · 강의 06 · 지문과 보기는 시험처럼 영어, 해설은 한국어';
+  if(S.view==='home'||!S.mode){st.innerHTML='';map.innerHTML='';return}
+  const A=ANS(),done=Object.keys(A).length,pts=Object.values(A).reduce((s,a)=>s+a.pts,0),mx=Q.reduce((s,q)=>s+maxPts(q),0);
+  st.innerHTML=`<div class="stat"><b>${done}/${Q.length}</b><span>푼 문제</span></div><div class="stat"><b>${Math.round(pts*10)/10}/${mx}</b><span>점수</span></div><div class="stat"><b><button class="btn" data-home="1" style="min-height:36px;padding:4px 12px;font-size:14px">모드 선택</button></b></div>`;
+  map.innerHTML=Q.map((q,k)=>{const a=A[q.id];const c=a?(a.pts>=maxPts(q)?'ok':a.pts>0?'part':'no'):'';return `<button data-go="${k}" class="${k===S.i&&S.view==='q'?'cur ':''}${c}" aria-label="문제 ${k+1}">${q.type==='simlet'?'S'+(k+1):q.type==='sim'?'Sim':k+1}</button>`}).join('')+`<button data-go="res" aria-label="결과">결과</button>`;
+}
+let timer=null;
+function tick(){
+  clearInterval(timer);
+  const f=()=>{const el=document.getElementById('clock');const left=Math.max(0,S.deadline-Date.now());
+    if(el){const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');el.classList.toggle('warn',left<180000)}
+    if(left<=0&&S.mode==='exam'&&!S.finished){finishExam(true)}};
+  f();timer=setInterval(f,1000);
+}
+
+function render(){
+  header();save();
+  if(S.view==='home'||!S.mode)return renderHome();
+  if(S.view==='res')return renderRes();
+  const q=Q[S.i],A=ANS(),st=A[q.id],showFb=S.mode!=='exam';tmp={};
+  const exhibitInModal=EXAM&&!['simlet','sim','click'].includes(q.type);
+  let left=q.topo?topoSVG(q.topo,q,showFb?st:null):'';
+  if(q.ex)left+=`<div class="ex"><h3>${EXAM?'':'<i></i>'}${esc(q.ex.t)}</h3><pre>${q.ex.c}</pre></div>`;
+  let body='';const lock=!!st&&showFb;
+  const exBtn=exhibitInModal&&left?`<button class="btn" id="exBtn" style="margin-bottom:12px">Exhibit</button>`:'';
+  if(q.type==='mc'||q.type==='multi'){
+    body=q.o.map((t,k)=>{let c='';if(lock){const right=q.type==='mc'?k===q.a:q.a.includes(k);const picked=q.type==='mc'?st.v===k:(st.v||[]).includes(k);c=right?'ok':picked?'no':''}
+      return `<button class="opt ${c}" data-o="${k}" ${lock?'disabled':''} aria-pressed="false"><span class="k">${'ABCDE'[k]}</span>${q.code?`<pre>${esc(t)}</pre>`:`<span>${esc(t)}</span>`}</button>`}).join('');
+    if(q.type==='multi'&&!lock&&!EXAM)body+=`<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>`;
+  }else if(q.type==='click'){
+    body=`<div class="how">${q.how}</div><div style="display:flex;flex-wrap:wrap;gap:8px">${q.hits.map(h=>{let c='';if(lock){c=h===q.a?'ok':h===st.v?'no':''}return `<button class="opt ${c}" style="width:auto;margin:0" data-h="${esc(h)}" ${lock?'disabled':''}><span>${esc(q.lab[h])}</span></button>`}).join('')}</div>`;
+  }else if(q.type==='cli'){
+    body=`<div class="how">${q.how}</div><div class="cons"><pre style="height:auto;padding-bottom:0">${esc(q.pre||'')}</pre><label for="cliIn"><span>${esc(q.prompt)}</span><input id="cliIn" autocomplete="off" autocapitalize="off" spellcheck="false" ${lock?'disabled value="'+esc(st.v||'')+'"':''}></label></div>${lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">Enter</button></div>'}`;
+  }else if(q.type==='match'){
+    body=`<div class="how">${q.how}</div><div id="mbox"></div>${lock?'':'<div class="acts"><button class="btn" id="rst">다시 놓기</button>'+(EXAM?'':'<button class="btn p" id="chk">답 확인</button>')+'</div>'}`;
+  }else if(q.type==='order'){
+    body=`<div class="how">${q.how}</div><ol class="ord" id="ord"></ol>${lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>'}`;
+  }else if(q.type==='trace'){
+    body=`<div class="scroll"><table class="trace"><thead><tr><th>Segment</th><th>802.1Q tag</th><th>Destination MAC</th></tr></thead><tbody>${q.rows.map((r,k)=>{
+      const v=lock?st.v[k]:[-1,-1];
+      const sel=(j,opts,name)=>{const c=lock?(v[j]===q.a[k][j]?'ok':'no'):'';return `<select id="tr${k}${name}" class="${c}" ${lock?'disabled':''} aria-label="${esc(r)} ${name}"><option value="-1">Select</option>${opts.map((o,m)=>`<option value="${m}" ${v[j]===m?'selected':''}>${esc(o)}</option>`).join('')}</select>`};
+      return `<tr><td>${esc(r)}</td><td>${sel(0,q.tags,'tag')}</td><td>${sel(1,q.macs,'mac')}</td></tr>`}).join('')}</tbody></table></div>${lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>'}`;
+  }else if(q.type==='simlet'){
+    const devs=Object.keys(q.dev);
+    body=`<div class="how">${EXAM?'Click a device to open its console. Type show commands and press Enter.':'장비를 고르고 show 명령을 직접 치세요. 줄임말(<code>sh ip ro</code>, <code>sh ip int br</code>)과 <code>| include</code>, <code>| section</code>도 돼요. <code>?</code>는 명령 목록.'}</div>
+    <div class="cons"><div class="bar"><span>Console</span>${devs.map((d,k)=>`<button class="dv ${k?'':'on'}" data-dv="${d}">${d}</button>`).join('')}</div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">${devs[0]}#</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Console input"></label></div>`+
+    q.subs.map((sq,j)=>`<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':st.v[j]===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${st.v[j]===sq.a?'ok':'no'}" style="margin-top:6px"><p style="margin:0">${sq.e}</p></div>`:''}</div>`).join('')+
+    (lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>');
+  }else if(q.type==='sim'){
+    body=`<div class="how">${q.how}</div><div class="cons"><div class="bar"><span>Console</span><button class="dv on">R1</button></div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">R1&gt;</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="R1 console input" ${lock?'disabled':''}></label></div>${lock||EXAM?'':'<div class="acts"><button class="btn" id="simReset">처음부터</button><button class="btn p" id="chk">채점</button></div>'}`;
+  }
+  body+='<div class="err" id="err"></div>';
+  let fb='';
+  if(lock){
+    let extra='';
+    if(q.type==='cli')extra=`<p>정답 명령: <code>${esc(q.ans)}</code>${st.v?' · 내 입력: <code>'+esc(st.v)+'</code>':''}</p>`;
+    if(q.type==='order'&&st.pts<1)extra='<p>정답 순서: '+q.items.map(t=>`<code>${esc(t)}</code>`).join(' → ')+'</p>';
+    if(q.type==='sim')extra='<ul>'+st.checks.map(c=>`<li>${c.ok?'✔':'✘'} ${esc(c.t)}</li>`).join('')+'</ul>';
+    const cls=st.pts>=maxPts(q)?'ok':st.pts>0?'part':'no';
+    const head=st.v==null&&q.type!=='sim'?'답하지 않았어요':cls==='ok'?'정답이에요':cls==='part'?`부분 정답 (${Math.round(st.pts*10)/10}/${maxPts(q)})`:'틀렸어요';
+    fb=`<div class="fb ${cls}"><b class="r">${head}</b>${extra}${q.type==='simlet'?'':'<p>'+q.e+'</p>'}<div class="key">핵심 · ${esc(q.key)}</div></div>`;
+  }
+  const last=S.i===Q.length-1;
+  const nav=EXAM?`<div class="acts"><span></span><button class="btn p" id="next">${last?'End exam':'Next >'}</button></div>`:
+    `<div class="acts"><button class="btn" id="prev" ${S.i?'':'style="visibility:hidden"'}>← 이전</button><button class="btn ${st?'p':''}" id="next">${last?'결과 보기':'다음 문제 →'}</button></div>`;
+  const tags=EXAM?'':`<div class="tagrow"><span class="tag t">${TN[q.type]}</span><span class="tag">${esc(q.topic)}</span></div>`;
+  const qno=EXAM?`<div class="qno">${TN[q.type]==='Simlet'||TN[q.type]==='Simulation'?TN[q.type]:'Question'}</div>`:`<div class="qno">QUESTION ${S.i+1} OF ${Q.length}</div>`;
+  const leftCol=left&&!exhibitInModal;
+  app.innerHTML=`<main>${leftCol?`<section class="left">${tags}${left}</section>`:''}<section class="right ${leftCol?'':'one'}">${leftCol?'':tags}${qno}<div class="stem">${esc(q.stem)}</div>${exBtn}${body}${fb}${nav}</section></main>`;
+  if(exhibitInModal&&left){document.getElementById('mBody').innerHTML=left;document.getElementById('exBtn').onclick=openModal}
+  bind(q,st,lock);
+}
+function openModal(){const m=document.getElementById('modal');m.classList.add('open');document.getElementById('mClose').focus()}
+function closeModal(){document.getElementById('modal').classList.remove('open');const b=document.getElementById('exBtn');if(b)b.focus()}
+document.getElementById('mClose').onclick=closeModal;
+document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function gradeVal(q,v){
+  if(v==null)return{v:null,pts:0};
+  if(q.type==='mc'||q.type==='click')return{v,pts:v===q.a?1:0};
+  if(q.type==='multi')return{v,pts:v.length===q.a.length&&q.a.every(x=>v.includes(x))?1:0};
+  if(q.type==='cli')return{v,pts:q.ok.some(r=>r.test(v.trim().toLowerCase().replace(/\s+/g,' ')))?1:0};
+  if(q.type==='match')return{v,pts:q.items.every((it,k)=>v[k]===it[1])?1:0};
+  if(q.type==='order')return{v,pts:v.every((x,k)=>x===k)?1:0};
+  if(q.type==='trace')return{v,pts:q.a.every((r,k)=>r[0]===v[k][0]&&r[1]===v[k][1])?1:0};
+  if(q.type==='simlet')return{v,pts:q.subs.filter((s,j)=>v[j]===s.a).length};
+  if(q.type==='sim'){const c=simChecks(v);return{v:null,checks:c,pts:Math.round(c.filter(x=>x.ok).length/c.length*3*10)/10}}
+}
+function record(q,v){const g=gradeVal(q,v);g.ok=g.pts>=maxPts(q);ANS()[q.id]=g}
+function err(t){const e=document.getElementById('err');if(e)e.textContent=t}
+function studyGrade(q,v){record(q,v);render();const f=app.querySelector('.fb');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'})}
+
+function collect(q){
+  const $=id=>document.getElementById(id);
+  if(q.type==='mc'||q.type==='click')return tmp.v??null;
+  if(q.type==='multi')return tmp.sel&&tmp.sel.size?[...tmp.sel].sort():null;
+  if(q.type==='cli'){const v=$('cliIn').value.trim();return v||null}
+  if(q.type==='match')return tmp.place.includes(-1)&&tmp.place.every(x=>x===-1)?null:tmp.place.slice();
+  if(q.type==='order')return tmp.ord.slice();
+  if(q.type==='trace'){const v=q.rows.map((_,k)=>[+$('tr'+k+'tag').value,+$('tr'+k+'mac').value]);return v.every(r=>r[0]<0&&r[1]<0)?null:v}
+  if(q.type==='simlet')return tmp.sub.every(x=>x==null)?null:tmp.sub.slice();
+  if(q.type==='sim')return tmp.r;
+}
+
+function bind(q,st,lock){
+  const $=id=>document.getElementById(id);
+  if(EXAM){$('next').onclick=()=>{record(q,collect(q));if(S.i<Q.length-1){S.i++;render();scrollTo(0,0)}else finishExam(false)}}
+  else{
+    $('prev').onclick=()=>{S.i--;render();scrollTo(0,0)};
+    $('next').onclick=()=>{if(S.i<Q.length-1)S.i++;else S.view='res';render();scrollTo(0,0)};
+  }
+  const exam=EXAM;
+  if(q.type==='simlet'){tmp.sub=lock?st.v.slice():q.subs.map(()=>null);setupConsole(q,lock)}
+  if(q.type==='sim'){tmp.r=newRouter();setupSim(q,lock)}
+  if(q.type==='match'){tmp.place=lock?st.v.slice():q.items.map(()=>-1);drawMatch(q,lock?st:null)}
+  if(q.type==='order'){tmp.ord=lock?st.v.slice():q.start.slice();drawOrd(q,lock?st:null)}
+  if(lock)return;
+  if(q.type==='mc')app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;if(exam){tmp.v=k;app.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('sel',x===b))}else studyGrade(q,k)});
+  if(q.type==='multi'){tmp.sel=new Set();app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;tmp.sel.has(k)?tmp.sel.delete(k):tmp.sel.add(k);b.classList.toggle('sel');b.setAttribute('aria-pressed',tmp.sel.has(k));err('')});
+    if(!exam)$('chk').onclick=()=>{if(tmp.sel.size!==q.n)return err('보기를 정확히 '+q.n+'개 골라 주세요.');studyGrade(q,[...tmp.sel].sort())}}
+  if(q.type==='click'){const pick=h=>{if(exam){tmp.v=h;app.querySelectorAll('[data-h]').forEach(x=>x.classList.toggle('sel',x.dataset.h===h));app.querySelectorAll('[data-hit] rect').forEach(r=>r.setAttribute('stroke',r.parentNode.dataset.hit===h?'#1d4f91':'#666'))}else studyGrade(q,h)};
+    app.querySelectorAll('[data-hit]').forEach(g=>{g.onclick=()=>pick(g.dataset.hit);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.hit)}}});
+    app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>pick(b.dataset.h))}
+  if(q.type==='cli'){const i=$('cliIn');const go=()=>{if(!i.value.trim())return err('명령을 입력해 주세요.');studyGrade(q,i.value.trim())};
+    i.onkeydown=e=>{err('');if(e.key==='Enter'&&!exam)go()};if(!exam)$('chk').onclick=go}
+  if(q.type==='match'){$('rst').onclick=()=>{tmp.place=q.items.map(()=>-1);tmp.pick=null;drawMatch(q,null)};
+    if(!exam)$('chk').onclick=()=>{if(tmp.place.includes(-1))return err('카드를 모두 놓아 주세요.');studyGrade(q,tmp.place.slice())}}
+  if(q.type==='order'&&!exam)$('chk').onclick=()=>studyGrade(q,tmp.ord.slice());
+  if(q.type==='trace'&&!exam){$('chk').onclick=()=>{const v=collect(q);if(!v||v.some(r=>r[0]<0||r[1]<0))return err('모든 칸을 골라 주세요.');studyGrade(q,v)};app.querySelectorAll('select').forEach(s=>s.onchange=()=>err(''))}
+  if(q.type==='simlet'){app.querySelectorAll('[data-sq]').forEach(b=>b.onclick=()=>{const j=+b.dataset.sq,k=+b.dataset.o;tmp.sub[j]=k;app.querySelectorAll(`[data-sq="${j}"]`).forEach(x=>x.classList.toggle('sel',x===b));err('')});
+    if(!exam)$('chk').onclick=()=>{if(tmp.sub.includes(null))return err('질문 '+q.subs.length+'개에 모두 답해 주세요.');studyGrade(q,tmp.sub.slice())}}
+  if(q.type==='sim'&&!exam){$('chk').onclick=()=>studyGrade(q,tmp.r);$('simReset').onclick=()=>{tmp.r=newRouter();setupSim(q,false)}}
+}
+
+function consoleUI(onCmd,getPrompt,greet){
+  const out=document.getElementById('out'),inp=document.getElementById('cin'),pr=document.getElementById('pr');
+  const hist=[];let hp=0;
+  out.textContent=greet;pr.textContent=getPrompt();
+  inp.onkeydown=e=>{
+    if(e.key==='Enter'){const c=inp.value;const p=getPrompt();const o=onCmd(c);out.textContent+=(out.textContent?'\n':'')+p+c+(o?'\n'+o:'');if(c.trim()){hist.push(c);hp=hist.length}inp.value='';pr.textContent=getPrompt();out.scrollTop=out.scrollHeight}
+    else if(e.key==='ArrowUp'){if(hp>0){hp--;inp.value=hist[hp]}e.preventDefault()}
+    else if(e.key==='ArrowDown'){if(hp<hist.length){hp++;inp.value=hist[hp]||''}e.preventDefault()}};
+  return{out,inp,pr};
+}
+function setupConsole(q){
+  let cur=Object.keys(q.dev)[0];const logs={};
+  const ui=consoleUI(c=>simletExec(q.dev[cur],c),()=>cur+'#','');
+  const sw=d=>{logs[cur]=ui.out.textContent;cur=d;ui.out.textContent=logs[d]||'';ui.pr.textContent=d+'#';app.querySelectorAll('[data-dv]').forEach(b=>b.classList.toggle('on',b.dataset.dv===d));ui.inp.focus({preventScroll:true})};
+  app.querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>sw(b.dataset.dv));
+  ui.out.textContent=Object.keys(q.dev)[0]+'# ';ui.out.textContent='';
+}
+function setupSim(q,lock){
+  const r=tmp.r;
+  consoleUI(c=>routerExec(r,c),()=>prompt(r),'Press RETURN to get started.\n');
+  if(lock)document.getElementById('out').textContent='(채점이 끝났어요. 다시 해 보려면 결과 화면에서 "틀린 문제만 다시 풀기"를 누르세요.)';
+}
+
+function drawMatch(q,st){
+  const box=document.getElementById('mbox');const P=tmp.place;
+  const chip=k=>{let c='';if(st)c=P[k]===q.items[k][1]?'ok':'no';else if(tmp.pick===k)c='pick';
+    return `<button class="chip ${c}" data-c="${k}" draggable="${!st}" ${st?'disabled':''}>${esc(q.items[k][0])}</button>`};
+  const pool=q.items.map((_,k)=>k).filter(k=>P[k]===-1);
+  box.innerHTML=(st?'':`<div class="pool" data-s="-1" aria-label="Answer options">${pool.map(chip).join('')||'<span style="color:var(--sub);font-size:14px">모든 카드를 놓았어요.</span>'}</div>`)+
+   `<div class="slots">${q.cats.map((c,s)=>`<div class="slot" data-s="${s}" tabindex="${st?-1:0}" role="button" aria-label="${esc(c)}"><h4>${esc(c)}</h4>${q.items.map((_,k)=>k).filter(k=>P[k]===s).map(chip).join('')}</div>`).join('')}</div>`;
+  if(st)return;
+  box.querySelectorAll('.chip').forEach(b=>{
+    b.onclick=e=>{e.stopPropagation();const k=+b.dataset.c;if(P[k]!==-1){P[k]=-1;tmp.pick=null}else tmp.pick=tmp.pick===k?null:k;err('');drawMatch(q,null)};
+    b.ondragstart=e=>{e.dataTransfer.setData('text/plain',b.dataset.c)}});
+  box.querySelectorAll('[data-s]').forEach(z=>{const s=+z.dataset.s;
+    const drop=k=>{P[k]=s;tmp.pick=null;err('');drawMatch(q,null)};
+    z.onclick=()=>{if(tmp.pick!=null)drop(tmp.pick)};
+    z.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&tmp.pick!=null){e.preventDefault();drop(tmp.pick)}};
+    z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');
+    z.ondrop=e=>{e.preventDefault();z.classList.remove('over');const k=+e.dataTransfer.getData('text/plain');if(!isNaN(k))drop(k)}});
+}
+function drawOrd(q,st){
+  const ol=document.getElementById('ord');const O=tmp.ord;
+  ol.innerHTML=O.map((x,p)=>`<li class="${st?(x===p?'ok':'no'):''}"><code>${esc(q.items[x])}</code>${st?'':`<button data-u="${p}" aria-label="위로" ${p?'':'disabled'}>↑</button><button data-d="${p}" aria-label="아래로" ${p<O.length-1?'':'disabled'}>↓</button>`}</li>`).join('');
+  if(st)return;
+  ol.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const p=+b.dataset.u;[O[p-1],O[p]]=[O[p],O[p-1]];drawOrd(q,null);const n=ol.querySelector(`[data-u="${p-1}"]`)||ol.querySelector(`[data-d="${p-1}"]`);if(n)n.focus()});
+  ol.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const p=+b.dataset.d;[O[p+1],O[p]]=[O[p],O[p+1]];drawOrd(q,null);const n=ol.querySelector(`[data-d="${p+1}"]`)||ol.querySelector(`[data-u="${p+1}"]`);if(n)n.focus()});
+}
+
+function finishExam(timeout){S.finished=true;S.timeout=!!timeout;clearInterval(timer);Q.forEach(q=>{if(!S.A.exam[q.id])S.A.exam[q.id]={v:null,pts:0,ok:false,...(q.type==='sim'?{checks:simChecks(newRouter())}:{})}});S.mode='review';S.view='res';render();scrollTo(0,0)}
+
+function renderHome(){
+  const ex=S.A.exam&&S.finished;
+  app.innerHTML=`<div class="res" style="max-width:1100px"><h2 style="font-size:clamp(26px,3.4vw,38px)">어떻게 풀까요?</h2><p style="color:var(--sub);margin:0">같은 ${Q.length}문제(객관식·토폴로지 클릭·드래그 앤 드롭·순서·CLI 입력·Simlet 2개·Sim 1개)를 두 가지 방식으로 풀 수 있어요.</p>
+  <div class="modes">
+   <div class="mode"><h3>공부 모드</h3><ul><li>답하면 바로 정답과 한국어 해설</li><li>문제 사이를 자유롭게 이동</li><li>문제가 되는 링크·장비를 빨간색으로 표시</li></ul><button class="btn p" id="goStudy">${Object.keys(S.A.study).length?'이어서 풀기':'공부 모드 시작'}</button></div>
+   <div class="mode"><h3>시험 모드</h3><ul><li>${EXAM_MIN}분 제한, 시간이 끝나면 자동 종료</li><li>다음으로 넘기면 돌아갈 수 없음</li><li>끝날 때까지 정답을 보여 주지 않음</li><li>Pearson VUE처럼 흰 화면, 흑백 토폴로지, Exhibit 버튼</li><li>점수는 300~1000 환산(합격선 약 825)</li></ul>
+     <div class="mock"><div><span>Cisco 200-301 CCNA</span><span>Time remaining 24:58</span></div><div>Refer to the exhibit. Which two actions are required? (Choose two.)</div></div>
+     <button class="btn p" id="goExam">${S.mode==='exam'&&!S.finished?'시험 이어서':'시험 모드 시작'}</button>${ex?'<button class="btn" id="goReview">지난 시험 결과 보기</button>':''}</div>
+  </div></div>`;
+  document.getElementById('goStudy').onclick=()=>{S.mode='study';S.view='q';S.i=S.i||0;render();scrollTo(0,0)};
+  document.getElementById('goExam').onclick=()=>{if(!(S.mode==='exam'&&!S.finished)){S.A.exam={};S.i=0;S.finished=false;S.deadline=Date.now()+EXAM_MIN*60000}S.mode='exam';S.view='q';render();scrollTo(0,0)};
+  const gr=document.getElementById('goReview');if(gr)gr.onclick=()=>{S.mode='review';S.view='res';render()};
+}
+
+function renderRes(){
+  const A=ANS(),mx=Q.reduce((s,q)=>s+maxPts(q),0),pts=Object.values(A).reduce((s,a)=>s+a.pts,0);
+  const scaled=Math.round(300+700*pts/mx),review=S.mode==='review';
+  const topics=[...new Set(Q.map(q=>q.topic))].map(t=>{const qs=Q.filter(q=>q.topic===t);const g=qs.reduce((s,q)=>s+(A[q.id]?A[q.id].pts:0),0);const n=qs.reduce((s,q)=>s+maxPts(q),0);return{t,g,n}});
+  const wrong=Q.map((q,k)=>({q,k})).filter(x=>!A[x.q.id]||!A[x.q.id].ok);
+  const pass=scaled>=825;
+  app.innerHTML=`<div class="res"><h2>${review?(S.timeout?'시간이 끝났어요 · ':'')+scaled+' / 1000':Math.round(pts*10)/10+' / '+mx+'점'}</h2>
+  <p style="color:var(--sub);margin:0">${review?(pass?'합격선(약 825)을 넘었어요.':'합격선(약 825)에 '+(825-scaled)+'점 모자라요.')+' 실제 시험의 환산 방식은 공개되지 않아서 이 점수는 참고용이에요.':Object.keys(A).length<Q.length?'아직 안 푼 문제가 '+(Q.length-Object.keys(A).length)+'개 있어요.':'틀린 문제를 다시 풀어 보세요.'}</p>
+  ${review?`<div class="gauge"><i style="width:${(scaled-300)/7}%"></i><s style="left:${(825-300)/7}%"></s></div><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--sub)"><span>300</span><span>합격선 약 825</span><span>1000</span></div>`:''}
+  <div class="bars">${topics.map(x=>`<div class="bar2"><span>${esc(x.t)}</span><span class="tr"><i style="width:${Math.round(x.g/x.n*100)}%"></i></span><span>${Math.round(x.g*10)/10}/${x.n}</span></div>`).join('')}</div>
+  ${wrong.length?`<h3 style="font:700 18px 'Red Hat Display';margin:0 0 10px">${review?'해설 보기 (틀리거나 못 푼 문제)':'다시 볼 문제'}</h3><div class="wl">${wrong.map(x=>`<button data-go="${x.k}"><b>${x.q.type==='sim'?'Sim':'Q'+(x.k+1)}</b> · ${esc(x.q.topic)} · ${esc(TN[x.q.type])}${A[x.q.id]&&A[x.q.id].v!=null||x.q.type==='sim'&&A[x.q.id]?'':' (답 안 함)'}</button>`).join('')}</div>`:''}
+  <div class="acts">${review?'<button class="btn" data-go="0">1번부터 해설 보기</button>':'<button class="btn" id="redo">틀린 문제만 다시 풀기</button>'}<button class="btn" data-home="1">모드 선택으로</button></div></div>`;
+  const rd=document.getElementById('redo');if(rd)rd.onclick=()=>{wrong.forEach(x=>delete A[x.q.id]);S.view='q';S.i=wrong.length?wrong[0].k:0;render()};
+}
+
+document.addEventListener('click',e=>{
+  const h=e.target.closest('[data-home]');if(h){if(S.mode==='review')S.mode=null;S.view='home';render();scrollTo(0,0);return}
+  const b=e.target.closest('[data-go]');if(!b||EXAM)return;const g=b.dataset.go;if(g==='res')S.view='res';else{S.view='q';S.i=+g}render();scrollTo(0,0)});
+
+function start(d){
+  if(d&&d.A)S=Object.assign(S,d);else{try{const s=JSON.parse(localStorage.getItem('rtq1'));if(s&&s.A)S=s}catch(e){}}
+  if(S.mode==='exam'&&!S.finished&&Date.now()>S.deadline){finishExam(true);return}
+  render();
+}
+hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
+}
+</script>
+</body>
+</html>
