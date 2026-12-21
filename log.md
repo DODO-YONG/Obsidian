@@ -885,3 +885,6 @@
 
 ## [2026-12-10] output | Slack 워크스페이스 삭제
 - 사용자가 워크스페이스 MJ 직접 삭제(앱 설정 3개 포함). [[알림·감시]]·[[개발 보드]]·index 갱신.
+
+## [2026-12-21] ingest | Packt CCNA 200-301 강의 → 한국어 강의 노트 13강
+- 원본: GitHub packtpublishing/cisco-ccna-200-301-the-complete-guide-to-getting-certified (MIT). Study Notes·실습 PDF 글을 뽑아 정리, 설명 한국어·용어/문제 영어. 01~07 Claude, 08~13 agy. [[Packt CCNA 200-301 강의_261221]]·[[ccna]]·index 갱신.

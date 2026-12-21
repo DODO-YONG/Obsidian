@@ -31,6 +31,8 @@
 
 - [[ccna]] — 허브: CCNA 200-301 공부 노트(개념 정리·자료 요약). 문제 연습은 ccna-coach
 - [[_ccna 도메인 메모]] — 시험 형식(120분·약 100문항)과 6개 출제 영역 비중
+- [[Packt CCNA 200-301 강의_261221]] — Packt CCNA 강의(GitHub, MIT)로 만든 한국어 강의 노트 목차·실습·5주 진도표
+  - 강의 01~13: [[CCNA 강의 01 네트워크 기초와 OSI 모델_261221|01 OSI]] · [[CCNA 강의 02 IPv4 주소와 주소 클래스_261221|02 IPv4]] · [[CCNA 강의 03 서브넷팅과 VLSM_261221|03 서브넷팅]] · [[CCNA 강의 04 IOS와 시스코 장비 기본_261221|04 IOS]] · [[CCNA 강의 05 패킷의 일생과 트러블슈팅_261221|05 패킷·트러블슈팅]] · [[CCNA 강의 06 라우팅 기초와 동적 라우팅_261221|06 라우팅]] · [[CCNA 강의 07 OSPF_261221|07 OSPF]] · [[CCNA 강의 08 VLAN·Inter-VLAN·DHCP·HSRP_261221|08 VLAN·DHCP·HSRP]] · [[CCNA 강의 09 STP와 EtherChannel_261221|09 STP·EtherChannel]] · [[CCNA 강의 10 스위치 보안·ACL·NAT_261221|10 보안·ACL·NAT]] · [[CCNA 강의 11 IPv6와 WAN_261221|11 IPv6·WAN]] · [[CCNA 강의 12 보안 위협·장비 보안·장비 관리·QoS_261221|12 보안·관리·QoS]] · [[CCNA 강의 13 클라우드·무선·자동화·AI_261221|13 클라우드·무선·자동화]]
 
 # 📁 프로젝트: laptop-helper
 
