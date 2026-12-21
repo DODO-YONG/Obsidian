@@ -74,8 +74,8 @@ foot,footer{display:block;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)
  <div class="step"><b>2 · 실전 문제 (공부 모드)</b>바로 해설을 보며 틀린 개념 메우기.</div>
  <div class="step"><b>3 · 실전 문제 (시험 모드)</b>시간 제한·되돌아가기 없음. 825점 이상 목표.</div>
 </div>
-<section class="plan" aria-labelledby="planH"><h2 id="planH">공부 순서 체크리스트<small>5주 계획 · 하루 1~2시간 · 체크는 이 브라우저에 저장</small></h2>
-<div class="pbar"><span class="t"><i id="pfill"></i></span><span id="ptxt"></span><button class="preset" id="preset">체크 모두 지우기</button></div>
+<section class="plan" aria-labelledby="planH"><h2 id="planH">공부 순서 체크리스트<small>5주 계획 · 하루 1~2시간 · 체크는 내 계정에 저장돼 다른 기기에서도 이어져요</small></h2>
+<div class="pbar"><span class="t"><i id="pfill"></i></span><span id="ptxt"></span><span id="sync" style="font-size:13px"></span><button class="preset" id="preset">체크 모두 지우기</button></div>
 <div class="weeks" id="weeks"></div></section>
 <main id="list"></main>
 <footer>실전 문제 "준비 중"은 만드는 중이에요. 완성되면 이 페이지의 버튼이 바뀌어요.</footer>
@@ -159,8 +159,31 @@ function drawPlan(){
  document.getElementById('pfill').style.width=(n/tot*100)+'%';document.getElementById('ptxt').textContent=n+' / '+tot+' 완료';
 }
 drawPlan();
-document.getElementById('weeks').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;ck[k]=e.target.checked;try{localStorage.setItem('ccnaHubPlan',JSON.stringify(ck))}catch(x){}drawPlan();const el=document.querySelector('[data-k="'+k+'"]');if(el)el.focus()});
-const pr=document.getElementById('preset');let arm=0;pr.onclick=()=>{if(!arm){arm=1;pr.textContent='한 번 더 누르면 지워져요';setTimeout(()=>{arm=0;pr.textContent='체크 모두 지우기'},3000);return}arm=0;pr.textContent='체크 모두 지우기';ck={};try{localStorage.removeItem('ccnaHubPlan')}catch(x){}drawPlan()};
+const syncEl=document.getElementById('sync');const setSync=t=>{syncEl.textContent=t};
+let ref=null,dirty=false,busy=false,gotServer=false;
+const saveLocal=()=>{try{localStorage.setItem('ccnaHubPlan',JSON.stringify(ck))}catch(x){}};
+async function push(){if(!ref||busy)return;if(!gotServer){dirty=true;return}busy=true;dirty=false;setSync('· 저장 중…');
+ try{await ref.set({ck:Object.assign({},ck),at:Date.now()});setSync('· 동기화됨')}catch(e){setSync('· 저장 실패, 이 브라우저에만 저장됨')}
+ busy=false;if(dirty)push()}
+const changed=k=>{saveLocal();drawPlan();const el=document.querySelector('[data-k="'+k+'"]');if(el)el.focus();if(ref)push()};
+document.getElementById('weeks').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;ck[k]=e.target.checked;changed(k)});
+setSync('· 이 브라우저에 저장됨');
+(async()=>{try{
+ const cl=window.claude;if(!cl||!cl.use){setSync('· 이 브라우저에만 저장됨');return}
+ const [db,user]=await Promise.all([cl.use('db'),cl.use('user')]);
+ if(!db||!user){setSync('· 로그인하면 다른 기기와 동기화돼요');return}
+ const id=await user.id();if(!id){setSync('· 이 브라우저에만 저장됨');return}
+ ref=db.doc('data/users/'+id+'/plan');setSync('· 동기화 확인 중…');
+ const tm=setTimeout(()=>{if(!gotServer)setSync('· 동기화 응답이 늦어요, 이 브라우저에는 저장돼요')},10000);
+ ref.onSnapshot(snap=>{
+  if(snap.metadata&&snap.metadata.fromCache&&!snap.exists)return;
+  if(snap.exists){const d=snap.data();if(!(snap.metadata&&snap.metadata.hasPendingWrites)){ck=Object.assign({},d.ck||{});saveLocal();drawPlan()}}
+  if(!gotServer&&!(snap.metadata&&snap.metadata.fromCache)){gotServer=true;clearTimeout(tm);
+   if(!snap.exists&&Object.keys(ck).some(k=>ck[k]))push();else setSync('· 동기화됨');
+   if(dirty)push()}
+ },err=>{clearTimeout(tm);setSync('· 동기화 실패, 이 브라우저에만 저장됨')});
+}catch(e){setSync('· 이 브라우저에만 저장됨')}})();
+const pr=document.getElementById('preset');let arm=0;pr.onclick=()=>{if(!arm){arm=1;pr.textContent='한 번 더 누르면 지워져요';setTimeout(()=>{arm=0;pr.textContent='체크 모두 지우기'},3000);return}arm=0;pr.textContent='체크 모두 지우기';ck={};saveLocal();drawPlan();if(ref)push()};
 addEventListener('claude:export',e=>e.detail.setRows('#list',C.map(c=>({'강의':c.n,'주제':c.t,'공부 페이지':A+c.s,'실전 문제':c.q?c.q.map(q=>A+q[1]).join(' '):'준비 중'}))));
 }
 </script>
