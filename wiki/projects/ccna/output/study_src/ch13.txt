@@ -1,0 +1,164 @@
+###OUT
+2026_12_21_study_13_cloud_wireless_automation.html
+###TITLE
+클라우드·무선·자동화 공부
+###KICK
+CCNA 200-301 · 강의 13 · Network Access + Automation and Programmability
+###H1
+Cloud, Wireless, Automation and AI
+###LEAD
+클라우드 서비스 모델과 가상화, 무선 LAN 표준·채널·AP 구조·보안, 그리고 CCNA의 10%를 차지하는 자동화(SDN, REST API, JSON, Ansible·Terraform)와 AI/ML까지. 외울 표가 많은 단원이라 비교표 위주로 정리했어요.
+###SEARCH
+A bilingual Korean and English CCNA 200-301 study guide on cloud computing service and deployment models, virtualization and containers, 802.11 standards, frequency bands and non-overlapping channels, autonomous and lightweight access points with WLC and CAPWAP, wireless security with WPA2 and WPA3, software-defined networking planes and APIs, REST APIs with HTTP verbs and status codes, JSON, configuration management tools such as Ansible, Puppet, Chef and Terraform, and AI and machine learning in network operations. Comparison tables, diagrams and exam-style English sentences, with an English-only toggle.
+###KEY
+st13
+###QUIZ
+
+###SEC
+[
+{id:'cloud',nav:'Cloud models',t:'클라우드 서비스·배포 모델',en:'Cloud service and deployment models',
+why:`서버를 직접 사서 설치하는 대신 <b>필요한 만큼 빌려 쓰는</b> 것이 클라우드예요. "어디까지 내가 관리하냐"에 따라 모델이 나뉘어요.`,
+body:`<p><b>NIST가 정의한 클라우드의 5가지 특징</b>: on-demand self-service(직접 바로 만듦), broad network access(어디서나 네트워크로), <b>resource pooling</b>(여러 고객이 자원 공유), <b>rapid elasticity</b>(빨리 늘리고 줄임), <b>measured service</b>(쓴 만큼 과금).</p>
+<div class="tbl"><table><tr><th>모델</th><th>제공자가 주는 것</th><th>내가 관리하는 것</th><th>예</th></tr>
+<tr><td><b>IaaS</b></td><td>서버·저장소·네트워크(가상)</td><td><b>OS부터 위 전부</b></td><td>AWS EC2, Azure VM</td></tr>
+<tr><td><b>PaaS</b></td><td>+ OS·런타임·DB 같은 <b>개발 플랫폼</b></td><td>내 응용 프로그램·데이터</td><td>Google App Engine, Heroku</td></tr>
+<tr><td><b>SaaS</b></td><td><b>완성된 소프트웨어</b></td><td>사용만(설정·데이터)</td><td>Microsoft 365, Webex, Gmail</td></tr></table></div>
+<p><b>배포 모델</b>: <b>Public</b>(누구나, AWS·Azure), <b>Private</b>(한 조직 전용), <b>Hybrid</b>(둘을 섞어 연결), Community(같은 목적의 여러 조직이 공유).</p>
+<p>클라우드 연결: 인터넷, 인터넷 위 VPN, 전용 WAN(MPLS, AWS Direct Connect 같은 private 연결), intercloud exchange.</p>`,
+eng:['In <b>IaaS</b>, the customer manages the operating system and applications, while the provider manages the physical infrastructure.','<b>SaaS</b> delivers complete applications such as email to end users.','A <b>hybrid cloud</b> combines private and public cloud resources.','<b>Rapid elasticity</b> allows resources to scale up and down quickly.']},
+
+{id:'virt',nav:'Virtualization',t:'가상화와 컨테이너',en:'Virtualization and containers',
+why:`서버 한 대에 서비스 하나만 돌리면 CPU가 놀아요. 한 대의 물리 서버를 여러 <b>가상 서버</b>로 나눠 쓰는 기술이 클라우드의 바탕이에요.`,
+body:`<ul><li><b>Hypervisor</b>: 하드웨어를 나눠 여러 <b>VM</b>에 줘요.
+<ul><li><b>Type 1 (bare-metal)</b>: 하드웨어 위에 바로. VMware ESXi, Hyper-V, KVM. 데이터센터용</li>
+<li><b>Type 2 (hosted)</b>: Windows·macOS 같은 OS 위에 프로그램으로. VirtualBox, VMware Workstation</li></ul></li>
+<li>VM마다 <b>OS가 통째로</b> 들어가서 무겁지만 완전히 분리돼요.</li>
+<li><b>Container</b>(Docker): <b>호스트 OS의 커널을 공유</b>하고 앱과 라이브러리만 담아서 가볍고 몇 초 만에 떠요. 여러 container 관리는 <b>Kubernetes</b>.</li>
+<li>VM끼리는 hypervisor 안의 <b>virtual switch(vSwitch)</b>로 연결되고, 물리 NIC로 밖에 나가요(VLAN trunk도 가능).</li></ul>`,
+fig:`<svg viewBox="0 0 520 230" role="img" aria-label="VM vs container"><g font-family="Red Hat Text" font-size="12" fill="#e9eefc" text-anchor="middle">
+<text x="130" y="18" fill="#a3b2dc" font-size="13">Virtual machines</text><text x="390" y="18" fill="#a3b2dc" font-size="13">Containers</text>
+<g><rect x="20" y="190" width="220" height="28" fill="#33467f"/><text x="130" y="208">Hardware</text><rect x="20" y="158" width="220" height="28" fill="#2c62c9"/><text x="130" y="176">Hypervisor (type 1)</text>
+<g fill="#16234f" stroke="#a9c6ff"><rect x="20" y="40" width="70" height="114"/><rect x="95" y="40" width="70" height="114"/><rect x="170" y="40" width="70" height="114"/></g>
+<g fill="#7d4fd8"><rect x="25" y="118" width="60" height="30"/><rect x="100" y="118" width="60" height="30"/><rect x="175" y="118" width="60" height="30"/></g>
+<text x="55" y="137">Guest OS</text><text x="130" y="137">Guest OS</text><text x="205" y="137">Guest OS</text><text x="55" y="80">App</text><text x="130" y="80">App</text><text x="205" y="80">App</text></g>
+<g><rect x="280" y="190" width="220" height="28" fill="#33467f"/><text x="390" y="208">Hardware</text><rect x="280" y="158" width="220" height="28" fill="#0f6e56"/><text x="390" y="176">Host OS (공유 kernel)</text><rect x="280" y="126" width="220" height="28" fill="#1d9e75"/><text x="390" y="144">Container engine (Docker)</text>
+<g fill="#16234f" stroke="#4fc1c6"><rect x="280" y="70" width="70" height="52"/><rect x="355" y="70" width="70" height="52"/><rect x="430" y="70" width="70" height="52"/></g><text x="315" y="100">App</text><text x="390" y="100">App</text><text x="465" y="100">App</text></g></g></svg>`,
+cap:'VM은 OS를 각자, container는 커널을 공유.',
+eng:['A <b>type 1 hypervisor</b> runs directly on the hardware.','Containers share the <b>host operating system kernel</b>, so they are smaller and start faster than VMs.','Virtual machines connect to the physical network through a <b>virtual switch</b>.']},
+
+{id:'wlan',nav:'802.11 basics',t:'무선 LAN 기초',en:'802.11 wireless fundamentals',
+why:`무선은 <b>공기를 같이 쓰는 매체</b>라서 유선과 규칙이 달라요. 한 번에 한 장비만 말할 수 있고(half-duplex), 채널이 겹치면 서로 방해해요.`,
+body:`<div class="tbl"><table><tr><th>표준</th><th>대역</th><th>최대 속도</th><th>이름</th></tr>
+<tr><td>802.11b</td><td>2.4 GHz</td><td>11 Mbps</td><td></td></tr><tr><td>802.11a</td><td>5 GHz</td><td>54 Mbps</td><td></td></tr><tr><td>802.11g</td><td>2.4 GHz</td><td>54 Mbps</td><td></td></tr>
+<tr><td>802.11n</td><td>2.4 / 5</td><td>600 Mbps</td><td>Wi-Fi 4</td></tr><tr><td>802.11ac</td><td><b>5 GHz만</b></td><td>약 6.9 Gbps</td><td>Wi-Fi 5</td></tr><tr><td>802.11ax</td><td>2.4 / 5 / <b>6</b></td><td>약 9.6 Gbps</td><td>Wi-Fi 6 / 6E</td></tr></table></div>
+<p><b>2.4 GHz</b>: 멀리 가고 벽을 잘 뚫지만 혼잡. <b>겹치지 않는 채널은 1, 6, 11</b> 세 개뿐. <b>5 GHz</b>: 채널이 많고 빠르지만 거리가 짧아요.</p>
+<p><b>CSMA/CA</b>(Collision Avoidance): 무선은 보내면서 충돌을 감지할 수 없어서, <b>보내기 전에 기다리고 ACK로 확인</b>해요. (유선 hub는 CSMA/CD)</p>
+<div class="tbl"><table><tr><th>용어</th><th>뜻</th></tr>
+<tr><td><b>SSID</b></td><td>무선 네트워크 이름</td></tr><tr><td><b>BSS</b></td><td>AP 하나 + 그 클라이언트들(cell)</td></tr><tr><td><b>BSSID</b></td><td>그 AP 무선의 <b>MAC 주소</b></td></tr>
+<tr><td><b>ESS</b></td><td>같은 SSID의 AP 여러 대를 유선으로 묶어 <b>roaming</b> 가능하게</td></tr><tr><td>IBSS</td><td>AP 없이 단말끼리(ad hoc)</td></tr><tr><td>DS</td><td>AP들을 잇는 유선망(distribution system)</td></tr></table></div>`,
+eng:['The non-overlapping channels in the 2.4 GHz band are <b>1, 6 and 11</b>.','Wireless clients use <b>CSMA/CA</b> because they cannot detect collisions while transmitting.','The <b>BSSID</b> is the MAC address of the access point radio.','An <b>ESS</b> uses multiple APs with the same SSID to allow roaming.'],
+trap:['802.11ac는 <b>5 GHz만</b>. "2.4 GHz에서 ac"는 오답.','무선은 CSMA/<b>CA</b>(CD 아님), half-duplex.']},
+
+{id:'ap',nav:'AP & WLC',t:'AP 구조와 WLC',en:'AP architectures, WLC and CAPWAP',
+why:`AP가 몇 대면 하나씩 설정해도 되지만, 수백 대면 중앙에서 관리해야 해요. 그래서 AP를 "똑똑하게 혼자 동작"시킬지 "컨트롤러가 조종"할지 구조가 나뉘어요.`,
+body:`<div class="tbl"><table><tr><th>구조</th><th>설명</th><th>스위치 포트</th></tr>
+<tr><td><b>Autonomous AP</b></td><td>AP마다 따로 설정. SSID마다 VLAN을 직접 연결</td><td><b>trunk</b>(SSID별 VLAN)</td></tr>
+<tr><td><b>Lightweight AP + WLC</b></td><td>WLC가 중앙 관리. <b>split-MAC</b>: 실시간 일(beacon, ACK)은 AP, 인증·roaming·RF 관리는 WLC</td><td>AP: <b>access</b>(관리 VLAN), WLC: <b>trunk</b>(보통 LAG)</td></tr>
+<tr><td>Cloud-managed</td><td>Meraki처럼 클라우드 대시보드에서 관리</td><td>-</td></tr></table></div>
+<p><b>CAPWAP</b>: AP ↔ WLC 터널. <b>UDP 5246 = control</b>(DTLS로 암호화), <b>UDP 5247 = data</b>(사용자 트래픽, 암호화는 선택). Local mode AP는 사용자 트래픽을 모두 터널로 WLC에 보내서, WLC가 각 SSID를 해당 VLAN으로 풀어요.</p>
+<p><b>AP mode</b>: <b>Local</b>(기본, 데이터 전부 WLC로), <b>FlexConnect</b>(지사 AP가 WLC 연결이 끊겨도 로컬에서 스위칭), <b>Monitor</b>(전파 감시·rogue 탐지), <b>Sniffer</b>(패킷 캡처), <b>Rogue detector</b>, <b>Bridge/Mesh</b>(AP끼리 무선으로 연결), SE-Connect(스펙트럼 분석).</p>
+<p>WLC 포트·인터페이스: service port(out-of-band 관리), distribution system port(일반 트래픽), management interface, dynamic interface(=WLAN이 매핑되는 VLAN).</p>`,
+eng:['Lightweight APs use <b>CAPWAP</b> to communicate with a WLC: UDP <b>5246</b> for control and UDP <b>5247</b> for data.','In <b>local mode</b>, the switch port connected to a lightweight AP is an <b>access port</b>, and the WLC uplink is a <b>trunk</b>.','<b>FlexConnect</b> allows a branch AP to switch traffic locally when the link to the WLC fails.','An autonomous AP connects to a trunk port that carries a VLAN for each SSID.'],
+trap:['Local mode lightweight AP 포트 = <b>access</b>, WLC 포트 = trunk. 반대로 고른 보기 단골.','CAPWAP control 5246(암호화 필수), data 5247.']},
+
+{id:'wsec',nav:'Wireless security',t:'무선 보안',en:'Wireless security',
+why:`전파는 벽 밖까지 나가요. 누구나 엿들을 수 있으니 <b>인증</b>(누가 접속하나)과 <b>암호화</b>(내용 보호)가 필수예요.`,
+body:`<div class="tbl"><table><tr><th>방식</th><th>암호화</th><th>평가</th></tr>
+<tr><td>Open</td><td>없음</td><td>게스트용(웹 로그인 페이지)</td></tr>
+<tr><td>WEP</td><td>RC4</td><td><b>깨짐</b>, 쓰지 않음</td></tr>
+<tr><td>WPA</td><td>TKIP</td><td>임시방편</td></tr>
+<tr><td><b>WPA2</b></td><td><b>AES-CCMP</b></td><td>표준</td></tr>
+<tr><td><b>WPA3</b></td><td>AES-<b>GCMP</b></td><td>최신. Personal은 <b>SAE</b>(PSK 대체, 오프라인 사전 공격 방어), <b>PMF</b>(관리 프레임 보호) 필수, forward secrecy</td></tr></table></div>
+<p>각 WPA는 두 방식이 있어요:</p>
+<ul><li><b>Personal</b>: 모두 같은 비밀번호(<b>PSK</b>, WPA3는 SAE). 집·소규모.</li>
+<li><b>Enterprise</b>: 사용자마다 계정, <b>802.1X + RADIUS</b> 서버 인증(EAP: PEAP, EAP-TLS 등). 회사.</li></ul>
+<p>WLC GUI에서 WLAN 만들기: WLANs → Create New → SSID·Profile → General(interface/VLAN 지정) → Security(Layer 2: WPA2/WPA3, AES, PSK 또는 802.1X) → Apply.</p>`,
+eng:['<b>WPA2</b> uses AES with <b>CCMP</b> for encryption.','<b>WPA3-Personal</b> replaces PSK with <b>SAE</b> to resist offline dictionary attacks.','<b>WPA2-Enterprise</b> authenticates each user with 802.1X and a RADIUS server.'],
+trap:['Enterprise = 802.1X/RADIUS, Personal = PSK. "WPA2-Personal이 RADIUS로 인증"은 오답.','WPA3 Personal의 핵심 키워드는 <b>SAE</b>.']},
+
+{id:'sdn',nav:'SDN',t:'SDN과 컨트롤러',en:'Controller-based networking and SDN',
+why:`라우터·스위치마다 CLI로 하나씩 설정하면 느리고 실수가 많아요. <b>컨트롤러가 전체를 한곳에서</b> 보고 설정하는 방식이 SDN이에요.`,
+body:`<p><b>장비 안의 세 plane</b></p>
+<div class="tbl"><table><tr><th>Plane</th><th>하는 일</th><th>예</th></tr>
+<tr><td><b>Data (forwarding)</b></td><td>실제로 패킷·frame을 전달</td><td>MAC table 보고 전달, NAT 변환, ACL 적용</td></tr>
+<tr><td><b>Control</b></td><td>전달 방법을 <b>결정</b>(표 만들기)</td><td>OSPF, STP, ARP, MAC 학습</td></tr>
+<tr><td><b>Management</b></td><td>장비 관리</td><td>SSH, SNMP, Syslog</td></tr></table></div>
+<p>SDN은 control plane(의 일부)을 <b>중앙 컨트롤러</b>로 모아요. 장비는 주로 data plane만.</p>
+<ul><li><b>Northbound API</b>: 컨트롤러 ↔ <b>위쪽 응용 프로그램·스크립트</b>. 보통 <b>REST API</b>.</li>
+<li><b>Southbound API</b>: 컨트롤러 ↔ <b>아래쪽 장비</b>. OpenFlow, NETCONF, RESTCONF, OpFlex, SSH/CLI, SNMP.</li></ul>
+<p><b>Underlay</b> = 실제 물리 네트워크, <b>Overlay</b> = 그 위의 가상 터널 네트워크(VXLAN 등), <b>Fabric</b> = 둘을 합친 전체.</p>
+<p>Cisco 예: <b>Catalyst Center(옛 DNA Center)</b>: 캠퍼스 컨트롤러, intent-based. <b>SD-Access</b>: control plane <b>LISP</b>, data plane <b>VXLAN</b>, policy <b>SGT(TrustSec)</b>. <b>SD-WAN</b>: vManage(관리)·vSmart(제어)·vBond(연결)·WAN Edge.</p>
+<div class="tbl"><table><tr><th>전통 방식</th><th>컨트롤러 방식</th></tr><tr><td>장비마다 CLI</td><td>중앙 GUI·API, 한 번에 여러 장비</td></tr><tr><td>사람 손 → 설정 불일치(drift)</td><td>정책 일관, 자동 검증</td></tr><tr><td>분산 control plane</td><td>중앙 집중 control plane</td></tr></table></div>`,
+eng:['The <b>control plane</b> builds the tables that the <b>data plane</b> uses to forward traffic.','A <b>northbound API</b> allows applications to communicate with the SDN controller, typically through REST.','A <b>southbound API</b>, such as OpenFlow or NETCONF, allows the controller to program network devices.','Cisco SD-Access uses <b>LISP</b> in the control plane and <b>VXLAN</b> in the data plane.'],
+trap:['North = 위(앱), South = 아래(장비). REST는 주로 northbound.','OSPF·STP는 control plane, 실제 전달은 data plane.']},
+
+{id:'rest',nav:'REST API',t:'REST API',en:'REST APIs',
+why:`컨트롤러나 장비를 프로그램으로 다루는 가장 흔한 방법이 <b>HTTP 기반 REST API</b>예요. 웹 브라우저가 웹페이지를 받듯, 스크립트가 데이터를 주고받아요.`,
+body:`<p>특징: <b>client-server</b>, <b>stateless</b>(요청마다 필요한 정보를 모두 담음, 서버가 이전 요청을 기억 안 함), cacheable, uniform interface. URI로 자원을 가리켜요(<code>https://dnac/api/v1/network-device</code>).</p>
+<div class="tbl"><table><tr><th>CRUD</th><th>HTTP verb</th></tr>
+<tr><td><b>C</b>reate</td><td><b>POST</b></td></tr><tr><td><b>R</b>ead</td><td><b>GET</b></td></tr><tr><td><b>U</b>pdate</td><td><b>PUT</b>(전체 교체) / <b>PATCH</b>(일부)</td></tr><tr><td><b>D</b>elete</td><td><b>DELETE</b></td></tr></table></div>
+<div class="tbl"><table><tr><th>Status</th><th>뜻</th></tr>
+<tr><td><b>200</b> OK</td><td>성공</td></tr><tr><td><b>201</b> Created</td><td>만들기 성공(POST)</td></tr><tr><td>204 No Content</td><td>성공, 돌려줄 내용 없음</td></tr>
+<tr><td><b>400</b> Bad Request</td><td>요청 문법 오류</td></tr><tr><td><b>401</b> Unauthorized</td><td><b>인증 안 됨</b>(토큰 없음·틀림)</td></tr><tr><td><b>403</b> Forbidden</td><td>인증은 됐지만 <b>권한 없음</b></td></tr>
+<tr><td><b>404</b> Not Found</td><td>자원 없음</td></tr><tr><td><b>500</b> Internal Server Error</td><td>서버 쪽 오류</td></tr></table></div>
+<p>외우기: <b>2xx 성공, 4xx 내 잘못(client), 5xx 서버 잘못</b>. 인증은 보통 token(먼저 POST로 받고 header에 넣음)이나 basic auth.</p>`,
+eng:['In REST, <b>GET</b> reads a resource and <b>POST</b> creates a new one.','REST APIs are <b>stateless</b>; each request contains all the information needed to process it.','HTTP <b>401</b> means the client is not authenticated, while <b>403</b> means it is authenticated but not authorized.','HTTP status codes in the <b>5xx</b> range indicate server errors.'],
+cfgT:'Example request',cfg:`GET /dna/intent/api/v1/network-device HTTP/1.1
+Host: catalyst-center.corp.local
+X-Auth-Token: eyJ0eXAiOi...
+Accept: application/json`,
+trap:['401 vs 403: 401 = 누군지 모름, 403 = 알지만 금지.','PUT = 통째로 바꾸기, PATCH = 일부만.']},
+
+{id:'json',nav:'JSON',t:'JSON·XML·YAML 읽기',en:'Data formats: JSON, XML and YAML',
+why:`API가 주고받는 데이터는 사람도 읽고 프로그램도 읽기 쉬운 형식이어야 해요. CCNA는 <b>JSON을 읽고 해석하는 문제</b>를 내요.`,
+body:`<ul><li><b>Object</b> <code>{ }</code>: <b>"key": value</b> 쌍의 묶음. key는 반드시 <b>큰따옴표 문자열</b>.</li>
+<li><b>Array</b> <code>[ ]</code>: 값들의 순서 있는 목록.</li>
+<li>값 종류: string(<code>"Gi0/1"</code>), number(<code>1500</code>, 따옴표 없음), boolean(<code>true</code>/<code>false</code>), <code>null</code>, object, array.</li>
+<li>쉼표로 구분, 마지막 항목 뒤에는 쉼표 없음. 공백·줄바꿈은 상관없음.</li></ul>
+<p>아래 예에서 최상위는 object, <code>"interfaces"</code>의 값은 <b>object 2개가 든 array</b>, <code>"enabled"</code>는 boolean이에요.</p>
+<p><b>XML</b>: <code>&lt;name&gt;Gi0/1&lt;/name&gt;</code>처럼 태그로 감싸요(NETCONF가 사용). <b>YAML</b>: 들여쓰기로 구조, <code>-</code>로 목록(<b>Ansible</b> playbook이 사용). 사람이 읽기 가장 쉬워요.</p>`,
+cfgT:'Example JSON',cfg:`{
+  "hostname": "R1",
+  "interfaces": [
+    { "name": "Gi0/0", "ip": "10.1.1.1", "mtu": 1500, "enabled": true },
+    { "name": "Gi0/1", "ip": null, "mtu": 1500, "enabled": false }
+  ]
+}`,
+eng:['In JSON, data is represented as <b>key-value pairs</b> inside curly braces, and keys must be strings in double quotes.','Square brackets enclose a JSON <b>array</b>.','<b>YAML</b> uses indentation to represent structure and is used by Ansible playbooks.'],
+trap:['JSON key를 따옴표 없이 쓴 보기는 <b>틀린 JSON</b>.','<code>"1500"</code>은 string, <code>1500</code>은 number.']},
+
+{id:'cm',nav:'Ansible etc.',t:'구성 관리 도구',en:'Configuration management: Ansible, Puppet, Chef and Terraform',
+why:`장비 수백 대에 같은 설정을 넣고, 누가 몰래 바꾼 설정(<b>configuration drift</b>)을 원래대로 돌리는 일을 코드로 자동화해요. 같은 걸 여러 번 실행해도 결과가 같다는 <b>idempotent</b> 성질이 중요해요.`,
+body:`<div class="tbl"><table><tr><th></th><th>Ansible</th><th>Puppet</th><th>Chef</th><th>Terraform</th></tr>
+<tr><td>Agent</td><td><b>Agentless</b> (SSH·NETCONF)</td><td>Agent 필요</td><td>Agent 필요</td><td>Agentless (API)</td></tr>
+<tr><td>방식</td><td><b>Push</b></td><td><b>Pull</b></td><td><b>Pull</b></td><td>Push</td></tr>
+<tr><td>파일</td><td><b>Playbook</b> (YAML)</td><td>Manifest (Ruby 기반 DSL)</td><td>Recipe·Cookbook (Ruby)</td><td>Configuration (<b>HCL</b>)</td></tr>
+<tr><td>성격</td><td>절차형(procedural)에 가까움</td><td>선언형</td><td>절차형</td><td><b>선언형(declarative)</b> IaC, <b>state file</b>로 현재 상태 추적</td></tr>
+<tr><td>주 용도</td><td>네트워크 장비 설정에 많이 씀</td><td colspan="2">서버 구성 관리</td><td>클라우드 인프라 <b>provisioning</b></td></tr></table></div>
+<p>네트워크 장비에 agent를 설치하기 어려워서 <b>Ansible이 네트워크 쪽에서 인기</b>예요. Ansible 용어: inventory(대상 목록), playbook(작업), module.</p>`,
+eng:['<b>Ansible</b> is agentless, uses a <b>push</b> model over SSH and defines tasks in <b>YAML playbooks</b>.','<b>Puppet</b> and <b>Chef</b> use agents that <b>pull</b> configurations from a server.','<b>Terraform</b> is a declarative infrastructure as code tool that tracks resources in a <b>state file</b>.'],
+trap:['Agentless + push + YAML = <b>Ansible</b>. Puppet은 agent·pull.','Terraform 키워드: declarative, HCL, state, provisioning.']},
+
+{id:'ai',nav:'AI·ML',t:'AI와 머신러닝',en:'AI and machine learning in network operations',
+why:`장비 수천 대의 로그·지표를 사람이 다 볼 수는 없어요. AI/ML이 이상 징후를 찾고, 원인을 추정하고, 해결책을 제안하는 데 쓰여요(CCNA v1.1에 새로 들어온 범위).`,
+body:`<ul><li><b>AI</b> ⊃ <b>Machine learning</b>(데이터로 패턴을 학습) ⊃ <b>Deep learning</b>(여러 층의 신경망).</li>
+<li>학습 방식: <b>Supervised</b>(정답 라벨이 있는 데이터, 예: 정상/이상 분류), <b>Unsupervised</b>(라벨 없이 묶기·이상 찾기), <b>Reinforcement</b>(행동 → 보상으로 학습).</li>
+<li><b>Predictive AI</b>: 과거 데이터로 <b>미래를 예측</b>(링크 포화 예측, 장애 예측, 이상 탐지).</li>
+<li><b>Generative AI</b>(LLM 등): <b>새 내용을 생성</b>(설정 초안, 문제 해결 안내, 자연어로 질문·답변).</li></ul>
+<p>네트워크 활용: <b>anomaly detection</b>, 근본 원인 분석, 용량 예측, AIOps·네트워크 assurance(예: Catalyst Center의 AI 기능), 보안 위협 탐지.</p>
+<p>주의: <b>hallucination</b>(그럴듯하지만 틀린 답), 학습 데이터 품질, 민감한 설정·데이터 유출. 사람의 검토가 필요해요. 최신 사내 문서를 근거로 답하게 하려면 <b>RAG</b>(검색 결과를 함께 넣어 답하게 함)를 써요.</p>`,
+eng:['<b>Predictive AI</b> analyzes historical data to forecast events such as link congestion.','<b>Generative AI</b> creates new content, such as configuration drafts or troubleshooting summaries.','<b>Supervised learning</b> trains a model with labeled data.'],
+trap:['예측 = predictive, 생성 = generative. 정답 라벨 있음 = supervised.']}
+]
+###SUM
+['IaaS = OS부터 내가, PaaS = 앱만 내가, SaaS = 쓰기만. Public/Private/Hybrid.','Type 1 hypervisor = bare-metal. Container = 커널 공유, 가벼움.','2.4 GHz 비중첩 채널 1·6·11. 802.11ac = 5 GHz만. 무선 = half-duplex CSMA/CA. BSSID = AP MAC.','Lightweight AP(local) 포트 = access, WLC = trunk. CAPWAP 5246 control·5247 data. FlexConnect = 지사 로컬 스위칭.','WPA2 = AES-CCMP, WPA3 = SAE·GCMP·PMF. Personal = PSK, Enterprise = 802.1X/RADIUS.','Data plane = 전달, control plane = 결정(OSPF·STP), management = SSH·SNMP. North = 앱(REST), South = 장비(OpenFlow·NETCONF).','REST: POST create, GET read, PUT/PATCH update, DELETE. 200·201 성공, 401 인증 안 됨, 403 권한 없음, 404 없음, 5xx 서버.','JSON: {} object, [] array, key는 큰따옴표. YAML = Ansible.','Ansible = agentless·push·YAML, Puppet/Chef = agent·pull, Terraform = declarative·HCL·state.','Predictive AI = 예측, Generative AI = 생성, supervised = 라벨 있는 데이터.']

@@ -1,0 +1,151 @@
+###OUT
+2026_12_21_study_11_ipv6_wan.html
+###TITLE
+IPv6·WAN 공부
+###KICK
+CCNA 200-301 · 강의 11 · Network Fundamentals + IP Connectivity
+###H1
+IPv6 Addressing and WAN Technologies
+###LEAD
+128비트 주소를 줄여 쓰는 법, 주소 종류, MAC으로 interface ID를 만드는 EUI-64, ARP 대신 쓰는 NDP와 SLAAC, IPv6 static route, 그리고 지사를 잇는 WAN·VPN·인터넷 이중화 구조까지.
+###SEARCH
+A bilingual Korean and English CCNA 200-301 study guide on IPv6 address notation and compression, global unicast, unique local, link-local, multicast and anycast addresses, EUI-64, Neighbor Discovery and SLAAC, IPv6 configuration and static routing with link-local next hops, plus WAN technologies such as leased lines, MPLS, Metro Ethernet, broadband, internet redundancy topologies and IPsec VPNs. Diagrams, IOS commands, exam traps and exam-style English sentences, with an English-only toggle.
+###KEY
+st11
+###QUIZ
+
+###SEC
+[
+{id:'why6',nav:'Why IPv6',t:'IPv6가 필요한 이유',en:'Why IPv6',
+why:`IPv4는 32비트라 약 43억 개뿐이고 이미 바닥났어요. NAT로 버텨 왔지만 NAT는 종단 간 통신을 복잡하게 만들어요. IPv6는 <b>128비트</b>라 사실상 무한해요.`,
+body:`<ul><li>주소 128bit = <b>16진수 32자리</b>, 4자리씩 8묶음(<b>hextet</b>)을 콜론으로 구분.</li>
+<li><b>Broadcast가 없어요</b>. 대신 multicast를 써요.</li>
+<li>헤더가 <b>고정 40바이트</b>로 단순해요(checksum 없음, 라우터에서 조각내기 없음). TTL 자리는 <b>Hop Limit</b>.</li>
+<li>한 인터페이스가 주소를 <b>여러 개</b> 가져요(link-local 하나 + global 하나 이상).</li>
+<li>주소 자동 설정(<b>SLAAC</b>)이 기본 기능이에요.</li></ul>`,
+eng:['An IPv6 address is <b>128 bits</b> long and is written as eight groups of four hexadecimal digits.','IPv6 does not use <b>broadcast</b>; it uses multicast instead.','The IPv6 header has a fixed length of <b>40 bytes</b>.']},
+
+{id:'abbr',nav:'Shortening',t:'주소 줄여 쓰기',en:'IPv6 address notation and compression',
+why:`<code>2001:0db8:0000:0000:00a0:0000:0000:0001</code>을 매번 쓰긴 힘들어요. 두 가지 규칙으로 줄여요. 시험에 "올바른 축약은?"이 거의 꼭 나와요.`,
+body:`<ol><li><b>각 hextet의 앞자리 0(leading zeros)만 생략</b>: <code>0db8 → db8</code>, <code>00a0 → a0</code>(뒤의 0은 못 뺌!), <code>0000 → 0</code>.</li>
+<li><b>연속된 0000 hextet 묶음을 <code>::</code>로 한 번만</b> 바꿈. 두 번 쓰면 몇 개가 빠졌는지 알 수 없어서 안 돼요. 0 묶음이 여러 곳이면 <b>가장 긴 곳</b>(같으면 앞쪽)을 줄이는 게 표준.</li></ol>
+<div class="tbl"><table><tr><th>원래</th><th>축약</th></tr>
+<tr><td>2001:0db8:0000:0000:00a0:0000:0000:0001</td><td><code>2001:db8::a0:0:0:1</code></td></tr>
+<tr><td>fe80:0000:0000:0000:0201:2bff:fe3c:4d5e</td><td><code>fe80::201:2bff:fe3c:4d5e</code></td></tr>
+<tr><td>0000:…:0001</td><td><code>::1</code> (loopback)</td></tr></table></div>
+<p><b>Prefix</b>는 IPv4처럼 <code>/길이</code>. LAN은 거의 항상 <b>/64</b>(앞 64bit = network, 뒤 64bit = <b>interface ID</b>). 보통 ISP가 /48을 주고, 회사가 그 안의 16bit(subnet ID)로 /64를 65,536개 만들어요.</p>`,
+fig:`<svg viewBox="0 0 520 150" role="img" aria-label="IPv6 address structure"><g font-family="Red Hat Mono" font-size="12.5" fill="#e9eefc" text-anchor="middle">
+<rect x="20" y="40" width="180" height="46" fill="#7d4fd8"/><rect x="200" y="40" width="70" height="46" fill="#3b4fd8"/><rect x="270" y="40" width="230" height="46" fill="#0f6e56"/>
+<text x="110" y="60">Global routing prefix</text><text x="110" y="77" font-size="11">/48 (ISP가 줌)</text><text x="235" y="60">Subnet</text><text x="235" y="77" font-size="11">16 bit</text><text x="385" y="60">Interface ID</text><text x="385" y="77" font-size="11">64 bit</text>
+<text x="145" y="112" fill="#a3b2dc" font-family="Red Hat Text">network prefix /64</text><line x1="20" y1="96" x2="270" y2="96" stroke="#a3b2dc"/>
+<text x="260" y="140" fill="#f7e463">2001:db8:acad:10::/64</text></g></svg>`,
+eng:['Leading zeros in each hextet can be omitted.','A double colon (<b>::</b>) can replace consecutive all-zero hextets <b>only once</b> in an address.','A typical IPv6 LAN uses a <b>/64</b> prefix, leaving 64 bits for the interface ID.'],
+trap:['<code>00a0</code>을 <code>a</code>로 줄이면 오답(뒤의 0은 못 뺌).','<code>::</code>를 두 번 쓴 보기는 무조건 오답.']},
+
+{id:'types',nav:'Address types',t:'주소 종류',en:'IPv6 address types',
+why:`IPv6 주소는 앞자리만 보면 종류를 알 수 있어요. 시험에서 "이 주소는 어떤 종류?"가 자주 나와요.`,
+body:`<div class="tbl"><table><tr><th>종류</th><th>범위</th><th>뜻·쓰임</th></tr>
+<tr><td><b>Global unicast</b></td><td><code>2000::/3</code> (2xxx, 3xxx)</td><td>인터넷에서 라우팅되는 공인 주소</td></tr>
+<tr><td><b>Unique local</b></td><td><code>FC00::/7</code> (실제로는 <b>FD</b>로 시작)</td><td>IPv4 사설 주소와 비슷. 인터넷에 안 나감</td></tr>
+<tr><td><b>Link-local</b></td><td><code>FE80::/10</code></td><td><b>모든 IPv6 인터페이스에 자동 생성</b>. 그 링크 안에서만, 라우팅 안 됨. NDP·라우팅 프로토콜 next hop으로 사용</td></tr>
+<tr><td><b>Multicast</b></td><td><code>FF00::/8</code></td><td><code>FF02::1</code> all nodes, <code>FF02::2</code> all routers, <code>FF02::1:FFxx:xxxx</code> solicited-node</td></tr>
+<tr><td><b>Anycast</b></td><td>unicast 주소를 여러 장비에</td><td>가장 가까운 장비 하나가 받음(DNS 등)</td></tr>
+<tr><td>Loopback</td><td><code>::1</code></td><td>자기 자신</td></tr>
+<tr><td>Unspecified</td><td><code>::</code></td><td>주소가 아직 없음(IPv4의 0.0.0.0), <code>::/0</code>은 default route</td></tr></table></div>
+<p><b>Solicited-node multicast</b>: 주소의 마지막 24bit를 붙여 만든 multicast(<code>FF02::1:FF</code> + 마지막 6자리). ARP처럼 모두에게 broadcast하지 않고, 마지막 24bit가 같은 소수의 장비만 받게 해요.</p>`,
+eng:['Global unicast addresses are allocated from <b>2000::/3</b>.','Every IPv6-enabled interface automatically creates a <b>link-local</b> address in the <b>FE80::/10</b> range.','<b>FF02::2</b> is the all-routers link-local multicast address.','An <b>anycast</b> address is assigned to multiple devices, and traffic is delivered to the nearest one.'],
+trap:['Unique local은 FC00::/7이지만 시험 보기에선 <b>FD</b>로 시작하는 주소가 나와요.','link-local은 <b>라우터를 넘어가지 않아요</b>.','IPv6에는 broadcast 주소가 없어요. "FF02::1이 broadcast"는 함정(all-nodes multicast).']},
+
+{id:'eui',nav:'EUI-64',t:'EUI-64로 interface ID 만들기',en:'Modified EUI-64',
+why:`interface ID 64bit를 사람이 정하지 않고, <b>48bit MAC 주소로 자동으로</b> 만드는 방법이에요. 계산 문제가 단골이에요.`,
+body:`<ol><li>MAC을 반으로 나눠요: <code>001A.2B</code> | <code>3C.4D5E</code></li>
+<li>가운데에 <b><code>FFFE</code></b>를 끼워 64bit로: <code>001A:2BFF:FE3C:4D5E</code></li>
+<li><b>첫 바이트의 7번째 비트(U/L bit)를 뒤집어요</b>: <code>00</code> = 0000 0000 → 0000 00<b>1</b>0 = <code>02</code></li>
+<li>결과 interface ID: <code>021A:2BFF:FE3C:4D5E</code></li></ol>
+<p>빠른 계산: 첫 바이트의 두 번째 16진수 자리에서 <b>2를 더하거나 빼요</b>(그 비트가 0이면 +2, 1이면 −2). 00→02, 02→00, 0C→0E, 1A→18.</p>`,
+fig:`<svg viewBox="0 0 520 200" role="img" aria-label="EUI-64"><g font-family="Red Hat Mono" font-size="14" fill="#e9eefc" text-anchor="middle">
+<text x="260" y="30" fill="#a3b2dc" font-family="Red Hat Text" font-size="12.5">MAC 001A.2B3C.4D5E</text>
+<rect x="60" y="45" width="150" height="36" fill="#16234f" stroke="#a9c6ff"/><rect x="310" y="45" width="150" height="36" fill="#16234f" stroke="#a9c6ff"/>
+<text x="135" y="69">001A2B</text><text x="385" y="69">3C4D5E</text>
+<rect x="205" y="105" width="110" height="36" fill="#8a6d00" stroke="#f7e463"/><text x="260" y="129">FFFE</text>
+<path d="M210 81 L240 105 M310 81 L280 105" stroke="#f7e463" fill="none"/>
+<text x="260" y="175"><tspan fill="#ff8a76">02</tspan>1A:2BFF:FE3C:4D5E</text>
+<text x="260" y="194" font-family="Red Hat Text" font-size="12" fill="#a3b2dc">7번째 비트 반전: 00 → 02</text></g></svg>`,
+eng:['EUI-64 inserts <b>FFFE</b> into the middle of the MAC address and inverts the <b>seventh bit</b>.','The command <b>ipv6 address 2001:db8:1::/64 eui-64</b> builds the interface ID from the MAC address.'],
+trap:['FFFE를 넣고 <b>7번째 비트 뒤집기</b>를 잊는 보기(001A:2BFF…)가 꼭 나와요.','FFFE 위치는 정확히 가운데(24bit 뒤).']},
+
+{id:'ndp',nav:'NDP & SLAAC',t:'NDP와 SLAAC',en:'Neighbor Discovery and SLAAC',
+why:`IPv6에는 ARP가 없어요. 대신 <b>ICMPv6 기반 NDP(Neighbor Discovery Protocol)</b>가 이웃 찾기, 라우터 찾기, 주소 중복 확인을 맡아요.`,
+body:`<div class="tbl"><table><tr><th>메시지</th><th>뜻</th><th>IPv4로 치면</th></tr>
+<tr><td><b>NS</b> Neighbor Solicitation</td><td>"이 IPv6 주소의 MAC 누구?" (solicited-node multicast로)</td><td>ARP request</td></tr>
+<tr><td><b>NA</b> Neighbor Advertisement</td><td>"내 MAC이야"</td><td>ARP reply</td></tr>
+<tr><td><b>RS</b> Router Solicitation</td><td>"라우터 있어요?" (FF02::2로)</td><td>-</td></tr>
+<tr><td><b>RA</b> Router Advertisement</td><td>"내가 라우터, prefix는 이거" (FF02::1로)</td><td>-</td></tr></table></div>
+<p><b>DAD</b>(Duplicate Address Detection): 주소를 쓰기 전에 자기 주소로 NS를 보내서 대답이 오면 중복.</p>
+<p><b>SLAAC</b>(Stateless Address Autoconfiguration): 호스트가 <b>RA에서 prefix를 받고</b> interface ID를 스스로 만들어(EUI-64 또는 무작위) 주소를 완성해요. gateway = RA를 보낸 라우터의 <b>link-local</b>. 서버 없이 주소가 생겨요.</p>
+<p><b>DHCPv6</b>: <b>stateless</b> = 주소는 SLAAC, DNS 등 추가 정보만 DHCPv6. <b>stateful</b> = 주소까지 DHCPv6가 나눠 줌(IPv4 DHCP처럼).</p>
+<p>라우터가 RA를 보내려면 <code>ipv6 unicast-routing</code>이 켜져 있어야 해요.</p>`,
+eng:['IPv6 uses <b>Neighbor Solicitation</b> and <b>Neighbor Advertisement</b> messages instead of ARP.','With <b>SLAAC</b>, a host learns the prefix from a <b>Router Advertisement</b> and generates its own interface ID.','Hosts use the router <b>link-local address</b> as their default gateway.'],
+cfg:`R1(config-if)# ipv6 address autoconfig   <span class="c">! 라우터 인터페이스를 SLAAC 클라이언트로</span>`,
+trap:['NDP는 <b>ICMPv6</b>. ARP라는 보기는 오답.','RS는 all-routers(FF02::2), RA는 all-nodes(FF02::1)로 가요.']},
+
+{id:'cfg6',nav:'Config & routes',t:'IPv6 설정과 static route',en:'IPv6 configuration and static routing',
+why:`Cisco 라우터는 IPv4는 기본으로 라우팅하지만 <b>IPv6 라우팅은 기본으로 꺼져 있어요</b>. 이걸 빼먹는 문제가 단골이에요.`,
+body:`<ul><li><code>ipv6 unicast-routing</code>: IPv6 패킷을 <b>라우팅</b>하게 함(없으면 인터페이스끼리 직접 연결돼 있어도 안 넘겨요).</li>
+<li>인터페이스에 global 주소를 넣으면 link-local은 자동으로 생겨요. 보기 쉽게 <code>ipv6 address fe80::1 link-local</code>로 직접 정할 수도 있어요(여러 인터페이스에 같은 link-local 써도 됨).</li></ul>
+<p><b>IPv6 static route 세 가지</b></p>
+<ul><li><b>Directly attached</b>: 출구 인터페이스만 (<code>ipv6 route 2001:db8:2::/64 g0/1</code>) — point-to-point에서만 권장</li>
+<li><b>Recursive</b>: next hop global 주소만 (<code>… 2001:db8:12::2</code>)</li>
+<li><b>Fully specified</b>: 출구 인터페이스 + next hop. <b>next hop이 link-local이면 반드시 출구 인터페이스를 같이</b> 써야 해요(link-local은 어느 링크의 주소인지 알 수 없으니까).</li></ul>
+<p>Default route: <code>ipv6 route ::/0 …</code>. AD를 붙이면 floating static.</p>`,
+eng:['The <b>ipv6 unicast-routing</b> command enables the router to forward IPv6 packets.','A static route that uses a <b>link-local next hop</b> must also specify the exit interface.','<b>::/0</b> represents the IPv6 default route.'],
+cfg:`R1(config)# ipv6 unicast-routing
+R1(config)# interface g0/0
+R1(config-if)# ipv6 address 2001:db8:acad:1::1/64
+R1(config-if)# ipv6 address fe80::1 link-local
+R1(config)# interface g0/1
+R1(config-if)# ipv6 address 2001:db8:acad:12::/64 eui-64
+R1(config)# ipv6 route ::/0 g0/1 fe80::2
+R1(config)# ipv6 route 2001:db8:acad:3::/64 2001:db8:acad:12::2`,
+ver:`R1# show ipv6 interface brief
+GigabitEthernet0/0  [up/up]
+    FE80::1
+    2001:DB8:ACAD:1::1
+R1# show ipv6 route
+R1# show ipv6 neighbors     <span class="c">! IPv4의 show ip arp</span>`,
+trap:['<code>ipv6 route ::/0 fe80::2</code>처럼 link-local만 쓰면 오류.','<code>ipv6 unicast-routing</code>이 없으면 같은 라우터의 두 LAN끼리도 통신 안 돼요.']},
+
+{id:'wan',nav:'WAN',t:'WAN 연결 방식',en:'WAN connectivity options',
+why:`본사와 지사, 회사와 인터넷처럼 <b>멀리 떨어진 곳</b>을 잇는 게 WAN이에요. 통신사(service provider) 망을 빌려 써요.`,
+body:`<div class="tbl"><table><tr><th>방식</th><th>특징</th></tr>
+<tr><td><b>Leased line</b> (전용선)</td><td>두 지점을 잇는 point-to-point. serial 링크에서 <b>HDLC</b>(Cisco 기본) 또는 <b>PPP</b>. 비싸고 안정적</td></tr>
+<tr><td><b>MPLS</b></td><td>통신사 망이 라벨로 전달. <b>L3 MPLS VPN</b>: 통신사가 라우팅에 참여(CE–PE 라우팅), 지사마다 다른 subnet. <b>L2 MPLS VPN</b>(VPWS 점대점, VPLS 다지점): 통신사 망이 큰 스위치처럼, 지사들이 <b>같은 subnet</b> 가능</td></tr>
+<tr><td><b>Metro Ethernet</b></td><td>도시권 Ethernet 서비스. <b>E-Line</b>(점대점), <b>E-LAN</b>(전부 연결), <b>E-Tree</b>(본사 하나 ↔ 지사들, 지사끼리는 X)</td></tr>
+<tr><td><b>Internet broadband</b></td><td>DSL(전화선), Cable(동축), Fiber(FTTH), 4G/5G. DSL은 <b>PPPoE</b>로 인증하기도 해요</td></tr></table></div>
+<p>용어: <b>CPE</b>(고객 쪽 장비), <b>CE</b>(customer edge 라우터), <b>PE</b>(provider edge 라우터), demarcation point(책임 경계).</p>`,
+eng:['With a <b>Layer 3 MPLS VPN</b>, the provider edge router participates in routing with the customer edge router.','A <b>Layer 2 MPLS VPN</b> such as VPLS allows remote sites to share the same IP subnet.','<b>E-Tree</b> connects a root site to multiple leaf sites that cannot communicate directly with each other.'],
+trap:['같은 subnet을 여러 지사가 공유해야 한다 → <b>L2</b> MPLS VPN(VPLS).','Cisco serial 기본 encapsulation은 <b>HDLC</b>(Cisco HDLC).']},
+
+{id:'redun',nav:'Internet redundancy',t:'인터넷 연결 이중화',en:'Internet connection redundancy',
+why:`ISP 링크 하나가 끊기면 회사 전체가 인터넷을 못 써요. 몇 개의 ISP에 몇 개의 링크로 연결했는지에 따라 이름이 정해져 있어요.`,
+body:`<div class="tbl"><table><tr><th>이름</th><th>ISP 수</th><th>ISP당 링크</th></tr>
+<tr><td><b>Single-homed</b></td><td>1</td><td>1</td></tr>
+<tr><td><b>Dual-homed</b></td><td>1</td><td>2</td></tr>
+<tr><td><b>Multihomed</b></td><td>2 이상</td><td>1</td></tr>
+<tr><td><b>Dual multihomed</b></td><td>2 이상</td><td>2</td></tr></table></div>
+<p>외우는 법: <b>Dual = 링크가 둘</b>, <b>Multi = ISP가 여럿</b>.</p>`,
+eng:['A <b>dual-homed</b> site connects to a single ISP with two links.','A <b>multihomed</b> site connects to two or more ISPs.']},
+
+{id:'vpn',nav:'VPN',t:'VPN: 인터넷 위의 전용선',en:'VPNs and IPsec',
+why:`전용선은 비싸요. 싼 인터넷을 쓰되, 그 위에 <b>암호화된 터널</b>을 만들면 전용선처럼 안전하게 쓸 수 있어요.`,
+body:`<ul><li><b>Site-to-site VPN</b>: 지사 라우터·방화벽끼리 <b>항상 켜진 터널</b>. 사용자 PC는 VPN을 몰라요. 보통 <b>IPsec</b>.</li>
+<li><b>Remote-access VPN</b>: 재택 사용자의 PC가 VPN 클라이언트(Cisco AnyConnect/Secure Client)나 브라우저로 회사에 접속. 보통 <b>TLS(SSL) VPN</b>.</li></ul>
+<p><b>IPsec</b>이 주는 것: confidentiality(암호화), integrity(변조 확인), authentication(상대 확인), anti-replay.</p>
+<ul><li><b>ESP</b>: 암호화 + 무결성 + 인증. <b>AH</b>: 무결성 + 인증만(<b>암호화 없음</b>).</li>
+<li><b>Tunnel mode</b>: 원래 IP 패킷 전체를 감싸고 새 IP 헤더를 붙임(site-to-site). <b>Transport mode</b>: payload만 보호.</li>
+<li><b>GRE over IPsec</b>: GRE는 multicast(라우팅 프로토콜)를 실을 수 있지만 암호화가 없어서 IPsec과 함께 써요. <b>DMVPN</b>은 지사가 많을 때 터널을 자동으로 만드는 Cisco 방식.</li></ul>`,
+eng:['A <b>site-to-site VPN</b> connects entire networks, and end hosts are unaware of the VPN.','<b>ESP</b> provides encryption, while <b>AH</b> provides integrity and authentication without encryption.','IPsec <b>tunnel mode</b> encapsulates the entire original IP packet.'],
+trap:['기밀성(암호화)이 필요하면 <b>ESP</b>. AH는 암호화 안 해요.','GRE 혼자는 <b>암호화 안 함</b>.']}
+]
+###SUM
+['IPv6 128bit, broadcast 없음, 헤더 40바이트, 한 인터페이스에 주소 여러 개.','축약: 각 hextet 앞 0만 생략, :: 는 한 번만.','2000::/3 global, FD.. unique local, FE80::/10 link-local(자동, 라우팅 안 됨), FF02::1 all nodes, FF02::2 all routers.','EUI-64: 가운데 FFFE + 7번째 비트 반전(00→02).','NDP = ICMPv6: NS/NA(ARP 대신), RS/RA(라우터·prefix), DAD. SLAAC = RA prefix + 스스로 만든 ID.','ipv6 unicast-routing 필수. link-local next hop이면 출구 인터페이스도.','MPLS L3 VPN = PE가 라우팅 참여, L2(VPLS) = 같은 subnet. E-Line/E-LAN/E-Tree.','Dual = 링크 2, Multi = ISP 2+.','VPN: site-to-site(IPsec) vs remote-access(TLS). ESP = 암호화, AH = 암호화 없음. Tunnel mode = 패킷 전체.']

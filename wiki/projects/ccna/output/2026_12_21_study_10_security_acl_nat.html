@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스위치 보안·ACL·NAT 공부</title>
+<meta name="claude:search" content="A bilingual Korean and English CCNA 200-301 study guide on Layer 2 security and traffic control: port security violation modes and sticky MAC, DHCP snooping, Dynamic ARP Inspection, 802.1X, standard and extended IPv4 ACLs with wildcard masks and placement rules, and NAT with inside local and inside global terms, static NAT, dynamic NAT and PAT overload. Diagrams, IOS commands, exam traps and exam-style English sentences, with an English-only toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#111c44;--panel2:#16234f;--line:#26366e;--ink:#e9eefc;--sub:#a3b2dc;--teal:#4fc1c6;--yel:#f7e463;--red:#ff8a76;--blue:#7d97ff;--mono:"Red Hat Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+code{font-family:var(--mono);font-size:.9em;background:#1d2b5e;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+b{color:#fff}
+.top{padding:26px max(4vw,16px) 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:end}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:14px;color:var(--yel);font-weight:600}
+h1{font:800 clamp(30px,4.4vw,50px)/1.05 "Red Hat Display",sans-serif;margin:6px 0 8px}
+.lead{margin:0;color:var(--sub);max-width:780px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button,.ctl a{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px "Red Hat Text";cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ctl button.on{background:var(--yel);color:#1c1a00;border-color:var(--yel)}
+.ctl a.q{background:var(--teal);color:#05282b;border-color:var(--teal)}
+nav.toc{position:sticky;top:0;z-index:5;background:#0b1433ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);scrollbar-width:thin}
+nav.toc a{flex:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--sub);text-decoration:none;background:var(--panel)}
+nav.toc a.done{border-color:var(--teal);color:var(--teal)}
+.prog{height:4px;background:#1b2757}.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+main{max-width:1180px;margin:0 auto;padding:10px max(4vw,16px) 60px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.num{font:800 15px "Red Hat Display";color:var(--yel)}
+h2{font:800 clamp(24px,3vw,34px)/1.15 "Red Hat Display";margin:0}
+h2 small{display:block;font:600 15px "Red Hat Text";color:var(--sub);margin-top:4px}
+.why{border-left:3px solid var(--yel);padding:10px 16px;margin:14px 0;background:#1a2350;border-radius:0 10px 10px 0}
+.why b{color:var(--yel)}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:10px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.body p{margin:0 0 12px}
+.body ul,.body ol{margin:0 0 12px;padding-left:22px}
+.body li{margin:4px 0}
+figure{margin:0;background:radial-gradient(circle at 50% 25%,#16235e,#0c1638 75%);border:1px solid var(--line);border-radius:14px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--sub);margin-top:8px}
+.tbl{overflow-x:auto;margin:6px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:14px}
+.en{margin-top:16px;border:1px solid #2f4a8f;background:#0f1d4a;border-radius:12px;padding:12px 16px}
+.en h4{margin:0 0 6px;font:700 14px "Red Hat Text";color:var(--blue)}
+.en ul{margin:0;padding-left:20px}.en li{margin:5px 0;font-style:italic}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.code{background:#050a1e;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.code h4{margin:0;padding:8px 12px;font:600 13px "Red Hat Text";color:var(--sub);background:#0d1638;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.code h4 button{font:600 12px "Red Hat Text";background:#1d2b5e;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;min-height:30px}
+.code pre{margin:0;padding:12px 14px;font:13.5px/1.6 var(--mono);overflow-x:auto;white-space:pre;color:#d7e2ff}
+.code pre .c{color:#8fa0d0}
+.trap{margin-top:16px;border:1px solid #5a2a24;background:#2a1516;border-radius:12px;padding:12px 16px}
+.trap h4{margin:0 0 6px;font:700 14px "Red Hat Text";color:var(--red)}
+.trap ul{margin:0;padding-left:20px}.trap li{margin:5px 0}
+.got{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);cursor:pointer;min-height:44px}
+.got input{width:22px;height:22px;accent-color:var(--teal)}
+.sum{margin-top:30px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel)}
+.sum h2{font-size:26px;margin-bottom:12px}
+.sum ol{margin:0;padding-left:22px}.sum li{margin:6px 0}
+body.eo .ko{display:none!important}
+body.eo .en{border-color:var(--teal)}
+:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <div class="kick">CCNA 200-301 · 강의 10 · Security Fundamentals + IP Services</div>
+    <h1>Switch Security, ACLs and NAT</h1>
+    <p class="lead ko">access 스위치 포트를 지키는 port security·DHCP snooping·DAI·802.1X, 라우터에서 트래픽을 거르는 ACL, 사설 주소로 인터넷에 나가게 해 주는 NAT·PAT까지.</p>
+  </div>
+  <div class="ctl">
+    <button id="mBoth" class="on" aria-pressed="true">한·영 함께</button>
+    <button id="mEn" aria-pressed="false">English only</button>
+    <a class="q" href="https://claude.ai/artifact/3bTeMqtYuPK5KP1L4qFEV1">실전 문제 풀기</a>
+  </div>
+</div>
+<nav class="toc" id="toc" aria-label="Sections"></nav>
+<div class="prog" aria-hidden="true"><i id="bar"></i></div>
+<main id="main"></main>
+<script>
+{
+const KEY='st10';
+const SEC=[
+{id:'portsec',nav:'Port security',t:'Port security',en:'Port security',
+why:`회의실 벽 포트에 누가 개인 노트북이나 공유기를 꽂으면? 또는 공격자가 가짜 MAC을 수천 개 보내 MAC table을 꽉 채우면(<b>MAC flooding</b>) 스위치가 hub처럼 모든 포트로 flood해서 남의 트래픽을 엿볼 수 있어요. Port security는 <b>포트마다 허용할 MAC 수와 주소</b>를 제한해요.`,
+body:`<ul><li><b>access 또는 trunk로 고정된 포트</b>에서만 켤 수 있어요(dynamic DTP 포트는 안 됨).</li>
+<li>기본 최대 MAC 수 = <b>1</b>. 처음 들어온 MAC을 배워서 허용.</li>
+<li><b>Sticky MAC</b>: 동적으로 배운 MAC을 running-config에 적어 둬요(<code>switchport port-security mac-address sticky</code>). 저장하면 재부팅 후에도 유지.</li></ul>
+<div class="tbl"><table><tr><th>Violation mode</th><th>위반 frame</th><th>로그·카운터</th><th>포트</th></tr>
+<tr><td><b>shutdown</b> (기본)</td><td>버림</td><td>○</td><td><b>err-disabled</b> (모든 트래픽 중단)</td></tr>
+<tr><td><b>restrict</b></td><td>버림</td><td><b>○</b> (syslog·SNMP, 카운터 증가)</td><td>계속 up</td></tr>
+<tr><td><b>protect</b></td><td>버림</td><td><b>×</b> (조용히)</td><td>계속 up</td></tr></table></div>
+<p>외우는 법: <b>P</b>rotect = 조용히(<b>P</b>assive), <b>R</b>estrict = <b>R</b>eport, Shutdown = 다 꺼짐.</p>
+<p>err-disabled 복구: <code>shutdown</code> → <code>no shutdown</code>, 또는 <code>errdisable recovery cause psecure-violation</code>.</p>`,
+eng:['Port security can be enabled only on an interface that is statically configured as <b>access</b> or <b>trunk</b>.','The default violation mode is <b>shutdown</b>, which places the port in the <b>err-disabled</b> state.','The <b>restrict</b> mode drops offending frames and increments the violation counter, while <b>protect</b> drops them silently.','<b>Sticky</b> MAC addresses are added to the running configuration.'],
+cfg:`SW1(config)# interface fa0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport port-security
+SW1(config-if)# switchport port-security maximum 2
+SW1(config-if)# switchport port-security mac-address sticky
+SW1(config-if)# switchport port-security violation restrict`,
+ver:`SW1# show port-security interface fa0/1
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Maximum MAC Addresses      : 2
+Security Violation Count   : 3
+SW1# show port-security address`,
+trap:['<code>switchport port-security</code> 한 줄을 빼먹으면 나머지 설정이 있어도 <b>동작 안 해요</b>.','restrict와 protect의 차이는 <b>로그·카운터</b>뿐. 둘 다 포트는 살아 있어요.']},
+
+{id:'snoop',nav:'DHCP snooping',t:'DHCP snooping',en:'DHCP snooping',
+why:`누가 집에서 쓰던 공유기를 회사 포트에 꽂으면, 그 공유기가 DHCP 서버로 대답해서 PC들이 <b>엉뚱한 gateway</b>(공격자)를 받게 돼요(<b>rogue DHCP / DHCP spoofing</b>). 또 DHCP 요청을 마구 보내 주소를 다 써 버리는 <b>DHCP starvation</b>도 있어요.`,
+body:`<ul><li>포트를 <b>trusted</b>와 <b>untrusted</b>로 나눠요. 기본은 <b>모두 untrusted</b>.</li>
+<li><b>Untrusted 포트에서 들어오는 서버 메시지(OFFER·ACK·NAK)는 버려요</b>. 클라이언트 메시지(DISCOVER·REQUEST)는 통과.</li>
+<li>진짜 DHCP 서버나 router 쪽 uplink만 <code>ip dhcp snooping trust</code>.</li>
+<li>정상 임대 내역을 <b>binding table</b>(MAC·IP·VLAN·포트·lease)에 기록해요. 이 표를 DAI와 IP Source Guard가 써요.</li>
+<li><b>Rate limit</b>으로 untrusted 포트의 DHCP 메시지 수를 제한해 starvation을 막아요.</li></ul>
+<p>주의: snooping은 기본으로 <b>Option 82</b>를 끼워 넣는데, relay가 아닌 서버가 이를 거부하면 주소를 못 받아요 → <code>no ip dhcp snooping information option</code>.</p>`,
+eng:['DHCP snooping drops <b>DHCPOFFER</b> and <b>DHCPACK</b> messages received on <b>untrusted</b> ports.','All ports are <b>untrusted</b> by default; the uplink toward the legitimate DHCP server must be trusted.','DHCP snooping builds a <b>binding table</b> that DAI uses.'],
+cfg:`SW1(config)# ip dhcp snooping
+SW1(config)# ip dhcp snooping vlan 10
+SW1(config)# interface gi0/1          <span class="c">! 서버·라우터 방향</span>
+SW1(config-if)# ip dhcp snooping trust
+SW1(config)# interface fa0/1
+SW1(config-if)# ip dhcp snooping limit rate 10`,
+ver:`SW1# show ip dhcp snooping
+SW1# show ip dhcp snooping binding`,
+trap:['VLAN을 지정(<code>ip dhcp snooping vlan 10</code>)하지 않으면 동작하지 않아요.','막는 건 <b>서버 메시지</b>(Offer/Ack). Discover를 막는다는 보기는 오답.']},
+
+{id:'dai',nav:'DAI',t:'Dynamic ARP Inspection',en:'Dynamic ARP Inspection (DAI)',
+why:`ARP에는 확인 절차가 없어요. 공격자가 "내가 gateway야"라는 가짜 ARP reply(<b>gratuitous ARP</b>)를 뿌리면 PC들이 공격자에게 트래픽을 보내요(<b>ARP spoofing / poisoning → man-in-the-middle</b>).`,
+body:`<ul><li>DAI는 <b>untrusted 포트</b>에서 들어오는 ARP의 <b>IP–MAC 짝</b>을 <b>DHCP snooping binding table</b>과 비교해요. 안 맞으면 버려요.</li>
+<li>그래서 <b>DHCP snooping이 먼저</b> 켜져 있어야 해요. 고정 IP 장비는 ARP ACL로 따로 허용.</li>
+<li>trusted 포트(uplink)는 검사하지 않아요.</li>
+<li>추가 검사(<code>ip arp inspection validate src-mac dst-mac ip</code>)와 rate limit도 있어요. 초과하면 err-disabled.</li></ul>`,
+fig:`<svg viewBox="0 0 520 220" role="img" aria-label="DAI"><g font-family="Red Hat Text" font-size="12.5" fill="#e9eefc" text-anchor="middle">
+<rect x="200" y="20" width="120" height="44" rx="6" fill="#2c62c9"/><text x="260" y="40" font-weight="700">SW1 (DAI)</text><text x="260" y="56" font-size="11">binding table</text>
+<rect x="30" y="150" width="120" height="44" rx="6" fill="#1b2a55" stroke="#a9c6ff"/><text x="90" y="170">PC</text><text x="90" y="186" font-size="11">10.1.1.10 = aaaa</text>
+<rect x="370" y="150" width="120" height="44" rx="6" fill="#401a18" stroke="#ff8a76"/><text x="430" y="170">Attacker</text><text x="430" y="186" font-size="11">MAC eeee</text>
+<line x1="230" y1="64" x2="100" y2="150" stroke="#4fc1c6" stroke-width="2.5"/><line x1="290" y1="64" x2="420" y2="150" stroke="#ff8a76" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="140" y="100" fill="#4fc1c6">ARP 10.1.1.10=aaaa ✔</text><text x="395" y="100" fill="#ff8a76">"10.1.1.1 is eeee" ✘ drop</text>
+<text x="260" y="214" fill="#a3b2dc">binding table에 없는 IP–MAC 짝은 버려요</text></g></svg>`,
+eng:['DAI validates ARP packets on untrusted ports against the <b>DHCP snooping binding table</b>.','DAI mitigates <b>ARP spoofing</b> and man-in-the-middle attacks.'],
+cfg:`SW1(config)# ip arp inspection vlan 10
+SW1(config)# interface gi0/1
+SW1(config-if)# ip arp inspection trust`,
+ver:`SW1# show ip arp inspection
+SW1# show ip arp inspection statistics vlan 10`,
+trap:['DAI는 snooping의 <b>binding table에 의존</b>해요. snooping 없이 DAI만 켜면 정상 ARP까지 막혀요.']},
+
+{id:'dot1x',nav:'802.1X',t:'802.1X 포트 인증',en:'802.1X port-based authentication',
+why:`MAC은 쉽게 위조돼요. 진짜로 "누가" 접속하는지 확인하려면 <b>사용자 인증</b>을 거쳐야 포트를 열어 줘야 해요.`,
+body:`<div class="tbl"><table><tr><th>역할</th><th>누구</th></tr>
+<tr><td><b>Supplicant</b></td><td>접속하려는 단말(PC의 802.1X 클라이언트)</td></tr>
+<tr><td><b>Authenticator</b></td><td><b>스위치</b>(또는 WLC·AP). 중간에서 전달</td></tr>
+<tr><td><b>Authentication server</b></td><td><b>RADIUS</b> 서버(Cisco ISE 등)</td></tr></table></div>
+<p>단말 ↔ 스위치는 <b>EAPoL</b>(EAP over LAN), 스위치 ↔ 서버는 <b>RADIUS</b>. 인증 전에는 EAPoL만 통과하고 나머지 트래픽은 막혀요.</p>`,
+eng:['In 802.1X, the switch acts as the <b>authenticator</b> and the RADIUS server is the <b>authentication server</b>.','The client device that requests access is the <b>supplicant</b>.'],
+trap:['스위치 = authenticator(서버 아님). 서버는 RADIUS.']},
+
+{id:'acl',nav:'ACL basics',t:'ACL 동작 원리',en:'How ACLs work',
+why:`"게스트 VLAN은 서버 VLAN에 못 가게", "관리자 PC만 라우터에 SSH" 같은 규칙을 라우터에서 걸러야 할 때 쓰는 게 <b>ACL(Access Control List)</b>이에요.`,
+body:`<ol><li><b>위에서 아래로(top-down)</b> 한 줄씩 비교해서</li>
+<li><b>처음 일치한(first match)</b> 줄의 permit/deny를 적용하고 <b>바로 멈춰요</b>.</li>
+<li>끝까지 일치하는 줄이 없으면 <b>implicit deny any</b>(보이지 않는 마지막 줄)로 버려요.</li></ol>
+<p>그래서 <b>구체적인 줄을 위에</b>, 넓은 줄을 아래에 둬요. permit이 하나도 없는 ACL은 모든 걸 막아요.</p>
+<p><b>방향</b>: <b>in</b> = 인터페이스로 들어올 때(라우팅 전), <b>out</b> = 나갈 때(라우팅 후). 인터페이스 <b>하나·방향 하나·프로토콜 하나당 ACL 1개</b>.</p>
+<p><b>Wildcard mask</b>: 0 = 반드시 같아야 함, 1 = 상관없음. subnet mask의 반대(255에서 뺌).</p>
+<div class="tbl"><table><tr><th>쓰는 법</th><th>뜻</th></tr><tr><td><code>192.168.10.0 0.0.0.255</code></td><td>192.168.10.0/24 전체</td></tr><tr><td><code>host 10.1.1.5</code> = <code>10.1.1.5 0.0.0.0</code></td><td>한 대</td></tr><tr><td><code>any</code> = <code>0.0.0.0 255.255.255.255</code></td><td>전부</td></tr><tr><td><code>172.16.32.0 0.0.15.255</code></td><td>172.16.32.0/20</td></tr></table></div>
+<p>라우터가 <b>스스로 만든 트래픽</b>(라우터에서 친 ping 등)은 outbound ACL로 걸러지지 않아요.</p>`,
+fig:`<svg viewBox="0 0 520 260" role="img" aria-label="ACL processing"><g font-family="Red Hat Text" font-size="12.5" fill="#e9eefc" text-anchor="middle">
+<rect x="190" y="10" width="140" height="34" rx="6" fill="#16234f" stroke="#a9c6ff"/><text x="260" y="32">Packet</text>
+<g fill="#2c62c9"><rect x="170" y="64" width="180" height="34" rx="6"/><rect x="170" y="118" width="180" height="34" rx="6"/><rect x="170" y="172" width="180" height="34" rx="6"/></g>
+<text x="260" y="86">10 permit … 일치?</text><text x="260" y="140">20 deny … 일치?</text><text x="260" y="194">30 permit … 일치?</text>
+<g stroke="#a3b2dc" stroke-width="1.5"><line x1="260" y1="44" x2="260" y2="64"/><line x1="260" y1="98" x2="260" y2="118"/><line x1="260" y1="152" x2="260" y2="172"/><line x1="260" y1="206" x2="260" y2="222"/><line x1="350" y1="81" x2="400" y2="81"/><line x1="350" y1="135" x2="400" y2="135"/><line x1="350" y1="189" x2="400" y2="189"/></g>
+<g font-size="12"><text x="450" y="85" fill="#4fc1c6">yes → permit</text><text x="450" y="139" fill="#ff8a76">yes → deny</text><text x="450" y="193" fill="#4fc1c6">yes → permit</text><text x="140" y="111" fill="#a3b2dc">no ↓</text></g>
+<rect x="170" y="222" width="180" height="30" rx="6" fill="#401a18" stroke="#ff8a76"/><text x="260" y="242" fill="#ff8a76" font-weight="700">implicit deny any</text></g></svg>`,
+cap:'첫 일치에서 멈추고, 아무것도 안 맞으면 버려요.',
+eng:['ACL entries are processed <b>sequentially from top to bottom</b>, and processing stops at the <b>first match</b>.','Every ACL ends with an <b>implicit deny any</b>.','Only one ACL can be applied per interface, per direction and per protocol.','In a wildcard mask, a <b>0</b> bit means the corresponding address bit must match.']},
+
+{id:'stdext',nav:'Standard vs extended',t:'Standard vs Extended ACL',en:'Standard and extended ACLs',
+why:`무엇을 보고 거를지에 따라 두 종류가 있고, <b>어디에 거느냐</b>가 시험에 자주 나와요.`,
+body:`<div class="tbl"><table><tr><th></th><th>Standard</th><th>Extended</th></tr>
+<tr><td>보는 것</td><td><b>출발지(source) IP만</b></td><td>프로토콜, 출발지·목적지 IP, <b>포트 번호</b></td></tr>
+<tr><td>번호</td><td>1–99, 1300–1999</td><td>100–199, 2000–2699</td></tr>
+<tr><td>위치</td><td><b>목적지 가까이</b></td><td><b>출발지 가까이</b></td></tr></table></div>
+<p><b>왜 위치가 다를까?</b> Standard는 source만 보니까 출발지 근처에 두면 그 PC의 <b>모든 목적지</b> 트래픽이 막혀 버려요. 그래서 목적지 근처에. Extended는 목적지까지 정확히 지정할 수 있으니 출발지 근처에서 일찍 버려 <b>대역폭을 아껴요</b>.</p>
+<p><b>Named ACL</b>: 이름으로 만들고 <b>sequence 번호로 중간에 줄을 넣거나 지울 수</b> 있어요(<code>15 deny …</code>, <code>no 20</code>). numbered ACL도 지금은 <code>ip access-list</code> 모드에서 편집 가능.</p>
+<p>Extended 문법: <code>permit|deny 프로토콜 출발지 [포트] 목적지 [포트]</code>. 포트 연산자 <code>eq</code>, <code>gt</code>, <code>lt</code>, <code>neq</code>, <code>range</code>. 포트는 <b>목적지 쪽에 붙이는 게 보통</b>(서버 포트 80, 443 …).</p>
+<p>VTY(원격 접속) 제한은 인터페이스가 아니라 <code>line vty</code>에서 <code>access-class</code>로.</p>`,
+eng:['A <b>standard</b> ACL filters only on the <b>source IP address</b> and should be placed close to the destination.','An <b>extended</b> ACL can filter on protocol, source and destination addresses, and port numbers, and should be placed close to the source.','Named ACLs allow entries to be inserted or removed by <b>sequence number</b>.'],
+cfg:`R1(config)# access-list 10 permit 192.168.10.0 0.0.0.255
+R1(config)# ip access-list extended WEB-ONLY
+R1(config-ext-nacl)# 10 permit tcp 192.168.10.0 0.0.0.255 host 10.0.0.80 eq 443
+R1(config-ext-nacl)# 20 deny ip 192.168.10.0 0.0.0.255 10.0.0.0 0.0.0.255
+R1(config-ext-nacl)# 30 permit ip any any
+R1(config)# interface g0/0
+R1(config-if)# ip access-group WEB-ONLY in
+R1(config)# line vty 0 15
+R1(config-line)# access-class 10 in`,
+ver:`R1# show access-lists          <span class="c">! (12 matches) 카운터</span>
+R1# show ip interface g0/0 | include access list`,
+trap:['인터페이스는 <code>ip access-group</code>, VTY는 <code>access-class</code>.','permit 줄 없이 deny만 있으면 <b>전부 차단</b>(implicit deny).','보기의 위치 문제: standard → 목적지 근처, extended → 출발지 근처.']},
+
+{id:'natterm',nav:'NAT terms',t:'NAT와 네 가지 주소 이름',en:'NAT concepts and address terms',
+why:`IPv4 공인 주소는 부족해요. 회사 안은 <b>RFC 1918 사설 주소</b>(10/8, 172.16/12, 192.168/16)를 쓰고, 인터넷으로 나갈 때 라우터가 <b>공인 주소로 바꿔 주는 것</b>이 NAT예요.`,
+body:`<p>NAT 문제의 절반은 <b>용어</b>예요. "Inside/Outside"는 <b>어느 쪽 장비냐</b>, "Local/Global"은 <b>어느 쪽에서 본 주소냐</b>예요.</p>
+<div class="tbl"><table><tr><th>용어</th><th>뜻</th><th>예</th></tr>
+<tr><td><b>Inside local</b></td><td>내부 장비의 <b>실제(사설)</b> 주소</td><td>192.168.10.5</td></tr>
+<tr><td><b>Inside global</b></td><td>내부 장비가 <b>밖에서 보이는</b> 공인 주소</td><td>203.0.113.2</td></tr>
+<tr><td><b>Outside global</b></td><td>외부 장비의 실제 주소</td><td>8.8.8.8</td></tr>
+<tr><td>Outside local</td><td>외부 장비가 내부에서 보이는 주소(보통 outside global과 같음)</td><td>8.8.8.8</td></tr></table></div>
+<p><b>Inside interface</b>(<code>ip nat inside</code>) = LAN 쪽, <b>Outside interface</b>(<code>ip nat outside</code>) = ISP 쪽. 둘 다 지정해야 동작해요.</p>`,
+fig:`<svg viewBox="0 0 520 210" role="img" aria-label="NAT terms"><g font-family="Red Hat Text" font-size="12.5" fill="#e9eefc" text-anchor="middle">
+<rect x="10" y="20" width="230" height="160" rx="12" fill="#14204f" stroke="#3a4c8c"/><text x="125" y="42" fill="#a3b2dc">Inside (회사)</text>
+<rect x="280" y="20" width="230" height="160" rx="12" fill="#0f2a33" stroke="#2a6e6e"/><text x="395" y="42" fill="#a3b2dc">Outside (인터넷)</text>
+<rect x="30" y="80" width="90" height="40" rx="6" fill="#1b2a55" stroke="#a9c6ff"/><text x="75" y="105">PC</text>
+<rect x="210" y="80" width="100" height="40" rx="20" fill="#2c62c9"/><text x="260" y="105">R1 (NAT)</text>
+<rect x="410" y="80" width="90" height="40" rx="6" fill="#1b2a55" stroke="#a9c6ff"/><text x="455" y="105">Server</text>
+<g stroke="#a3b2dc" stroke-width="2"><line x1="120" y1="100" x2="210" y2="100"/><line x1="310" y1="100" x2="410" y2="100"/></g>
+<text x="75" y="145" fill="#f7e463">Inside local</text><text x="75" y="161" font-size="11.5">192.168.10.5</text>
+<text x="345" y="145" fill="#4fc1c6">Inside global</text><text x="345" y="161" font-size="11.5">203.0.113.2</text>
+<text x="455" y="145" fill="#ff8a76">Outside global</text><text x="455" y="161" font-size="11.5">8.8.8.8</text>
+<text x="165" y="92" font-size="11">ip nat inside</text><text x="360" y="92" font-size="11">ip nat outside</text>
+<text x="260" y="202" fill="#a3b2dc">같은 PC가 안에서는 192.168.10.5, 밖에서는 203.0.113.2</text></g></svg>`,
+eng:['The <b>inside local</b> address is the private address assigned to a host on the inside network.','The <b>inside global</b> address is the public address that represents the inside host to the outside world.','Both the <b>ip nat inside</b> and <b>ip nat outside</b> interface commands are required.']},
+
+{id:'nattypes',nav:'Static·Dynamic·PAT',t:'Static NAT·Dynamic NAT·PAT',en:'Static NAT, dynamic NAT and PAT',
+why:`바꾸는 방식이 세 가지예요. 서버를 밖에 공개할 땐 고정, 사용자 PC 수백 대가 인터넷에 나갈 땐 <b>주소 하나를 포트로 나눠 쓰는 PAT</b>가 정답이에요.`,
+body:`<div class="tbl"><table><tr><th>종류</th><th>대응</th><th>쓰임</th></tr>
+<tr><td><b>Static NAT</b></td><td>1:1 고정 (사설 하나 ↔ 공인 하나)</td><td>밖에서 들어와야 하는 <b>서버</b></td></tr>
+<tr><td><b>Dynamic NAT</b></td><td>1:1, <b>공인 주소 pool</b>에서 빌려 씀</td><td>pool이 다 차면 다음 사람은 못 나감</td></tr>
+<tr><td><b>PAT</b> (NAT overload)</td><td><b>N:1</b>, 공인 주소 하나에 <b>출발지 포트 번호</b>로 구분</td><td>회사·가정 인터넷 공유. 가장 흔함</td></tr></table></div>
+<p>PAT 변환표를 보면 inside global이 모두 같은 IP인데 <b>포트가 달라요</b>(203.0.113.2:4098, :4099…).</p>
+<p>ISP가 공인 주소를 DHCP로 주면 pool 대신 <b><code>interface g0/1 overload</code></b>를 써요. 주소가 바뀌어도 자동으로 따라가요.</p>`,
+eng:['<b>Static NAT</b> creates a permanent one-to-one mapping and is used for servers that must be reachable from outside.','<b>PAT</b> (NAT overload) maps many inside local addresses to a single inside global address by using different port numbers.','Dynamic NAT fails for new hosts when all addresses in the pool are in use.'],
+cfg:`R1(config)# interface g0/0
+R1(config-if)# ip nat inside
+R1(config)# interface g0/1
+R1(config-if)# ip nat outside
+<span class="c">! Static NAT (웹 서버)</span>
+R1(config)# ip nat inside source static 192.168.10.80 203.0.113.10
+<span class="c">! Dynamic NAT</span>
+R1(config)# access-list 1 permit 192.168.10.0 0.0.0.255
+R1(config)# ip nat pool PUB 203.0.113.20 203.0.113.30 netmask 255.255.255.0
+R1(config)# ip nat inside source list 1 pool PUB
+<span class="c">! PAT (인터페이스 주소 하나로)</span>
+R1(config)# ip nat inside source list 1 interface g0/1 overload`,
+ver:`R1# show ip nat translations
+Pro Inside global      Inside local       Outside local   Outside global
+tcp 203.0.113.2:4098   192.168.10.5:51234 8.8.8.8:443     8.8.8.8:443
+tcp 203.0.113.2:4099   192.168.10.6:51234 8.8.8.8:443     8.8.8.8:443
+R1# show ip nat statistics
+R1# clear ip nat translation *`,
+trap:['NAT용 ACL은 <b>변환할 대상을 고르는</b> 용도(permit = 변환). 트래픽을 막는 ACL이 아니에요.','<code>overload</code>가 빠지면 PAT가 아니라 dynamic NAT(주소 하나면 한 명만 나감).','<code>ip nat inside</code>/<code>outside</code>를 반대로 넣으면 변환이 안 돼요.']}
+];
+const SUM=['Port security: 기본 max 1, 기본 violation shutdown(err-disabled). restrict = 로그·카운터, protect = 조용히.','DHCP snooping: 기본 untrusted, untrusted에서 Offer/Ack 버림, binding table 생성.','DAI: snooping binding table로 ARP 검사, ARP spoofing 방지.','802.1X: supplicant(PC) – authenticator(스위치) – authentication server(RADIUS).','ACL: top-down, first match, implicit deny any. 인터페이스·방향·프로토콜당 1개.','Standard(1–99) = source만, 목적지 가까이. Extended(100–199) = 출발지 가까이.','인터페이스 = ip access-group, VTY = access-class.','NAT: inside local(사설) ↔ inside global(공인). inside/outside 인터페이스 둘 다 지정.','PAT = overload, 포트 번호로 구분. 서버 공개 = static NAT.'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const main=document.getElementById('main');
+main.innerHTML=SEC.map((s,i)=>`<section id="${s.id}">
+ <div class="sh"><span class="num">${String(i+1).padStart(2,'0')}</span><h2>${s.en}<small class="ko">${s.t}</small></h2></div>
+ ${s.why?`<div class="why ko"><b>왜 필요해요?</b> ${s.why}</div>`:''}
+ <div class="${s.fig?'grid':''}"><div class="body ko">${s.body}</div>${s.fig?`<figure>${s.fig}${s.cap?`<figcaption class="ko">${s.cap}</figcaption>`:''}</figure>`:''}</div>
+ ${s.eng?`<div class="en"><h4>In English · 시험 문장 그대로</h4><ul>${s.eng.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ ${s.cfg||s.ver?`<div class="cols">${s.cfg?`<div class="code"><h4>${s.cfgT||'Configuration'}<button data-copy="c${i}">Copy</button></h4><pre id="c${i}">${s.cfg}</pre></div>`:''}${s.ver?`<div class="code"><h4>Verification<button data-copy="v${i}">Copy</button></h4><pre id="v${i}">${s.ver}</pre></div>`:''}</div>`:''}
+ ${s.trap?`<div class="trap ko"><h4>시험 함정</h4><ul>${s.trap.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ <label class="got"><input type="checkbox" data-got="${s.id}" ${done[s.id]?'checked':''}> 이해했어요</label>
+</section>`).join('')+(SUM.length?`<div class="sum"><h2>Exam checklist<small class="ko" style="display:block;font:600 15px 'Red Hat Text';color:var(--sub)">시험 직전 이것만 다시</small></h2><ol>${SUM.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:'');
+const toc=document.getElementById('toc');
+function drawToc(){toc.innerHTML=SEC.map((s,i)=>`<a href="#${s.id}" class="${done[s.id]?'done':''}">${i+1}. ${esc(s.nav||s.en)}</a>`).join('');
+ const n=SEC.filter(s=>done[s.id]).length;document.getElementById('bar').style.width=(n/SEC.length*100)+'%'}
+drawToc();
+main.addEventListener('change',e=>{const c=e.target.closest('[data-got]');if(!c)return;done[c.dataset.got]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}drawToc()});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).innerText;
+ navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}).catch(()=>{b.textContent='복사 안 됨'})});
+const mB=document.getElementById('mBoth'),mE=document.getElementById('mEn');
+function mode(eo){document.body.classList.toggle('eo',eo);mB.classList.toggle('on',!eo);mE.classList.toggle('on',eo);mB.setAttribute('aria-pressed',!eo);mE.setAttribute('aria-pressed',eo);try{localStorage.setItem(KEY+'m',eo?'1':'')}catch(x){}}
+mB.onclick=()=>mode(false);mE.onclick=()=>mode(true);
+try{if(localStorage.getItem(KEY+'m'))mode(true)}catch(x){}
+}
+</script>
+</body>
+</html>

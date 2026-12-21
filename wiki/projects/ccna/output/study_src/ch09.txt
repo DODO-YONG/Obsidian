@@ -1,0 +1,193 @@
+###OUT
+2026_12_21_study_09_stp_etherchannel.html
+###TITLE
+STP·EtherChannel 공부
+###KICK
+CCNA 200-301 · 강의 09 · Network Access
+###H1
+Spanning Tree and EtherChannel
+###LEAD
+스위치를 이중으로 연결하면 왜 네트워크가 멈추는지, STP가 어떻게 링크 하나를 골라 막는지, RSTP가 왜 빠른지, 그리고 막히는 링크를 아깝지 않게 묶어 쓰는 EtherChannel까지.
+###SEARCH
+A bilingual Korean and English CCNA 200-301 study guide on Layer 2 loops, Spanning Tree Protocol, bridge ID and root bridge election, root and designated port selection, path cost, 802.1D port states and timers, RSTP and Rapid PVST+, root bridge tuning, PortFast, BPDU Guard, Root Guard, and EtherChannel with LACP, PAgP and static mode. Diagrams, IOS commands, exam traps and exam-style English sentences, with an English-only toggle.
+###KEY
+st09
+###QUIZ
+https://claude.ai/artifact/3XcRdiyeYGZepGHTdjmXJt
+###SEC
+[
+{id:'loop',nav:'Why loops kill',t:'L2 루프가 위험한 이유',en:'Why Layer 2 loops are dangerous',
+why:`스위치 한 대가 고장 나도 버티려고 스위치를 <b>삼각형으로 이중 연결</b>하면, 그 순간 프레임이 빙글빙글 도는 <b>루프</b>가 생겨요. 몇 초 만에 네트워크 전체가 멈춰요.`,
+body:`<p>라우터의 IP 헤더에는 <b>TTL</b>이 있어서 루프를 돌아도 결국 사라져요. 하지만 <b>Ethernet 헤더에는 TTL이 없어요</b>. 그래서 L2 루프는 끝나지 않아요.</p>
+<ul><li><b>Broadcast storm</b>: broadcast는 모든 포트로 flood → 다른 스위치가 또 flood → 무한 복제. CPU와 링크가 100%가 돼요.</li>
+<li><b>MAC address table instability</b> (MAC flapping): 같은 source MAC이 여러 포트에서 번갈아 들어와 표가 계속 바뀌어요.</li>
+<li><b>Duplicate frames</b>: 같은 unicast가 여러 경로로 두 번 이상 도착해요.</li></ul>
+<p>해결책이 <b>STP(Spanning Tree Protocol, IEEE 802.1D)</b>예요. 물리적으로는 이중 연결을 유지하되, <b>논리적으로 링크 일부를 막아(block)</b> 루프 없는 나무(tree) 모양을 만들어요. 막힌 링크는 대기하다가 다른 링크가 끊기면 살아나요.</p>`,
+fig:`<svg viewBox="0 0 520 260" role="img" aria-label="Switching loop"><g font-family="Red Hat Text" font-size="13" fill="#e9eefc" text-anchor="middle">
+<g stroke="#ff8a76" stroke-width="3"><line x1="260" y1="60" x2="110" y2="190"/><line x1="260" y1="60" x2="410" y2="190"/><line x1="110" y1="190" x2="410" y2="190"/></g>
+<g fill="#2c62c9"><rect x="215" y="40" width="90" height="36" rx="6"/><rect x="65" y="172" width="90" height="36" rx="6"/><rect x="365" y="172" width="90" height="36" rx="6"/></g>
+<text x="260" y="63">SW1</text><text x="110" y="195">SW2</text><text x="410" y="195">SW3</text>
+<g fill="#f7e463"><path d="M190 118 l10 -14 l6 16z"/><path d="M330 104 l14 6 l-12 10z"/><path d="M270 196 l-14 -6 l14 -6z"/></g>
+<text x="260" y="240" fill="#ff8a76" font-weight="700">broadcast가 계속 돌며 복제됨 (TTL 없음)</text></g></svg>`,
+cap:'STP가 없으면 이 삼각형에서 broadcast가 영원히 돌아요.',
+eng:['Ethernet frames have no <b>TTL</b> field, so a Layer 2 loop can circulate frames indefinitely.','Without STP, redundant links cause <b>broadcast storms</b>, MAC address table instability and duplicate frames.','STP prevents loops by placing redundant ports in a <b>blocking</b> state.']},
+
+{id:'root',nav:'Root bridge',t:'BPDU와 Root bridge 선출',en:'BPDUs, bridge ID and the root bridge',
+why:`나무를 만들려면 <b>뿌리(root)</b>가 하나 있어야 해요. 모든 스위치가 "누가 root인지"에 합의하고, root로 가는 가장 좋은 길만 남겨요.`,
+body:`<p>스위치들은 <b>BPDU(Bridge Protocol Data Unit)</b>를 2초마다 주고받으며 정보를 나눠요.</p>
+<p><b>Bridge ID (BID)</b> = <b>priority</b> + <b>MAC address</b> (8바이트)</p>
+<ul><li>priority는 원래 16bit인데, PVST+에서는 앞 4bit만 priority이고 뒤 12bit는 <b>extended system ID = VLAN 번호</b>예요.</li>
+<li>그래서 priority는 <b>4096의 배수</b>로만 바꿀 수 있고(0, 4096, …, 61440), 기본은 <b>32768 + VLAN</b>. VLAN 10이면 <b>32778</b>로 보여요.</li></ul>
+<p><b>선출 규칙: BID가 가장 낮은 스위치가 Root bridge</b>. priority가 먼저, 같으면 <b>MAC이 낮은 쪽</b>.</p>
+<p>그래서 아무 설정도 안 하면 <b>가장 오래된(MAC이 낮은) 스위치</b>가 root가 되기 쉬워요. 성능이 낮은 구형 스위치가 root가 되는 걸 막으려고 core/distribution 스위치를 일부러 root로 지정해요.</p>
+<p>Root bridge의 모든 포트는 <b>Designated(forwarding)</b>예요.</p>`,
+fig:`<svg viewBox="0 0 520 170" role="img" aria-label="Bridge ID"><g font-family="Red Hat Mono" font-size="12.5" fill="#e9eefc" text-anchor="middle">
+<rect x="20" y="40" width="90" height="44" fill="#7d4fd8"/><rect x="110" y="40" width="170" height="44" fill="#3b4fd8"/><rect x="280" y="40" width="220" height="44" fill="#16234f" stroke="#a9c6ff"/>
+<text x="65" y="60">Priority</text><text x="65" y="76" font-size="11">4 bit</text><text x="195" y="60">Ext. system ID</text><text x="195" y="76" font-size="11">12 bit = VLAN</text><text x="390" y="60">MAC address</text><text x="390" y="76" font-size="11">48 bit</text>
+<text x="20" y="28" text-anchor="start" fill="#a3b2dc" font-family="Red Hat Text">Bridge ID (8 bytes)</text>
+<text x="260" y="122" fill="#f7e463" font-family="Red Hat Text">기본 32768 + VLAN 10 = 32778</text>
+<text x="260" y="148" fill="#a3b2dc" font-family="Red Hat Text">가장 낮은 BID = Root bridge</text></g></svg>`,
+eng:['The switch with the <b>lowest bridge ID</b> becomes the root bridge.','The bridge ID consists of the bridge priority, the <b>extended system ID</b> and the MAC address.','The default bridge priority is <b>32768</b>, and it must be configured in increments of <b>4096</b>.','All ports on the root bridge are <b>designated ports</b>.'],
+ver:`SW1# show spanning-tree vlan 10
+  Root ID    Priority    24586
+             Address     0011.2233.4455
+             This bridge is the root
+  Bridge ID  Priority    24586  (priority 24576 sys-id-ext 10)`,
+trap:['"priority 32778"을 보고 설정값이 32778이라고 착각하지 않기: <b>32768 + VLAN 10</b>.','priority가 같으면 <b>낮은 MAC</b>이 root. "높은 MAC"은 오답.']},
+
+{id:'roles',nav:'Port roles',t:'포트 역할 정하기',en:'Root port and designated port selection',
+why:`root가 정해지면, 나머지 스위치는 "root로 가는 가장 좋은 포트" 하나를 고르고, 각 링크(segment)마다 "누가 이 링크를 책임질지" 하나를 고르고, 남는 포트는 막아요.`,
+body:`<p><b>1단계 · Root port (RP)</b>: root가 아닌 스위치마다 <b>딱 하나</b>. root까지 <b>root path cost가 가장 낮은 포트</b>. 같으면 아래 순서로 비교:</p>
+<ol><li>가장 낮은 root path cost</li><li>상대(이웃) 스위치의 <b>BID가 낮은 쪽</b></li><li>상대가 보내는 <b>port ID</b>(port priority.number)가 낮은 쪽</li><li>(마지막) 내 쪽 port ID</li></ol>
+<p><b>2단계 · Designated port (DP)</b>: <b>링크(segment)마다 하나</b>. 그 링크에서 root까지 cost가 낮은 스위치 쪽 포트. 같으면 BID 낮은 스위치 쪽.</p>
+<p><b>3단계 · 나머지</b>: RP도 DP도 아닌 포트는 <b>Blocking</b>(RSTP에서는 <b>Alternate</b>).</p>
+<p><b>Path cost</b> (대역폭이 클수록 작음)</p>
+<div class="tbl"><table><tr><th>Speed</th><th>Short (802.1D, 기본)</th><th>Long (802.1t)</th></tr><tr><td>10 Mbps</td><td>100</td><td>2,000,000</td></tr><tr><td>100 Mbps</td><td><b>19</b></td><td>200,000</td></tr><tr><td>1 Gbps</td><td><b>4</b></td><td>20,000</td></tr><tr><td>10 Gbps</td><td>2</td><td>2,000</td></tr></table></div>
+<p>Root path cost = root까지 가는 길에서 <b>받는 쪽 포트들의 cost 합</b>이에요.</p>`,
+fig:`<svg viewBox="0 0 520 280" role="img" aria-label="STP port roles"><g font-family="Red Hat Text" font-size="12.5" fill="#e9eefc" text-anchor="middle">
+<g stroke-width="3"><line x1="260" y1="58" x2="110" y2="200" stroke="#4fc1c6"/><line x1="260" y1="58" x2="410" y2="200" stroke="#4fc1c6"/><line x1="110" y1="200" x2="410" y2="200" stroke="#ff8a76" stroke-dasharray="8 6"/></g>
+<rect x="200" y="30" width="120" height="44" rx="6" fill="#7d4fd8"/><text x="260" y="50" font-weight="700">SW1 ROOT</text><text x="260" y="66" font-size="11">priority 24586</text>
+<rect x="50" y="184" width="120" height="44" rx="6" fill="#2c62c9"/><text x="110" y="204" font-weight="700">SW2</text><text x="110" y="220" font-size="11">32778 · MAC 00aa…</text>
+<rect x="350" y="184" width="120" height="44" rx="6" fill="#2c62c9"/><text x="410" y="204" font-weight="700">SW3</text><text x="410" y="220" font-size="11">32778 · MAC 00bb…</text>
+<g font-weight="700" font-size="12"><text x="215" y="100" fill="#4fc1c6">DP</text><text x="305" y="100" fill="#4fc1c6">DP</text><text x="140" y="168" fill="#f7e463">RP</text><text x="380" y="168" fill="#f7e463">RP</text><text x="190" y="192" fill="#4fc1c6">DP</text><text x="330" y="192" fill="#ff8a76">BLK</text></g>
+<text x="260" y="260" fill="#a3b2dc">SW2–SW3 링크: cost 같음 → BID 낮은 SW2 쪽이 DP, SW3 쪽 차단</text></g></svg>`,
+cap:'모든 링크 1Gbps(cost 4). root의 포트는 모두 DP.',
+eng:['Each non-root switch elects one <b>root port</b>, the port with the lowest cost path to the root bridge.','Each network segment has one <b>designated port</b>.','If root path costs are equal, the switch compares the <b>sender bridge ID</b> and then the <b>sender port ID</b>.','The default STP cost of a GigabitEthernet port is <b>4</b>.'],
+trap:['RP 동점일 때 비교하는 건 <b>상대(이웃) 스위치의</b> BID·port ID예요. 내 포트 번호가 아니에요.','root bridge에는 <b>root port가 없어요</b>.','Fa는 19, Gi는 4 (short 기준).']},
+
+{id:'states',nav:'States & timers',t:'802.1D 포트 상태와 타이머',en:'802.1D port states and timers',
+why:`포트가 켜지자마자 forwarding하면 루프가 잠깐이라도 생길 수 있어요. 그래서 클래식 STP는 <b>천천히, 확인하면서</b> 포트를 열어요. 그 대가로 느려요.`,
+body:`<div class="tbl"><table><tr><th>State</th><th>BPDU 처리</th><th>MAC 학습</th><th>데이터 전달</th><th>시간</th></tr>
+<tr><td>Disabled</td><td>-</td><td>-</td><td>-</td><td>shutdown</td></tr>
+<tr><td><b>Blocking</b></td><td>받기만</td><td>×</td><td>×</td><td>Max age 20초</td></tr>
+<tr><td><b>Listening</b></td><td>보내고 받음</td><td>×</td><td>×</td><td>Forward delay 15초</td></tr>
+<tr><td><b>Learning</b></td><td>보내고 받음</td><td><b>○</b></td><td>×</td><td>Forward delay 15초</td></tr>
+<tr><td><b>Forwarding</b></td><td>보내고 받음</td><td>○</td><td><b>○</b></td><td>-</td></tr></table></div>
+<p>타이머: <b>Hello 2초</b>, <b>Max age 20초</b>(BPDU가 이만큼 안 오면 경로가 죽었다고 판단), <b>Forward delay 15초</b>.</p>
+<p>그래서 장애 후 다시 forwarding까지 <b>30~50초</b>(20 + 15 + 15). PC가 켜질 때도 30초를 기다려야 해서 DHCP가 실패하기도 해요 → 해결책이 <b>PortFast</b>와 <b>RSTP</b>.</p>
+<p>Learning과 Listening 구별: <b>Learning에서만 MAC을 배워요</b>. 둘 다 데이터는 못 보내요.</p>`,
+eng:['In the <b>learning</b> state, a port populates the MAC address table but does not forward frames.','The default STP timers are <b>hello 2 seconds</b>, <b>max age 20 seconds</b> and <b>forward delay 15 seconds</b>.','Classic 802.1D STP can take <b>30 to 50 seconds</b> to converge.'],
+trap:['MAC 학습은 <b>Learning</b>부터. Listening에서는 안 배워요.','Blocking 포트도 <b>BPDU는 받아요</b>.']},
+
+{id:'rstp',nav:'RSTP',t:'RSTP와 Rapid PVST+',en:'RSTP (802.1w) and Rapid PVST+',
+why:`30~50초는 너무 길어요. <b>RSTP</b>는 타이머를 기다리지 않고 이웃과 <b>직접 협상(proposal/agreement)</b>해서 보통 1~2초 안에 수렴해요.`,
+body:`<p><b>상태가 3개로 줄어요</b>: Disabled·Blocking·Listening이 모두 <b>Discarding</b>으로 합쳐지고 → <b>Learning</b> → <b>Forwarding</b>.</p>
+<p><b>역할이 늘어요</b>: Root, Designated, 그리고 막힌 포트를 둘로 나눠요.</p>
+<ul><li><b>Alternate port</b>: root로 가는 <b>예비 경로</b>(다른 스위치 쪽). RP가 죽으면 바로 RP가 돼요.</li>
+<li><b>Backup port</b>: 같은 segment에 대한 DP의 예비(hub로 같은 스위치에 두 포트가 붙은 경우, 드묾).</li></ul>
+<p><b>Link type</b>: full-duplex 스위치 간 = <b>point-to-point</b>(빠른 협상 가능), half-duplex = shared, PC 포트 = <b>edge</b>(PortFast와 같은 개념).</p>
+<div class="tbl"><table><tr><th>이름</th><th>표준</th><th>특징</th></tr>
+<tr><td>STP</td><td>802.1D</td><td>전체 VLAN에 tree 하나, 느림</td></tr>
+<tr><td>PVST+</td><td>Cisco</td><td>VLAN마다 tree (802.1D 기반)</td></tr>
+<tr><td>RSTP</td><td>802.1w</td><td>빠름, tree 하나</td></tr>
+<tr><td><b>Rapid PVST+</b></td><td>Cisco</td><td><b>VLAN마다 RSTP</b>. 최신 Catalyst 기본으로 많이 씀</td></tr>
+<tr><td>MST</td><td>802.1s</td><td>VLAN 여러 개를 instance로 묶어 tree 수 절약</td></tr></table></div>`,
+eng:['RSTP port states are <b>discarding</b>, <b>learning</b> and <b>forwarding</b>.','An RSTP <b>alternate port</b> provides a backup path to the root bridge.','<b>Rapid PVST+</b> runs a separate RSTP instance for each VLAN.'],
+cfg:`SW1(config)# spanning-tree mode rapid-pvst`,
+ver:`SW1# show spanning-tree vlan 10
+Interface  Role Sts Cost  Prio.Nbr Type
+Gi0/1      Root FWD 4     128.1    P2p
+Gi0/2      Altn BLK 4     128.2    P2p
+Fa0/5      Desg FWD 19    128.5    P2p Edge`,
+trap:['RSTP의 "Altn BLK"는 고장이 아니라 <b>정상 대기</b>.','"VLAN마다 RSTP" = Rapid PVST+, "VLAN 묶음" = MST.']},
+
+{id:'tune',nav:'Root tuning',t:'Root를 내가 정하기',en:'Choosing and tuning the root bridge',
+why:`root가 엉뚱한 access 스위치가 되면 트래픽이 이상한 길로 돌아요. 보통 <b>distribution(또는 core) 스위치</b>를 root로, 다른 하나를 secondary로 정해요. 그리고 <b>HSRP Active와 같은 스위치</b>로 맞추면 경로가 깔끔해요.`,
+body:`<ul><li><code>spanning-tree vlan 10 root primary</code>: priority를 <b>24576</b>으로(현재 root가 더 낮으면 그보다 4096 낮게) 설정하는 <b>매크로</b>.</li>
+<li><code>spanning-tree vlan 10 root secondary</code>: <b>28672</b>.</li>
+<li><code>spanning-tree vlan 10 priority 4096</code>: 직접 지정(4096 배수).</li></ul>
+<p><b>VLAN별 load balancing</b>: Rapid PVST+는 VLAN마다 tree가 따로라서, VLAN 10은 DSW1이 root, VLAN 20은 DSW2가 root가 되게 하면 두 uplink를 모두 활용해요.</p>
+<p>포트 cost나 port priority를 바꿔서 어느 포트가 RP가 될지도 조정할 수 있어요(<code>spanning-tree vlan 10 cost 2</code>, <code>spanning-tree vlan 10 port-priority 64</code>).</p>`,
+eng:['The <b>root primary</b> macro sets the priority to 24576 or 4096 lower than the current root.','Aligning the STP root bridge with the <b>HSRP Active router</b> creates an optimal forwarding path.'],
+cfg:`DSW1(config)# spanning-tree vlan 10 root primary
+DSW1(config)# spanning-tree vlan 20 root secondary
+DSW2(config)# spanning-tree vlan 20 root primary
+DSW2(config)# spanning-tree vlan 10 root secondary`,
+trap:['priority를 <b>4096 배수가 아닌 값</b>(예: 5000)으로 넣으면 오류.','root primary는 이후 더 낮은 스위치가 들어오면 자동으로 다시 내려가지 않아요(한 번 계산한 값).']},
+
+{id:'protect',nav:'PortFast & guards',t:'PortFast와 보호 기능',en:'PortFast, BPDU Guard and Root Guard',
+why:`PC 포트는 루프를 만들 일이 없는데 30초씩 기다리는 건 낭비예요. 반대로 누가 몰래 스위치를 꽂아 root를 빼앗거나 루프를 만들면 큰일이에요. 그래서 "빨리 열기"와 "막기" 기능이 함께 있어요.`,
+body:`<div class="tbl"><table><tr><th>기능</th><th>어디에</th><th>무엇을</th></tr>
+<tr><td><b>PortFast</b></td><td>PC·서버·프린터 access 포트</td><td>Listening·Learning을 건너뛰고 <b>바로 forwarding</b>. RSTP의 edge port</td></tr>
+<tr><td><b>BPDU Guard</b></td><td>PortFast 포트</td><td>BPDU를 받으면 포트를 <b>err-disabled</b>로 내림(누가 스위치를 꽂은 것)</td></tr>
+<tr><td>BPDU Filter</td><td>(드물게)</td><td>BPDU를 보내지도 받지도 않음 → 위험</td></tr>
+<tr><td><b>Root Guard</b></td><td>하위 스위치 쪽 DP</td><td>더 좋은(superior) BPDU가 오면 <b>root-inconsistent</b>로 막음. 멈추면 <b>자동 복구</b></td></tr>
+<tr><td>Loop Guard</td><td>RP·alternate</td><td>BPDU가 갑자기 끊기면(단방향 링크) forwarding으로 바뀌지 않게 막음</td></tr></table></div>
+<p><b>err-disabled</b> 복구: 원인 제거 후 <code>shutdown</code> → <code>no shutdown</code>, 또는 <code>errdisable recovery cause bpduguard</code>로 자동 복구.</p>`,
+eng:['<b>PortFast</b> immediately transitions an access port to the forwarding state.','<b>BPDU Guard</b> places a PortFast-enabled port in the <b>err-disabled</b> state when it receives a BPDU.','<b>Root Guard</b> puts a port in the root-inconsistent state when it receives a superior BPDU.'],
+cfg:`SW1(config)# interface fa0/1
+SW1(config-if)# spanning-tree portfast
+SW1(config-if)# spanning-tree bpduguard enable
+<span class="c">! 전역으로 모든 access 포트에</span>
+SW1(config)# spanning-tree portfast default
+SW1(config)# spanning-tree portfast bpduguard default
+SW1(config-if)# spanning-tree guard root`,
+ver:`SW1# show interfaces status err-disabled
+SW1# show spanning-tree inconsistentports`,
+trap:['PortFast를 <b>스위치 간 포트</b>에 켜면 루프 위험.','BPDU Guard → <b>err-disabled</b>(수동 복구), Root Guard → <b>root-inconsistent</b>(자동 복구). 헷갈리기 쉬워요.']},
+
+{id:'ec',nav:'EtherChannel',t:'EtherChannel: 링크 묶기',en:'EtherChannel concepts',
+why:`스위치 사이에 1Gbps 선을 4줄 깔아도 STP는 <b>루프라서 3줄을 막아요</b>. 아깝죠. EtherChannel은 여러 물리 링크를 <b>논리 링크 하나(Port-channel)</b>로 묶어서 STP가 한 줄로 보게 해요. 모두 쓰고, 한 줄이 끊겨도 나머지로 계속 가요.`,
+body:`<ul><li>최대 <b>8개</b> 링크를 active로 묶어요(LACP는 16개까지 구성, 8개 active + 8개 standby).</li>
+<li>STP·라우팅에는 <b>Port-channel 하나</b>로 보여요.</li>
+<li>트래픽 분산은 <b>flow 단위 hash</b>(src/dst MAC 또는 IP 등)예요. 패킷 순서가 꼬이지 않게 <b>한 flow는 한 링크</b>로만 가요. 그래서 PC 한 대의 파일 전송 하나는 4Gbps가 아니라 <b>최대 1Gbps</b>.</li>
+<li><b>멤버 포트 조건이 같아야 해요</b>: speed·duplex, access/trunk 모드, access VLAN 또는 allowed VLAN·native VLAN. 다르면 묶이지 않아요(suspended).</li>
+<li><b>L2 EtherChannel</b>(switchport, trunk/access)과 <b>L3 EtherChannel</b>(<code>no switchport</code>, IP는 Port-channel 인터페이스에)이 있어요.</li></ul>`,
+fig:`<svg viewBox="0 0 520 200" role="img" aria-label="EtherChannel"><g font-family="Red Hat Text" font-size="13" fill="#e9eefc" text-anchor="middle">
+<rect x="20" y="70" width="110" height="60" rx="8" fill="#2c62c9"/><text x="75" y="105" font-weight="700">SW1</text>
+<rect x="390" y="70" width="110" height="60" rx="8" fill="#2c62c9"/><text x="445" y="105" font-weight="700">SW2</text>
+<g stroke="#4fc1c6" stroke-width="3"><line x1="130" y1="80" x2="390" y2="80"/><line x1="130" y1="93" x2="390" y2="93"/><line x1="130" y1="107" x2="390" y2="107"/><line x1="130" y1="120" x2="390" y2="120"/></g>
+<rect x="160" y="62" width="200" height="76" rx="30" fill="none" stroke="#f7e463" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="260" y="52" fill="#f7e463" font-weight="700">Port-channel 1 (논리 링크 1개)</text>
+<text x="260" y="168" fill="#a3b2dc">STP는 4줄을 1줄로 봄 → 차단 없음 · flow마다 한 줄 선택</text></g></svg>`,
+eng:['EtherChannel bundles up to <b>eight</b> active physical links into one logical link.','STP treats the port channel as a <b>single interface</b>.','EtherChannel load-balances traffic <b>per flow</b> by using a hash, not per packet.','Member interfaces must have the same speed, duplex, switchport mode and VLAN settings.']},
+
+{id:'nego',nav:'LACP·PAgP',t:'LACP·PAgP·static',en:'EtherChannel negotiation: LACP, PAgP and on',
+why:`양쪽이 서로 "같이 묶자"고 확인해야 실수로 다른 장비 포트를 묶어 루프가 생기는 걸 막을 수 있어요. 그 협상 프로토콜이 LACP(표준)와 PAgP(Cisco)예요.`,
+body:`<div class="tbl"><table><tr><th>방식</th><th>표준</th><th>적극 모드</th><th>수동 모드</th></tr>
+<tr><td><b>LACP</b></td><td><b>IEEE 802.3ad</b> (802.1AX)</td><td><code>active</code></td><td><code>passive</code></td></tr>
+<tr><td>PAgP</td><td>Cisco</td><td><code>desirable</code></td><td><code>auto</code></td></tr>
+<tr><td>Static</td><td>-</td><td colspan="2"><code>on</code> (협상 없음)</td></tr></table></div>
+<p><b>성립 조합</b>: active–active, active–passive, desirable–desirable, desirable–auto, on–on.</p>
+<p><b>실패 조합</b>: passive–passive, auto–auto(둘 다 기다리기만), on–active(on은 협상을 안 함), LACP–PAgP 섞기.</p>
+<p>DTP의 auto+auto와 같은 논리예요: <b>둘 다 수동이면 안 묶여요</b>.</p>
+<p><code>show etherchannel summary</code> 플래그: <b>SU</b> = L2·사용 중(정상), <b>RU</b> = L3·사용 중, <b>SD</b> = L2·down, 포트의 <b>P</b> = 묶임, <b>I</b> = stand-alone(협상 실패), <b>s</b> = suspended(설정 불일치).</p>`,
+eng:['<b>LACP</b> is defined by IEEE 802.3ad and uses the <b>active</b> and <b>passive</b> modes.','Two ports in LACP <b>passive</b> mode do not form an EtherChannel.','Mode <b>on</b> forces the bundle without sending any negotiation protocol.'],
+cfg:`SW1(config)# interface range gi0/1 - 2
+SW1(config-if-range)# channel-group 1 mode active
+SW1(config)# interface port-channel 1
+SW1(config-if)# switchport mode trunk
+<span class="c">! L3 EtherChannel</span>
+SW1(config-if-range)# no switchport
+SW1(config-if-range)# channel-group 2 mode active
+SW1(config)# interface port-channel 2
+SW1(config-if)# ip address 10.0.0.1 255.255.255.252`,
+ver:`SW1# show etherchannel summary
+Group  Port-channel  Protocol  Ports
+1      Po1(SU)       LACP      Gi0/1(P) Gi0/2(P)
+SW1# show etherchannel port-channel
+SW1# show lacp neighbor`,
+trap:['passive–passive, auto–auto는 <b>안 묶여요</b>.','<code>on</code>과 LACP <code>active</code>는 짝이 안 맞아요.','L3 EtherChannel의 IP는 물리 포트가 아니라 <b>Port-channel 인터페이스</b>에.']}
+]
+###SUM
+['Ethernet엔 TTL이 없어서 L2 루프 = broadcast storm·MAC flapping·중복 프레임.','BID = priority(4096 배수, 기본 32768+VLAN) + MAC. 가장 낮은 BID가 root.','RP: 비root 스위치마다 1개(최저 root cost → 이웃 BID → 이웃 port ID). DP: 링크마다 1개. 나머지 차단.','Cost: 100M=19, 1G=4, 10G=2.','802.1D: blocking 20 → listening 15 → learning 15 → forwarding. MAC 학습은 learning부터.','RSTP: discarding/learning/forwarding, alternate = 예비 RP. Rapid PVST+ = VLAN마다 RSTP.','root primary = 24576, secondary = 28672. HSRP Active와 root 맞추기.','PortFast = PC 포트 바로 forwarding, BPDU Guard → err-disabled, Root Guard → root-inconsistent.','EtherChannel 최대 8 active, flow 단위 분산, 멤버 설정 동일. LACP active/passive, PAgP desirable/auto, on. 수동+수동 = 실패.']

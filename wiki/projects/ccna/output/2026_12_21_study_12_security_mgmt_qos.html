@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보안·장비 관리·QoS 공부</title>
+<meta name="claude:search" content="A bilingual Korean and English CCNA 200-301 study guide on security concepts and attack types, firewalls and IPS, device access security with enable secret, password encryption, SSH and AAA with TACACS+ and RADIUS, Syslog severity levels, NTP stratum, SNMP versions and messages, and QoS classification, marking with CoS and DSCP, trust boundaries, queuing, policing and shaping. Diagrams, IOS commands, exam traps and exam-style English sentences, with an English-only toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#111c44;--panel2:#16234f;--line:#26366e;--ink:#e9eefc;--sub:#a3b2dc;--teal:#4fc1c6;--yel:#f7e463;--red:#ff8a76;--blue:#7d97ff;--mono:"Red Hat Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+code{font-family:var(--mono);font-size:.9em;background:#1d2b5e;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+b{color:#fff}
+.top{padding:26px max(4vw,16px) 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:end}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:14px;color:var(--yel);font-weight:600}
+h1{font:800 clamp(30px,4.4vw,50px)/1.05 "Red Hat Display",sans-serif;margin:6px 0 8px}
+.lead{margin:0;color:var(--sub);max-width:780px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button,.ctl a{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px "Red Hat Text";cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ctl button.on{background:var(--yel);color:#1c1a00;border-color:var(--yel)}
+.ctl a.q{background:var(--teal);color:#05282b;border-color:var(--teal)}
+nav.toc{position:sticky;top:0;z-index:5;background:#0b1433ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);scrollbar-width:thin}
+nav.toc a{flex:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--sub);text-decoration:none;background:var(--panel)}
+nav.toc a.done{border-color:var(--teal);color:var(--teal)}
+.prog{height:4px;background:#1b2757}.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+main{max-width:1180px;margin:0 auto;padding:10px max(4vw,16px) 60px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.num{font:800 15px "Red Hat Display";color:var(--yel)}
+h2{font:800 clamp(24px,3vw,34px)/1.15 "Red Hat Display";margin:0}
+h2 small{display:block;font:600 15px "Red Hat Text";color:var(--sub);margin-top:4px}
+.why{border-left:3px solid var(--yel);padding:10px 16px;margin:14px 0;background:#1a2350;border-radius:0 10px 10px 0}
+.why b{color:var(--yel)}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:10px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.body p{margin:0 0 12px}
+.body ul,.body ol{margin:0 0 12px;padding-left:22px}
+.body li{margin:4px 0}
+figure{margin:0;background:radial-gradient(circle at 50% 25%,#16235e,#0c1638 75%);border:1px solid var(--line);border-radius:14px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--sub);margin-top:8px}
+.tbl{overflow-x:auto;margin:6px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:14px}
+.en{margin-top:16px;border:1px solid #2f4a8f;background:#0f1d4a;border-radius:12px;padding:12px 16px}
+.en h4{margin:0 0 6px;font:700 14px "Red Hat Text";color:var(--blue)}
+.en ul{margin:0;padding-left:20px}.en li{margin:5px 0;font-style:italic}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.code{background:#050a1e;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.code h4{margin:0;padding:8px 12px;font:600 13px "Red Hat Text";color:var(--sub);background:#0d1638;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.code h4 button{font:600 12px "Red Hat Text";background:#1d2b5e;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;min-height:30px}
+.code pre{margin:0;padding:12px 14px;font:13.5px/1.6 var(--mono);overflow-x:auto;white-space:pre;color:#d7e2ff}
+.code pre .c{color:#8fa0d0}
+.trap{margin-top:16px;border:1px solid #5a2a24;background:#2a1516;border-radius:12px;padding:12px 16px}
+.trap h4{margin:0 0 6px;font:700 14px "Red Hat Text";color:var(--red)}
+.trap ul{margin:0;padding-left:20px}.trap li{margin:5px 0}
+.got{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);cursor:pointer;min-height:44px}
+.got input{width:22px;height:22px;accent-color:var(--teal)}
+.sum{margin-top:30px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel)}
+.sum h2{font-size:26px;margin-bottom:12px}
+.sum ol{margin:0;padding-left:22px}.sum li{margin:6px 0}
+body.eo .ko{display:none!important}
+body.eo .en{border-color:var(--teal)}
+:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <div class="kick">CCNA 200-301 · 강의 12 · Security Fundamentals + IP Services</div>
+    <h1>Security, Device Management and QoS</h1>
+    <p class="lead ko">공격 유형과 방어 개념, 라우터·스위치 접속을 잠그는 법(secret·SSH·AAA), 장비를 운영하는 Syslog·NTP·SNMP, 그리고 음성이 끊기지 않게 하는 QoS까지.</p>
+  </div>
+  <div class="ctl">
+    <button id="mBoth" class="on" aria-pressed="true">한·영 함께</button>
+    <button id="mEn" aria-pressed="false">English only</button>
+    <a class="q" href="https://claude.ai/artifact/N1KPRrnobFX1uZ99VYkBCG">실전 문제 풀기</a>
+  </div>
+</div>
+<nav class="toc" id="toc" aria-label="Sections"></nav>
+<div class="prog" aria-hidden="true"><i id="bar"></i></div>
+<main id="main"></main>
+<script>
+{
+const KEY='st12';
+const SEC=[
+{id:'threat',nav:'Threats',t:'보안 개념과 공격 유형',en:'Security concepts and common attacks',
+why:`방어하려면 먼저 용어와 공격을 구분할 줄 알아야 해요. CCNA는 "이 설명은 어떤 공격?" 같은 정의 문제를 많이 내요.`,
+body:`<p><b>CIA triad</b>: <b>Confidentiality</b>(허락된 사람만 봄), <b>Integrity</b>(변조 안 됨), <b>Availability</b>(필요할 때 쓸 수 있음).</p>
+<p><b>Vulnerability</b>(약점) · <b>Exploit</b>(약점을 이용하는 방법·코드) · <b>Threat</b>(약점이 이용될 가능성) · <b>Mitigation</b>(위험을 줄이는 조치).</p>
+<div class="tbl"><table><tr><th>공격</th><th>설명</th></tr>
+<tr><td><b>DoS / DDoS</b></td><td>자원을 고갈시켜 서비스 중단. DDoS는 botnet 등 여러 곳에서. 예: TCP SYN flood</td></tr>
+<tr><td><b>Spoofing</b></td><td>출발지 IP·MAC을 속임</td></tr>
+<tr><td><b>Reflection / Amplification</b></td><td>피해자 주소로 위조한 요청을 보내 응답이 피해자에게 쏟아지게. 응답이 요청보다 크면 amplification(DNS, NTP)</td></tr>
+<tr><td><b>Man-in-the-middle</b></td><td>중간에서 엿보거나 바꿈(ARP spoofing 등)</td></tr>
+<tr><td><b>Reconnaissance</b></td><td>공격 전 정보 수집(ping sweep, port scan, whois)</td></tr>
+<tr><td><b>Malware</b></td><td>virus(사람이 실행해야 퍼짐), <b>worm(스스로 퍼짐)</b>, trojan(정상 프로그램으로 위장), ransomware</td></tr>
+<tr><td><b>Social engineering</b></td><td>phishing(대량 메일), <b>spear phishing</b>(특정인), <b>whaling</b>(임원), vishing(전화), smishing(문자), pretexting, tailgating(따라 들어가기)</td></tr>
+<tr><td><b>Password attacks</b></td><td>dictionary, brute force. 대책: 긴 password, MFA, 잠금</td></tr></table></div>
+<p>방어 프로그램의 3요소: <b>user awareness</b>(인식), <b>user training</b>(교육), <b>physical access control</b>(출입 통제). <b>MFA</b>는 아는 것(password)·가진 것(token, 휴대폰)·나 자신(지문) 중 두 가지 이상.</p>`,
+eng:['A <b>vulnerability</b> is a weakness, and an <b>exploit</b> is a way to take advantage of it.','A <b>worm</b> spreads by itself without user interaction.','<b>Spear phishing</b> targets a specific person or group, while <b>whaling</b> targets executives.','<b>Multifactor authentication</b> uses two or more of something you know, have and are.'],
+trap:['virus vs worm: <b>스스로 퍼지면 worm</b>.','reflection의 핵심은 <b>출발지를 피해자 주소로 위조</b>하는 것.']},
+
+{id:'fw',nav:'Firewall·IPS',t:'Firewall과 IPS',en:'Firewalls and IPS',
+why:`네트워크 경계에서 "허락된 트래픽만" 통과시키는 장비가 필요해요. ACL보다 똑똑하게 연결 상태와 내용까지 봐요.`,
+body:`<ul><li><b>Stateful firewall</b>: 안에서 나간 연결을 기억하고 그 <b>응답만</b> 자동으로 들여보내요. 밖에서 먼저 시작한 연결은 기본 차단. 영역(zone): inside·outside·<b>DMZ</b>(공개 서버 영역).</li>
+<li><b>NGFW</b>(Next-Generation FW, 예: Cisco Firepower): 응용 프로그램 인식(<b>AVC</b>), URL 필터링, IPS, malware 방지(<b>AMP</b>)까지 한 장비에.</li>
+<li><b>IDS</b>: 사본을 받아 <b>탐지·알림만</b>(promiscuous, 트래픽 경로 밖). <b>IPS</b>: 트래픽 경로 <b>안(inline)</b>에서 공격을 <b>막음</b>. 둘 다 signature(알려진 패턴) 기반.</li></ul>`,
+eng:['A <b>stateful firewall</b> permits return traffic for connections initiated from the inside network.','An <b>IPS</b> is deployed inline and can drop malicious traffic, while an <b>IDS</b> only detects and alerts.','Next-generation firewalls add application visibility and control, URL filtering and IPS.']},
+
+{id:'access',nav:'Device passwords',t:'장비 접속 잠그기',en:'Securing device access',
+why:`라우터 콘솔이나 원격 접속이 열려 있으면 누구든 설정을 바꿀 수 있어요. 비밀번호 종류와 저장 방식의 차이가 시험에 나와요.`,
+body:`<div class="tbl"><table><tr><th>명령</th><th>저장 방식</th><th>평가</th></tr>
+<tr><td><code>enable password</code></td><td>평문(type 0)</td><td>약함</td></tr>
+<tr><td><code>enable secret</code></td><td>hash (type <b>5</b> MD5, 최신은 <b>8</b> PBKDF2·<b>9</b> scrypt)</td><td><b>권장</b>. 둘 다 있으면 <b>secret이 이김</b></td></tr>
+<tr><td><code>service password-encryption</code></td><td>평문 password들을 <b>type 7</b>로 가림</td><td>쉽게 풀림(엿보기 방지 정도)</td></tr>
+<tr><td><code>username admin secret …</code></td><td>hash</td><td>로컬 사용자 DB</td></tr></table></div>
+<p>라인: <b>console</b>(<code>line con 0</code>), <b>VTY</b>(<code>line vty 0 15</code>, 원격). <code>login</code>은 line password로, <code>login local</code>은 username DB로 인증해요. <code>exec-timeout 5 0</code>으로 방치된 세션을 끊어요. 접속 전에 보이는 경고문은 <code>banner motd</code>.</p>`,
+eng:['The <b>enable secret</b> command stores the password as a hash and takes precedence over <b>enable password</b>.','<b>service password-encryption</b> uses weak type 7 encryption.','The <b>login local</b> command authenticates users against the local username database.'],
+cfg:`R1(config)# enable secret Str0ng!Pass
+R1(config)# service password-encryption
+R1(config)# username admin secret Adm1n!
+R1(config)# line con 0
+R1(config-line)# login local
+R1(config-line)# exec-timeout 5 0
+R1(config)# banner motd # Authorized access only #`,
+trap:['enable password와 enable secret이 둘 다 있으면 <b>secret</b>을 써요.','type 7은 "암호화"라고 불러도 실제로는 <b>쉽게 풀려요</b>.']},
+
+{id:'ssh',nav:'SSH',t:'SSH 설정',en:'Configuring SSH',
+why:`Telnet은 비밀번호까지 <b>평문</b>으로 보내서 중간에서 그대로 읽혀요. 원격 관리는 <b>SSH</b>(TCP 22, 암호화)로만 해야 해요.`,
+body:`<ol><li><b>hostname</b>을 기본값(Router/Switch)이 아닌 이름으로</li>
+<li><b>ip domain-name</b> 지정 (RSA 키 이름 = hostname.domain)</li>
+<li><b>crypto key generate rsa</b> (SSHv2는 <b>768bit 이상</b>, 보통 2048)</li>
+<li>로컬 사용자(<code>username … secret …</code>)</li>
+<li><code>line vty 0 15</code> → <code>login local</code> → <code>transport input ssh</code>(Telnet 차단)</li>
+<li>(권장) <code>ip ssh version 2</code></li></ol>
+<p>스위치는 SSH로 들어오려면 <b>관리 IP(SVI)</b>와 <b>default gateway</b>도 필요해요.</p>
+<p>특정 PC만 접속하게: 표준 ACL + <code>line vty</code>에서 <code>access-class 10 in</code>.</p>`,
+eng:['A non-default <b>hostname</b> and an <b>ip domain-name</b> are required before generating RSA keys.','The <b>transport input ssh</b> command permits only SSH connections on the VTY lines.','SSH uses <b>TCP port 22</b>, and Telnet uses TCP port 23.'],
+cfg:`R1(config)# hostname R1
+R1(config)# ip domain-name corp.local
+R1(config)# crypto key generate rsa modulus 2048
+R1(config)# ip ssh version 2
+R1(config)# username admin secret Adm1n!
+R1(config)# line vty 0 15
+R1(config-line)# login local
+R1(config-line)# transport input ssh
+R1(config-line)# access-class 10 in`,
+ver:`R1# show ip ssh
+SSH Enabled - version 2.0
+R1# show ssh            <span class="c">! 현재 SSH 세션</span>`,
+trap:['hostname이 Router인 채로 키를 만들면 <b>오류</b>.','VTY에 ACL은 <code>ip access-group</code>이 아니라 <b><code>access-class</code></b>.']},
+
+{id:'aaa',nav:'AAA',t:'AAA와 TACACS+·RADIUS',en:'AAA: TACACS+ and RADIUS',
+why:`장비 100대에 username을 각각 만들면 퇴사자 계정 지우기도 힘들어요. <b>중앙 서버</b>(Cisco ISE 등)에서 한꺼번에 관리해요.`,
+body:`<p><b>A</b>uthentication(누구냐), <b>A</b>uthorization(무엇을 해도 되냐), <b>A</b>ccounting(무엇을 했냐, 기록).</p>
+<div class="tbl"><table><tr><th></th><th>TACACS+</th><th>RADIUS</th></tr>
+<tr><td>개발</td><td>Cisco</td><td><b>Open standard</b></td></tr>
+<tr><td>전송</td><td><b>TCP 49</b></td><td><b>UDP 1812/1813</b> (예전 1645/1646)</td></tr>
+<tr><td>암호화</td><td><b>패킷 본문 전체</b></td><td><b>password만</b></td></tr>
+<tr><td>AAA 분리</td><td>세 가지를 <b>따로</b></td><td>authentication+authorization 묶음</td></tr>
+<tr><td>주 용도</td><td><b>장비 관리자 로그인</b>(명령어별 권한)</td><td><b>네트워크 접속</b>(802.1X, VPN, 무선)</td></tr></table></div>`,
+eng:['<b>TACACS+</b> uses TCP port 49, encrypts the entire payload and separates authentication, authorization and accounting.','<b>RADIUS</b> uses UDP, encrypts only the password and is an open standard.','TACACS+ is preferred for <b>device administration</b>, and RADIUS for <b>network access</b>.'],
+cfg:`R1(config)# aaa new-model
+R1(config)# tacacs server ISE1
+R1(config-server-tacacs)# address ipv4 10.0.0.50
+R1(config-server-tacacs)# key T@cKey
+R1(config)# aaa authentication login default group tacacs+ local`,
+trap:['TCP·전체 암호화 = <b>TACACS+</b>, UDP·password만 = <b>RADIUS</b>.','마지막 <code>local</code>은 서버가 죽었을 때의 <b>fallback</b>.']},
+
+{id:'syslog',nav:'Syslog',t:'Syslog',en:'Syslog',
+why:`인터페이스가 내려가거나 누가 설정을 바꾸면 장비가 메시지를 남겨요. 장비 수백 대의 로그를 <b>한 서버에 모아야</b> 장애를 추적할 수 있어요.`,
+body:`<div class="tbl"><table><tr><th>Level</th><th>Name</th><th>예</th></tr>
+<tr><td>0</td><td><b>Emergency</b></td><td>시스템 사용 불가</td></tr><tr><td>1</td><td><b>Alert</b></td><td>즉시 조치</td></tr><tr><td>2</td><td><b>Critical</b></td><td>심각</td></tr><tr><td>3</td><td><b>Error</b></td><td>LINK-3-UPDOWN</td></tr><tr><td>4</td><td><b>Warning</b></td><td></td></tr><tr><td>5</td><td><b>Notification</b></td><td>LINEPROTO-5-UPDOWN</td></tr><tr><td>6</td><td><b>Informational</b></td><td>ACL 로그 등</td></tr><tr><td>7</td><td><b>Debugging</b></td><td>debug 출력</td></tr></table></div>
+<p>외우기: <b>E</b>very <b>A</b>wesome <b>C</b>isco <b>E</b>ngineer <b>W</b>ill <b>N</b>eed <b>I</b>ce-cream <b>D</b>aily. <b>숫자가 작을수록 심각</b>해요.</p>
+<p><code>logging trap 4</code>(warning)로 정하면 <b>0~4</b>가 서버로 가요(그 레벨과 <b>더 심각한 것</b>).</p>
+<p>메시지 모양: <code>*Dec 21 09:00:01: %LINK-3-UPDOWN: Interface Gi0/1, changed state to down</code> → <b>%FACILITY-SEVERITY-MNEMONIC: 설명</b>. 앞의 시간은 <code>service timestamps log datetime msec</code>.</p>
+<p>보내는 곳: console(기본 켜짐), VTY(<code>terminal monitor</code>를 쳐야 보임), buffer(<code>show logging</code>), 외부 서버(<code>logging host</code>, UDP 514).</p>`,
+eng:['Syslog severity levels range from <b>0 (emergency)</b> to <b>7 (debugging)</b>; lower numbers are more severe.','<b>logging trap warning</b> sends messages of severity 0 through 4 to the syslog server.','The <b>terminal monitor</b> command displays log messages in a VTY session.'],
+cfg:`R1(config)# logging host 10.0.0.100
+R1(config)# logging trap warning
+R1(config)# logging buffered 16384 informational
+R1(config)# service timestamps log datetime msec`,
+ver:`R1# show logging
+R1# terminal monitor`,
+trap:['level 4로 설정 → 4 <b>이하 숫자</b>(0~4)가 전송. 5~7이 아니에요.','SSH로 접속했는데 로그가 안 보이면 <code>terminal monitor</code>.']},
+
+{id:'ntp',nav:'NTP',t:'NTP: 시간 맞추기',en:'Network Time Protocol',
+why:`장비마다 시계가 다르면 "몇 시에 무슨 일이 있었나"를 로그로 맞춰 볼 수 없어요. 인증서·Kerberos 같은 보안 기능도 시간이 맞아야 동작해요.`,
+body:`<ul><li><b>UDP 123</b>.</li>
+<li><b>Stratum</b> = 기준 시계에서 몇 단계 떨어졌나. 0 = 원자시계·GPS, 1 = 그에 직접 연결된 서버, 숫자가 클수록 덜 정확. <b>16 = 동기화 안 됨</b>.</li>
+<li><code>ntp server 주소</code>: 이 장비가 <b>client</b>로 시간을 받아요. 받은 장비는 다른 장비에게 server 역할도 할 수 있어요.</li>
+<li><code>ntp master [stratum]</code>: 외부 기준 없이 <b>자기 시계를 기준</b>으로 제공(실험실용).</li>
+<li>인증(<code>ntp authenticate</code>, key)으로 가짜 시간 서버를 막아요.</li></ul>`,
+eng:['NTP uses <b>UDP port 123</b>.','A lower <b>stratum</b> number indicates a more accurate time source, and stratum 16 means unsynchronized.','The <b>ntp server</b> command configures a device as an NTP client of the specified server.'],
+cfg:`R1(config)# ntp server 10.0.0.100
+R1(config)# clock timezone KST 9`,
+ver:`R1# show ntp status
+Clock is synchronized, stratum 3, reference is 10.0.0.100
+R1# show ntp associations   <span class="c">! * = 동기화된 서버</span>`,
+trap:['stratum은 <b>작을수록 좋아요</b>.','<code>show ntp associations</code>의 <b>*</b> 표시가 실제로 동기화된 서버.']},
+
+{id:'snmp',nav:'SNMP',t:'SNMP: 장비 모니터링',en:'Simple Network Management Protocol',
+why:`관리 서버(NMS)가 장비들의 CPU·인터페이스 사용량을 주기적으로 가져오고, 문제가 생기면 장비가 먼저 알려 주게 하는 표준이에요.`,
+body:`<p>구성: <b>Manager</b>(NMS) · <b>Agent</b>(장비 안) · <b>MIB</b>(장비 정보 목록, 각 항목은 <b>OID</b>).</p>
+<div class="tbl"><table><tr><th>메시지</th><th>방향</th><th>뜻</th></tr>
+<tr><td><b>Get / GetNext / GetBulk</b></td><td>Manager → Agent</td><td>값 읽기</td></tr>
+<tr><td><b>Set</b></td><td>Manager → Agent</td><td>값 바꾸기</td></tr>
+<tr><td><b>Trap</b></td><td>Agent → Manager</td><td>알림(<b>확인 응답 없음</b>)</td></tr>
+<tr><td><b>Inform</b></td><td>Agent → Manager</td><td>알림 + <b>확인 응답(acknowledged)</b> (v2c 이상)</td></tr></table></div>
+<p>포트: agent <b>UDP 161</b>(Get/Set 받음), manager <b>UDP 162</b>(Trap/Inform 받음).</p>
+<div class="tbl"><table><tr><th>버전</th><th>보안</th></tr>
+<tr><td>v1, v2c</td><td><b>community string</b>(평문 password). RO/RW</td></tr>
+<tr><td><b>v3</b></td><td>사용자 기반. <b>noAuthNoPriv</b> → <b>authNoPriv</b>(인증) → <b>authPriv</b>(인증 + <b>암호화</b>)</td></tr></table></div>`,
+eng:['An SNMP agent listens on <b>UDP 161</b>, and the manager receives notifications on <b>UDP 162</b>.','An <b>Inform</b> is acknowledged by the manager, whereas a <b>Trap</b> is not.','SNMPv3 with the <b>authPriv</b> security level provides both authentication and encryption.'],
+cfg:`R1(config)# snmp-server community R3ad0nly RO 10
+R1(config)# snmp-server host 10.0.0.100 version 2c R3ad0nly
+R1(config)# snmp-server group ADMINS v3 priv
+R1(config)# snmp-server user nms ADMINS v3 auth sha AuthP@ss priv aes 128 PrivP@ss`,
+trap:['암호화까지 = SNMPv3 <b>authPriv</b>. v2c는 암호화 없음.','Trap은 응답 없음, Inform은 응답 있음.']},
+
+{id:'qos',nav:'QoS',t:'QoS: 중요한 트래픽 먼저',en:'Quality of Service',
+why:`링크가 붐비면 패킷이 줄을 서요. 파일 다운로드는 1초 늦어도 괜찮지만 <b>음성 통화</b>는 끊기고 울려요. QoS는 트래픽을 <b>구분해서 표시하고, 줄 세우는 순서와 양을 조절</b>해요.`,
+body:`<p><b>음성 기준</b>(Cisco 권장): 단방향 지연 <b>≤ 150 ms</b>, jitter(지연 편차) <b>≤ 30 ms</b>, 손실 <b>≤ 1%</b>. 영상도 비슷하게 민감해요.</p>
+<p><b>1) Classification & marking</b>: 어떤 트래픽인지 구분하고 헤더에 표시.</p>
+<ul><li>L2: 802.1Q 태그의 <b>PCP = CoS</b>, <b>3bit</b>(0–7). 음성 = 5. trunk에서만 있고 라우터를 지나면 사라져요.</li>
+<li>L3: IP 헤더의 <b>DSCP</b>, <b>6bit</b>(0–63). 끝까지 유지. 음성 = <b>EF (46)</b>, 일반 = 0(best effort), 중요 데이터 = <b>AF</b>(AF41, AF31… 앞 숫자 = class, 뒤 숫자 = drop 확률), CS = 옛 IP Precedence 호환.</li>
+<li>NBAR: 패킷 내용을 보고 응용 프로그램 구분.</li></ul>
+<p><b>Trust boundary</b>: 표시를 어디서부터 믿을지. PC가 스스로 EF를 붙이면 안 되니까, 보통 <b>IP phone 또는 access switch 포트</b>에서 경계를 정하고 그 바깥 표시는 다시 써요.</p>
+<p><b>2) Queuing (혼잡 관리)</b>: <b>LLQ</b> = 음성용 <b>priority queue</b>(항상 먼저, 대신 양 제한) + <b>CBWFQ</b>(나머지 class에 대역폭 비율 보장).</p>
+<p><b>3) Congestion avoidance</b>: queue가 꽉 차면 전부 버리는 <b>tail drop</b>은 TCP가 동시에 느려졌다 빨라지는 <b>global synchronization</b>을 일으켜요. <b>WRED</b>는 꽉 차기 전에 중요도 낮은 패킷부터 조금씩 버려요.</p>
+<div class="tbl"><table><tr><th></th><th><b>Policing</b></th><th><b>Shaping</b></th></tr>
+<tr><td>초과분</td><td><b>버리거나 표시를 낮춤</b>(re-mark)</td><td><b>buffer에 담아 나중에</b> 보냄</td></tr>
+<tr><td>효과</td><td>톱니 모양, 지연 없음</td><td>부드러워짐, 지연 생김</td></tr>
+<tr><td>보통 위치</td><td>ISP 쪽 입력(inbound)</td><td>고객 라우터 출력(outbound) — ISP 계약 속도에 맞추기</td></tr></table></div>`,
+fig:`<svg viewBox="0 0 520 200" role="img" aria-label="Policing vs shaping"><g font-family="Red Hat Text" font-size="12.5" fill="#e9eefc">
+<text x="20" y="22" fill="#a3b2dc">Policing</text><text x="280" y="22" fill="#a3b2dc">Shaping</text>
+<g stroke="#a3b2dc"><line x1="20" y1="160" x2="240" y2="160"/><line x1="280" y1="160" x2="500" y2="160"/></g>
+<g stroke="#f7e463" stroke-dasharray="5 4"><line x1="20" y1="90" x2="240" y2="90"/><line x1="280" y1="90" x2="500" y2="90"/></g>
+<path d="M20 140 L50 60 L70 90 L90 50 L110 90 L140 120 L160 70 L180 90 L210 130 L240 100" stroke="#ff8a76" stroke-width="1.2" stroke-dasharray="3 3" fill="none" opacity=".55"/><path d="M20 140 L38 90 L62 90 L70 90 L82 90 L100 90 L110 90 L140 120 L153 90 L170 90 L180 90 L210 130 L240 100" stroke="#ff8a76" stroke-width="2.5" fill="none"/>
+<path d="M280 140 L310 92 L420 92 L440 120 L470 100 L500 110" stroke="#4fc1c6" stroke-width="2.5" fill="none"/>
+<text x="130" y="185" text-anchor="middle" fill="#ff8a76">rate 넘는 부분(점선)은 잘라서 버림</text><text x="390" y="185" text-anchor="middle" fill="#4fc1c6">넘친 건 미뤄서 평평하게</text>
+<text x="245" y="94" fill="#f7e463" font-size="11">rate</text></g></svg>`,
+eng:['Voice traffic is typically marked with <b>DSCP EF (46)</b> and CoS 5.','CoS is a <b>3-bit</b> field in the 802.1Q tag, and DSCP is a <b>6-bit</b> field in the IP header.','<b>Policing</b> drops or re-marks excess traffic, while <b>shaping</b> buffers it and sends it later.','<b>LLQ</b> adds a strict priority queue to CBWFQ for delay-sensitive traffic.','The <b>trust boundary</b> is usually placed at the IP phone or the access switch port.'],
+trap:['shaping = buffer(지연↑), policing = drop. 반대로 고른 보기가 단골.','CoS는 802.1Q 태그 안이라 <b>라우터를 넘으면 사라져요</b>. 끝까지 가는 건 DSCP.','음성 지연 기준은 <b>150 ms</b>(300 아님).']}
+];
+const SUM=['CIA: confidentiality·integrity·availability. worm = 스스로 퍼짐, spear phishing = 특정인, whaling = 임원.','IDS = 탐지만(경로 밖), IPS = inline 차단. stateful FW = 나간 연결의 응답만 허용.','enable secret(hash) > enable password. password-encryption = type 7(약함).','SSH: hostname + domain-name + RSA 키 + username + vty login local + transport input ssh. VTY ACL = access-class.','TACACS+ = TCP 49·전체 암호화·AAA 분리·장비 관리. RADIUS = UDP 1812/1813·password만·네트워크 접속.','Syslog 0 emergency ~ 7 debugging. trap 4 → 0~4 전송. 형식 %FACILITY-SEVERITY-MNEMONIC.','NTP UDP 123, stratum 낮을수록 정확, 16 = 미동기.','SNMP agent 161 / manager 162. Inform = 응답 있음. v3 authPriv = 인증+암호화.','QoS: 음성 150ms·30ms·1%, EF 46, CoS 3bit·DSCP 6bit, policing = drop, shaping = buffer, LLQ = priority queue.'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const main=document.getElementById('main');
+main.innerHTML=SEC.map((s,i)=>`<section id="${s.id}">
+ <div class="sh"><span class="num">${String(i+1).padStart(2,'0')}</span><h2>${s.en}<small class="ko">${s.t}</small></h2></div>
+ ${s.why?`<div class="why ko"><b>왜 필요해요?</b> ${s.why}</div>`:''}
+ <div class="${s.fig?'grid':''}"><div class="body ko">${s.body}</div>${s.fig?`<figure>${s.fig}${s.cap?`<figcaption class="ko">${s.cap}</figcaption>`:''}</figure>`:''}</div>
+ ${s.eng?`<div class="en"><h4>In English · 시험 문장 그대로</h4><ul>${s.eng.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ ${s.cfg||s.ver?`<div class="cols">${s.cfg?`<div class="code"><h4>${s.cfgT||'Configuration'}<button data-copy="c${i}">Copy</button></h4><pre id="c${i}">${s.cfg}</pre></div>`:''}${s.ver?`<div class="code"><h4>Verification<button data-copy="v${i}">Copy</button></h4><pre id="v${i}">${s.ver}</pre></div>`:''}</div>`:''}
+ ${s.trap?`<div class="trap ko"><h4>시험 함정</h4><ul>${s.trap.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ <label class="got"><input type="checkbox" data-got="${s.id}" ${done[s.id]?'checked':''}> 이해했어요</label>
+</section>`).join('')+(SUM.length?`<div class="sum"><h2>Exam checklist<small class="ko" style="display:block;font:600 15px 'Red Hat Text';color:var(--sub)">시험 직전 이것만 다시</small></h2><ol>${SUM.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:'');
+const toc=document.getElementById('toc');
+function drawToc(){toc.innerHTML=SEC.map((s,i)=>`<a href="#${s.id}" class="${done[s.id]?'done':''}">${i+1}. ${esc(s.nav||s.en)}</a>`).join('');
+ const n=SEC.filter(s=>done[s.id]).length;document.getElementById('bar').style.width=(n/SEC.length*100)+'%'}
+drawToc();
+main.addEventListener('change',e=>{const c=e.target.closest('[data-got]');if(!c)return;done[c.dataset.got]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}drawToc()});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).innerText;
+ navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}).catch(()=>{b.textContent='복사 안 됨'})});
+const mB=document.getElementById('mBoth'),mE=document.getElementById('mEn');
+function mode(eo){document.body.classList.toggle('eo',eo);mB.classList.toggle('on',!eo);mE.classList.toggle('on',eo);mB.setAttribute('aria-pressed',!eo);mE.setAttribute('aria-pressed',eo);try{localStorage.setItem(KEY+'m',eo?'1':'')}catch(x){}}
+mB.onclick=()=>mode(false);mE.onclick=()=>mode(true);
+try{if(localStorage.getItem(KEY+'m'))mode(true)}catch(x){}
+}
+</script>
+</body>
+</html>
