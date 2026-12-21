@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCNA 학습 허브</title>
+<meta name="claude:search" content="A hub page for CCNA 200-301 self-study that links every chapter's bilingual Korean and English study page and its exam-style practice quiz. Thirteen chapter rows grouped by exam domain show the topic, a study button and a practice button, with a suggested study order and exam domain weights. Dark navy design with chapter cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#111c44;--panel2:#16234f;--line:#26366e;--ink:#e9eefc;--sub:#a3b2dc;--teal:#4fc1c6;--yel:#f7e463;--blue:#3b4fd8}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.hero{border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;max-width:1240px;margin:0 auto}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kick{color:var(--yel);font-weight:600;font-size:14px}
+h1{font:800 clamp(34px,5vw,52px)/1.05 "Red Hat Display",sans-serif;margin:8px 0 12px}
+.lead{color:var(--sub);margin:0;max-width:620px}
+.dom{display:grid;gap:8px}
+.dr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14.5px}
+.dr .t{height:12px;border-radius:6px;background:#1b2757;overflow:hidden}.dr .t i{display:block;height:100%}
+.dr b{text-align:right;font:800 15px "Red Hat Display"}
+.how{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;padding:18px max(5vw,16px) 0}
+.step{flex:1 1 220px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--sub)}
+.step b{color:var(--ink);display:block;font:700 15px "Red Hat Display";margin-bottom:2px}
+main{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 56px}
+h2{font:800 22px "Red Hat Display";margin:34px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font:600 14px "Red Hat Text";color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;margin-top:12px}
+.ch{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.ch .n{font:800 13px "Red Hat Display";color:var(--yel)}
+.ch h3{margin:0;font:800 20px/1.2 "Red Hat Display"}
+.ch p{margin:0;color:var(--sub);font-size:14.5px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btns a,.btns span{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line)}
+.btns a.s{background:var(--yel);color:#1c1a00;border-color:var(--yel)}
+.btns a.q{background:var(--teal);color:#05282b;border-color:var(--teal)}
+.btns span{color:var(--sub);background:var(--panel2);border-style:dashed}
+.btns a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+foot,footer{display:block;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--sub);font-size:14px}
+</style>
+</head>
+<body>
+<div class="band" style="border-bottom:1px solid var(--line)">
+ <div class="hero">
+  <div>
+   <div class="kick">CCNA 200-301 v1.1 · Packt 강의 기반</div>
+   <h1>CCNA 학습 허브</h1>
+   <p class="lead">13개 장마다 <b>공부 페이지</b>(한·영 혼합 이론, 그림, 확인 퀴즈)와 <b>실전 문제</b>(시험 모드·Simlet·Sim)를 한곳에 모았어요. 시험 영역별로 묶었고, 막대는 출제 비중이에요.</p>
+  </div>
+  <div class="dom" id="dom" aria-label="Exam domain weights"></div>
+ </div>
+</div>
+<div class="how">
+ <div class="step"><b>1 · 공부 페이지</b>개념 읽기 → 섹션 끝 확인 퀴즈. English only로 한 번 더.</div>
+ <div class="step"><b>2 · 실전 문제 (공부 모드)</b>바로 해설을 보며 틀린 개념 메우기.</div>
+ <div class="step"><b>3 · 실전 문제 (시험 모드)</b>시간 제한·되돌아가기 없음. 825점 이상 목표.</div>
+</div>
+<main id="list"></main>
+<footer>실전 문제 "준비 중"은 만드는 중이에요. 완성되면 이 페이지의 버튼이 바뀌어요.</footer>
+<script>
+{
+const D=[
+ {d:'Network Fundamentals',w:20,c:'#3b4fd8'},
+ {d:'Network Access',w:20,c:'#4fc1c6'},
+ {d:'IP Connectivity',w:25,c:'#f7e463'},
+ {d:'IP Services',w:10,c:'#ff9e6b'},
+ {d:'Security Fundamentals',w:15,c:'#ff7a9a'},
+ {d:'Automation and Programmability',w:10,c:'#b38cff'}];
+const A='https://claude.ai/artifact/';
+const C=[
+ {n:'01',t:'네트워크 기초·OSI',e:'OSI·TCP/IP, TCP vs UDP·포트, Ethernet·MAC, 케이블',g:0,s:'7mxWybQcUiP39eWtUdGUhn'},
+ {n:'02',t:'IPv4 주소',e:'IP 헤더, 2진수, subnet mask, 클래스, 사설 주소',g:0,s:'N5qXGgDyzycLMtUEFzhUmk'},
+ {n:'03',t:'서브넷팅·VLSM',e:'Magic number, 마스크 고르기, VLSM, 랜덤 연습기',g:0,s:'HWpkFjiN7uwKyVPFzKYUn9'},
+ {n:'04',t:'IOS·장비 기본',e:'CLI 모드, hub·switch·router, MAC 학습, 인터페이스 상태, CDP',g:0,s:'5fdMx6kRqh64WVnKvRiRAw'},
+ {n:'05',t:'패킷의 일생·트러블슈팅',e:'DNS, ARP, 홉마다 MAC 변경, ping·traceroute',g:0,s:'JayWvsbBHLDzp32JoUda5G'},
+ {n:'11',t:'IPv6·WAN',e:'주소 축약·종류, EUI-64, NDP·SLAAC, MPLS·VPN',g:0,s:'1AnSdcofWDSAhvJ41m5n1g'},
+ {n:'08',t:'VLAN·Inter-VLAN',e:'VLAN, 802.1Q trunk, DTP·VTP, voice VLAN, ROAS·SVI',g:1,s:'HTbjfjJa2RP1qL7Giv9wMi',q:[['Inter-VLAN','UaP3i93jAH1zyZaMLXZmzx']]},
+ {n:'09',t:'STP·EtherChannel',e:'Root 선출, 포트 역할, RSTP, PortFast·BPDU Guard, LACP',g:1,s:'5QpZcKedtZr8uom3tQ6nBg',q:[['실전 문제','3XcRdiyeYGZepGHTdjmXJt']]},
+ {n:'13',t:'클라우드·무선·자동화·AI',e:'IaaS·PaaS·SaaS, 802.11·WLC·CAPWAP, SDN, REST·JSON, Ansible',g:5,s:'YGTXi17uG7GZtrdwVLafG5',sub:'무선(WLAN·WLC)은 Network Access 영역에도 속해요'},
+ {n:'06',t:'라우팅 기초',e:'Routing table, static·default·floating, longest prefix → AD → metric',g:2,s:'781Y6PkJHvaLieAkRziK9N',q:[['실전 문제','5b6GwX2XdbWJidqCEbnkgd']]},
+ {n:'07',t:'OSPF',e:'LSA·SPF, Router ID, 이웃 조건, DR/BDR, cost, 설정',g:2,s:'F9ksAEucVs9hr3jC2zc3dY',q:[['실전 문제','8T4ng7SgsPUgQaL8AhnP6f']]},
+ {n:'08',t:'DHCP·HSRP',e:'DORA, relay(helper-address), HSRP·VRRP·GLBP',g:3,s:'HTbjfjJa2RP1qL7Giv9wMi',q:[['DHCP·HSRP','39n5RvzNTsyrcB2ho8CccR']],sub:'08장 공부 페이지의 DHCP·FHRP 섹션'},
+ {n:'12',t:'장비 관리·QoS',e:'Syslog, NTP, SNMP, SSH, QoS(DSCP·policing·shaping)',g:3,s:'JTQj9BeGAm2SCuj4n91zHJ',q:[['실전 문제','N1KPRrnobFX1uZ99VYkBCG']]},
+ {n:'10',t:'스위치 보안·ACL·NAT',e:'Port security, DHCP snooping, DAI, 802.1X, ACL, NAT·PAT',g:4,s:'WisWYb9X7GruZKAzeUzfvr',q:[['실전 문제','3bTeMqtYuPK5KP1L4qFEV1']]},
+ {n:'12',t:'보안 위협·AAA',e:'공격 유형, firewall·IPS, enable secret, TACACS+·RADIUS',g:4,s:'JTQj9BeGAm2SCuj4n91zHJ',q:[['실전 문제','N1KPRrnobFX1uZ99VYkBCG']],sub:'12장 공부 페이지의 보안 섹션'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('dom').innerHTML=D.map(x=>`<div class="dr"><span>${esc(x.d)}</span><span class="t"><i style="width:${x.w*4}%;background:${x.c}"></i></span><b>${x.w}%</b></div>`).join('');
+document.getElementById('list').innerHTML=D.map((x,i)=>{const cs=C.filter(c=>c.g===i);if(!cs.length)return '';
+ return `<h2><span style="color:${x.c}">●</span> ${esc(x.d)}<small>출제 비중 ${x.w}%</small></h2><div class="grid">${cs.map(c=>`<div class="ch"><div class="n">강의 ${c.n}</div><h3>${esc(c.t)}</h3><p>${esc(c.e)}</p>${c.sub?`<p style="font-size:13.5px">${esc(c.sub)}</p>`:''}<div class="btns"><a class="s" href="${A+c.s}">공부 페이지</a>${c.q?c.q.map(q=>`<a class="q" href="${A+q[1]}">${esc(q[0])}</a>`).join(''):'<span>실전 문제 준비 중</span>'}</div></div>`).join('')}</div>`}).join('');
+addEventListener('claude:export',e=>e.detail.setRows('#list',C.map(c=>({'강의':c.n,'주제':c.t,'공부 페이지':A+c.s,'실전 문제':c.q?c.q.map(q=>A+q[1]).join(' '):'준비 중'}))));
+}
+</script>
+</body>
+</html>
