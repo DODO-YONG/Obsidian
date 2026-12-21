@@ -894,3 +894,6 @@
 
 ## [2026-12-21] output | Inter-VLAN 문제 페이지 업그레이드: 시험 모드·Simlet·Sim
 - 공부/시험 모드(25분·되돌아가기 없음·흑백 토폴로지·Exhibit 창·1000점 환산), Simlet 2개(가상 show 명령 콘솔), Sim 1개(R1 미니 IOS 설정 채점). [[ccna]]
+
+## [2026-12-21] output | DHCP·HSRP 실전 문제 페이지 (강의 08)
+- 14문제(Simlet 2: DHCP relay·HSRP, Sim: R1 DHCP 서버 설정 채점), 공부/시험 모드. 강의 목차 페이지에 문제 페이지 표 추가, 남은 영역은 개발 보드. [[Packt CCNA 200-301 강의_261221]]
