@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inter-VLAN 실전 문제</title>
+<meta name="claude:search" content="CCNA 200-301 Inter-VLAN routing practice lab with 12 exam-style questions. Each question shows a Packet Tracer style network topology with routers, switches and PCs, plus CLI exhibits. Question types include multiple choice, choose two, click the misconfigured port, drag and drop matching, ordering commands, typing IOS commands and packet tracing. Korean explanations with English exam wording.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#111c44;--panel2:#16234f;--line:#26366e;--ink:#e9eefc;--sub:#a3b2dc;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c;--mono:"Red Hat Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+code{font-family:var(--mono);font-size:.92em;background:#1d2b5e;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+header{padding:20px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line)}
+h1{font:800 clamp(26px,3.4vw,40px)/1.05 "Red Hat Display",sans-serif;margin:0}
+header p{margin:6px 0 0;color:var(--sub);font-size:15px}
+.stats{display:flex;gap:18px;align-items:baseline}
+.stat b{display:block;font:800 28px/1 "Red Hat Display",sans-serif}
+.stat span{font-size:13px;color:var(--sub)}
+#map{display:flex;flex-wrap:wrap;gap:6px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);background:#0d1840}
+#map button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px}
+#map button.cur{outline:2px solid var(--yel);outline-offset:1px}
+#map button.ok{background:#16484f;border-color:var(--teal)}
+#map button.no{background:#4a1d1a;border-color:var(--red)}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;max-width:1400px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.left{padding:18px max(3vw,16px);border-right:1px solid var(--line)}
+@media(max-width:900px){.left{border-right:0;border-bottom:1px solid var(--line)}}
+.right{padding:18px max(3vw,16px) 32px}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--sub)}
+.tag.t{color:var(--yel);border-color:#5d5a2a}
+#topo{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 30%,#14215a,#0b1433 70%);border:1px solid var(--line);border-radius:14px}
+.hit{cursor:pointer}
+.hit:hover rect,.hit:focus rect{stroke:var(--yel);stroke-width:2}
+.hit:focus{outline:none}
+.ex{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#070d26}
+.ex h3{margin:0;font:600 13px/1 "Red Hat Text";color:var(--sub);padding:10px 12px;border-bottom:1px solid var(--line);background:#0d1638;display:flex;gap:8px;align-items:center}
+.ex h3 i{width:9px;height:9px;border-radius:50%;background:#2e3d76;display:inline-block}
+.ex pre{margin:0;padding:12px 14px;font:13.5px/1.6 var(--mono);color:#d7e2ff;overflow-x:auto;white-space:pre}
+.ex pre .h{color:var(--yel)} .ex pre .e{color:#ff8a76}
+.qno{font:800 15px/1 "Red Hat Display";color:var(--yel);letter-spacing:.02em}
+.stem{font-size:17px;line-height:1.65;margin:8px 0 14px}
+.how{font-size:14px;color:var(--sub);margin:-6px 0 12px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border-radius:12px;border:1px solid var(--line);background:var(--panel);min-height:48px;line-height:1.5}
+.opt:hover:not(:disabled){border-color:#4a5fb0;background:var(--panel2)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:600;font-size:14px;background:#22306a}
+.opt.sel{border-color:var(--yel)} .opt.sel .k{background:var(--yel);color:#1a1a00}
+.opt.ok{border-color:var(--teal);background:#103c43} .opt.ok .k{background:var(--teal);color:#05282b}
+.opt.no{border-color:var(--red);background:#401a18} .opt.no .k{background:var(--red)}
+.opt pre{margin:0;font:13.5px/1.5 var(--mono);white-space:pre;overflow-x:auto}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:600}
+.btn.p{background:var(--yel);color:#1c1a00;border-color:var(--yel)}
+.btn:focus-visible,.opt:focus-visible,#map button:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible,.slot:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px}
+.err{color:#ff8a76;font-size:14px;min-height:20px;margin-top:6px}
+.fb{margin-top:14px;border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:var(--panel)}
+.fb.ok{border-color:var(--teal)} .fb.no{border-color:var(--red)}
+.fb b.r{font:800 17px "Red Hat Display"} .fb.ok b.r{color:var(--teal)} .fb.no b.r{color:#ff8a76}
+.fb p{margin:8px 0 0}
+.fb .key{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--yel);font-size:15px}
+.pool,.slots{display:grid;gap:10px}
+.pool{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:14px;min-height:50px;padding:10px;border:1px dashed var(--line);border-radius:12px}
+.chip{padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid #3a4c8c;font-size:14.5px;text-align:left;min-height:44px;line-height:1.4}
+.chip.pick{border-color:var(--yel);background:#2b3160}
+.chip.ok{border-color:var(--teal)} .chip.no{border-color:var(--red)}
+.slots{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.slot{border:1px solid var(--line);border-radius:12px;padding:10px;background:#0d1638;min-height:120px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.slot.over{border-color:var(--yel)}
+.slot h4{margin:0 0 2px;font:700 15px "Red Hat Display"}
+.ord{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:o}
+.ord li{display:flex;gap:10px;align-items:center;padding:8px 8px 8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);counter-increment:o}
+.ord li::before{content:counter(o);font-weight:700;color:var(--yel);width:18px}
+.ord li code{flex:1;background:none;padding:0;font-size:14.5px}
+.ord li.ok{border-color:var(--teal)} .ord li.no{border-color:var(--red)}
+.ord button{width:44px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel2)}
+.term{background:#050a1e;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:15px/1.6 var(--mono)}
+.term label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.term input{flex:1;min-width:180px;background:transparent;border:0;border-bottom:1px solid #3a4c8c;color:#fff;font:16px var(--mono);padding:6px 2px}
+.term .prev{color:#8fa0d0}
+.trace{width:100%;border-collapse:collapse;font-size:14.5px}
+.trace th,.trace td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.trace th{color:var(--sub);font-weight:500;font-size:13px}
+select{background:var(--panel2);color:var(--ink);border:1px solid #3a4c8c;border-radius:8px;padding:8px;font:15px "Red Hat Text";min-height:40px;width:100%}
+select.ok{border-color:var(--teal)} select.no{border-color:var(--red)}
+.scroll{overflow-x:auto}
+.res{max-width:900px;margin:0 auto;padding:28px max(4vw,16px)}
+.res h2{font:800 clamp(28px,4vw,44px)/1.05 "Red Hat Display";margin:0 0 6px}
+.bars{display:grid;gap:10px;margin:22px 0}
+.bar{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:15px}
+.bar .tr{height:12px;border-radius:6px;background:#1b2757;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--teal)}
+.wl{display:grid;gap:8px}
+.wl button{text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);min-height:44px}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Inter-VLAN 라우팅 실전 문제</h1>
+    <p>CCNA 200-301 · 강의 08 · 지문과 보기는 시험처럼 영어, 해설은 한국어</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sDone">0/12</b><span>푼 문제</span></div>
+    <div class="stat"><b id="sOk">0</b><span>정답</span></div>
+  </div>
+</header>
+<nav id="map" aria-label="문제 목록"></nav>
+<div id="app"></div>
+
+<script>
+{
+const VC={10:'#5b7cff',20:'#4fc1c6',30:'#f7e463',40:'#ff7ad9',99:'#9aa6c8'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function roas(o){
+  const v=o.v||[10,20],ip=o.ip||['192.168.10.10','192.168.20.10'];
+  return{nodes:[
+    {id:'R1',t:'router',x:320,y:70,n:'R1',s:o.rs||'Gi0/0 subinterfaces',lp:'r'},
+    {id:'SW1',t:'switch',x:320,y:205,n:'SW1',s:'L2 switch',lp:'r'},
+    {id:'PC-A',t:'pc',x:140,y:330,n:'PC-A',s:ip[0]+' · VLAN '+v[0],lp:'b'},
+    {id:'PC-B',t:'pc',x:500,y:330,n:'PC-B',s:ip[1]+' · VLAN '+v[1],lp:'b'}],
+  links:[
+    {a:'R1',b:'SW1',pa:'Gi0/0',pb:'Gi0/1',k:o.k||'trunk',v:o.tv||v,bad:o.bad==='trunk',mid:o.mid||'802.1Q trunk'},
+    {a:'SW1',b:'PC-A',pa:'Fa0/1',k:'access',v:[v[0]]},
+    {a:'SW1',b:'PC-B',pa:'Fa0/2',k:'access',v:[v[1]]}],
+  badNode:o.badNode};
+}
+function l3(o){
+  const v=o.v||[10,20],ip=o.ip||['10.1.10.10','10.1.20.10'];
+  const t={nodes:[
+    {id:'DSW1',t:'l3',x:o.up?220:320,y:160,n:'DSW1',s:'L3 switch · SVIs',lp:o.up?'l':'r'},
+    {id:'PC-A',t:'pc',x:140,y:325,n:'PC-A',s:ip[0]+' · VLAN '+v[0],lp:'b'},
+    {id:'PC-B',t:'pc',x:o.up?400:500,y:325,n:'PC-B',s:ip[1]+' · VLAN '+v[1],lp:'b'}],
+  links:[
+    {a:'DSW1',b:'PC-A',pa:'Gi1/0/1',k:'access',v:[v[0]]},
+    {a:'DSW1',b:'PC-B',pa:'Gi1/0/2',k:'access',v:[v[1]]}],badNode:o.badNode};
+  if(o.up){t.nodes.push({id:'ISP',t:'router',x:600,y:160,n:'ISP',s:'203.0.113.1/30',lp:'b'},{id:'NET',t:'cloud',x:600,y:50,n:'Internet',lp:'r'});
+    t.links.unshift({a:'DSW1',b:'ISP',pa:'Gi1/0/24',pb:'Gi0/0',k:'routed',v:[],bad:o.bad==='up'},{a:'ISP',b:'NET',k:'routed',v:[]});}
+  return t;
+}
+
+const Q=[
+{id:'q1',topic:'Router on a stick',type:'mc',topo:roas({v:[10,30],ip:['192.168.10.10','192.168.30.10'],bad:'trunk'}),
+ ex:{t:'R1# show running-config | section interface',c:'interface GigabitEthernet0/0\n no ip address\n no shutdown\n!\ninterface GigabitEthernet0/0.10\n encapsulation dot1Q 10\n ip address 192.168.10.1 255.255.255.0\n!\ninterface GigabitEthernet0/0.30\n <span class="e">encapsulation dot1Q 3</span>\n ip address 192.168.30.1 255.255.255.0'},
+ stem:'Refer to the exhibit. PC-A can ping its default gateway, but PC-B cannot. SW1 Gi0/1 is a trunk that allows all VLANs. What is the cause of the problem?',
+ o:['The subinterface number must be changed to Gi0/0.3','The 802.1Q VLAN ID on subinterface Gi0/0.30 is wrong','IP routing is disabled on R1','The trunk must be configured with ISL encapsulation'],a:1,
+ e:'subinterface가 어느 VLAN을 맡는지는 <code>encapsulation dot1Q</code> 뒤의 숫자가 정해요. 여기선 3이라서 SW1이 VLAN 30 태그를 붙여 보낸 frame을 R1이 받지 못해요. 번호 <code>.30</code>은 이름표일 뿐이라 A는 틀렸고, 라우터는 IP routing이 기본으로 켜져 있어서 C도 아니에요. ISL은 요즘 장비가 지원하지 않아요.',
+ key:'Subinterface number = 이름표 · encapsulation dot1Q <VLAN> = 실제 VLAN'},
+{id:'q2',topic:'L3 switch (SVI)',type:'multi',n:2,topo:l3({badNode:'DSW1'}),
+ ex:{t:'DSW1# show running-config (partial)',c:'hostname DSW1\n!\nvlan 10\nvlan 20\n!\ninterface Vlan10\n ip address 10.1.10.1 255.255.255.0\n!\ninterface Vlan20\n ip address 10.1.20.1 255.255.255.0\n <span class="e">shutdown</span>\n!\nDSW1# show ip route\n<span class="e">% IP routing table does not exist</span>'},
+ stem:'Refer to the exhibit. PC-A (VLAN 10) must communicate with PC-B (VLAN 20). Both PCs use the SVI on DSW1 as their default gateway. Which two actions are required? (Choose two.)',
+ o:['Enter ip routing in global configuration mode','Enter no switchport under interface Vlan10','Enter no shutdown under interface Vlan20','Enter encapsulation dot1q 20 under interface Vlan20','Configure ip default-gateway 10.1.10.1'],a:[0,2],
+ e:'L3 스위치는 SVI를 만들어도 <code>ip routing</code>이 꺼져 있으면 VLAN 사이를 라우팅하지 않아요. "% IP routing table does not exist"가 그 표시예요. 그리고 Vlan20 SVI가 <code>shutdown</code> 상태라 PC-B의 gateway가 살아 있지 않아요. <code>no switchport</code>는 물리 포트를 routed port로 바꾸는 명령이라 SVI에는 쓰지 않고, <code>encapsulation dot1q</code>는 라우터 subinterface에서 쓰는 명령이에요.',
+ key:'L3 스위치 Inter-VLAN = ip routing + VLAN별 SVI(no shutdown)'},
+{id:'q3',topic:'Router on a stick',type:'click',topo:roas({k:'access',tv:[10],mid:'link to R1',bad:null}),
+ hits:['R1:Gi0/0','SW1:Gi0/1','SW1:Fa0/1','SW1:Fa0/2'],a:'SW1:Gi0/1',
+ ex:{t:'SW1# show interfaces status',c:'Port      Name        Status       Vlan       Duplex  Speed Type\nGi0/1     Link to R1  connected    <span class="e">10</span>         a-full  a-1000 10/100/1000BaseTX\nFa0/1     PC-A        connected    10         a-full  a-100 10/100BaseTX\nFa0/2     PC-B        connected    20         a-full  a-100 10/100BaseTX'},
+ stem:'Refer to the exhibit. R1 is configured with subinterfaces Gi0/0.10 and Gi0/0.20 using the correct 802.1Q VLAN IDs. PC-A can reach its gateway, but PC-B cannot. Click the interface in the topology that is misconfigured.',
+ how:'토폴로지의 포트 이름표를 눌러 고르세요.',
+ e:'<code>show interfaces status</code>의 Vlan 칸에 숫자(10)가 보이면 access 포트예요. trunk라면 "trunk"라고 나와요. Router on a stick에서는 라우터와 연결된 스위치 포트가 반드시 trunk여야 VLAN 20 frame도 R1까지 올라가요. 해결: SW1 Gi0/1에 <code>switchport mode trunk</code>.',
+ key:'show interfaces status: Vlan 칸이 숫자면 access, "trunk"면 trunk',
+ lab:{'R1:Gi0/0':'R1 Gi0/0','SW1:Gi0/1':'SW1 Gi0/1','SW1:Fa0/1':'SW1 Fa0/1','SW1:Fa0/2':'SW1 Fa0/2'}},
+{id:'q4',topic:'Methods compared',type:'match',topo:null,
+ cats:['Router on a stick','Layer 3 switch (SVI)','Separate router interfaces'],
+ items:[['Uses one physical router interface with multiple subinterfaces',0],['Requires the ip routing command and one SVI per VLAN',1],['Consumes one router port for every VLAN',2],['Inter-VLAN traffic crosses the same trunk link twice',0],['Routes packets in switch hardware (ASIC) at high speed',1],['Each router port connects to a switch access port',2]],
+ stem:'Drag each characteristic to the inter-VLAN routing method it describes. Each method has two characteristics.',
+ how:'카드를 끌어다 놓거나, 카드를 누른 뒤 방법 상자를 누르세요. 놓인 카드를 다시 누르면 되돌아가요.',
+ e:'<b>Router on a stick</b>: 물리 포트 하나 + subinterface, VLAN 간 트래픽이 trunk 한 줄을 오르내려서(hairpin) 병목이 생겨요. <b>L3 switch</b>: <code>ip routing</code> + VLAN마다 SVI, ASIC으로 빠르게 라우팅해요. <b>Separate interfaces</b>: VLAN마다 라우터 포트 하나씩, 스위치 쪽은 access 포트라서 확장성이 없어요.',
+ key:'시험 단골: "hairpin / single trunk" = ROAS, "SVI + ip routing" = L3 switch'},
+{id:'q5',topic:'L3 switch (SVI)',type:'cli',topo:l3({badNode:'DSW1'}),
+ ex:{t:'DSW1 console',c:'DSW1# show ip interface brief | include Vlan\nVlan10   10.1.10.1   YES manual up   up\nVlan20   10.1.20.1   YES manual up   up\nDSW1# show ip route\n<span class="e">% IP routing table does not exist</span>\nDSW1# ping 10.1.20.10 source vlan 10\n<span class="e">.....</span>'},
+ stem:'Refer to the exhibit. Both SVIs are up/up, and each PC can ping its own gateway. Enter the single command that allows DSW1 to route between VLAN 10 and VLAN 20.',
+ prompt:'DSW1(config)#',ok:[/^ip\s+rout(i(n(g)?)?)?$/],ans:'ip routing',
+ how:'아래 터미널에 명령을 입력하고 Enter를 누르세요.',
+ e:'L3 스위치는 기본으로 L2 스위치처럼 동작해요. 전역 설정에서 <code>ip routing</code>을 켜야 routing table이 생기고 SVI 사이를 라우팅해요. 켠 뒤 <code>show ip route</code>를 보면 10.1.10.0/24와 10.1.20.0/24가 <code>C</code>(connected)로 올라와요.',
+ key:'"% IP routing table does not exist" = ip routing 꺼짐'},
+{id:'q6',topic:'Packet flow',type:'trace',topo:roas({}),
+ ex:{t:'Addressing',c:'PC-A  192.168.10.10/24  GW 192.168.10.1  MAC aaaa.aaaa.aaaa\nPC-B  192.168.20.10/24  GW 192.168.20.1  MAC bbbb.bbbb.bbbb\nR1 Gi0/0 (.10 and .20)                    MAC 0011.2233.4455\n\nPC-A> ping 192.168.20.10   (ARP caches are already populated)'},
+ stem:'Refer to the exhibit. PC-A sends an ICMP echo request to PC-B. Complete the table: which 802.1Q tag and destination MAC address does the frame carry on each segment?',
+ rows:['PC-A → SW1 (Fa0/1)','SW1 → R1 (trunk)','R1 → SW1 (trunk)','SW1 → PC-B (Fa0/2)'],
+ tags:['No tag','VLAN 10','VLAN 20'],macs:['0011.2233.4455 (R1)','bbbb.bbbb.bbbb (PC-B)','aaaa.aaaa.aaaa (PC-A)','ffff.ffff.ffff (broadcast)'],
+ a:[[0,0],[1,0],[2,1],[0,1]],
+ e:'access 포트에서는 태그가 없고, trunk에 실릴 때만 802.1Q 태그가 붙어요. R1은 Gi0/0.10으로 받아서 routing table을 보고 Gi0/0.20으로 내보내요. 그래서 다시 내려가는 frame은 <b>VLAN 20</b> 태그를 달고 목적지 MAC은 <b>PC-B</b>로 새로 써져요. 목적지 IP 192.168.20.10은 처음부터 끝까지 그대로예요.',
+ key:'라우터를 지나면 VLAN 태그와 MAC이 바뀌고, IP는 그대로'},
+{id:'q7',topic:'Trunk troubleshooting',type:'mc',topo:roas({v:[10,20],bad:'trunk'}),
+ ex:{t:'SW1# show interfaces trunk',c:'Port      Mode   Encapsulation  Status     Native vlan\nGi0/1     on     802.1q         trunking   1\n\nPort      Vlans allowed on trunk\nGi0/1     <span class="e">1-10,30-4094</span>\n\nPort      Vlans allowed and active in management domain\nGi0/1     1,10,30'},
+ stem:'Refer to the exhibit. Users in VLAN 20 cannot reach their default gateway on R1, while VLAN 10 users can. Which command on SW1 Gi0/1 fixes the problem without affecting other VLANs?',
+ o:['switchport trunk allowed vlan 20','switchport trunk allowed vlan add 20','switchport trunk native vlan 20','switchport access vlan 20'],a:1,
+ e:'allowed 목록(1-10, 30-4094)에 VLAN 20이 빠져 있어요. <code>switchport trunk allowed vlan 20</code>은 목록을 <b>20 하나로 덮어써서</b> VLAN 10과 30까지 끊어 버려요. 기존 목록에 더하려면 <code>add</code>를 써야 해요. 시험에서 정말 자주 나오는 함정이에요.',
+ key:'allowed vlan X = 덮어쓰기 · allowed vlan add X = 추가'},
+{id:'q8',topic:'L3 switch (SVI)',type:'mc',topo:l3({v:[10,30],ip:['10.1.10.10','10.1.30.10'],badNode:'DSW1'}),
+ ex:{t:'DSW1 output',c:'DSW1# show ip interface brief | include Vlan\nVlan10   10.1.10.1   YES manual up     up\nVlan30   10.1.30.1   YES manual <span class="e">down   down</span>\n\nDSW1# show vlan brief\nVLAN Name        Status    Ports\n1    default     active    Gi1/0/3-23\n10   SALES       active    Gi1/0/1\n<span class="e">20   HR          active    Gi1/0/2</span>'},
+ stem:'Refer to the exhibit. Interface Vlan30 is down/down even though no shutdown was entered. PC-B is connected to Gi1/0/2. What is the cause?',
+ o:['ip routing is not enabled on DSW1','VLAN 30 does not exist and no port is assigned to it','Interface Vlan30 requires the no switchport command','Vlan30 has an overlapping IP subnet with Vlan10'],a:1,
+ e:'SVI가 up/up이 되려면 ① VLAN이 VLAN database에 있어야 하고 ② 그 VLAN에 up 상태인 access 포트나 trunk가 하나 이상 있어야 해요. <code>show vlan brief</code>에 VLAN 30이 없고, PC-B가 연결된 Gi1/0/2는 VLAN 20에 들어가 있어요. 해결: <code>vlan 30</code>을 만들고 Gi1/0/2에 <code>switchport access vlan 30</code>.',
+ key:'SVI down/down = VLAN 없음 또는 그 VLAN에 활성 포트 없음'},
+{id:'q9',topic:'Native VLAN',type:'mc',topo:roas({v:[10,20],bad:'trunk',rs:'Gi0/0.99 native'}),
+ ex:{t:'SW1 log',c:'<span class="e">%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on\n GigabitEthernet0/1 (1), with R1 GigabitEthernet0/0 (99).</span>\n\nR1# show running-config interface GigabitEthernet0/0.99\ninterface GigabitEthernet0/0.99\n encapsulation dot1Q 99 native\n ip address 192.168.99.1 255.255.255.0'},
+ stem:'Refer to the exhibit. The company policy requires VLAN 99 as the native VLAN on all trunks. Which command must be configured to resolve the message?',
+ o:['R1(config-subif)# encapsulation dot1Q 1 native','SW1(config-if)# switchport trunk native vlan 99','SW1(config)# vlan 99 native','SW1(config-if)# switchport trunk allowed vlan remove 1'],a:1,
+ e:'CDP 메시지를 읽으면 SW1 Gi0/1의 native VLAN은 1, R1 쪽은 99예요. 정책이 99이므로 스위치 trunk 포트에 <code>switchport trunk native vlan 99</code>를 넣어 양쪽을 맞춰요. 라우터 subinterface에서는 native VLAN을 <code>encapsulation dot1Q 99 native</code>로 지정해요. native VLAN 프레임은 태그 없이 다녀서, 양쪽이 다르면 VLAN이 섞여요.',
+ key:'Native VLAN은 trunk 양쪽이 같아야 함 (불일치 시 CDP가 알려 줌)'},
+{id:'q10',topic:'Router on a stick',type:'order',topo:roas({v:[10,30],ip:['10.1.10.10','10.1.30.10']}),
+ ex:{t:'Task',c:'Add VLAN 30 (10.1.30.0/24) to R1 using router on a stick.\nGateway address: 10.1.30.1\nR1 Gi0/0 is currently administratively down.'},
+ stem:'Put the commands in the correct order to configure R1 so that hosts in VLAN 30 can use 10.1.30.1 as their gateway.',
+ how:'오른쪽 화살표로 줄을 옮겨 순서를 맞춘 뒤 확인을 누르세요.',
+ items:['interface GigabitEthernet0/0','no shutdown','interface GigabitEthernet0/0.30','encapsulation dot1Q 30','ip address 10.1.30.1 255.255.255.0'],start:[3,0,4,2,1],
+ e:'물리 포트 Gi0/0을 먼저 <code>no shutdown</code>해야 subinterface가 up이 돼요(물리 포트 상태를 따라가요). subinterface 안에서는 <b>encapsulation이 IP보다 먼저</b> 와야 해요. 순서가 바뀌면 IOS가 "Configuring IP routing on a LAN subinterface is only allowed if that subinterface is already configured as part of an IEEE 802.10, IEEE 802.1Q, or ISL vLAN"이라며 IP를 거부해요.',
+ key:'ROAS 순서: 물리 no shutdown → subinterface → encapsulation → ip address'},
+{id:'q11',topic:'Router on a stick',type:'mc',code:true,topo:roas({v:[10,40],ip:['10.1.10.10','10.4.0.10']}),
+ ex:{t:'Requirement',c:'Hosts in VLAN 40 use 10.4.0.1/24 as their default gateway.\nSW1 Gi0/1 is an 802.1Q trunk that allows VLANs 10 and 40.'},
+ stem:'Which configuration on R1 meets the requirement?',
+ o:['interface Gi0/0.400\n encapsulation dot1Q 40\n ip address 10.4.0.1 255.255.255.0','interface Gi0/0.40\n ip address 10.4.0.1 255.255.255.0','interface Gi0/0.40\n encapsulation dot1Q 400\n ip address 10.4.0.1 255.255.255.0','interface Vlan40\n ip address 10.4.0.1 255.255.255.0'],a:0,
+ e:'subinterface 번호는 0부터 4294967295까지 아무 숫자나 쓸 수 있어요(관례상 VLAN 번호와 맞출 뿐이에요). VLAN을 결정하는 건 <code>encapsulation dot1Q 40</code>이라서 A가 정답이에요. B는 encapsulation이 없어 IP를 넣을 수 없고, C는 VLAN 400을 맡게 되며, D의 <code>interface Vlan40</code>은 라우터가 아니라 L3 스위치의 SVI예요.',
+ key:'보기에 번호가 안 맞는 subinterface가 나와도 encapsulation 숫자만 보면 됨'},
+{id:'q12',topic:'L3 switch (SVI)',type:'multi',n:2,topo:l3({up:true,bad:'up'}),
+ ex:{t:'DSW1# show running-config interface GigabitEthernet1/0/24',c:'interface GigabitEthernet1/0/24\n description Uplink to ISP\n switchport mode access\n switchport access vlan 1'},
+ stem:'Refer to the exhibit. Gi1/0/24 must become a Layer 3 interface with the address 203.0.113.2/30 toward the ISP router. Which two commands are required on Gi1/0/24? (Choose two.)',
+ o:['no switchport','switchport mode trunk','ip address 203.0.113.2 255.255.255.252','encapsulation dot1Q 1','ip routing'],a:[0,2],
+ e:'<code>no switchport</code>로 L2 포트를 <b>routed port</b>로 바꾼 다음 IP를 직접 넣어요. routed port는 어느 VLAN에도 속하지 않아요. <code>ip routing</code>도 필요하지만 인터페이스가 아니라 <b>전역 설정</b> 명령이라 "on Gi1/0/24"라는 조건에 맞지 않아요. 문제의 조건을 끝까지 읽는 습관이 중요해요.',
+ key:'Routed port = no switchport + ip address (VLAN 없음)'}
+];
+
+/* ---------- topology drawing ---------- */
+function dev(n,bad){
+  const g=bad?'<ellipse cx="0" cy="4" rx="56" ry="38" fill="none" stroke="#e8452c" stroke-width="2.5" stroke-dasharray="6 5" class="pulse"/>':'';
+  let b='';
+  if(n.t==='router')b=`<ellipse cx="0" cy="14" rx="38" ry="12" fill="#0f2b66"/><rect x="-38" y="-4" width="76" height="18" fill="url(#gR)"/><ellipse cx="0" cy="-4" rx="38" ry="12" fill="#5b8ff0" stroke="#a9c6ff" stroke-width="1"/>
+   <path d="M-28 -4h12M28 -4h-12M-6 -13l-6 -3M6 5l6 3" stroke="#fff" stroke-width="2.2" stroke-linecap="round" marker-end="url(#wa)"/>`;
+  else if(n.t==='switch'||n.t==='l3')b=`<polygon points="-46,-6 -30,-20 46,-20 30,-6" fill="#6b9cff"/><rect x="-46" y="-6" width="76" height="26" fill="url(#gS)"/><polygon points="30,-6 46,-20 46,6 30,20" fill="#122f6b"/>
+   <path d="M-28 -10h20M18 -16h-20" stroke="#fff" stroke-width="2" stroke-linecap="round" marker-end="url(#wa)"/>
+   ${n.t==='l3'?'<circle cx="-8" cy="7" r="8" fill="#0f2b66" stroke="#a9c6ff"/><text x="-8" y="7" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#fff">L3</text>':'<g fill="#a9c6ff"><rect x="-38" y="4" width="6" height="4" rx="1"/><rect x="-28" y="4" width="6" height="4" rx="1"/><rect x="-18" y="4" width="6" height="4" rx="1"/><rect x="-8" y="4" width="6" height="4" rx="1"/><rect x="2" y="4" width="6" height="4" rx="1"/><rect x="12" y="4" width="6" height="4" rx="1"/></g>'}`;
+  else if(n.t==='pc')b=`<rect x="-26" y="-24" width="52" height="34" rx="4" fill="#1b2a55" stroke="#a9c6ff"/><rect x="-21" y="-19" width="42" height="24" rx="2" fill="#2f5fbf"/><path d="M-21 -19h42v8c-14 4-28 0-42 6z" fill="#4f8cff" opacity=".6"/><rect x="-5" y="10" width="10" height="7" fill="#33467f"/><rect x="-16" y="17" width="32" height="5" rx="2" fill="#4a5d99"/>`;
+  else if(n.t==='cloud')b=`<g fill="#24366f" stroke="#5b73bd"><ellipse cx="-22" cy="4" rx="22" ry="15"/><ellipse cx="20" cy="4" rx="24" ry="16"/><ellipse cx="0" cy="-8" rx="24" ry="17"/></g><ellipse cx="0" cy="4" rx="34" ry="12" fill="#24366f"/>`;
+  const lx=n.lp==='r'?56:n.lp==='l'?-56:0,ly=n.lp==='b'?44:-4,an=n.lp==='r'?'start':n.lp==='l'?'end':'middle';
+  const lab=`<text x="${lx}" y="${ly}" text-anchor="${an}" font-family="Red Hat Display" font-weight="800" font-size="16" fill="#fff">${esc(n.n)}</text>`+(n.s?`<text x="${lx}" y="${ly+17}" text-anchor="${an}" font-size="12.5" fill="#a3b2dc">${esc(n.s)}</text>`:'');
+  return `<g transform="translate(${n.x},${n.y})">${g}${b}${lab}</g>`;
+}
+function pill(x,y,t,hit,col){
+  const w=t.length*7.4+16;
+  const inner=`<rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="6" fill="#0a1230" stroke="${col||'#3a4c8c'}" stroke-width="1"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Red Hat Mono" font-size="12" fill="#e9eefc">${esc(t)}</text>`;
+  return hit?`<g class="hit" tabindex="0" role="button" aria-label="${esc(hit.replace(':',' '))}" data-hit="${esc(hit)}">${inner}</g>`:inner;
+}
+function topoSVG(T,q,st){
+  if(!T)return '';
+  const N={};T.nodes.forEach(n=>N[n.id]=n);
+  let L='',P='';
+  T.links.forEach(l=>{
+    const A=N[l.a],B=N[l.b];
+    if(l.bad)L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#e8452c" stroke-width="16" opacity=".28" stroke-linecap="round" class="pulse"/>`;
+    if(l.k==='trunk'){
+      L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#2a3a75" stroke-width="9" stroke-linecap="round"/>`;
+      const n=l.v.length,d=9;
+      l.v.forEach((v,i)=>L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${VC[v]||'#ccc'}" stroke-width="4" stroke-dasharray="${d} ${d*(n-1)}" stroke-dashoffset="${-i*d}"/>`);
+    }else{
+      const c=l.k==='routed'?'#d7e2ff':(VC[l.v[0]]||'#ccc');
+      L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>`;
+    }
+    const at=t=>[A.x+(B.x-A.x)*t,A.y+(B.y-A.y)*t];
+    const hitOf=(node,port)=>q&&q.type==='click'&&q.hits.includes(node+':'+port)?node+':'+port:null;
+    const colOf=(node,port)=>{const id=node+':'+port;if(!st||!q||q.type!=='click')return null;if(id===q.a)return '#4fc1c6';if(id===st.v)return '#e8452c';return null};
+    if(l.pa){const[x,y]=at(.3);P+=pill(x,y,l.pa,hitOf(l.a,l.pa),colOf(l.a,l.pa));}
+    if(l.pb){const[x,y]=at(.7);P+=pill(x,y,l.pb,hitOf(l.b,l.pb),colOf(l.b,l.pb));}
+    const toPc=l.k==='access'&&B.t==='pc';
+    if(l.mid||l.k==='access'){const[x,y]=at(toPc?.66:.5);const t=l.k==='access'?(toPc?'':'access ')+'VLAN '+l.v[0]:l.mid;const dx=toPc?(B.x<A.x?-12:12):16;
+      P+=`<text x="${x+dx}" y="${y}" text-anchor="${dx<0?'end':'start'}" dominant-baseline="central" font-size="12.5" font-weight="600" fill="${l.k==='access'?VC[l.v[0]]:'#a3b2dc'}">${esc(t)}</text>`;}
+  });
+  const D=T.nodes.map(n=>dev(n,T.badNode===n.id)).join('');
+  const xs=T.nodes.map(n=>n.x),ys=T.nodes.map(n=>n.y);
+  const vx=Math.min(...xs)-110,vy=Math.min(...ys)-48,vw=Math.max(...xs)+150-vx,vh=Math.max(...ys)+72-vy;
+  return `<svg id="topo" viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Network topology"><defs>
+<linearGradient id="gR" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f69d6"/><stop offset="1" stop-color="#173f92"/></linearGradient>
+<linearGradient id="gS" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2c62c9"/><stop offset="1" stop-color="#18397f"/></linearGradient>
+<marker id="wa" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L6 3L0 6z" fill="#fff"/></marker></defs>${L}${D}${P}</svg>`;
+}
+
+/* ---------- state ---------- */
+let S={i:0,ans:{},view:'q'};
+const hot=window.claude&&window.claude.hot;
+function save(){try{localStorage.setItem('ivq1',JSON.stringify(S))}catch(e){}}
+if(hot)hot.snapshot(()=>S);
+const app=document.getElementById('app');
+let tmp={};
+
+function stats(){
+  const done=Object.keys(S.ans).length,ok=Object.values(S.ans).filter(a=>a.ok).length;
+  document.getElementById('sDone').textContent=done+'/'+Q.length;
+  document.getElementById('sOk').textContent=ok;
+  document.getElementById('map').innerHTML=Q.map((q,k)=>{const a=S.ans[q.id];return `<button data-go="${k}" class="${k===S.i&&S.view==='q'?'cur ':''}${a?(a.ok?'ok':'no'):''}" aria-label="문제 ${k+1}">${k+1}</button>`}).join('')+`<button data-go="res" style="width:auto;padding:0 14px" aria-label="결과">결과</button>`;
+}
+const TN={mc:'객관식',multi:'Choose two',click:'토폴로지 클릭',match:'Drag and drop',cli:'CLI 입력',trace:'패킷 추적',order:'순서 맞추기'};
+
+function render(){
+  stats();save();
+  if(S.view==='res')return renderRes();
+  const q=Q[S.i],st=S.ans[q.id];tmp={};
+  let left=q.topo?topoSVG(q.topo,q,st):'';
+  if(q.ex)left+=`<div class="ex"><h3><i></i><i></i><i></i>${esc(q.ex.t)}</h3><pre>${q.ex.c}</pre></div>`;
+  if(!q.topo&&!q.ex)left='';
+  let body='';
+  if(q.type==='mc'||q.type==='multi'){
+    body=q.o.map((t,k)=>{let c='';if(st){const right=q.type==='mc'?k===q.a:q.a.includes(k);const picked=q.type==='mc'?st.v===k:st.v.includes(k);c=right?'ok':picked?'no':''}
+      return `<button class="opt ${c}" data-o="${k}" ${st?'disabled':''} aria-pressed="false"><span class="k">${'ABCDE'[k]}</span>${q.code?`<pre>${esc(t)}</pre>`:`<span>${esc(t)}</span>`}</button>`}).join('');
+    if(q.type==='multi'&&!st)body+=`<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div><div class="err" id="err"></div>`;
+  }else if(q.type==='click'){
+    body=`<div class="how">${q.how}</div><div style="display:flex;flex-wrap:wrap;gap:8px">${q.hits.map(h=>{let c='';if(st){c=h===q.a?'ok':h===st.v?'no':''}return `<button class="opt ${c}" style="width:auto;margin:0" data-h="${esc(h)}" ${st?'disabled':''}><span>${esc(q.lab[h])}</span></button>`}).join('')}</div>`;
+  }else if(q.type==='cli'){
+    body=`<div class="how">${q.how}</div><div class="term"><div class="prev">DSW1# configure terminal</div><label for="cliIn"><span>${esc(q.prompt)}</span><input id="cliIn" autocomplete="off" autocapitalize="off" spellcheck="false" ${st?'disabled value="'+esc(st.v)+'"':''}></label></div>${st?'':'<div class="acts"><span></span><button class="btn p" id="chk">Enter</button></div><div class="err" id="err"></div>'}`;
+  }else if(q.type==='match'){
+    const place=st?st.v:(tmp.place=q.items.map(()=>-1));
+    tmp.place=place.slice();
+    body=`<div class="how">${q.how}</div><div id="mbox"></div>${st?'':'<div class="acts"><button class="btn" id="rst">다시 놓기</button><button class="btn p" id="chk">답 확인</button></div><div class="err" id="err"></div>'}`;
+  }else if(q.type==='order'){
+    tmp.ord=st?st.v.slice():q.start.slice();
+    body=`<div class="how">${q.how}</div><ol class="ord" id="ord"></ol>${st?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div><div class="err" id="err"></div>'}`;
+  }else if(q.type==='trace'){
+    body=`<div class="scroll"><table class="trace"><thead><tr><th>Segment</th><th>802.1Q tag</th><th>Destination MAC</th></tr></thead><tbody>${q.rows.map((r,k)=>{
+      const v=st?st.v[k]:[-1,-1];
+      const sel=(j,opts,name)=>{const c=st?(v[j]===q.a[k][j]?'ok':'no'):'';return `<select id="tr${k}${name}" class="${c}" ${st?'disabled':''} aria-label="${esc(r)} ${name}"><option value="-1">선택</option>${opts.map((o,m)=>`<option value="${m}" ${v[j]===m?'selected':''}>${esc(o)}</option>`).join('')}</select>`};
+      return `<tr><td>${esc(r)}</td><td>${sel(0,q.tags,'tag')}</td><td>${sel(1,q.macs,'mac')}</td></tr>`}).join('')}</tbody></table></div>${st?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div><div class="err" id="err"></div>'}`;
+  }
+  let fb='';
+  if(st){
+    let ansTxt='';
+    if(q.type==='cli')ansTxt=` 정답 명령: <code>${esc(q.ans)}</code>`;
+    if(q.type==='order'&&!st.ok)ansTxt=' 정답 순서: '+q.items.map(t=>`<code>${esc(t)}</code>`).join(' → ');
+    fb=`<div class="fb ${st.ok?'ok':'no'}"><b class="r">${st.ok?'정답이에요':'틀렸어요'}</b>${ansTxt?'<p>'+ansTxt+'</p>':''}<p>${q.e}</p><div class="key">핵심 · ${esc(q.key)}</div></div>`;
+  }
+  const nav=`<div class="acts"><button class="btn" id="prev" ${S.i?'':'style="visibility:hidden"'}>← 이전</button><button class="btn ${st?'p':''}" id="next">${S.i===Q.length-1?'결과 보기':'다음 문제 →'}</button></div>`;
+  app.innerHTML=`<main>${left?`<section class="left"><div class="tagrow"><span class="tag t">${TN[q.type]}</span><span class="tag">${esc(q.topic)}</span></div>${left}</section>`:''}<section class="right" ${left?'':'style="grid-column:1/-1;max-width:1000px;margin:0 auto;width:100%"'}>${left?'':`<div class="tagrow"><span class="tag t">${TN[q.type]}</span><span class="tag">${esc(q.topic)}</span></div>`}<div class="qno">QUESTION ${S.i+1} OF ${Q.length}</div><div class="stem">${esc(q.stem)}</div>${body}${fb}${nav}</section></main>`;
+  bind(q,st);
+}
+
+function grade(q,v){
+  let ok=false;
+  if(q.type==='mc')ok=v===q.a;
+  else if(q.type==='multi')ok=v.length===q.a.length&&q.a.every(x=>v.includes(x));
+  else if(q.type==='click')ok=v===q.a;
+  else if(q.type==='cli')ok=q.ok.some(r=>r.test(v.trim().toLowerCase().replace(/\s+/g,' ')));
+  else if(q.type==='match')ok=q.items.every((it,k)=>v[k]===it[1]);
+  else if(q.type==='order')ok=v.every((x,k)=>x===k);
+  else if(q.type==='trace')ok=q.a.every((r,k)=>r[0]===v[k][0]&&r[1]===v[k][1]);
+  S.ans[q.id]={v,ok};render();
+  const f=app.querySelector('.fb');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function err(t){const e=document.getElementById('err');if(e)e.textContent=t}
+
+function bind(q,st){
+  const $=id=>document.getElementById(id);
+  $('prev').onclick=()=>{S.i--;render();scrollTo(0,0)};
+  $('next').onclick=()=>{if(S.i<Q.length-1){S.i++;}else S.view='res';render();scrollTo(0,0)};
+  if(st){if(q.type==='match')drawMatch(q,st);if(q.type==='order')drawOrd(q,st);return}
+  if(q.type==='mc')app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>grade(q,+b.dataset.o));
+  if(q.type==='multi'){const sel=new Set();app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('sel');b.setAttribute('aria-pressed',sel.has(k));err('')});
+    $('chk').onclick=()=>{if(sel.size!==q.n)return err('보기를 정확히 '+q.n+'개 골라 주세요.');grade(q,[...sel].sort())}}
+  if(q.type==='click'){const pick=h=>grade(q,h);
+    app.querySelectorAll('[data-hit]').forEach(g=>{g.onclick=()=>pick(g.dataset.hit);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.hit)}}});
+    app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>pick(b.dataset.h))}
+  if(q.type==='cli'){const i=$('cliIn');i.focus({preventScroll:true});const go=()=>{if(!i.value.trim())return err('명령을 입력해 주세요.');grade(q,i.value.trim())};
+    i.onkeydown=e=>{err('');if(e.key==='Enter')go()};$('chk').onclick=go}
+  if(q.type==='match'){drawMatch(q,null);$('rst').onclick=()=>{tmp.place=q.items.map(()=>-1);tmp.pick=null;drawMatch(q,null)};
+    $('chk').onclick=()=>{if(tmp.place.includes(-1))return err('카드를 모두 놓아 주세요.');grade(q,tmp.place.slice())}}
+  if(q.type==='order'){drawOrd(q,null);$('chk').onclick=()=>grade(q,tmp.ord.slice())}
+  if(q.type==='trace'){$('chk').onclick=()=>{const v=q.rows.map((_,k)=>[+$('tr'+k+'tag').value,+$('tr'+k+'mac').value]);if(v.some(r=>r[0]<0||r[1]<0))return err('모든 칸을 골라 주세요.');grade(q,v)};
+    app.querySelectorAll('select').forEach(s=>s.onchange=()=>err(''))}
+}
+
+function drawMatch(q,st){
+  const box=document.getElementById('mbox');const P=st?st.v:tmp.place;
+  const chip=k=>{let c='';if(st)c=P[k]===q.items[k][1]?'ok':'no';else if(tmp.pick===k)c='pick';
+    return `<button class="chip ${c}" data-c="${k}" draggable="${!st}" ${st?'disabled':''}>${esc(q.items[k][0])}</button>`};
+  const pool=q.items.map((_,k)=>k).filter(k=>P[k]===-1);
+  box.innerHTML=(st?'':`<div class="pool" data-s="-1" aria-label="카드 모음">${pool.map(chip).join('')||'<span style="color:var(--sub);font-size:14px">모든 카드를 놓았어요.</span>'}</div>`)+
+   `<div class="slots">${q.cats.map((c,s)=>`<div class="slot" data-s="${s}" tabindex="${st?-1:0}" role="button" aria-label="${esc(c)}에 놓기"><h4>${esc(c)}</h4>${q.items.map((_,k)=>k).filter(k=>P[k]===s).map(chip).join('')}</div>`).join('')}</div>`;
+  if(st)return;
+  box.querySelectorAll('.chip').forEach(b=>{
+    b.onclick=e=>{e.stopPropagation();const k=+b.dataset.c;if(P[k]!==-1){P[k]=-1;tmp.pick=null}else tmp.pick=tmp.pick===k?null:k;err('');drawMatch(q,null)};
+    b.ondragstart=e=>{e.dataTransfer.setData('text/plain',b.dataset.c)}});
+  box.querySelectorAll('[data-s]').forEach(z=>{const s=+z.dataset.s;
+    const drop=k=>{P[k]=s;tmp.pick=null;err('');drawMatch(q,null)};
+    z.onclick=()=>{if(tmp.pick!=null)drop(tmp.pick)};
+    z.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&tmp.pick!=null){e.preventDefault();drop(tmp.pick)}};
+    z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');
+    z.ondrop=e=>{e.preventDefault();z.classList.remove('over');const k=+e.dataTransfer.getData('text/plain');if(!isNaN(k))drop(k)}});
+}
+function drawOrd(q,st){
+  const ol=document.getElementById('ord');const O=tmp.ord;
+  ol.innerHTML=O.map((x,p)=>`<li class="${st?(x===p?'ok':'no'):''}"><code>${esc(q.items[x])}</code>${st?'':`<button data-u="${p}" aria-label="위로" ${p?'':'disabled'}>↑</button><button data-d="${p}" aria-label="아래로" ${p<O.length-1?'':'disabled'}>↓</button>`}</li>`).join('');
+  if(st)return;
+  ol.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const p=+b.dataset.u;[O[p-1],O[p]]=[O[p],O[p-1]];drawOrd(q,null);ol.querySelector(`[data-u="${p-1}"]`)?.focus()});
+  ol.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const p=+b.dataset.d;[O[p+1],O[p]]=[O[p],O[p+1]];drawOrd(q,null);ol.querySelector(`[data-d="${p+1}"]`)?.focus()});
+}
+
+function renderRes(){
+  const done=Object.keys(S.ans).length,ok=Object.values(S.ans).filter(a=>a.ok).length;
+  const topics=[...new Set(Q.map(q=>q.topic))].map(t=>{const qs=Q.filter(q=>q.topic===t);const g=qs.filter(q=>S.ans[q.id]&&S.ans[q.id].ok).length;return{t,g,n:qs.length}});
+  const wrong=Q.map((q,k)=>({q,k})).filter(x=>!S.ans[x.q.id]||!S.ans[x.q.id].ok);
+  app.innerHTML=`<div class="res"><h2>${Q.length}문제 중 ${ok}개 정답</h2><p style="color:var(--sub);margin:0">${done<Q.length?'아직 안 푼 문제가 '+(Q.length-done)+'개 있어요.':ok===Q.length?'Inter-VLAN은 시험 준비가 됐어요. 다음은 DHCP예요.':'틀린 문제를 다시 풀어 보세요.'}</p>
+  <div class="bars">${topics.map(x=>`<div class="bar"><span>${esc(x.t)}</span><span class="tr"><i style="width:${Math.round(x.g/x.n*100)}%"></i></span><span>${x.g}/${x.n}</span></div>`).join('')}</div>
+  ${wrong.length?`<h3 style="font:700 18px 'Red Hat Display';margin:0 0 10px">다시 볼 문제</h3><div class="wl">${wrong.map(x=>`<button data-go="${x.k}"><b>Q${x.k+1}</b> · ${esc(x.q.topic)} · ${esc(TN[x.q.type])}${S.ans[x.q.id]?'':' (안 풂)'}</button>`).join('')}</div>`:''}
+  <div class="acts"><button class="btn" id="redo">틀린 문제만 다시 풀기</button><button class="btn" id="reset">처음부터 다시</button></div></div>`;
+  document.getElementById('redo').onclick=()=>{wrong.forEach(x=>delete S.ans[x.q.id]);S.view='q';S.i=wrong.length?wrong[0].k:0;render()};
+  document.getElementById('reset').onclick=()=>{S={i:0,ans:{},view:'q'};render()};
+}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g==='res')S.view='res';else{S.view='q';S.i=+g}render();scrollTo(0,0)});
+
+function start(d){if(d&&d.ans)S=Object.assign({i:0,ans:{},view:'q'},d);else{try{const s=JSON.parse(localStorage.getItem('ivq1'));if(s&&s.ans)S=s}catch(e){}}render()}
+hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
+}
+</script>
+</body>
+</html>

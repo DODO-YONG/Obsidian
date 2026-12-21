@@ -888,3 +888,6 @@
 
 ## [2026-12-21] ingest | Packt CCNA 200-301 강의 → 한국어 강의 노트 13강
 - 원본: GitHub packtpublishing/cisco-ccna-200-301-the-complete-guide-to-getting-certified (MIT). Study Notes·실습 PDF 글을 뽑아 정리, 설명 한국어·용어/문제 영어. 01~07 Claude, 08~13 agy. [[Packt CCNA 200-301 강의_261221]]·[[ccna]]·index 갱신.
+
+## [2026-12-21] output | Inter-VLAN 실전 문제 페이지 (강의 08)
+- 12문제·7가지 유형(객관식·Choose two·토폴로지 클릭·드래그 앤 드롭·순서·CLI 입력·패킷 추적), 토폴로지 그림. `wiki/projects/ccna/output/2026_12_21_intervlan_quiz.html` [[ccna]]
