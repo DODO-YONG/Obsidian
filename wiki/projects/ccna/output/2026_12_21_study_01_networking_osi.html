@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>네트워크 기초·OSI 공부</title>
+<meta name="claude:search" content="A bilingual Korean and English CCNA 200-301 study guide on networking fundamentals: network characteristics, the OSI reference model and TCP/IP stack, encapsulation and PDUs, TCP versus UDP with the three-way handshake, windowing and well-known port numbers, Ethernet frames and MAC addresses with OUI, and physical media including UTP categories, straight-through and crossover cables, fiber types and PoE. Diagrams, exam traps and exam-style English sentences, with an English-only toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#111c44;--panel2:#16234f;--line:#26366e;--ink:#e9eefc;--sub:#a3b2dc;--teal:#4fc1c6;--yel:#f7e463;--red:#ff8a76;--blue:#7d97ff;--mono:"Red Hat Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+code{font-family:var(--mono);font-size:.9em;background:#1d2b5e;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+b{color:#fff}
+.top{padding:26px max(4vw,16px) 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:end}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:14px;color:var(--yel);font-weight:600}
+h1{font:800 clamp(30px,4.4vw,50px)/1.05 "Red Hat Display",sans-serif;margin:6px 0 8px}
+.lead{margin:0;color:var(--sub);max-width:780px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button,.ctl a{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px "Red Hat Text";cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ctl button.on{background:var(--yel);color:#1c1a00;border-color:var(--yel)}
+.ctl a.q{background:var(--teal);color:#05282b;border-color:var(--teal)}
+nav.toc{position:sticky;top:0;z-index:5;background:#0b1433ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);scrollbar-width:thin}
+nav.toc a{flex:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--sub);text-decoration:none;background:var(--panel)}
+nav.toc a.done{border-color:var(--teal);color:var(--teal)}
+.prog{height:4px;background:#1b2757}.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+main{max-width:1180px;margin:0 auto;padding:10px max(4vw,16px) 60px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.num{font:800 15px "Red Hat Display";color:var(--yel)}
+h2{font:800 clamp(24px,3vw,34px)/1.15 "Red Hat Display";margin:0}
+h2 small{display:block;font:600 15px "Red Hat Text";color:var(--sub);margin-top:4px}
+.why{border-left:3px solid var(--yel);padding:10px 16px;margin:14px 0;background:#1a2350;border-radius:0 10px 10px 0}
+.why b{color:var(--yel)}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:10px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.body p{margin:0 0 12px}
+.body ul,.body ol{margin:0 0 12px;padding-left:22px}
+.body li{margin:4px 0}
+figure{margin:0;background:radial-gradient(circle at 50% 25%,#16235e,#0c1638 75%);border:1px solid var(--line);border-radius:14px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--sub);margin-top:8px}
+.tbl{overflow-x:auto;margin:6px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:14px}
+.en{margin-top:16px;border:1px solid #2f4a8f;background:#0f1d4a;border-radius:12px;padding:12px 16px}
+.en h4{margin:0 0 6px;font:700 14px "Red Hat Text";color:var(--blue)}
+.en ul{margin:0;padding-left:20px}.en li{margin:5px 0;font-style:italic}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.code{background:#050a1e;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.code h4{margin:0;padding:8px 12px;font:600 13px "Red Hat Text";color:var(--sub);background:#0d1638;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.code h4 button{font:600 12px "Red Hat Text";background:#1d2b5e;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;min-height:30px}
+.code pre{margin:0;padding:12px 14px;font:13.5px/1.6 var(--mono);overflow-x:auto;white-space:pre;color:#d7e2ff}
+.code pre .c{color:#8fa0d0}
+.trap{margin-top:16px;border:1px solid #5a2a24;background:#2a1516;border-radius:12px;padding:12px 16px}
+.trap h4{margin:0 0 6px;font:700 14px "Red Hat Text";color:var(--red)}
+.trap ul{margin:0;padding-left:20px}.trap li{margin:5px 0}
+.got{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);cursor:pointer;min-height:44px}
+.got input{width:22px;height:22px;accent-color:var(--teal)}
+.sum{margin-top:30px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel)}
+.sum h2{font-size:26px;margin-bottom:12px}
+.sum ol{margin:0;padding-left:22px}.sum li{margin:6px 0}
+body.eo .ko{display:none!important}
+body.eo .en{border-color:var(--teal)}
+:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <div class="kick">CCNA 200-301 · 강의 01 · Network Fundamentals</div>
+    <h1>Networking Fundamentals and the OSI Model</h1>
+    <p class="lead ko">네트워크가 데이터를 어떻게 층층이 포장해서 보내는지(OSI·TCP/IP), TCP와 UDP의 차이와 포트 번호, Ethernet과 MAC 주소, 그리고 케이블 고르기까지. CCNA 전체의 바닥이 되는 장이에요.</p>
+  </div>
+  <div class="ctl">
+    <button id="mBoth" class="on" aria-pressed="true">한·영 함께</button>
+    <button id="mEn" aria-pressed="false">English only</button>
+    
+  </div>
+</div>
+<nav class="toc" id="toc" aria-label="Sections"></nav>
+<div class="prog" aria-hidden="true"><i id="bar"></i></div>
+<main id="main"></main>
+<script>
+{
+const KEY='st01';
+const SEC=[
+{id:'net',nav:'What is a network',t:'네트워크와 평가 기준',en:'What a network is and how we judge it',
+why:`설계·장비 선택 문제는 결국 "이 네트워크가 무엇을 잘해야 하나"를 묻는 거예요. 그 기준 단어들을 먼저 알아 둬요.`,
+body:`<ul><li><b>LAN</b>: 건물·사무실 안. Ethernet과 Wi-Fi.</li><li><b>WAN</b>: 도시·나라 사이. 통신사 망을 빌려 씀.</li><li><b>Internet</b>: 전 세계 네트워크들의 네트워크.</li></ul>
+<div class="tbl"><table><tr><th>기준</th><th>뜻</th></tr>
+<tr><td><b>Topology</b></td><td>물리적 연결 모양(star, mesh 등)과 논리적 흐름</td></tr><tr><td><b>Speed</b></td><td>얼마나 빨리 보내나(bps)</td></tr><tr><td><b>Cost</b></td><td>장비·회선·운영 비용</td></tr><tr><td><b>Security</b></td><td>허가 없는 접근·변조 방지</td></tr><tr><td><b>Availability</b></td><td>쓸 수 있는 시간 비율(예: 99.999%)</td></tr><tr><td><b>Scalability</b></td><td>사용자·장비가 늘어도 버티는가</td></tr><tr><td><b>Reliability</b></td><td>장애 없이 동작하는 정도(이중화)</td></tr></table></div>
+<p>토폴로지: <b>star</b>(스위치 하나에 모두, LAN의 기본), <b>full mesh</b>(모두가 서로 연결, 비싸지만 튼튼), <b>partial mesh</b>, <b>hybrid</b>.</p>`,
+eng:['A <b>LAN</b> covers a small geographic area such as a building, while a <b>WAN</b> connects distant sites.','A <b>full mesh</b> topology connects every device to every other device and provides the highest redundancy.']},
+
+{id:'osi',nav:'OSI model',t:'OSI 7계층',en:'The OSI reference model',
+why:`통신 과정을 7단계로 나누면 각 회사가 자기 계층만 표준대로 만들면 서로 호환되고, 고장도 <b>"몇 계층 문제냐"</b>로 좁혀 갈 수 있어요. 엔지니어끼리 "L2 문제야", "L3 장비야"라고 말하는 이유예요.`,
+body:`<div class="tbl"><table><tr><th>#</th><th>Layer</th><th>하는 일</th><th>주소·예</th><th>장비</th><th>PDU</th></tr>
+<tr><td>7</td><td><b>Application</b></td><td>사용자 앱에 네트워크 기능 제공</td><td>HTTP, DNS, SMTP</td><td>-</td><td>Data</td></tr>
+<tr><td>6</td><td><b>Presentation</b></td><td>형식 변환, 암호화, 압축</td><td>JPEG, TLS</td><td>-</td><td>Data</td></tr>
+<tr><td>5</td><td><b>Session</b></td><td>세션 시작·유지·종료</td><td>-</td><td>-</td><td>Data</td></tr>
+<tr><td>4</td><td><b>Transport</b></td><td>종단 간 전달, 나누기·재조립, 신뢰성</td><td><b>Port</b>, TCP/UDP</td><td>-</td><td><b>Segment</b></td></tr>
+<tr><td>3</td><td><b>Network</b></td><td>논리 주소, <b>경로 선택</b></td><td><b>IP address</b></td><td><b>Router</b></td><td><b>Packet</b></td></tr>
+<tr><td>2</td><td><b>Data Link</b></td><td>같은 링크 안 전달, frame 형식, 오류 검출</td><td><b>MAC address</b></td><td><b>Switch</b></td><td><b>Frame</b></td></tr>
+<tr><td>1</td><td><b>Physical</b></td><td>비트를 전기·빛·전파로</td><td>케이블, 커넥터</td><td>Hub, 케이블</td><td><b>Bit</b></td></tr></table></div>
+<p>외우기(아래부터): <b>P</b>lease <b>D</b>o <b>N</b>ot <b>T</b>hrow <b>S</b>ausage <b>P</b>izza <b>A</b>way. 네트워크 엔지니어의 주 무대는 <b>L1~L4</b>.</p>
+<p><b>Encapsulation</b>: 보낼 때 L7→L1로 내려가며 계층마다 <b>헤더를 붙여요</b>(L2는 trailer=FCS도). 받을 때는 L1→L7로 올라가며 벗겨요(<b>de-encapsulation</b>). 같은 계층끼리 대화하는 것처럼 보여서 <b>peer-to-peer communication</b>이라고 해요.</p>`,
+fig:`<svg viewBox="0 0 520 280" role="img" aria-label="Encapsulation"><g font-family="Red Hat Text" font-size="12.5" fill="#e9eefc" text-anchor="middle">
+<g><rect x="200" y="20" width="160" height="32" fill="#16234f" stroke="#a9c6ff"/><text x="280" y="41">Data</text><text x="70" y="41" fill="#a3b2dc">L5–7 Data</text></g>
+<g><rect x="150" y="80" width="50" height="32" fill="#7d4fd8"/><rect x="200" y="80" width="160" height="32" fill="#16234f" stroke="#a9c6ff"/><text x="175" y="101" font-size="11">TCP</text><text x="280" y="101">Data</text><text x="70" y="101" fill="#a3b2dc">L4 Segment</text></g>
+<g><rect x="100" y="140" width="50" height="32" fill="#2c62c9"/><rect x="150" y="140" width="50" height="32" fill="#7d4fd8"/><rect x="200" y="140" width="160" height="32" fill="#16234f" stroke="#a9c6ff"/><text x="125" y="161" font-size="11">IP</text><text x="175" y="161" font-size="11">TCP</text><text x="280" y="161">Data</text><text x="50" y="161" fill="#a3b2dc">L3 Packet</text></g>
+<g><rect x="50" y="200" width="50" height="32" fill="#0f6e56"/><rect x="100" y="200" width="50" height="32" fill="#2c62c9"/><rect x="150" y="200" width="50" height="32" fill="#7d4fd8"/><rect x="200" y="200" width="160" height="32" fill="#16234f" stroke="#a9c6ff"/><rect x="360" y="200" width="50" height="32" fill="#0f6e56"/><text x="75" y="221" font-size="11">Eth</text><text x="125" y="221" font-size="11">IP</text><text x="175" y="221" font-size="11">TCP</text><text x="280" y="221">Data</text><text x="385" y="221" font-size="11">FCS</text><text x="460" y="221" fill="#a3b2dc">L2 Frame</text></g>
+<text x="260" y="266" fill="#f7e463">→ L1: 0과 1 비트로 전송</text></g></svg>`,
+cap:'내려갈수록 헤더가 하나씩 붙어요. L2만 꼬리(FCS)도 붙어요.',
+eng:['Routers operate at <b>Layer 3</b> and switches at <b>Layer 2</b> of the OSI model.','The Transport layer PDU is a <b>segment</b>, the Network layer PDU is a <b>packet</b> and the Data Link layer PDU is a <b>frame</b>.','<b>Encapsulation</b> adds a header at each layer as data moves down the stack.'],
+trap:['PDU 짝: L4 segment · L3 packet · L2 frame · L1 bit. 섞어 낸 보기 단골.','암호화·형식 변환 = <b>Presentation(L6)</b>.']},
+
+{id:'tcpip',nav:'TCP/IP',t:'TCP/IP 모델',en:'The TCP/IP model',
+why:`OSI는 설명용 <b>개념 모델</b>이고, 실제 인터넷은 <b>TCP/IP</b> 프로토콜 묶음으로 움직여요. 시험은 둘의 대응을 물어요.`,
+body:`<div class="tbl"><table><tr><th>TCP/IP</th><th>OSI</th><th>예</th></tr>
+<tr><td><b>Application</b></td><td>5, 6, 7</td><td>HTTP, DNS, DHCP, SSH</td></tr>
+<tr><td><b>Transport</b></td><td>4</td><td>TCP, UDP</td></tr>
+<tr><td><b>Internet</b> (Network)</td><td>3</td><td>IPv4, IPv6, ICMP</td></tr>
+<tr><td><b>Link</b> (Network Access)</td><td>1, 2</td><td>Ethernet, Wi-Fi</td></tr></table></div>
+<p>1960~70년대 미 국방부 <b>ARPA</b> 프로젝트에서 시작했어요. 일부 교재는 Link를 Data Link와 Physical로 나눠 5계층으로 설명해요.</p>`,
+eng:['The TCP/IP <b>Application</b> layer corresponds to OSI Layers 5, 6 and 7.','The TCP/IP <b>Internet</b> layer corresponds to the OSI Network layer.']},
+
+{id:'tcp',nav:'TCP vs UDP',t:'TCP와 UDP',en:'TCP versus UDP',
+why:`파일은 한 바이트도 빠지면 안 되지만, 영상 통화는 조금 빠져도 <b>늦게 오는 것</b>이 더 나빠요. 그래서 Transport 계층에 성격이 다른 두 프로토콜이 있어요.`,
+body:`<div class="tbl"><table><tr><th></th><th><b>TCP</b></th><th><b>UDP</b></th></tr>
+<tr><td>연결</td><td><b>Connection-oriented</b> (3-way handshake)</td><td>Connectionless</td></tr>
+<tr><td>신뢰성</td><td><b>ACK</b>, 잃으면 <b>재전송</b></td><td>Best effort, 재전송 없음</td></tr>
+<tr><td>순서</td><td><b>Sequence number</b>로 맞춤</td><td>없음</td></tr>
+<tr><td>흐름 제어</td><td><b>Windowing</b>(받는 쪽이 감당할 양만)</td><td>없음</td></tr>
+<tr><td>헤더</td><td>20바이트 이상</td><td>8바이트</td></tr>
+<tr><td>쓰임</td><td>웹, 메일, 파일, SSH</td><td><b>음성·영상(실시간)</b>, DNS 질의, DHCP, TFTP, SNMP, Syslog</td></tr></table></div>
+<p><b>3-way handshake</b>: <code>SYN</code> → <code>SYN-ACK</code> → <code>ACK</code>. 끝낼 때는 FIN·ACK를 주고받아요(4-way).</p>
+<p><b>Port 번호</b>: 한 PC가 웹·메일·메신저를 동시에 써도 섞이지 않는 이유(<b>session multiplexing</b>). 목적지 port = 서비스 종류, 출발지 port = 내가 임의로 고른 번호(49152 이상 등). 응답은 둘이 뒤바뀌어요. 0–1023 = <b>well-known</b>.</p>
+<div class="tbl"><table><tr><th>Port</th><th>Protocol</th><th>L4</th></tr>
+<tr><td>20/21</td><td>FTP data/control</td><td>TCP</td></tr><tr><td>22</td><td>SSH</td><td>TCP</td></tr><tr><td>23</td><td>Telnet</td><td>TCP</td></tr><tr><td>25</td><td>SMTP</td><td>TCP</td></tr>
+<tr><td>53</td><td>DNS</td><td><b>UDP & TCP</b></td></tr><tr><td>67/68</td><td>DHCP server/client</td><td>UDP</td></tr><tr><td>69</td><td>TFTP</td><td>UDP</td></tr><tr><td>80</td><td>HTTP</td><td>TCP</td></tr>
+<tr><td>110 / 143</td><td>POP3 / IMAP</td><td>TCP</td></tr><tr><td>123</td><td>NTP</td><td>UDP</td></tr><tr><td>161/162</td><td>SNMP / trap</td><td>UDP</td></tr><tr><td>443</td><td>HTTPS</td><td>TCP</td></tr><tr><td>514</td><td>Syslog</td><td>UDP</td></tr></table></div>`,
+fig:`<svg viewBox="0 0 520 200" role="img" aria-label="TCP handshake"><g font-family="Red Hat Text" font-size="13" fill="#e9eefc" text-anchor="middle">
+<rect x="30" y="14" width="110" height="34" rx="6" fill="#1b2a55" stroke="#a9c6ff"/><text x="85" y="36">Client</text><rect x="380" y="14" width="110" height="34" rx="6" fill="#2c62c9"/><text x="435" y="36">Server :80</text>
+<g stroke="#3a4c8c" stroke-dasharray="4 4"><line x1="85" y1="48" x2="85" y2="190"/><line x1="435" y1="48" x2="435" y2="190"/></g>
+<g stroke-width="2.5"><line x1="85" y1="80" x2="430" y2="95" stroke="#f7e463"/><line x1="435" y1="120" x2="90" y2="135" stroke="#4fc1c6"/><line x1="85" y1="160" x2="430" y2="175" stroke="#f7e463"/></g>
+<g font-weight="700"><text x="260" y="78" fill="#f7e463">1 SYN</text><text x="260" y="118" fill="#4fc1c6">2 SYN-ACK</text><text x="260" y="158" fill="#f7e463">3 ACK</text></g></g></svg>`,
+cap:'데이터를 보내기 전에 연결부터 맺어요.',
+eng:['TCP is <b>connection-oriented</b> and uses acknowledgments, sequencing and retransmission.','UDP provides <b>best-effort</b> delivery with lower overhead and is preferred for real-time voice and video.','DNS uses both <b>UDP and TCP port 53</b>.','TCP uses <b>windowing</b> for flow control.'],
+trap:['DNS = UDP <b>그리고</b> TCP 53. TFTP·SNMP·DHCP·Syslog·NTP = UDP.','"reliable, connection-oriented" = TCP. 실시간 = UDP.']},
+
+{id:'eth',nav:'Ethernet & MAC',t:'Ethernet과 MAC 주소',en:'Ethernet frames and MAC addresses',
+why:`같은 LAN 안에서 "누가 누구에게" 보내는지 정하는 L2 주소가 MAC이에요. 스위치는 이걸 보고 전달해요.`,
+body:`<p><b>Ethernet frame</b>: Preamble·SFD(동기화) | <b>Destination MAC</b> | <b>Source MAC</b> | Type(0x0800 = IPv4, 0x86DD = IPv6) | Data(46~1500바이트, <b>MTU 1500</b>) | <b>FCS</b>(CRC, 오류 검출). <b>목적지 MAC이 먼저</b> 와서 스위치가 빨리 판단해요.</p>
+<p><b>MAC address</b> = <b>48bit</b>, 16진수 12자리. 표기: <code>00:50:56:C0:00:08</code>, Cisco는 <code>0050.56c0.0008</code>.</p>
+<ul><li>앞 24bit = <b>OUI</b>(제조사, <b>IEEE</b>가 할당), 뒤 24bit = 제조사가 장비마다 부여.</li>
+<li>NIC에 박힌 주소 = <b>BIA</b>(burned-in address), 전 세계 유일.</li>
+<li>종류: <b>unicast</b>(장비 하나), <b>broadcast</b> <code>FFFF.FFFF.FFFF</code>(모두), <b>multicast</b>(그룹, IPv4 multicast는 <code>0100.5Exx.xxxx</code>).</li></ul>
+<p>FCS 오류가 많으면 케이블·전파 간섭 같은 L1 문제나 duplex 불일치를 의심해요(<code>show interfaces</code>의 <b>CRC</b> 카운터).</p>`,
+eng:['A MAC address is <b>48 bits</b> long, and the first 24 bits are the <b>OUI</b> assigned by the IEEE.','The Ethernet <b>FCS</b> field is used to detect errors in the frame.','The broadcast MAC address is <b>FFFF.FFFF.FFFF</b>.'],
+trap:['MAC 48bit vs IPv4 32bit vs IPv6 128bit.','FCS는 오류 <b>검출</b>만. 고치거나 재전송하지 않아요(재전송은 TCP).']},
+
+{id:'cable',nav:'Cabling',t:'케이블과 물리 계층',en:'Physical media and cabling',
+why:`"건물 사이 2km, 10Gbps — 무슨 케이블?" 같은 문제가 나와요. 거리·속도·환경으로 고르면 돼요.`,
+body:`<p><b>UTP</b>(Unshielded Twisted Pair): 커넥터 <b>RJ-45</b>, 최대 <b>100 m</b>. 꼬아서 간섭(EMI)을 줄여요.</p>
+<div class="tbl"><table><tr><th>Category</th><th>최대 속도</th></tr><tr><td>Cat 5</td><td>100 Mbps</td></tr><tr><td>Cat 5e</td><td>1 Gbps</td></tr><tr><td>Cat 6</td><td>10 Gbps(약 55 m까지)</td></tr><tr><td>Cat 6a / 7</td><td>10 Gbps (100 m)</td></tr><tr><td>Cat 8</td><td>25/40 Gbps(30 m, 데이터센터)</td></tr></table></div>
+<p>Ethernet 이름 읽기: <b>1000BASE-T</b> = 1000 Mbps, baseband, Twisted pair. <b>-SX/-LX</b> = 광(Short/Long wavelength).</p>
+<p><b>Straight-through vs Crossover</b>: PC·라우터는 1·2번 핀으로 보내고, 스위치는 1·2번으로 받아요. 그래서 <b>다른 종류(PC↔스위치, 라우터↔스위치)</b>는 straight-through, <b>같은 종류(스위치↔스위치, PC↔PC, 라우터↔라우터, PC↔라우터)</b>는 crossover. 요즘 장비는 <b>Auto MDI-X</b>가 알아서 맞춰요.</p>
+<div class="tbl"><table><tr><th></th><th>Multimode (MMF)</th><th>Single-mode (SMF)</th></tr>
+<tr><td>코어</td><td>굵음(50/62.5 µm)</td><td>가늘음(약 9 µm)</td></tr><tr><td>광원</td><td>LED·VCSEL</td><td>레이저</td></tr><tr><td>거리</td><td>수백 m</td><td><b>수 km~수십 km</b></td></tr><tr><td>가격</td><td>저렴</td><td>비쌈</td></tr></table></div>
+<p>광 커넥터: LC(작음, 가장 흔함), SC, ST. 스위치 광 포트는 <b>SFP</b> 모듈을 꽂아 써요.</p>
+<p><b>PoE</b>: UTP로 전원까지(IP phone, AP, 카메라). 802.3af(15.4 W), at(PoE+, 30 W), bt(60~90 W). PoE 스위치가 없으면 power injector.</p>
+<p><b>무선</b>도 L1 매체예요(전파). 유선과 달리 half-duplex.</p>`,
+eng:['UTP cabling supports a maximum segment length of <b>100 meters</b>.','<b>Single-mode fiber</b> supports longer distances than multimode fiber because it uses a narrow core and a laser light source.','A <b>crossover</b> cable is used between devices of the same type, although Auto MDI-X removes this requirement.','<b>PoE</b> delivers electrical power to devices such as IP phones over the Ethernet cable.'],
+trap:['장거리 = single-mode. "multimode가 더 멀리"는 오답.','PC↔라우터도 crossover(둘 다 같은 쪽 핀으로 보냄).']}
+];
+const SUM=['OSI: 7 App, 6 Presentation(암호화·형식), 5 Session, 4 Transport(port, segment), 3 Network(IP, router, packet), 2 Data Link(MAC, switch, frame), 1 Physical(bit).','TCP/IP: Application(5–7), Transport(4), Internet(3), Link(1–2).','TCP = 연결·ACK·순서·windowing, UDP = best effort·실시간. 3-way: SYN, SYN-ACK, ACK.','Port: SSH 22, Telnet 23, SMTP 25, DNS 53(UDP+TCP), DHCP 67/68, TFTP 69, HTTP 80, NTP 123, SNMP 161/162, HTTPS 443, Syslog 514.','MAC 48bit, OUI 앞 24bit(IEEE), broadcast FFFF.FFFF.FFFF, FCS = 오류 검출.','UTP 100 m, Cat5e 1G, Cat6a 10G. 다른 종류 = straight, 같은 종류 = crossover(Auto MDI-X).','SMF = 레이저·장거리, MMF = LED·단거리. PoE = 전원 공급.'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const main=document.getElementById('main');
+main.innerHTML=SEC.map((s,i)=>`<section id="${s.id}">
+ <div class="sh"><span class="num">${String(i+1).padStart(2,'0')}</span><h2>${s.en}<small class="ko">${s.t}</small></h2></div>
+ ${s.why?`<div class="why ko"><b>왜 필요해요?</b> ${s.why}</div>`:''}
+ <div class="${s.fig?'grid':''}"><div class="body ko">${s.body}</div>${s.fig?`<figure>${s.fig}${s.cap?`<figcaption class="ko">${s.cap}</figcaption>`:''}</figure>`:''}</div>
+ ${s.eng?`<div class="en"><h4>In English · 시험 문장 그대로</h4><ul>${s.eng.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ ${s.cfg||s.ver?`<div class="cols">${s.cfg?`<div class="code"><h4>${s.cfgT||'Configuration'}<button data-copy="c${i}">Copy</button></h4><pre id="c${i}">${s.cfg}</pre></div>`:''}${s.ver?`<div class="code"><h4>Verification<button data-copy="v${i}">Copy</button></h4><pre id="v${i}">${s.ver}</pre></div>`:''}</div>`:''}
+ ${s.trap?`<div class="trap ko"><h4>시험 함정</h4><ul>${s.trap.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ <label class="got"><input type="checkbox" data-got="${s.id}" ${done[s.id]?'checked':''}> 이해했어요</label>
+</section>`).join('')+(SUM.length?`<div class="sum"><h2>Exam checklist<small class="ko" style="display:block;font:600 15px 'Red Hat Text';color:var(--sub)">시험 직전 이것만 다시</small></h2><ol>${SUM.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:'');
+const toc=document.getElementById('toc');
+function drawToc(){toc.innerHTML=SEC.map((s,i)=>`<a href="#${s.id}" class="${done[s.id]?'done':''}">${i+1}. ${esc(s.nav||s.en)}</a>`).join('');
+ const n=SEC.filter(s=>done[s.id]).length;document.getElementById('bar').style.width=(n/SEC.length*100)+'%'}
+drawToc();
+main.addEventListener('change',e=>{const c=e.target.closest('[data-got]');if(!c)return;done[c.dataset.got]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}drawToc()});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).innerText;
+ navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}).catch(()=>{b.textContent='복사 안 됨'})});
+const mB=document.getElementById('mBoth'),mE=document.getElementById('mEn');
+function mode(eo){document.body.classList.toggle('eo',eo);mB.classList.toggle('on',!eo);mE.classList.toggle('on',eo);mB.setAttribute('aria-pressed',!eo);mE.setAttribute('aria-pressed',eo);try{localStorage.setItem(KEY+'m',eo?'1':'')}catch(x){}}
+mB.onclick=()=>mode(false);mE.onclick=()=>mode(true);
+try{if(localStorage.getItem(KEY+'m'))mode(true)}catch(x){}
+}
+</script>
+</body>
+</html>

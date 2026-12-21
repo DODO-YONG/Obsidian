@@ -1,0 +1,122 @@
+###OUT
+2026_12_21_study_07_ospf.html
+###TITLE
+OSPF 공부
+###KICK
+CCNA 200-301 · 강의 07 · IP Connectivity (25%)
+###H1
+OSPF: Open Shortest Path First
+###LEAD
+CCNA에서 설정까지 나오는 유일한 동적 라우팅 프로토콜. Link-state가 지도를 만드는 방식, 이웃이 맺어지는 조건과 7단계, DR/BDR 선출, cost 계산, 그리고 single-area 설정과 확인까지.
+###SEARCH
+A bilingual Korean and English CCNA 200-301 study guide on OSPFv2: link-state operation with LSAs, the LSDB and SPF, OSPF packet types, router ID selection, neighbor adjacency requirements and neighbor states, DR and BDR election on multi-access networks, cost calculation and reference bandwidth, areas and router types, and single-area configuration with network statements, interface commands, passive interfaces and default route origination. Diagrams, IOS commands, exam traps and exam-style English sentences, with an English-only toggle.
+###KEY
+st07
+###QUIZ
+https://claude.ai/artifact/8T4ng7SgsPUgQaL8AhnP6f
+###SEC
+[
+{id:'ls',nav:'Link-state',t:'OSPF가 지도를 만드는 법',en:'How OSPF builds its map',
+why:`Distance vector는 "이웃이 그러더라"만 믿어서 느리고 루프 위험이 있어요. OSPF는 모든 라우터가 <b>같은 전체 지도</b>를 갖고 각자 최단 경로를 계산해서 빠르고 정확해요.`,
+body:`<ol><li><b>Hello</b>로 이웃 찾기</li><li>이웃과 <b>LSDB</b>(Link State Database) 동기화 — 자기 링크 정보를 <b>LSA</b>로 만들어 area 전체에 <b>flooding</b></li><li>모두 같은 LSDB를 갖게 되면 각자 <b>Dijkstra SPF</b>로 최저 cost 경로 계산</li><li>routing table에 설치(<b>AD 110</b>)</li><li>링크가 바뀌면 그 LSA만 다시 퍼뜨리고 재계산(빠른 수렴)</li></ol>
+<div class="tbl"><table><tr><th>Type</th><th>Packet</th><th>역할</th></tr>
+<tr><td>1</td><td><b>Hello</b></td><td>이웃 발견·유지</td></tr><tr><td>2</td><td><b>DBD</b></td><td>LSDB 목차</td></tr><tr><td>3</td><td><b>LSR</b></td><td>모자란 것 요청</td></tr><tr><td>4</td><td><b>LSU</b></td><td>LSA를 담아 전달</td></tr><tr><td>5</td><td><b>LSAck</b></td><td>받았음 확인</td></tr></table></div>
+<p>LSA는 패킷 종류가 아니라 <b>LSU 안에 든 정보 조각</b>이에요. 멀티캐스트: <b>224.0.0.5</b>(all OSPF routers), <b>224.0.0.6</b>(all DR/BDR). IP protocol 번호 89.</p>`,
+eng:['OSPF routers flood <b>LSAs</b> to build an identical link-state database within an area.','Each router runs the <b>SPF (Dijkstra)</b> algorithm to calculate the lowest-cost path.','OSPF has an administrative distance of <b>110</b>.']},
+
+{id:'rid',nav:'Router ID',t:'Router ID',en:'The OSPF router ID',
+why:`OSPF 라우터는 서로를 IP가 아니라 <b>Router ID(RID)</b>로 구별해요. RID가 겹치면 이웃이 안 맺어지거나 지도가 꼬여요.`,
+body:`<p>32bit, IP 모양. 선택 순서:</p>
+<ol><li><b><code>router-id</code> 수동 지정</b></li><li>가장 높은 <b>loopback</b> IP</li><li>가장 높은 <b>up 상태 물리 인터페이스</b> IP</li></ol>
+<p>이미 동작 중에 바꾸면 <code>clear ip ospf process</code>(또는 재부팅)해야 적용돼요. loopback은 물리 인터페이스보다 낮아도 <b>우선</b>이에요.</p>`,
+eng:['If no router ID is configured, OSPF uses the <b>highest loopback</b> address, then the highest active physical interface address.','A new router ID takes effect after the OSPF process is cleared or the router reloads.'],
+trap:['loopback 172.16.0.1 vs 물리 192.168.5.1 → RID = <b>172.16.0.1</b>(loopback 우선).']},
+
+{id:'nbr',nav:'Neighbors',t:'이웃 조건과 상태',en:'Neighbor requirements and states',
+why:`"OSPF 이웃이 안 맺어져요"는 가장 흔한 장애예요. 무엇이 같아야 하는지 외우면 출력만 보고 원인을 찾을 수 있어요.`,
+body:`<div class="tbl"><table><tr><th>같아야 함</th><th>달라도 됨 / 달라야 함</th></tr>
+<tr><td><b>Area ID</b></td><td>Process ID (<b>달라도 됨</b>, 로컬 의미)</td></tr>
+<tr><td><b>Hello / Dead interval</b> (기본 10 / 40초)</td><td>Router ID (<b>달라야 함</b>)</td></tr>
+<tr><td><b>Subnet</b>(네트워크·mask)</td><td>Priority (DR 선출에만)</td></tr>
+<tr><td><b>Authentication</b></td><td></td></tr><tr><td>Stub area flag</td><td></td></tr>
+<tr><td><b>MTU</b> — 다르면 이웃은 보이지만 <b>ExStart/Exchange에서 멈춤</b></td><td></td></tr></table></div>
+<p><b>Neighbor states</b></p>
+<ol><li><b>Down</b></li><li><b>Init</b>: 상대 hello 받음</li><li><b>2-Way</b>: 상대 hello에 <b>내 RID가 들어 있음</b>(양방향 확인). 여기서 DR/BDR 선출</li><li><b>ExStart</b>: 누가 먼저 보낼지(높은 RID가 master)</li><li><b>Exchange</b>: DBD 교환</li><li><b>Loading</b>: LSR/LSU로 모자란 것 받기</li><li><b>Full</b>: LSDB 동기화 완료</li></ol>`,
+eng:['Two OSPF routers must have matching <b>area IDs</b>, <b>hello and dead intervals</b>, subnets and authentication to become neighbors.','The OSPF <b>process ID</b> is locally significant and does not need to match.','An <b>MTU mismatch</b> causes neighbors to get stuck in the ExStart or Exchange state.'],
+ver:`R1# show ip ospf neighbor
+Neighbor ID  Pri  State         Dead Time  Address    Interface
+2.2.2.2        1  FULL/DR       00:00:33   10.0.0.2   Gi0/0
+4.4.4.4        1  2WAY/DROTHER  00:00:31   10.0.0.4   Gi0/0`,
+trap:['Process ID 불일치는 원인이 <b>아니에요</b>.','<code>FULL/DR</code>은 "<b>상대가</b> DR"이라는 뜻.']},
+
+{id:'dr',nav:'DR/BDR',t:'DR과 BDR',en:'DR and BDR election',
+why:`Ethernet 세그먼트에 라우터 5대가 있으면 서로 다 FULL을 맺어야 할까요? 10쌍이나 돼요. 대신 <b>대표(DR)</b>와 <b>부대표(BDR)</b>를 뽑아 이들과만 FULL을 맺어요.`,
+body:`<ul><li><b>Multi-access</b>(Ethernet)에서만 선출. <b>Point-to-point</b>는 선출 없이 바로 FULL.</li>
+<li>선출: 인터페이스 <b>priority 가장 높은</b> 라우터(기본 <b>1</b>, 0–255) → 같으면 <b>RID 가장 높은</b> 라우터. 2등이 BDR.</li>
+<li><b>Priority 0</b> = 선출 제외(항상 DROTHER).</li>
+<li><b>선점 없음(non-preemptive)</b>: 더 좋은 라우터가 나중에 켜져도 기존 DR 유지. 바꾸려면 OSPF 재시작.</li>
+<li>DROTHER끼리는 <b>2-Way에 머무는 게 정상</b>. DR·BDR과만 FULL.</li>
+<li>변화 발생 → DROTHER가 <b>224.0.0.6</b>으로 DR/BDR에 LSU → DR이 <b>224.0.0.5</b>로 모두에게.</li></ul>`,
+fig:`<svg viewBox="0 0 520 240" role="img" aria-label="DR BDR"><g font-family="Red Hat Text" font-size="12.5" fill="#e9eefc" text-anchor="middle">
+<line x1="40" y1="120" x2="480" y2="120" stroke="#a9c6ff" stroke-width="3"/><text x="260" y="140" fill="#a3b2dc" font-size="11.5">Ethernet segment (multi-access)</text>
+<g stroke="#a9c6ff" stroke-width="2"><line x1="100" y1="72" x2="100" y2="120"/><line x1="260" y1="72" x2="260" y2="120"/><line x1="420" y1="72" x2="420" y2="120"/><line x1="180" y1="120" x2="180" y2="168"/><line x1="340" y1="120" x2="340" y2="168"/></g>
+<rect x="50" y="34" width="100" height="40" rx="18" fill="#7d4fd8"/><text x="100" y="51" font-weight="700">R1 DR</text><text x="100" y="66" font-size="11">pri 100</text>
+<rect x="210" y="34" width="100" height="40" rx="18" fill="#2c62c9"/><text x="260" y="51" font-weight="700">R2 BDR</text><text x="260" y="66" font-size="11">pri 1 · RID 9.9.9.9</text>
+<rect x="370" y="34" width="100" height="40" rx="18" fill="#16234f" stroke="#a9c6ff"/><text x="420" y="51">R3 DROTHER</text><text x="420" y="66" font-size="11">pri 1 · RID 3.3.3.3</text>
+<rect x="130" y="166" width="100" height="40" rx="18" fill="#16234f" stroke="#a9c6ff"/><text x="180" y="183">R4 DROTHER</text><text x="180" y="198" font-size="11">pri 0</text>
+<rect x="290" y="166" width="100" height="40" rx="18" fill="#16234f" stroke="#a9c6ff"/><text x="340" y="183">R5 DROTHER</text><text x="340" y="198" font-size="11">pri 1 · RID 5.5.5.5</text>
+<text x="260" y="230" fill="#f7e463">DROTHER ↔ DROTHER = 2-WAY (정상) · DR/BDR과는 FULL</text></g></svg>`,
+eng:['The router with the <b>highest priority</b> becomes the DR; if priorities are equal, the <b>highest router ID</b> wins.','An interface with <b>priority 0</b> never becomes DR or BDR.','DROTHER routers remain in the <b>2-Way</b> state with each other.'],
+cfg:`R1(config-if)# ip ospf priority 100
+R4(config-if)# ip ospf priority 0
+R1(config-if)# ip ospf network point-to-point   <span class="c">! 두 대뿐인 Ethernet 링크</span>`,
+trap:['DR은 선점하지 않아요. priority를 올려도 재시작 전엔 안 바뀜.','DROTHER끼리 2-WAY = 고장 아님.']},
+
+{id:'cost',nav:'Cost',t:'Cost 계산',en:'OSPF cost and reference bandwidth',
+why:`OSPF는 hop 수가 아니라 <b>대역폭</b>을 보고 길을 골라요. 그래서 느린 직선보다 빠른 우회로를 택할 수 있어요.`,
+body:`<p><b>Cost = Reference bandwidth ÷ Interface bandwidth</b>, 기본 reference = <b>100 Mbps</b>(최소 1).</p>
+<div class="tbl"><table><tr><th>Interface</th><th>기본 cost</th></tr><tr><td>10 Mbps</td><td>10</td></tr><tr><td>FastEthernet 100 Mbps</td><td><b>1</b></td></tr><tr><td>GigabitEthernet</td><td><b>1</b> (0.1 → 1)</td></tr><tr><td>10 GigE</td><td>1</td></tr><tr><td>T1 serial 1.544 Mbps</td><td><b>64</b></td></tr></table></div>
+<p>문제: 100 Mbps 이상이 모두 1이라 구분이 안 돼요 → <code>auto-cost reference-bandwidth 100000</code>(Mbps 단위)으로 올려요. <b>모든 라우터에서 똑같이</b>.</p>
+<p><b>경로 cost = 목적지까지 나가는 인터페이스 cost의 합</b>. 경로를 바꾸려면 <code>ip ospf cost</code>(권장, 계산값보다 우선) 또는 <code>bandwidth</code>(QoS 등에도 영향).</p>
+<p><code>bandwidth</code>는 실제 속도를 바꾸지 않아요. 실제 속도는 <code>speed</code>(Ethernet)나 <code>clock rate</code>(serial DCE).</p>`,
+eng:['OSPF cost is calculated as the <b>reference bandwidth divided by the interface bandwidth</b>.','With the default reference bandwidth of 100 Mbps, FastEthernet and GigabitEthernet both have a cost of <b>1</b>.','The <b>ip ospf cost</b> command overrides the calculated cost.'],
+trap:['GigE 기본 cost = 1 (10 아님).','reference bandwidth는 모든 라우터에서 같게.']},
+
+{id:'areas',nav:'Areas',t:'Area와 라우터 종류',en:'Areas and router types',
+why:`라우터가 수백 대면 LSDB가 커지고 링크 하나만 흔들려도 모두가 재계산해요. 그래서 area로 나눠 지도를 작게 유지해요.`,
+body:`<ul><li><b>Area 0 = backbone</b>. 다른 area는 반드시 area 0과 연결. 작은 망은 전부 area 0(<b>single area</b> — CCNA 설정 범위).</li>
+<li>이웃이 되려면 그 링크의 area가 같아야 해요.</li></ul>
+<div class="tbl"><table><tr><th>라우터</th><th>뜻</th></tr><tr><td>Internal</td><td>모든 인터페이스가 한 area</td></tr><tr><td>Backbone</td><td>area 0에 인터페이스가 있음</td></tr><tr><td><b>ABR</b></td><td>여러 area에 걸침, area마다 LSDB, 요약 지점(자동 요약 안 함)</td></tr><tr><td><b>ASBR</b></td><td>다른 출처(static·다른 프로토콜)를 OSPF로 재분배</td></tr></table></div>
+<p>경로 코드: <code>O</code> 같은 area, <code>O IA</code> 다른 area, <code>O E2</code>/<code>E1</code> 외부, <code>O*E2</code> = OSPF로 받은 default route.</p>`,
+eng:['All areas must connect to the backbone area, <b>area 0</b>.','An <b>ABR</b> has interfaces in more than one area.','Routes from another area appear with the code <b>O IA</b>.']},
+
+{id:'cfg',nav:'Configuration',t:'Single-area 설정과 확인',en:'Configuring and verifying single-area OSPF',
+why:`Sim 문제에서 실제로 쳐야 하는 명령이에요. <code>network</code> 명령의 뜻을 정확히 알아야 실수가 없어요.`,
+body:`<p><code>network 10.0.0.0 0.0.255.255 area 0</code>의 뜻: "10.0.x.x에 속한 <b>인터페이스</b>에서 OSPF를 켜고(hello·이웃), 그 <b>인터페이스에 설정된 subnet</b>을 광고하라". 명령에 쓴 범위 자체를 광고하는 게 아니에요. OSPF는 wildcard를 <b>반드시</b> 써야 해요.</p>
+<ul><li>한 인터페이스만 정확히: <code>network 10.0.12.1 0.0.0.0 area 0</code></li>
+<li>인터페이스 방식(IOS 15+): <code>ip ospf 1 area 0</code></li>
+<li><code>passive-interface default</code> 후 필요한 것만 <code>no passive-interface</code></li>
+<li>인터넷 default route 광고: static default + <code>default-information originate</code> → 다른 라우터에 <code>O*E2</code></li></ul>`,
+cfg:`R1(config)# router ospf 1
+R1(config-router)# router-id 1.1.1.1
+R1(config-router)# network 10.0.12.0 0.0.0.3 area 0
+R1(config-router)# network 192.168.10.0 0.0.0.255 area 0
+R1(config-router)# passive-interface g0/1
+R1(config-router)# default-information originate
+R1(config-router)# auto-cost reference-bandwidth 100000
+R1(config)# interface g0/2
+R1(config-if)# ip ospf 1 area 0
+R1(config-if)# ip ospf cost 50`,
+ver:`R1# show ip ospf neighbor
+R1# show ip ospf interface brief
+Interface  PID  Area  IP Address/Mask   Cost  State  Nbrs F/C
+Gi0/0      1    0     10.0.12.1/30      1     P2P    1/1
+Gi0/1      1    0     192.168.10.1/24   1     DR     0/0
+R1# show ip protocols
+R1# show ip route ospf
+R1# show ip ospf database`,
+eng:['The OSPF <b>network</b> command enables OSPF on interfaces whose addresses match the wildcard mask.','The <b>default-information originate</b> command advertises a default route into OSPF.'],
+trap:['network 명령의 wildcard는 <b>인터페이스를 고르는</b> 용도.','passive-interface여도 그 subnet은 광고돼요.']}
+]
+###SUM
+['OSPF = link state, LSA flooding → 같은 LSDB → SPF. AD 110. 224.0.0.5 all, 224.0.0.6 DR.','RID: 수동 > 가장 높은 loopback > 가장 높은 물리. 변경 후 clear ip ospf process.','이웃: area·hello/dead(10/40)·subnet·인증·stub 같아야, RID 달라야, process ID 상관없음. MTU 불일치 = ExStart.','상태: Down → Init → 2-Way → ExStart → Exchange → Loading → Full.','DR: priority(기본 1) → RID. 0 = 제외. 선점 없음. DROTHER끼리 2-WAY 정상.','Cost = 100 Mbps ÷ BW. FE·GE 모두 1 → reference 올리기. 경로 cost = 출구 cost 합.','network 명령 = 인터페이스 선택. passive = 광고하되 hello 없음. default-information originate.']

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IOS·장비 기본 공부</title>
+<meta name="claude:search" content="A bilingual Korean and English CCNA 200-301 study guide on Cisco IOS basics: console and SSH access, IOS command modes and CLI shortcuts, hubs, switches and routers with collision and broadcast domains, switch MAC learning, flooding and forwarding, basic router and switch configuration with SVI and default gateway, interface status and duplex mismatch, CDP and LLDP, memory types, the boot process, configuration register and password recovery. Diagrams, IOS commands, exam traps and exam-style English sentences, with an English-only toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#111c44;--panel2:#16234f;--line:#26366e;--ink:#e9eefc;--sub:#a3b2dc;--teal:#4fc1c6;--yel:#f7e463;--red:#ff8a76;--blue:#7d97ff;--mono:"Red Hat Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+code{font-family:var(--mono);font-size:.9em;background:#1d2b5e;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+b{color:#fff}
+.top{padding:26px max(4vw,16px) 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:end}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:14px;color:var(--yel);font-weight:600}
+h1{font:800 clamp(30px,4.4vw,50px)/1.05 "Red Hat Display",sans-serif;margin:6px 0 8px}
+.lead{margin:0;color:var(--sub);max-width:780px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button,.ctl a{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px "Red Hat Text";cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ctl button.on{background:var(--yel);color:#1c1a00;border-color:var(--yel)}
+.ctl a.q{background:var(--teal);color:#05282b;border-color:var(--teal)}
+nav.toc{position:sticky;top:0;z-index:5;background:#0b1433ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);scrollbar-width:thin}
+nav.toc a{flex:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--sub);text-decoration:none;background:var(--panel)}
+nav.toc a.done{border-color:var(--teal);color:var(--teal)}
+.prog{height:4px;background:#1b2757}.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+main{max-width:1180px;margin:0 auto;padding:10px max(4vw,16px) 60px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.num{font:800 15px "Red Hat Display";color:var(--yel)}
+h2{font:800 clamp(24px,3vw,34px)/1.15 "Red Hat Display";margin:0}
+h2 small{display:block;font:600 15px "Red Hat Text";color:var(--sub);margin-top:4px}
+.why{border-left:3px solid var(--yel);padding:10px 16px;margin:14px 0;background:#1a2350;border-radius:0 10px 10px 0}
+.why b{color:var(--yel)}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:10px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.body p{margin:0 0 12px}
+.body ul,.body ol{margin:0 0 12px;padding-left:22px}
+.body li{margin:4px 0}
+figure{margin:0;background:radial-gradient(circle at 50% 25%,#16235e,#0c1638 75%);border:1px solid var(--line);border-radius:14px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--sub);margin-top:8px}
+.tbl{overflow-x:auto;margin:6px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:14px}
+.en{margin-top:16px;border:1px solid #2f4a8f;background:#0f1d4a;border-radius:12px;padding:12px 16px}
+.en h4{margin:0 0 6px;font:700 14px "Red Hat Text";color:var(--blue)}
+.en ul{margin:0;padding-left:20px}.en li{margin:5px 0;font-style:italic}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.code{background:#050a1e;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.code h4{margin:0;padding:8px 12px;font:600 13px "Red Hat Text";color:var(--sub);background:#0d1638;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.code h4 button{font:600 12px "Red Hat Text";background:#1d2b5e;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;min-height:30px}
+.code pre{margin:0;padding:12px 14px;font:13.5px/1.6 var(--mono);overflow-x:auto;white-space:pre;color:#d7e2ff}
+.code pre .c{color:#8fa0d0}
+.trap{margin-top:16px;border:1px solid #5a2a24;background:#2a1516;border-radius:12px;padding:12px 16px}
+.trap h4{margin:0 0 6px;font:700 14px "Red Hat Text";color:var(--red)}
+.trap ul{margin:0;padding-left:20px}.trap li{margin:5px 0}
+.got{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);cursor:pointer;min-height:44px}
+.got input{width:22px;height:22px;accent-color:var(--teal)}
+.sum{margin-top:30px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel)}
+.sum h2{font-size:26px;margin-bottom:12px}
+.sum ol{margin:0;padding-left:22px}.sum li{margin:6px 0}
+.tool{margin-top:18px;border:1px solid var(--teal);border-radius:14px;padding:16px;background:#0d2433}.tool h4{margin:0 0 6px;color:var(--teal);font:700 15px 'Red Hat Text'}.tool .q{font:700 22px var(--mono);margin:4px 0 12px;color:#fff}.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.tg label{display:flex;flex-direction:column;font-size:13px;color:var(--sub);gap:4px}.tg input{min-height:44px;font:16px var(--mono);background:#050a1e;color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px}.tg input.ok{border-color:var(--teal)}.tg input.no{border-color:var(--red)}.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.tb button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px 'Red Hat Text';cursor:pointer}.tb button:first-child{background:var(--teal);color:#05282b;border-color:var(--teal)}#tSc{color:var(--sub);font-size:14px}#tRes{margin-top:10px;font-size:15px}
+body.eo .ko{display:none!important}
+body.eo .en{border-color:var(--teal)}
+:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <div class="kick">CCNA 200-301 · 강의 04 · Network Fundamentals + Network Access</div>
+    <h1>Cisco IOS and Device Basics</h1>
+    <p class="lead ko">장비에 접속해 CLI를 다루는 법, hub·switch·router가 하는 일의 차이, 스위치가 MAC을 배우는 방식, 기본 설정과 인터페이스 상태 읽기, CDP·LLDP, 부팅 순서와 비밀번호 복구까지.</p>
+  </div>
+  <div class="ctl">
+    <button id="mBoth" class="on" aria-pressed="true">한·영 함께</button>
+    <button id="mEn" aria-pressed="false">English only</button>
+    
+  </div>
+</div>
+<nav class="toc" id="toc" aria-label="Sections"></nav>
+<div class="prog" aria-hidden="true"><i id="bar"></i></div>
+<main id="main"></main>
+<script>
+{
+const KEY='st04';
+const SEC=[
+{id:'access',nav:'Access & modes',t:'장비 접속과 IOS 모드',en:'Accessing a device and IOS modes',
+why:`새 라우터는 IP 주소가 없어서 네트워크로 들어갈 수 없어요. 처음엔 <b>console 케이블</b>로 직접 연결하고, IP를 설정한 뒤부터는 <b>SSH</b>로 원격 관리해요.`,
+body:`<ul><li><b>Console</b>: RJ-45 롤오버 케이블(또는 USB mini-B), 기본 9600 baud. 첫 설정, 네트워크가 죽었을 때, 부팅 과정 보기.</li>
+<li><b>SSH</b>(권장) / Telnet(평문, 비권장): 관리 IP로 원격.</li>
+<li><b>Out-of-band management</b>: 운영 트래픽과 분리된 관리 전용 망(장애 때도 접속).</li></ul>
+<div class="tbl"><table><tr><th>Prompt</th><th>Mode</th><th>들어가기</th></tr>
+<tr><td><code>R1&gt;</code></td><td><b>User EXEC</b> (보기 일부만)</td><td>로그인</td></tr>
+<tr><td><code>R1#</code></td><td><b>Privileged EXEC</b> (모든 show, debug, 저장)</td><td><code>enable</code></td></tr>
+<tr><td><code>R1(config)#</code></td><td><b>Global configuration</b></td><td><code>configure terminal</code></td></tr>
+<tr><td><code>R1(config-if)#</code></td><td>Interface configuration</td><td><code>interface g0/0</code></td></tr>
+<tr><td><code>R1(config-line)#</code></td><td>Line configuration</td><td><code>line vty 0 15</code></td></tr>
+<tr><td><code>R1(config-router)#</code></td><td>Routing protocol</td><td><code>router ospf 1</code></td></tr></table></div>
+<p><code>exit</code> = 한 단계 위, <code>end</code>/Ctrl-Z = Privileged EXEC로. config 모드에서 show 하려면 앞에 <code>do</code>.</p>
+<p>CLI 요령: 줄임말(<code>conf t</code>, <code>sh ip int br</code>), Tab 자동 완성, <code>?</code> 도움말, ↑ 이전 명령, Ctrl-A/E 줄 처음/끝, Ctrl-C로 출력 중단. 필터: <code>| include</code> <code>| exclude</code> <code>| begin</code> <code>| section</code>.</p>
+<p>오류 메시지: <code>% Invalid input detected at '^' marker</code>(틀린 곳 표시), <code>% Incomplete command</code>(뒤가 모자람), <code>% Ambiguous command</code>(줄임말이 여러 개와 맞음).</p>`,
+eng:['The <b>enable</b> command moves from user EXEC mode to privileged EXEC mode.','The <b>end</b> command returns to privileged EXEC mode from any configuration mode.','The console port is used for initial configuration when the device has no IP address.'],
+trap:['<code>R1&gt;</code>에서는 설정 불가. <code>#</code>가 privileged.','config 모드에서 show = <code>do show …</code>.']},
+
+{id:'devices',nav:'Hub·switch·router',t:'Hub·Switch·Router 차이',en:'Hubs, switches and routers',
+why:`"collision domain·broadcast domain이 몇 개?" 문제를 풀려면 각 장비가 무엇을 나누는지 알아야 해요.`,
+body:`<div class="tbl"><table><tr><th></th><th>Hub</th><th>Switch</th><th>Router</th></tr>
+<tr><td>계층</td><td>L1</td><td>L2</td><td>L3</td></tr><tr><td>판단 기준</td><td>없음(신호 복사)</td><td><b>MAC table</b></td><td><b>Routing table</b></td></tr>
+<tr><td>Duplex</td><td>Half (CSMA/CD)</td><td>Full</td><td>Full</td></tr>
+<tr><td>Collision domain</td><td><b>전체가 하나</b></td><td><b>포트마다 하나</b></td><td>포트마다 하나</td></tr>
+<tr><td>Broadcast domain</td><td>하나</td><td>하나(VLAN마다)</td><td><b>인터페이스마다 하나</b></td></tr></table></div>
+<p><b>계산법</b>: collision domain 수 = 스위치·라우터 포트에 연결된 링크 수(hub에 달린 장비들은 묶어서 1). broadcast domain 수 = 라우터 인터페이스(+VLAN) 수.</p>
+<p><b>Layer 3 switch</b>: 포트 많고 Ethernet 전용이지만 VLAN 간 라우팅도 함. 기타: firewall(ASA·Firepower), IPS, WLC·AP, IP phone, 서버(UCS).</p>`,
+fig:`<svg viewBox="0 0 520 220" role="img" aria-label="Domains"><g font-family="Red Hat Text" font-size="12.5" fill="#e9eefc" text-anchor="middle">
+<rect x="215" y="20" width="90" height="34" rx="16" fill="#2c62c9"/><text x="260" y="42">Router</text>
+<rect x="85" y="100" width="90" height="32" rx="5" fill="#2c62c9"/><text x="130" y="121">Switch</text>
+<rect x="345" y="100" width="90" height="32" rx="5" fill="#5b6378"/><text x="390" y="121">Hub</text>
+<g stroke="#a9c6ff" stroke-width="2"><line x1="240" y1="54" x2="140" y2="100"/><line x1="280" y1="54" x2="380" y2="100"/><line x1="110" y1="132" x2="60" y2="180"/><line x1="130" y1="132" x2="130" y2="180"/><line x1="150" y1="132" x2="200" y2="180"/><line x1="370" y1="132" x2="330" y2="180"/><line x1="390" y1="132" x2="390" y2="180"/><line x1="410" y1="132" x2="450" y2="180"/></g>
+<g fill="#1b2a55" stroke="#a9c6ff"><rect x="40" y="180" width="40" height="24"/><rect x="110" y="180" width="40" height="24"/><rect x="180" y="180" width="40" height="24"/><rect x="310" y="180" width="40" height="24"/><rect x="370" y="180" width="40" height="24"/><rect x="430" y="180" width="40" height="24"/></g>
+<rect x="296" y="94" width="188" height="118" rx="10" fill="none" stroke="#ff8a76" stroke-dasharray="5 4"/><text x="452" y="88" fill="#ff8a76" font-size="11.5">collision 1개</text>
+<text x="70" y="88" fill="#4fc1c6" font-size="11.5">포트마다 1개</text>
+<text x="260" y="16" fill="#f7e463" font-size="11.5">broadcast domain = router 인터페이스 2개 → 2</text></g></svg>`,
+cap:'이 그림: collision domain = 라우터–스위치 1 + 라우터–hub 1 + 스위치 PC 링크 3 + hub 묶음(위 링크와 같은 도메인) → 5개. broadcast domain 2개.',
+eng:['Each switch port is a separate <b>collision domain</b>.','Routers separate <b>broadcast domains</b> because they do not forward broadcasts.','A hub operates at Layer 1 and forwards bits out all ports except the incoming port.']},
+
+{id:'mac',nav:'MAC learning',t:'스위치가 MAC을 배우는 법',en:'How a switch learns and forwards',
+why:`스위치가 똑똑한 이유는 "이 MAC은 몇 번 포트에 있다"는 표를 스스로 만들기 때문이에요. 이 동작 세 가지가 시험 단골이에요.`,
+body:`<ol><li><b>Learn</b>: 들어온 frame의 <b>source MAC</b>을 들어온 포트와 함께 MAC address table에 기록(기본 <b>aging 300초</b>).</li>
+<li><b>Forward / Filter</b>: <b>destination MAC</b>이 표에 있으면 그 포트로만(받은 포트와 같으면 버림=filter).</li>
+<li><b>Flood</b>: destination이 <b>broadcast</b>이거나 <b>표에 없는 unicast(unknown unicast)</b>면 받은 포트를 뺀 <b>모든 포트</b>로.</li></ol>
+<p>그래서 PC가 처음 통신할 때 첫 frame은 flood되고, 상대가 대답하면 그때 상대 위치도 배워요. 이후로는 정확히 그 포트로만 가요.</p>`,
+eng:['A switch learns MAC addresses by examining the <b>source MAC address</b> of incoming frames.','Frames with an <b>unknown unicast</b> or broadcast destination are flooded out all ports except the receiving port.','The default MAC address table aging time is <b>300 seconds</b>.'],
+ver:`SW1# show mac address-table
+Vlan  Mac Address     Type     Ports
+  10  0011.2233.4455  DYNAMIC  Fa0/1
+SW1# show mac address-table count
+SW1# clear mac address-table dynamic`,
+trap:['학습은 <b>source</b>, 전달 판단은 <b>destination</b>.','스위치는 모르는 MAC을 찾으려고 ARP를 보내지 않아요(그냥 flood).']},
+
+{id:'basic',nav:'Basic config',t:'기본 설정',en:'Basic router and switch configuration',
+why:`라우터는 인터페이스마다 IP가 있어야 그 네트워크의 gateway가 되고, L2 스위치는 라우팅은 안 하지만 <b>원격 관리용 IP 하나</b>가 필요해요.`,
+body:`<ul><li>라우터 인터페이스는 <b>기본 shutdown</b> → <code>no shutdown</code>. (스위치 포트는 기본 up)</li>
+<li>L2 스위치 관리 IP는 <b>SVI</b>(<code>interface vlan 1</code> 등)에, 다른 subnet에서 접속하려면 <b><code>ip default-gateway</code></b>.</li>
+<li><code>description</code>으로 연결 대상 적기(트러블슈팅에 큰 도움).</li></ul>`,
+cfg:`R1(config)# hostname R1
+R1(config)# interface g0/0
+R1(config-if)# description Link to SW1
+R1(config-if)# ip address 192.168.0.1 255.255.255.0
+R1(config-if)# no shutdown
+SW1(config)# interface vlan 1
+SW1(config-if)# ip address 192.168.0.10 255.255.255.0
+SW1(config-if)# no shutdown
+SW1(config)# ip default-gateway 192.168.0.1
+R1# copy running-config startup-config`,
+ver:`R1# show ip interface brief
+R1# show running-config | section interface
+R1# show version`,
+eng:['A Layer 2 switch is managed through an IP address configured on an <b>SVI</b>.','The <b>ip default-gateway</b> command lets a Layer 2 switch reach management stations on other subnets.','Router interfaces are administratively down by default.'],
+trap:['L2 스위치 게이트웨이 = <code>ip default-gateway</code>(라우터처럼 <code>ip route</code> 아님).']},
+
+{id:'status',nav:'Interface status',t:'인터페이스 상태 읽기',en:'Reading interface status and errors',
+why:`"안 돼요"라는 신고를 받으면 제일 먼저 보는 게 <code>show ip interface brief</code>예요. Status와 Protocol 두 칸으로 L1 문제인지 L2 문제인지 갈라요.`,
+body:`<div class="tbl"><table><tr><th>Status / Protocol</th><th>뜻</th><th>조치</th></tr>
+<tr><td>up / up</td><td>정상</td><td>-</td></tr>
+<tr><td><b>administratively down</b> / down</td><td><code>shutdown</code> 상태</td><td><code>no shutdown</code></td></tr>
+<tr><td><b>down / down</b></td><td><b>L1</b>: 케이블 빠짐·끊김, 상대 꺼짐</td><td>케이블·상대 확인</td></tr>
+<tr><td><b>up / down</b></td><td><b>L2</b>: encapsulation 불일치, keepalive 문제</td><td>양쪽 설정 비교</td></tr>
+<tr><td>down / down (err-disabled)</td><td>보안 기능이 포트를 내림</td><td>원인 제거 후 shut/no shut</td></tr></table></div>
+<p><b>Speed/Duplex</b>: 기본 auto. 한쪽만 수동이면 auto 쪽이 duplex를 잘못 정할 수 있어요(10/100에서 half로).</p>
+<ul><li><b>Duplex mismatch</b>: 링크는 up/up인데 느림. <b>half 쪽에 late collisions</b>, full 쪽에 runts·CRC·input errors.</li>
+<li>CRC 많음 = 케이블 불량·전기 간섭(EMI) 의심.</li></ul>`,
+ver:`R1# show interfaces g0/1
+GigabitEthernet0/1 is up, line protocol is up
+  Hardware is CN Gigabit Ethernet, address is 0050.56c0.0001 (bia 0050.56c0.0001)
+  Half-duplex, 100Mb/s, media type is RJ45
+     0 input errors, 0 CRC, 0 frame, 0 overrun
+     0 output errors, 15 collisions, 0 interface resets
+     8 late collision, 0 deferred`,
+eng:['An interface in the <b>down/down</b> state usually indicates a Layer 1 problem.','<b>Late collisions</b> on a half-duplex interface are a common symptom of a duplex mismatch.','An <b>administratively down</b> status means the interface has been shut down.'],
+trap:['down/down = L1, up/down = L2, administratively down = shutdown.','duplex mismatch 증상 키워드 = <b>late collisions</b>.']},
+
+{id:'cdp',nav:'CDP·LLDP',t:'CDP와 LLDP',en:'CDP and LLDP',
+why:`케이블이 어디로 꽂혀 있는지 문서가 없을 때, 이웃 장비가 스스로 "나는 SW2, 네 Gi0/1에 내 Gi0/24가 연결됐어"라고 알려 주면 지도를 그릴 수 있어요.`,
+body:`<div class="tbl"><table><tr><th></th><th>CDP</th><th>LLDP</th></tr>
+<tr><td>표준</td><td><b>Cisco 전용</b></td><td><b>IEEE 802.1AB</b></td></tr>
+<tr><td>기본값</td><td>대부분 <b>켜짐</b></td><td>장비에 따라 <b>꺼짐</b></td></tr>
+<tr><td>타이머</td><td>60초 / holdtime 180초</td><td>30초 / holdtime 120초</td></tr>
+<tr><td>계층</td><td colspan="2">L2 (IP 없어도 동작), 직접 연결된 이웃만</td></tr></table></div>
+<p>알 수 있는 것: 장비 이름, 플랫폼, 연결 포트(내 쪽·상대 쪽), 기능(R/S), detail로 IP·IOS 버전·native VLAN. 보안상 외부(인터넷·고객) 쪽 포트에서는 꺼요.</p>`,
+cfg:`SW1(config)# no cdp run            <span class="c">! 전체 끄기</span>
+SW1(config-if)# no cdp enable      <span class="c">! 이 포트만</span>
+SW1(config)# lldp run
+SW1(config-if)# no lldp transmit
+SW1(config-if)# no lldp receive`,
+ver:`SW1# show cdp neighbors
+Device ID  Local Intrfce  Holdtme  Capability  Platform  Port ID
+R1         Gig 0/1        151      R B         ISR4331   Gig 0/0
+SW1# show cdp neighbors detail
+SW1# show lldp neighbors`,
+eng:['CDP is a <b>Cisco proprietary</b> Layer 2 protocol that is enabled by default.','LLDP is defined by <b>IEEE 802.1AB</b> and can discover non-Cisco devices.','<b>show cdp neighbors detail</b> displays the IP address and IOS version of neighbors.'],
+trap:['Port ID 칸 = <b>상대 쪽</b> 포트, Local Intrfce = 내 포트.']},
+
+{id:'boot',nav:'Boot & recovery',t:'메모리·부팅·비밀번호 복구',en:'Memory, boot process and password recovery',
+why:`"재부팅하니 설정이 사라졌다", "비밀번호를 잊었다" — 장비가 무엇을 어디에 저장하고 어떤 순서로 켜지는지 알면 풀려요.`,
+body:`<div class="tbl"><table><tr><th>Memory</th><th>내용</th><th>전원 끄면</th></tr>
+<tr><td>ROM</td><td>POST, bootstrap, ROMMON</td><td>유지</td></tr><tr><td><b>Flash</b></td><td><b>IOS image</b></td><td>유지</td></tr><tr><td><b>NVRAM</b></td><td><b>startup-config</b></td><td>유지</td></tr><tr><td><b>RAM</b></td><td><b>running-config</b>, 각종 table</td><td><b>사라짐</b></td></tr></table></div>
+<p><b>부팅 순서</b>: ROM(POST → bootstrap) → Flash에서 IOS 찾기(없으면 ROMMON) → NVRAM에서 startup-config 읽기(없으면 setup wizard) → RAM에서 running-config로 동작.</p>
+<p>명령은 즉시 running-config에 반영 → 재부팅해도 남기려면 <code>copy running-config startup-config</code>. 초기화: <code>erase startup-config</code> → <code>reload</code>.</p>
+<p><b>Config register</b>: <b>0x2102</b> 정상, <b>0x2142</b> NVRAM(startup-config) 무시, 0x2120 ROMMON으로.</p>
+<p><b>비밀번호 복구</b>: Break로 ROMMON → <code>confreg 0x2142</code> → <code>reset</code> → 빈 설정으로 부팅 → <code>enable</code> → <b><code>copy startup-config running-config</code></b> → 새 <code>enable secret</code> → 인터페이스 <code>no shutdown</code> 확인 → <code>config-register 0x2102</code> → <code>copy run start</code>.</p>
+<p>백업: <code>copy running-config tftp</code>, <code>copy flash tftp</code>. 설정 파일을 running-config로 복사하면 <b>병합(merge)</b>돼요.</p>`,
+eng:['The startup configuration is stored in <b>NVRAM</b>, and the running configuration is in <b>RAM</b>.','Configuration register <b>0x2142</b> causes the router to ignore the startup configuration.','The IOS image is stored in <b>flash</b> memory.'],
+trap:['복구 중 <code>copy startup-config running-config</code>를 빼먹으면 사실상 초기화.','복구 후 0x2102로 안 돌리면 매번 빈 설정으로 부팅.']}
+];
+const SUM=['> user, # privileged(enable), (config)# global(conf t). end = 바로 #로.','Hub = collision 1개, switch = 포트마다 collision, router = 인터페이스마다 broadcast domain.','스위치: source MAC으로 학습, destination으로 전달, unknown unicast·broadcast는 flood. aging 300초.','L2 스위치 관리 = SVI + ip default-gateway. 라우터 인터페이스 기본 shutdown.','down/down L1, up/down L2, administratively down = shutdown. duplex mismatch = late collisions.','CDP = Cisco·기본 켜짐·60/180, LLDP = 802.1AB·30/120.','Flash = IOS, NVRAM = startup, RAM = running. 0x2102 정상, 0x2142 startup 무시.'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const main=document.getElementById('main');
+main.innerHTML=SEC.map((s,i)=>`<section id="${s.id}">
+ <div class="sh"><span class="num">${String(i+1).padStart(2,'0')}</span><h2>${s.en}<small class="ko">${s.t}</small></h2></div>
+ ${s.why?`<div class="why ko"><b>왜 필요해요?</b> ${s.why}</div>`:''}
+ <div class="${s.fig?'grid':''}"><div class="body ko">${s.body}</div>${s.fig?`<figure>${s.fig}${s.cap?`<figcaption class="ko">${s.cap}</figcaption>`:''}</figure>`:''}</div>
+ ${s.eng?`<div class="en"><h4>In English · 시험 문장 그대로</h4><ul>${s.eng.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ ${s.cfg||s.ver?`<div class="cols">${s.cfg?`<div class="code"><h4>${s.cfgT||'Configuration'}<button data-copy="c${i}">Copy</button></h4><pre id="c${i}">${s.cfg}</pre></div>`:''}${s.ver?`<div class="code"><h4>Verification<button data-copy="v${i}">Copy</button></h4><pre id="v${i}">${s.ver}</pre></div>`:''}</div>`:''}
+ ${s.tool==='subnet'?`<div class="tool" id="tool"><h4>Subnet practice · 랜덤 문제</h4><p class="q" id="tq"></p>
+ <div class="tg"><label>Network <input id="a1" autocomplete="off" inputmode="decimal"></label><label>Broadcast <input id="a2" autocomplete="off" inputmode="decimal"></label><label>First host <input id="a3" autocomplete="off" inputmode="decimal"></label><label>Last host <input id="a4" autocomplete="off" inputmode="decimal"></label><label>Usable hosts <input id="a5" autocomplete="off" inputmode="numeric"></label><label>Mask (dotted) <input id="a6" autocomplete="off" inputmode="decimal"></label></div>
+ <div class="tb"><button id="tChk">Check</button><button id="tNew">New question</button><span id="tSc"></span></div><div id="tRes" aria-live="polite"></div></div>`:''}
+ ${s.trap?`<div class="trap ko"><h4>시험 함정</h4><ul>${s.trap.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ <label class="got"><input type="checkbox" data-got="${s.id}" ${done[s.id]?'checked':''}> 이해했어요</label>
+</section>`).join('')+(SUM.length?`<div class="sum"><h2>Exam checklist<small class="ko" style="display:block;font:600 15px 'Red Hat Text';color:var(--sub)">시험 직전 이것만 다시</small></h2><ol>${SUM.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:'');
+const toc=document.getElementById('toc');
+function drawToc(){toc.innerHTML=SEC.map((s,i)=>`<a href="#${s.id}" class="${done[s.id]?'done':''}">${i+1}. ${esc(s.nav||s.en)}</a>`).join('');
+ const n=SEC.filter(s=>done[s.id]).length;document.getElementById('bar').style.width=(n/SEC.length*100)+'%'}
+drawToc();
+main.addEventListener('change',e=>{const c=e.target.closest('[data-got]');if(!c)return;done[c.dataset.got]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}drawToc()});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).innerText;
+ navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}).catch(()=>{b.textContent='복사 안 됨'})});
+const mB=document.getElementById('mBoth'),mE=document.getElementById('mEn');
+function mode(eo){document.body.classList.toggle('eo',eo);mB.classList.toggle('on',!eo);mE.classList.toggle('on',eo);mB.setAttribute('aria-pressed',!eo);mE.setAttribute('aria-pressed',eo);try{localStorage.setItem(KEY+'m',eo?'1':'')}catch(x){}}
+mB.onclick=()=>mode(false);mE.onclick=()=>mode(true);
+try{if(localStorage.getItem(KEY+'m'))mode(true)}catch(x){}
+const T=document.getElementById('tool');
+if(T){const ip2n=s=>s.split('.').reduce((a,x)=>a*256+(+x),0),n2ip=n=>[24,16,8,0].map(b=>Math.floor(n/2**b)%256).join('.');
+ let cur=null,sc=[0,0];
+ const gen=()=>{const p=[8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30][Math.floor(Math.random()*23)];const pre=p<16?[10,10,10][0]:p<20?172:192;
+  const a=pre===10?[10,Math.floor(Math.random()*256),Math.floor(Math.random()*256),Math.floor(Math.random()*254)+1]:pre===172?[172,16+Math.floor(Math.random()*16),Math.floor(Math.random()*256),Math.floor(Math.random()*254)+1]:[192,168,Math.floor(Math.random()*256),Math.floor(Math.random()*254)+1];
+  const ip=ip2n(a.join('.')),size=2**(32-p),net=Math.floor(ip/size)*size;cur={q:a.join('.')+'/'+p,ans:[n2ip(net),n2ip(net+size-1),n2ip(net+1),n2ip(net+size-2),String(size-2),n2ip(2**32-size)]};
+  document.getElementById('tq').textContent=cur.q;for(let i=1;i<=6;i++){const x=document.getElementById('a'+i);x.value='';x.className=''}document.getElementById('tRes').textContent=''};
+ document.getElementById('tNew').onclick=gen;
+ document.getElementById('tChk').onclick=()=>{let ok=0,empty=0;for(let i=1;i<=6;i++){const x=document.getElementById('a'+i),v=x.value.trim().replace(/,/g,'');if(!v){empty++;continue}const g=v===cur.ans[i-1];x.className=g?'ok':'no';ok+=g}
+  const r=document.getElementById('tRes');if(empty===6){r.textContent='칸을 하나 이상 채워 주세요.';return}
+  sc[0]+=ok===6?1:0;sc[1]++;document.getElementById('tSc').textContent='맞힌 문제 '+sc[0]+' / '+sc[1];
+  r.textContent=(ok===6?'전부 정답! ':'')+'정답: network '+cur.ans[0]+' · broadcast '+cur.ans[1]+' · hosts '+cur.ans[2]+' – '+cur.ans[3]+' ('+cur.ans[4]+'개) · mask '+cur.ans[5]};
+ gen();}
+
+}
+</script>
+</body>
+</html>

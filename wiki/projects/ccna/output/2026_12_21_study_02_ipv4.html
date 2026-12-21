@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPv4 주소 공부</title>
+<meta name="claude:search" content="A bilingual Korean and English CCNA 200-301 study guide on IPv4 addressing: the IPv4 header and TTL, unicast, broadcast and multicast traffic, decimal to binary conversion, subnet masks and prefix length, network and broadcast addresses, usable host calculation, classful address classes A to E, RFC 1918 private addresses, loopback and APIPA. Diagrams, exam traps and exam-style English sentences, with an English-only toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#111c44;--panel2:#16234f;--line:#26366e;--ink:#e9eefc;--sub:#a3b2dc;--teal:#4fc1c6;--yel:#f7e463;--red:#ff8a76;--blue:#7d97ff;--mono:"Red Hat Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+code{font-family:var(--mono);font-size:.9em;background:#1d2b5e;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+b{color:#fff}
+.top{padding:26px max(4vw,16px) 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:end}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:14px;color:var(--yel);font-weight:600}
+h1{font:800 clamp(30px,4.4vw,50px)/1.05 "Red Hat Display",sans-serif;margin:6px 0 8px}
+.lead{margin:0;color:var(--sub);max-width:780px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button,.ctl a{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px "Red Hat Text";cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ctl button.on{background:var(--yel);color:#1c1a00;border-color:var(--yel)}
+.ctl a.q{background:var(--teal);color:#05282b;border-color:var(--teal)}
+nav.toc{position:sticky;top:0;z-index:5;background:#0b1433ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);scrollbar-width:thin}
+nav.toc a{flex:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--sub);text-decoration:none;background:var(--panel)}
+nav.toc a.done{border-color:var(--teal);color:var(--teal)}
+.prog{height:4px;background:#1b2757}.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+main{max-width:1180px;margin:0 auto;padding:10px max(4vw,16px) 60px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.num{font:800 15px "Red Hat Display";color:var(--yel)}
+h2{font:800 clamp(24px,3vw,34px)/1.15 "Red Hat Display";margin:0}
+h2 small{display:block;font:600 15px "Red Hat Text";color:var(--sub);margin-top:4px}
+.why{border-left:3px solid var(--yel);padding:10px 16px;margin:14px 0;background:#1a2350;border-radius:0 10px 10px 0}
+.why b{color:var(--yel)}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:10px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.body p{margin:0 0 12px}
+.body ul,.body ol{margin:0 0 12px;padding-left:22px}
+.body li{margin:4px 0}
+figure{margin:0;background:radial-gradient(circle at 50% 25%,#16235e,#0c1638 75%);border:1px solid var(--line);border-radius:14px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--sub);margin-top:8px}
+.tbl{overflow-x:auto;margin:6px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:14px}
+.en{margin-top:16px;border:1px solid #2f4a8f;background:#0f1d4a;border-radius:12px;padding:12px 16px}
+.en h4{margin:0 0 6px;font:700 14px "Red Hat Text";color:var(--blue)}
+.en ul{margin:0;padding-left:20px}.en li{margin:5px 0;font-style:italic}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.code{background:#050a1e;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.code h4{margin:0;padding:8px 12px;font:600 13px "Red Hat Text";color:var(--sub);background:#0d1638;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.code h4 button{font:600 12px "Red Hat Text";background:#1d2b5e;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;min-height:30px}
+.code pre{margin:0;padding:12px 14px;font:13.5px/1.6 var(--mono);overflow-x:auto;white-space:pre;color:#d7e2ff}
+.code pre .c{color:#8fa0d0}
+.trap{margin-top:16px;border:1px solid #5a2a24;background:#2a1516;border-radius:12px;padding:12px 16px}
+.trap h4{margin:0 0 6px;font:700 14px "Red Hat Text";color:var(--red)}
+.trap ul{margin:0;padding-left:20px}.trap li{margin:5px 0}
+.got{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);cursor:pointer;min-height:44px}
+.got input{width:22px;height:22px;accent-color:var(--teal)}
+.sum{margin-top:30px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel)}
+.sum h2{font-size:26px;margin-bottom:12px}
+.sum ol{margin:0;padding-left:22px}.sum li{margin:6px 0}
+body.eo .ko{display:none!important}
+body.eo .en{border-color:var(--teal)}
+:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <div class="kick">CCNA 200-301 · 강의 02 · Network Fundamentals</div>
+    <h1>IPv4 Addressing</h1>
+    <p class="lead ko">IP 헤더, 2진수 변환, subnet mask로 network와 host를 나누는 원리, 주소 클래스, 그리고 사설 주소·특수 주소까지. 서브넷팅(03장)으로 가기 전에 꼭 손에 익혀야 하는 장이에요.</p>
+  </div>
+  <div class="ctl">
+    <button id="mBoth" class="on" aria-pressed="true">한·영 함께</button>
+    <button id="mEn" aria-pressed="false">English only</button>
+    
+  </div>
+</div>
+<nav class="toc" id="toc" aria-label="Sections"></nav>
+<div class="prog" aria-hidden="true"><i id="bar"></i></div>
+<main id="main"></main>
+<script>
+{
+const KEY='st02';
+const SEC=[
+{id:'l3',nav:'Layer 3 & IP header',t:'Network 계층과 IP 헤더',en:'Layer 3 and the IPv4 header',
+why:`MAC 주소는 제조사가 정한 평평한 주소라 위치를 알려 주지 않아요. "어느 네트워크의 몇 번 장비"처럼 <b>계층이 있는 논리 주소</b>가 있어야 라우터가 길을 찾을 수 있어요.`,
+body:`<p>IP는 <b>connectionless, best effort</b>예요(확인·재전송은 TCP 몫). IP 주소로 네트워크를 작은 <b>subnet</b>들로 나누면 broadcast가 줄고(성능), 부서별로 막을 수 있고(보안), 문제 범위를 좁히기 쉬워요.</p>
+<div class="tbl"><table><tr><th>헤더 필드</th><th>뜻</th></tr>
+<tr><td>Version</td><td>4</td></tr><tr><td>IHL</td><td>헤더 길이(기본 20바이트)</td></tr><tr><td><b>DSCP</b> / ECN</td><td>QoS 표시(12장)</td></tr><tr><td>Total length</td><td>패킷 전체 길이</td></tr>
+<tr><td>Identification, Flags, Fragment offset</td><td>조각내기(fragmentation)</td></tr>
+<tr><td><b>TTL</b></td><td>라우터를 지날 때마다 1 감소, <b>0이면 폐기</b> → 루프 방지. traceroute가 이용</td></tr>
+<tr><td><b>Protocol</b></td><td>안에 든 것: <b>1 ICMP, 6 TCP, 17 UDP</b>, 89 OSPF</td></tr><tr><td>Header checksum</td><td>헤더 오류 검사</td></tr>
+<tr><td><b>Source / Destination address</b></td><td>32bit씩</td></tr></table></div>
+<p>L3 프로토콜 예: IPv4, IPv6, <b>ICMP</b>(ping·traceroute·unreachable), IPsec.</p>`,
+eng:['IPv4 is a <b>connectionless</b> protocol that provides best-effort delivery.','The <b>TTL</b> field is decremented by each router, and the packet is discarded when it reaches zero.','The IPv4 Protocol field value <b>6</b> indicates TCP and <b>17</b> indicates UDP.']},
+
+{id:'cast',nav:'Unicast·broadcast·multicast',t:'트래픽 종류',en:'Unicast, broadcast and multicast',
+why:`같은 내용을 100명에게 보낼 때 100번 보낼지(unicast), 모두에게 뿌릴지(broadcast), 원하는 사람에게만 한 번(multicast) 보낼지가 효율을 크게 바꿔요.`,
+body:`<div class="tbl"><table><tr><th>종류</th><th>받는 쪽</th><th>예</th></tr>
+<tr><td><b>Unicast</b></td><td>한 장비</td><td>웹 접속</td></tr>
+<tr><td><b>Broadcast</b></td><td><b>같은 subnet의 모두</b>(라우터를 넘지 않음)</td><td>ARP request, DHCP Discover. 255.255.255.255(limited), 192.168.10.255(directed)</td></tr>
+<tr><td><b>Multicast</b></td><td>가입한(관심 있는) 장비들</td><td>224.0.0.0–239.255.255.255. OSPF 224.0.0.5, 영상 스트리밍</td></tr></table></div>
+<p>라우터는 broadcast를 다른 네트워크로 넘기지 않아요. 그래서 <b>라우터 인터페이스마다 broadcast domain이 나뉘어요</b>.</p>`,
+eng:['Broadcast traffic is delivered to all hosts on the local subnet and is <b>not forwarded by routers</b>.','Multicast traffic is delivered only to hosts that have joined the multicast group.']},
+
+{id:'bin',nav:'Binary',t:'2진수 변환',en:'Converting decimal and binary',
+why:`subnet mask가 어디서 network와 host를 자르는지는 <b>2진수로 봐야</b> 보여요. 시험장에선 계산기가 없으니 빨라야 해요.`,
+body:`<p>옥텟(8bit) 자리값: <code>128 64 32 16 8 4 2 1</code> (합 255)</p>
+<p><b>10진 → 2진</b>: 왼쪽부터 "뺄 수 있으면 1, 아니면 0". 168: 168−128=40 → 1, 64는 안 됨 → 0, 40−32=8 → 1, 16 안 됨 → 0, 8−8=0 → 1, 나머지 0 → <b>10101000</b>.</p>
+<p><b>2진 → 10진</b>: 1인 자리값을 더하기. 11000000 = 128+64 = 192.</p>
+<p><b>무조건 외울 마스크 값</b>(왼쪽부터 1이 연속): <code>128, 192, 224, 240, 248, 252, 254, 255</code> — 1이 1~8개.</p>
+<div class="tbl"><table><tr><th>10진</th><th>2진</th></tr><tr><td>192</td><td>11000000</td></tr><tr><td>172</td><td>10101100</td></tr><tr><td>10</td><td>00001010</td></tr><tr><td>224</td><td>11100000</td></tr><tr><td>240</td><td>11110000</td></tr></table></div>`,
+fig:`<svg viewBox="0 0 520 150" role="img" aria-label="Binary place values"><g font-family="Red Hat Mono" font-size="14" fill="#e9eefc" text-anchor="middle">
+<g fill="#16234f" stroke="#a9c6ff">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${30+i*58}" y="30" width="54" height="34"/>`).join('')}</g>
+${[128,64,32,16,8,4,2,1].map((v,i)=>`<text x="${57+i*58}" y="52" fill="#a3b2dc">${v}</text>`).join('')}
+${[1,0,1,0,1,0,0,0].map((v,i)=>`<rect x="${30+i*58}" y="70" width="54" height="34" fill="${v?'#8a6d00':'#0d1638'}" stroke="#f7e463"/><text x="${57+i*58}" y="92">${v}</text>`).join('')}
+<text x="260" y="134" font-family="Red Hat Text" fill="#f7e463">128 + 32 + 8 = 168</text></g></svg>`,
+eng:['Each octet of an IPv4 address contains <b>8 bits</b> and ranges from 0 to 255.','The decimal value 192 is <b>11000000</b> in binary.']},
+
+{id:'mask',nav:'Subnet mask',t:'Subnet mask와 network/host',en:'Subnet masks, network and broadcast addresses',
+why:`PC가 패킷을 보낼 때 "같은 네트워크면 직접(스위치로), 아니면 gateway로" 결정해야 해요. 그 판단 기준이 subnet mask예요.`,
+body:`<p>IPv4 주소 32bit = <b>network 부분 + host 부분</b>. 경계를 정하는 게 <b>subnet mask</b>: 1 = network, 0 = host. 1은 <b>왼쪽부터 연속</b>이어야 해요(255.255.0.255 같은 건 무효).</p>
+<p><b>Prefix length</b>(slash notation) = 1의 개수: 255.255.255.0 = <b>/24</b>.</p>
+<p>예: <code>192.168.10.15/24</code></p>
+<ul><li><b>Network address</b>(host 비트 전부 0): 192.168.10.<b>0</b> — host에 못 줌</li>
+<li><b>Broadcast address</b>(host 비트 전부 1): 192.168.10.<b>255</b> — host에 못 줌</li>
+<li>사용 가능 host: .1 ~ .254 → <b>2⁸ − 2 = 254</b>개</li></ul>
+<p><b>공식: 사용 가능 host 수 = 2ʰ − 2</b> (h = host 비트 수). /24 → 254, /25 → 126, /26 → 62, /30 → 2.</p>
+<p>PC 판단: 목적지와 내 주소를 같은 mask로 잘라서 network 부분이 같으면 <b>직접(ARP로 상대 MAC)</b>, 다르면 <b>default gateway로</b>(gateway의 MAC으로).</p>`,
+fig:`<svg viewBox="0 0 520 190" role="img" aria-label="Network and host portion"><g font-family="Red Hat Mono" font-size="13" fill="#e9eefc" text-anchor="middle">
+<text x="40" y="40" text-anchor="start" fill="#a3b2dc" font-family="Red Hat Text">IP</text><text x="40" y="80" text-anchor="start" fill="#a3b2dc" font-family="Red Hat Text">Mask</text>
+<g><rect x="90" y="22" width="300" height="28" fill="#2c62c9"/><rect x="390" y="22" width="100" height="28" fill="#0f6e56"/><text x="240" y="41">192 . 168 . 10</text><text x="440" y="41">. 15</text></g>
+<g><rect x="90" y="62" width="300" height="28" fill="#2c62c9"/><rect x="390" y="62" width="100" height="28" fill="#0f6e56"/><text x="240" y="81">11111111.11111111.11111111</text><text x="440" y="81">00000000</text></g>
+<text x="240" y="112" fill="#7d97ff" font-family="Red Hat Text">network 부분 (24 bit)</text><text x="440" y="112" fill="#4fc1c6" font-family="Red Hat Text">host 8 bit</text>
+<text x="260" y="146" font-family="Red Hat Text">Network 192.168.10.0 · Hosts .1–.254 · Broadcast .255</text>
+<text x="260" y="172" fill="#f7e463" font-family="Red Hat Text">2⁸ − 2 = 254 hosts</text></g></svg>`,
+eng:['A subnet mask uses contiguous binary 1s to identify the <b>network portion</b> of an address.','The address with all host bits set to 0 is the <b>network address</b>, and all host bits set to 1 is the <b>broadcast address</b>.','The number of usable hosts in a subnet is <b>2ʰ − 2</b>, where h is the number of host bits.'],
+trap:['network·broadcast 주소를 "호스트에 줄 수 있는 주소" 보기에 섞어 내요.','host 수에서 −2를 잊지 말기.']},
+
+{id:'class',nav:'Classes',t:'주소 클래스',en:'Classful IPv4 addressing',
+why:`예전에는 첫 옥텟만 보고 네트워크 크기를 고정했어요(classful). 지금은 CIDR로 자유롭게 나누지만, <b>기본 mask와 범위</b>는 여전히 시험에 나와요.`,
+body:`<div class="tbl"><table><tr><th>Class</th><th>첫 옥텟</th><th>앞 비트</th><th>기본 mask</th><th>네트워크당 host</th></tr>
+<tr><td><b>A</b></td><td>1–126</td><td>0</td><td>/8</td><td>16,777,214</td></tr>
+<tr><td><b>B</b></td><td>128–191</td><td>10</td><td>/16</td><td>65,534</td></tr>
+<tr><td><b>C</b></td><td>192–223</td><td>110</td><td>/24</td><td>254</td></tr>
+<tr><td><b>D</b></td><td>224–239</td><td>1110</td><td>없음</td><td><b>Multicast</b></td></tr>
+<tr><td><b>E</b></td><td>240–255</td><td>1111</td><td>없음</td><td>실험용</td></tr></table></div>
+<p><b>127</b>은 어디에도 안 들어가요: <b>127.0.0.0/8 = loopback</b>(127.0.0.1, 내 TCP/IP 스택 시험). 0.0.0.0/8 = "이 네트워크". 그래서 Class A 유효 범위가 1–126이에요.</p>`,
+eng:['Class B addresses have a first octet from <b>128 to 191</b> and a default mask of /16.','Class D addresses, from 224 to 239, are reserved for <b>multicast</b>.','The <b>127.0.0.0/8</b> range is reserved for loopback testing.'],
+trap:['127.x.x.x는 Class A가 아니라 loopback.','경계: 126 | 128, 191 | 192, 223 | 224, 239 | 240.']},
+
+{id:'private',nav:'Private & special',t:'사설 주소와 특수 주소',en:'Private and special IPv4 addresses',
+why:`공인 IPv4가 모자라서, 회사 안에서는 <b>아무나 겹쳐 써도 되는 사설 주소</b>를 쓰고 인터넷에 나갈 때만 NAT(10장)로 바꿔요.`,
+body:`<div class="tbl"><table><tr><th>RFC 1918 사설</th><th>Prefix</th></tr>
+<tr><td>10.0.0.0 – 10.255.255.255</td><td><b>10.0.0.0/8</b></td></tr>
+<tr><td>172.16.0.0 – 172.31.255.255</td><td><b>172.16.0.0/12</b></td></tr>
+<tr><td>192.168.0.0 – 192.168.255.255</td><td><b>192.168.0.0/16</b></td></tr></table></div>
+<div class="tbl"><table><tr><th>특수 주소</th><th>뜻</th></tr>
+<tr><td>127.0.0.0/8</td><td>Loopback</td></tr>
+<tr><td><b>169.254.0.0/16</b></td><td><b>APIPA / link-local</b>: DHCP 서버를 못 찾은 PC가 스스로 붙임 → "DHCP 문제"의 신호</td></tr>
+<tr><td>255.255.255.255</td><td>Limited broadcast</td></tr>
+<tr><td>0.0.0.0</td><td>"주소 없음"(DHCP Discover 출발지), 0.0.0.0/0 = default route</td></tr>
+<tr><td>100.64.0.0/10</td><td>Carrier-grade NAT(통신사용)</td></tr></table></div>
+<p>주소 지정 방식: 서버·프린터·네트워크 장비 = <b>static</b>, 사용자 PC = <b>DHCP</b>.</p>`,
+eng:['RFC 1918 private ranges are <b>10.0.0.0/8</b>, <b>172.16.0.0/12</b> and <b>192.168.0.0/16</b>.','A host that assigns itself an address in <b>169.254.0.0/16</b> failed to reach a DHCP server.','Private addresses are not routed on the public internet.'],
+trap:['172.32.x.x는 사설이 아니에요(16–31만).','169.254.x.x는 RFC 1918 사설 주소가 아니라 APIPA.']}
+];
+const SUM=['IP = connectionless. TTL은 홉마다 −1, 0이면 폐기. Protocol 1 ICMP·6 TCP·17 UDP.','Broadcast는 라우터를 넘지 않음 → 라우터 인터페이스마다 broadcast domain.','자리값 128 64 32 16 8 4 2 1, 마스크 값 128·192·224·240·248·252·254·255.','host 비트 전부 0 = network, 전부 1 = broadcast. 사용 가능 host = 2ʰ − 2.','A 1–126 /8, B 128–191 /16, C 192–223 /24, D 224–239 multicast, E 240+. 127 = loopback.','사설: 10/8, 172.16/12(16–31), 192.168/16. 169.254 = APIPA(DHCP 실패).'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const main=document.getElementById('main');
+main.innerHTML=SEC.map((s,i)=>`<section id="${s.id}">
+ <div class="sh"><span class="num">${String(i+1).padStart(2,'0')}</span><h2>${s.en}<small class="ko">${s.t}</small></h2></div>
+ ${s.why?`<div class="why ko"><b>왜 필요해요?</b> ${s.why}</div>`:''}
+ <div class="${s.fig?'grid':''}"><div class="body ko">${s.body}</div>${s.fig?`<figure>${s.fig}${s.cap?`<figcaption class="ko">${s.cap}</figcaption>`:''}</figure>`:''}</div>
+ ${s.eng?`<div class="en"><h4>In English · 시험 문장 그대로</h4><ul>${s.eng.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ ${s.cfg||s.ver?`<div class="cols">${s.cfg?`<div class="code"><h4>${s.cfgT||'Configuration'}<button data-copy="c${i}">Copy</button></h4><pre id="c${i}">${s.cfg}</pre></div>`:''}${s.ver?`<div class="code"><h4>Verification<button data-copy="v${i}">Copy</button></h4><pre id="v${i}">${s.ver}</pre></div>`:''}</div>`:''}
+ ${s.trap?`<div class="trap ko"><h4>시험 함정</h4><ul>${s.trap.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ <label class="got"><input type="checkbox" data-got="${s.id}" ${done[s.id]?'checked':''}> 이해했어요</label>
+</section>`).join('')+(SUM.length?`<div class="sum"><h2>Exam checklist<small class="ko" style="display:block;font:600 15px 'Red Hat Text';color:var(--sub)">시험 직전 이것만 다시</small></h2><ol>${SUM.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:'');
+const toc=document.getElementById('toc');
+function drawToc(){toc.innerHTML=SEC.map((s,i)=>`<a href="#${s.id}" class="${done[s.id]?'done':''}">${i+1}. ${esc(s.nav||s.en)}</a>`).join('');
+ const n=SEC.filter(s=>done[s.id]).length;document.getElementById('bar').style.width=(n/SEC.length*100)+'%'}
+drawToc();
+main.addEventListener('change',e=>{const c=e.target.closest('[data-got]');if(!c)return;done[c.dataset.got]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}drawToc()});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).innerText;
+ navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}).catch(()=>{b.textContent='복사 안 됨'})});
+const mB=document.getElementById('mBoth'),mE=document.getElementById('mEn');
+function mode(eo){document.body.classList.toggle('eo',eo);mB.classList.toggle('on',!eo);mE.classList.toggle('on',eo);mB.setAttribute('aria-pressed',!eo);mE.setAttribute('aria-pressed',eo);try{localStorage.setItem(KEY+'m',eo?'1':'')}catch(x){}}
+mB.onclick=()=>mode(false);mE.onclick=()=>mode(true);
+try{if(localStorage.getItem(KEY+'m'))mode(true)}catch(x){}
+}
+</script>
+</body>
+</html>

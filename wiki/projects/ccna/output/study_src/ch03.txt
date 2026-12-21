@@ -1,0 +1,82 @@
+###OUT
+2026_12_21_study_03_subnetting.html
+###TITLE
+서브넷팅·VLSM 공부
+###KICK
+CCNA 200-301 · 강의 03 · Network Fundamentals
+###H1
+Subnetting and VLSM
+###LEAD
+CIDR와 경로 요약, 서브넷 수·host 수 공식, 30초 안에 푸는 Magic Number 방법, 요구 조건으로 마스크 고르기, VLSM 설계까지. 아래 랜덤 문제 연습기로 매일 10문제씩 풀어 보세요.
+###SEARCH
+A bilingual Korean and English CCNA 200-301 study guide on IPv4 subnetting: CIDR and route summarization, borrowing bits, formulas for the number of subnets and hosts, the magic number or block size method for finding network and broadcast addresses, choosing a mask from host or subnet requirements, /30 and /31 point-to-point links, and VLSM design. It includes an interactive random subnetting practice tool, diagrams, exam traps and exam-style English sentences, with an English-only toggle.
+###KEY
+st03
+###QUIZ
+
+###SEC
+[
+{id:'cidr',nav:'CIDR & summary',t:'CIDR와 경로 요약',en:'CIDR and route summarization',
+why:`예전 classful 방식은 host 300대 회사에도 Class B(65,534개)를 줘야 해서 주소가 엄청 낭비됐어요. 1993년 <b>CIDR</b>로 클래스 경계를 없애고 필요한 크기(/20, /22 …)로 나눠 줄 수 있게 됐어요.`,
+body:`<p><b>CIDR (Classless Inter-Domain Routing)</b>: mask 길이를 자유롭게. 그래서 "Class C니까 /24" 같은 생각은 이제 기본값일 뿐이에요.</p>
+<p><b>Route summarization (aggregation)</b>: 연속된 여러 네트워크를 하나의 짧은 prefix로 묶어 광고해요.</p>
+<ul><li>10.1.0.0/24, 10.1.1.0/24, 10.1.2.0/24, 10.1.3.0/24 → <b>10.1.0.0/22</b></li>
+<li>방법: 2진수로 써서 <b>공통인 앞 비트까지</b>가 요약 prefix. 0~3은 3번째 옥텟 하위 2bit만 달라서 24−2 = /22.</li>
+<li>이점: routing table이 작아지고(메모리·CPU 절약), 안쪽 링크가 흔들려도 요약 경로는 그대로라 <b>장애가 밖으로 번지지 않아요</b>.</li></ul>`,
+eng:['CIDR removed the fixed classful boundaries and allows prefixes of any length.','<b>Route summarization</b> advertises a single prefix that covers multiple contiguous networks, which reduces the size of routing tables.']},
+
+{id:'borrow',nav:'Formulas',t:'비트 빌리기와 공식',en:'Borrowing bits: subnets and hosts',
+why:`서브넷팅은 결국 "host 비트 몇 개를 network로 빌려 올까"예요. 빌리면 서브넷 수는 늘고 서브넷당 host 수는 줄어요.`,
+body:`<p>mask 경계선은 <b>오른쪽으로만</b> 움직여요(host 비트를 빌림).</p>
+<div class="tbl"><table><tr><th>공식</th><th>뜻</th></tr><tr><td><b>2ˢ</b></td><td>서브넷 수 (s = 빌린 비트)</td></tr><tr><td><b>2ʰ − 2</b></td><td>서브넷당 사용 가능 host (h = 남은 host 비트)</td></tr></table></div>
+<p>예: Class C 200.15.10.0/24를 /27로 → 빌린 3bit → <b>8개</b> 서브넷, 남은 5bit → <b>30</b> host.</p>
+<p>예: 10.0.0.0/8을 /20으로 → 빌린 12bit → <b>4,096</b> 서브넷, host 비트 12 → 4,094 host.</p>
+<p>서브넷 수에는 −2를 <b>안 해요</b>(<code>ip subnet-zero</code>가 기본이라 첫·마지막 서브넷도 사용).</p>
+<div class="tbl"><table><tr><th>Prefix</th><th>Mask</th><th>Block</th><th>Hosts</th></tr>
+<tr><td>/24</td><td>255.255.255.0</td><td>256</td><td>254</td></tr><tr><td>/25</td><td>.128</td><td>128</td><td>126</td></tr><tr><td>/26</td><td>.192</td><td>64</td><td>62</td></tr><tr><td>/27</td><td>.224</td><td>32</td><td>30</td></tr><tr><td>/28</td><td>.240</td><td>16</td><td>14</td></tr><tr><td>/29</td><td>.248</td><td>8</td><td>6</td></tr><tr><td>/30</td><td>.252</td><td>4</td><td><b>2</b></td></tr><tr><td>/31</td><td>.254</td><td>2</td><td>2 (P2P 전용)</td></tr></table></div>
+<p>같은 패턴이 3번째 옥텟(/17~/23), 2번째 옥텟(/9~/15)에서도 반복돼요. 이 표를 시험 시작하자마자 메모판에 적어 두면 빨라져요.</p>`,
+eng:['The number of subnets is <b>2ˢ</b>, where s is the number of borrowed bits.','The number of usable hosts per subnet is <b>2ʰ − 2</b>.','A /27 mask provides <b>30</b> usable host addresses per subnet.'],
+trap:['host는 −2, 서브넷 수는 −2 안 함.']},
+
+{id:'magic',nav:'Magic number',t:'Magic Number로 30초 안에',en:'The magic number (block size) method',
+why:`2진수로 다 풀면 느려요. <b>block size</b> 하나만 구하면 network·broadcast·범위가 바로 나와요.`,
+body:`<ol><li><b>관심 옥텟</b> = mask가 255도 0도 아닌 옥텟</li>
+<li><b>Magic number = 256 − 그 옥텟의 mask 값</b> (= block size)</li>
+<li>IP의 그 옥텟 값 이하인 <b>block의 가장 큰 배수</b> = network</li>
+<li>다음 network − 1 = <b>broadcast</b>, 그 사이 = host 범위</li></ol>
+<p>예 1: <code>198.22.45.173/26</code> → mask .192 → magic <b>64</b> → 0, 64, <b>128</b>, 192 → network .128, broadcast .191, host .129–.190.</p>
+<p>예 2 (3번째 옥텟): <code>60.15.10.75/19</code> → mask 255.255.<b>224</b>.0 → magic <b>32</b> → 3번째 옥텟 0, 32 … 10은 0 블록 → network <b>60.15.0.0</b>, broadcast <b>60.15.31.255</b>, host 60.15.0.1–60.15.31.254. 3번째 옥텟에서 나누면 4번째 옥텟은 network에서 0, broadcast에서 <b>255</b>.</p>`,
+fig:`<svg viewBox="0 0 520 150" role="img" aria-label="Block size"><g font-family="Red Hat Mono" font-size="12.5" fill="#e9eefc" text-anchor="middle">
+<text x="260" y="22" font-family="Red Hat Text" fill="#a3b2dc">/26 → 256 − 192 = 64 (block size)</text>
+<g stroke="#a9c6ff"><rect x="20" y="40" width="120" height="40" fill="#16234f"/><rect x="140" y="40" width="120" height="40" fill="#16234f"/><rect x="260" y="40" width="120" height="40" fill="#8a6d00"/><rect x="380" y="40" width="120" height="40" fill="#16234f"/></g>
+<text x="80" y="65">.0 – .63</text><text x="200" y="65">.64 – .127</text><text x="320" y="65">.128 – .191</text><text x="440" y="65">.192 – .255</text>
+<text x="320" y="104" fill="#f7e463" font-family="Red Hat Text">.173은 여기 → network .128 · broadcast .191</text>
+<text x="320" y="128" fill="#a3b2dc" font-family="Red Hat Text">hosts .129 – .190 (62개)</text></g></svg>`,
+tool:'subnet',
+eng:['To find the subnet, subtract the interesting octet of the mask from <b>256</b> to get the block size.','The broadcast address is one less than the next subnet address.'],
+trap:['3번째 옥텟 서브넷팅의 broadcast는 4번째 옥텟이 <b>.255</b>.','보기에 이웃 블록의 주소를 섞어 내요. block 경계를 꼭 확인.']},
+
+{id:'choose',nav:'Choosing a mask',t:'요구 조건으로 마스크 고르기',en:'Choosing a mask from requirements',
+why:`시험은 "50 host가 필요하다", "최소 6개 서브넷이 필요하다" 식으로 물어요. 낭비 없는 가장 알맞은 mask를 골라야 해요.`,
+body:`<p><b>host 기준</b>: 2ʰ − 2 ≥ 필요한 host 인 <b>가장 작은 h</b>.</p>
+<ul><li>50 host → 2⁶−2 = 62 ✓ → h=6 → <b>/26</b></li><li>7 host → 2³−2 = 6 ✗ → h=4 → <b>/28</b> (−2 잊으면 /29로 틀림)</li><li>2 host (라우터 간) → <b>/30</b></li></ul>
+<p><b>서브넷 수 기준</b>: 2ˢ ≥ 필요한 수인 가장 작은 s.</p>
+<ul><li>134.65.0.0/16에서 최소 6개 → 2³=8 → 3bit 빌림 → <b>/19</b>(255.255.224.0), 서브넷 134.65.0.0, .32.0, .64.0 …</li></ul>
+<p><b>/31</b>: point-to-point 링크는 network·broadcast가 필요 없어서 주소 2개를 모두 써요(RFC 3021). 시험에선 "2 hosts"면 <b>/30이 기본</b>, /31은 지시가 있을 때만.</p>`,
+eng:['A subnet that must support 50 hosts requires a <b>/26</b> mask.','A <b>/30</b> mask provides exactly two usable addresses for a point-to-point link.','A <b>/31</b> mask can be used on point-to-point links because no network or broadcast address is needed.']},
+
+{id:'vlsm',nav:'VLSM',t:'VLSM 설계',en:'Variable Length Subnet Masking',
+why:`모든 서브넷을 같은 크기로 하면(FLSM) 2-host 라우터 링크에도 /27을 줘서 낭비해요. <b>VLSM</b>은 서브넷마다 필요한 만큼만 잘라 줘요. 요즘 라우팅 프로토콜(OSPF, EIGRP, RIPv2)은 모두 VLSM을 지원해요.`,
+body:`<p><b>절차</b>: ① 필요한 서브넷을 <b>큰 것부터</b> 정렬 → ② 주소 공간의 앞에서부터 차례로 배정 → ③ 각 블록은 자기 block size의 배수에서 시작 → ④ 마지막에 라우터 간 링크(/30).</p>
+<div class="tbl"><table><tr><th>서브넷</th><th>필요</th><th>Prefix</th><th>Network</th><th>Hosts</th><th>Broadcast</th></tr>
+<tr><td>NY Engineering</td><td>28</td><td>/27</td><td>200.15.10.0</td><td>.1–.30</td><td>.31</td></tr>
+<tr><td>Boston Engineering</td><td>28</td><td>/27</td><td>200.15.10.32</td><td>.33–.62</td><td>.63</td></tr>
+<tr><td>NY Sales</td><td>14</td><td>/28</td><td>200.15.10.64</td><td>.65–.78</td><td>.79</td></tr>
+<tr><td>Boston Sales</td><td>7</td><td>/28</td><td>200.15.10.80</td><td>.81–.94</td><td>.95</td></tr>
+<tr><td>NY–Boston link</td><td>2</td><td>/30</td><td>200.15.10.96</td><td>.97–.98</td><td>.99</td></tr></table></div>
+<p>관례: 각 서브넷의 <b>첫 사용 가능 주소 = default gateway</b>. 시험은 실무처럼 여유를 두지 말고 <b>문제가 요구한 그대로</b> 풀어요.</p>`,
+eng:['VLSM allows subnets of <b>different sizes</b> to be used within the same major network.','When designing with VLSM, allocate the <b>largest subnets first</b>.'],
+trap:['작은 서브넷부터 배정하면 큰 블록이 경계에 안 맞아 겹쳐요.','7 host → /28 (−2 때문에 /29 불가).']}
+]
+###SUM
+['CIDR = 클래스 경계 없음. 요약 = 공통 앞 비트까지(10.1.0.0~10.1.3.0 → /22).','서브넷 수 2ˢ(−2 없음), host 수 2ʰ−2.','Magic number = 256 − mask 옥텟. network = 그 배수, broadcast = 다음 network − 1.','/25 126, /26 62, /27 30, /28 14, /29 6, /30 2.','host 요구 → 2ʰ−2 ≥ 필요 수. P2P = /30(지시 있으면 /31).','VLSM: 큰 서브넷부터, block 배수에서 시작.']
