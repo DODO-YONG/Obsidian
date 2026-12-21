@@ -891,3 +891,6 @@
 
 ## [2026-12-21] output | Inter-VLAN 실전 문제 페이지 (강의 08)
 - 12문제·7가지 유형(객관식·Choose two·토폴로지 클릭·드래그 앤 드롭·순서·CLI 입력·패킷 추적), 토폴로지 그림. `wiki/projects/ccna/output/2026_12_21_intervlan_quiz.html` [[ccna]]
+
+## [2026-12-21] output | Inter-VLAN 문제 페이지 업그레이드: 시험 모드·Simlet·Sim
+- 공부/시험 모드(25분·되돌아가기 없음·흑백 토폴로지·Exhibit 창·1000점 환산), Simlet 2개(가상 show 명령 콘솔), Sim 1개(R1 미니 IOS 설정 채점). [[ccna]]
