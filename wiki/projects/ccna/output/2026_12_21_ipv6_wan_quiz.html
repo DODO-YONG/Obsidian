@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPv6·WAN 실전 문제</title>
+<meta name="claude:search" content="CCNA 200-301 Lecture 11 IPv6 and WAN practice quiz with an interactive study mode and a timed Pearson VUE-style exam mode. Sixteen items cover IPv6 address compression, Global Unicast, Unique Local, and Link-Local addressing, Modified EUI-64, SLAAC, Neighbor Discovery solicited-node multicast, IPv6 static routing, MPLS Layer 2 and Layer 3 VPNs, GRE over IPsec, and Internet homing topologies, including Simlets and an IPv6 router configuration Sim. English exam wording with Korean explanations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#111c44;--panel2:#16234f;--line:#26366e;--ink:#e9eefc;--sub:#a3b2dc;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c;--on:#1c1a00;--mono:"Red Hat Mono",ui-monospace,Menlo,monospace;--code:#1d2b5e;--exbg:#070d26;--exink:#d7e2ff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+body.exam{color-scheme:light;--bg:#e6eaf0;--panel:#fff;--panel2:#f2f4f8;--line:#c3cad5;--ink:#15181e;--sub:#4b5463;--yel:#1d4f91;--on:#fff;--code:#eef1f5;--exbg:#fff;--exink:#15181e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+body.exam{font-family:Arial,"Red Hat Text",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+code{font-family:var(--mono);font-size:.92em;background:var(--code);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+header{padding:18px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line)}
+body.exam header{background:#1d3557;color:#fff;border:0;padding:12px max(3vw,16px);align-items:center}
+h1{font:800 clamp(26px,3.4vw,40px)/1.05 "Red Hat Display",sans-serif;margin:0}
+body.exam h1{font:700 17px/1.3 Arial,sans-serif}
+header p{margin:6px 0 0;color:var(--sub);font-size:15px}
+body.exam header p{color:#c9d6ea;margin:2px 0 0;font-size:13px}
+.stats{display:flex;gap:20px;align-items:baseline}
+.stat b{display:block;font:800 28px/1 "Red Hat Display",sans-serif}
+.stat span{font-size:13px;color:var(--sub)}
+body.exam .stat b{font:700 20px/1.1 Arial;color:#fff}
+body.exam .stat span{color:#c9d6ea}
+.stat b.warn{color:#ffb4a6}
+#map{display:flex;flex-wrap:wrap;gap:6px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);background:#0d1840}
+#map:empty{display:none}
+#map button{min-width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px;padding:0 8px}
+#map button.cur{outline:2px solid var(--yel);outline-offset:1px}
+#map button.ok{background:#16484f;border-color:var(--teal)}
+#map button.part{background:#4a4416;border-color:#c9b84a}
+#map button.no{background:#4a1d1a;border-color:var(--red)}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);max-width:1400px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.left{padding:18px max(3vw,16px);border-right:1px solid var(--line)}
+@media(max-width:900px){.left{border-right:0;border-bottom:1px solid var(--line)}}
+.right{padding:18px max(3vw,16px) 32px}
+.one{grid-column:1/-1;max-width:1000px;margin:0 auto;width:100%}
+body.exam .right,body.exam .left{background:#fff}
+body.exam main{margin:16px auto;border:1px solid var(--line);max-width:1300px}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--sub)}
+.tag.t{color:var(--yel);border-color:#5d5a2a}
+.topo{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 30%,#14215a,#0b1433 70%);border:1px solid var(--line);border-radius:14px}
+body.exam .topo{background:#fff;border-radius:0}
+.hit{cursor:pointer}
+.hit:hover rect,.hit:focus rect{stroke:var(--yel);stroke-width:2}
+.hit:focus{outline:none}
+.ex{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--exbg)}
+body.exam .ex{border-radius:0}
+.ex h3{margin:0;font:600 13px/1 "Red Hat Text";color:var(--sub);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel2);display:flex;gap:8px;align-items:center}
+.ex pre{margin:0;padding:12px 14px;font:13.5px/1.6 var(--mono);color:var(--exink);overflow-x:auto;white-space:pre}
+.ex pre .e{color:#ff8a76} body.exam .ex pre .e{color:inherit}
+.qno{font:800 15px/1 "Red Hat Display";color:var(--yel);letter-spacing:.02em}
+body.exam .qno{font:700 14px Arial;color:var(--sub)}
+.stem{font-size:17px;line-height:1.65;margin:8px 0 14px}
+.how{font-size:14px;color:var(--sub);margin:-6px 0 12px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border-radius:12px;border:1px solid var(--line);background:var(--panel);min-height:48px;line-height:1.5}
+body.exam .opt{border-radius:4px}
+.opt:hover:not(:disabled){border-color:#4a5fb0;background:var(--panel2)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:600;font-size:14px;background:var(--code)}
+.opt.sel{border-color:var(--yel)} .opt.sel .k{background:var(--yel);color:var(--on)}
+.opt.ok{border-color:var(--teal);background:#103c43} .opt.ok .k{background:var(--teal);color:#05282b}
+.opt.no{border-color:var(--red);background:#401a18} .opt.no .k{background:var(--red)}
+.opt pre{margin:0;font:13.5px/1.5 var(--mono);white-space:pre;overflow-x:auto}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:600}
+body.exam .btn{border-radius:3px}
+.btn.p{background:var(--yel);color:var(--on);border-color:var(--yel)}
+.btn:focus-visible,.opt:focus-visible,#map button:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible,.slot:focus-visible,.dv:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px}
+.err{color:#ff8a76;font-size:14px;min-height:20px;margin-top:6px} body.exam .err{color:#b3261e}
+.fb{margin-top:14px;border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:var(--panel)}
+.fb.ok{border-color:var(--teal)} .fb.no{border-color:var(--red)} .fb.part{border-color:#c9b84a}
+.fb b.r{font:800 17px "Red Hat Display"} .fb.ok b.r{color:var(--teal)} .fb.no b.r{color:#ff8a76} .fb.part b.r{color:#e6d36a}
+.fb p{margin:8px 0 0}
+.fb .key{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--yel);font-size:15px}
+.fb ul{margin:8px 0 0;padding-left:20px}
+.pool,.slots{display:grid;gap:10px}
+.pool{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:14px;min-height:50px;padding:10px;border:1px dashed var(--line);border-radius:12px}
+.chip{padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14.5px;text-align:left;min-height:44px;line-height:1.4}
+.chip.pick{border-color:var(--yel);outline:1px solid var(--yel)}
+.chip.ok{border-color:var(--teal)} .chip.no{border-color:var(--red)}
+.slots{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.slot{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel2);min-height:120px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.slot.over{border-color:var(--yel)}
+.slot h4{margin:0 0 2px;font:700 15px "Red Hat Display"}
+.ord{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:o}
+.ord li{display:flex;gap:10px;align-items:center;padding:8px 8px 8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);counter-increment:o}
+.ord li::before{content:counter(o);font-weight:700;color:var(--yel);width:18px}
+.ord li code{flex:1;background:none;padding:0;font-size:14.5px}
+.ord li.ok{border-color:var(--teal)} .ord li.no{border-color:var(--red)}
+.ord button{width:44px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel2)}
+.trace{width:100%;border-collapse:collapse;font-size:14.5px}
+.trace th,.trace td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.trace th{color:var(--sub);font-weight:500;font-size:13px}
+select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:15px "Red Hat Text";min-height:40px;width:100%}
+select.ok{border-color:var(--teal)} select.no{border-color:var(--red)}
+.scroll{overflow-x:auto}
+.cons{background:#03060f;border:1px solid #2a3a6e;border-radius:12px;overflow:hidden;margin-top:14px;color:#d8e1f7}
+body.exam .cons{border-radius:0;border-color:#555}
+.cons .bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#0e1631;border-bottom:1px solid #2a3a6e;align-items:center}
+.cons .bar span{font-size:13px;color:#93a3cf;margin-right:4px}
+.dv{min-height:36px;padding:4px 14px;border-radius:6px;border:1px solid #33457f;background:#16224a;color:#d8e1f7;font:600 14px var(--mono)}
+.dv.on{background:#d8e1f7;color:#0b1433}
+.cons pre{margin:0;padding:10px 12px;height:300px;overflow:auto;font:13px/1.5 var(--mono);white-space:pre}
+.cons label{display:flex;gap:6px;align-items:center;padding:8px 12px;border-top:1px solid #1e2a55;font:14px var(--mono)}
+.cons input{flex:1;background:transparent;border:0;color:#fff;font:16px var(--mono);padding:4px 0;outline:none}
+.subq{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.subq .stem{font-size:16px;margin:4px 0 8px}
+.res{max-width:900px;margin:0 auto;padding:28px max(4vw,16px)}
+.res h2{font:800 clamp(28px,4vw,44px)/1.05 "Red Hat Display";margin:0 0 6px}
+.bars{display:grid;gap:10px;margin:22px 0}
+.bar2{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
+.bar2 .tr{height:12px;border-radius:6px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}
+.bar2 .tr i{display:block;height:100%;background:var(--teal)}
+.gauge{position:relative;height:18px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);margin:18px 0 6px;overflow:hidden}
+.gauge i{position:absolute;inset:0 auto 0 0;background:var(--teal)}
+.gauge s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--yel)}
+.wl{display:grid;gap:8px}
+.wl button{text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);min-height:44px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
+.mode{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel);display:flex;flex-direction:column;gap:10px}
+.mode h3{margin:0;font:800 24px/1.1 "Red Hat Display"}
+.mode ul{margin:0;padding-left:20px;color:var(--sub)}
+.mode .btn{margin-top:auto;align-self:flex-start}
+.mock{border:1px solid var(--line);border-radius:10px;overflow:hidden;font:12px Arial,sans-serif;background:#fff;color:#15181e}
+.mock div:first-child{background:#1d3557;color:#fff;padding:6px 10px;display:flex;justify-content:space-between}
+.mock div:last-child{padding:10px;line-height:1.5}
+#modal{position:fixed;inset:0;background:rgba(10,15,25,.55);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:9}
+#modal.open{display:flex}
+#modal .box{background:#fff;color:#15181e;width:min(900px,100%);border:1px solid #888;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#modal .hd{display:flex;justify-content:space-between;align-items:center;background:#1d3557;color:#fff;padding:6px 6px 6px 12px;font:700 14px Arial}
+#modal .hd button{background:#fff;color:#1d3557;border:0;min-height:36px;padding:0 14px;border-radius:3px;font-weight:700}
+#modal .bd{padding:14px}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="hTitle">IPv6·WAN 실전 문제</h1>
+    <p id="hSub">CCNA 200-301 · 강의 11 · 지문과 보기는 시험처럼 영어, 해설은 한국어</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+<nav id="map" aria-label="문제 목록"></nav>
+<div id="app"></div>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Exhibit"><div class="box"><div class="hd"><span>Exhibit</span><button id="mClose">Close</button></div><div class="bd" id="mBody"></div></div></div>
+
+<script>
+{
+const VC={10:'#5b7cff',20:'#4fc1c6',30:'#f7e463',40:'#ff7ad9',99:'#9aa6c8'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- topology templates ---------- */
+function ndpLanT(o){
+  return{nodes:[
+    {id:'R1',t:'router',x:320,y:80,n:'R1',s:o.r1||'2001:db8:1:10::1/64',lp:'r'},
+    {id:'SW1',t:'switch',x:320,y:215,n:'SW1',s:o.sw||'L2 Switch',lp:'r'},
+    {id:'PC-A',t:'pc',x:160,y:345,n:'PC-A',s:o.pca||'2001:db8:1:10::a1',lp:'b'},
+    {id:'PC-B',t:'pc',x:480,y:345,n:'PC-B',s:o.pcb||'2001:db8:1:10::2b:4f10',lp:'b'}],
+  links:[
+    {a:'R1',b:'SW1',pa:'Gi0/1',pb:'Gi0/1',k:'routed',v:[],mid:o.mid||'2001:db8:1:10::/64',bad:o.bad==='r1'},
+    {a:'SW1',b:'PC-A',pa:'Fa0/1',k:'routed',v:[]},
+    {a:'SW1',b:'PC-B',pa:'Fa0/2',k:'routed',v:[],bad:o.bad==='pcb'}],badNode:o.badNode};
+}
+function v6RouteT(o){
+  return{nodes:[
+    {id:'R1',t:'router',x:200,y:95,n:'R1',s:o.r1||'2001:db8:10:12::1',lp:'l'},
+    {id:'R2',t:'router',x:500,y:95,n:'R2',s:o.r2||'2001:db8:10:12::2',lp:'r'},
+    {id:'SW1',t:'switch',x:200,y:225,n:'SW1',s:'2001:db8:10:1::/64',lp:'l'},
+    {id:'PC-A',t:'pc',x:200,y:355,n:'PC-A',s:'SLAAC (::10/64)',lp:'b'},
+    {id:'SRV',t:'server',x:500,y:265,n:'SRV',s:'2001:db8:20:1::50/64',lp:'b'}],
+  links:[
+    {a:'R1',b:'R2',pa:'Gi0/1',pb:'Gi0/0',k:'routed',v:[],bad:o.bad==='wan'},
+    {a:'R1',b:'SW1',pa:'Gi0/0',pb:'Gi0/1',k:'routed',v:[]},
+    {a:'SW1',b:'PC-A',pa:'Fa0/1',k:'routed',v:[]},
+    {a:'R2',b:'SRV',pa:'Gi0/1',pb:'NIC',k:'routed',v:[],mid:'2001:db8:20:1::/64'}],badNode:o.badNode};
+}
+function llaClickT(o){
+  return{nodes:[
+    {id:'SW1',t:'switch',x:120,y:210,n:'SW1',s:'HQ LAN',lp:'b'},
+    {id:'R1',t:'router',x:355,y:210,n:'R1',s:'HQ Edge',lp:'b'},
+    {id:'R2',t:'router',x:615,y:80,n:'R2 (MPLS PE)',s:'Gi0/0: FE80::2',lp:'r'},
+    {id:'R3',t:'router',x:615,y:210,n:'R3 (ISP Edge)',s:'Gi0/0: FE80::2',lp:'r'},
+    {id:'R4',t:'router',x:615,y:340,n:'R4 (Partner)',s:'Se0/0/0: FE80::2',lp:'r'}],
+  links:[
+    {a:'R1',b:'SW1',pa:'Gi0/0',pb:'Gi0/1',k:'routed',v:[]},
+    {a:'R1',b:'R2',pa:'Gi0/1',pb:'Gi0/0',k:'routed',v:[]},
+    {a:'R1',b:'R3',pa:'Gi0/2',pb:'Gi0/0',k:'routed',v:[],bad:o.bad==='isp'},
+    {a:'R1',b:'R4',pa:'Se0/0/0',pb:'Se0/0/0',k:'routed',v:[]}],badNode:o.badNode};
+}
+function dualWanT(o){
+  return{nodes:[
+    {id:'ISP',t:'cloud',x:190,y:55,n:'ISP-A',s:'2001:db8:ffff::/48',lp:'l'},
+    {id:'HQ',t:'router',x:190,y:195,n:'HQ',s:'2001:db8:0:12::1',lp:'l'},
+    {id:'BR1',t:'router',x:510,y:195,n:'BR1',s:'2001:db8:0:12::2',lp:'r'},
+    {id:'PC1',t:'pc',x:170,y:340,n:'HQ-LAN',s:'2001:db8:100:1::/64',lp:'b'},
+    {id:'PC2',t:'pc',x:410,y:340,n:'BR-Users',s:'2001:db8:200:1::/64',lp:'b'},
+    {id:'SRV',t:'server',x:630,y:340,n:'BR-VoIP',s:'2001:db8:200:2::/64',lp:'b'}],
+  links:[
+    {a:'HQ',b:'ISP',pa:'Gi0/2·Se0/0/0',k:'routed',v:[]},
+    {a:'HQ',b:'BR1',pa:'Gi0/0',pb:'Gi0/0',k:'routed',v:[],bad:o.bad==='wan'},
+    {a:'HQ',b:'PC1',pa:'Gi0/1',k:'routed',v:[]},
+    {a:'BR1',b:'PC2',pa:'Gi0/1',k:'routed',v:[]},
+    {a:'BR1',b:'SRV',pa:'Gi0/2',k:'routed',v:[]}],badNode:o.badNode};
+}
+function mplsT(o){
+  return{nodes:[
+    {id:'CE1',t:'router',x:130,y:125,n:'Site-A CE',s:'VLAN 50 bridge',lp:'l'},
+    {id:'MPLS',t:'cloud',x:380,y:125,n:'MPLS Provider',s:'PE1 — P — PE2',lp:'b'},
+    {id:'CE2',t:'router',x:630,y:125,n:'Site-B CE',s:'VLAN 50 bridge',lp:'r'},
+    {id:'S1',t:'server',x:130,y:280,n:'Cluster-A',s:'10.50.10.11/24',lp:'b'},
+    {id:'S2',t:'server',x:630,y:280,n:'Cluster-B',s:'10.50.10.12/24',lp:'b'}],
+  links:[
+    {a:'CE1',b:'MPLS',pa:'Gi0/0',k:'routed',v:[]},
+    {a:'CE2',b:'MPLS',pa:'Gi0/0',k:'routed',v:[]},
+    {a:'CE1',b:'S1',pa:'Gi0/1',k:'access',v:[20]},
+    {a:'CE2',b:'S2',pa:'Gi0/1',k:'access',v:[20]}],badNode:o.badNode};
+}
+function simV6T(o){
+  return{nodes:[
+    {id:'R1',t:'router',x:220,y:110,n:'R1',s:'Dual-Stack Edge',lp:'l'},
+    {id:'ISP',t:'router',x:520,y:110,n:'ISP',s:'Gi0/0: FE80::2',lp:'r'},
+    {id:'SW1',t:'switch',x:220,y:240,n:'SW1',s:'2001:db8:10:1::/64',lp:'l'},
+    {id:'PC-A',t:'pc',x:220,y:365,n:'PC-A',s:'2001:db8:10:1::10/64',lp:'b'},
+    {id:'NET',t:'cloud',x:520,y:265,n:'IPv6 Internet',s:'2001:db8:ffff::8',lp:'b'}],
+  links:[
+    {a:'R1',b:'ISP',pa:'Gi0/1',pb:'Gi0/0',k:'routed',v:[]},
+    {a:'ISP',b:'NET',pa:'Gi0/1',k:'routed',v:[]},
+    {a:'R1',b:'SW1',pa:'Gi0/0',pb:'Gi0/1',k:'routed',v:[]},
+    {a:'SW1',b:'PC-A',pa:'Fa0/1',k:'routed',v:[]}],badNode:o.badNode};
+}
+
+/* ---------- simlet device outputs ---------- */
+const SA={
+R1:{
+'show ipv6 interface brief':`GigabitEthernet0/0     [up/up]
+    FE80::C801:2FFF:FE24:8
+    2001:DB8:10:1:C801:2FFF:FE24:8
+GigabitEthernet0/1     [up/up]
+    FE80::1
+    2001:DB8:10:12::1
+GigabitEthernet0/2     [administratively down/down]
+    unassigned`,
+'show ipv6 route':`IPv6 Routing Table - default - 6 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, R - RIP, D - EIGRP, EX - EIGRP external
+       ND - ND Default, NDp - ND Prefix, O - OSPF Intra, OI - OSPF Inter
+C   2001:DB8:10:1::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   2001:DB8:10:1:C801:2FFF:FE24:8/128 [0/0]
+     via GigabitEthernet0/0, receive
+C   2001:DB8:10:12::/64 [0/0]
+     via GigabitEthernet0/1, directly connected
+L   2001:DB8:10:12::1/128 [0/0]
+     via GigabitEthernet0/1, receive
+S   2001:DB8:20:1::/64 [1/0]
+     via FE80::2, GigabitEthernet0/1
+L   FF00::/8 [0/0]
+     via Null0, receive`,
+'show ipv6 interface gigabitethernet0/0':`GigabitEthernet0/0 is up, line protocol is up
+  IPv6 is enabled, link-local address is FE80::C801:2FFF:FE24:8
+  No Virtual link-local address(es):
+  Global unicast address(es):
+    2001:DB8:10:1:C801:2FFF:FE24:8, subnet is 2001:DB8:10:1::/64 [EUI]
+  Joined group address(es):
+    FF02::1
+    FF02::2
+    FF02::1:FF24:8
+  MTU is 1500 bytes
+  ND DAD is enabled, number of DAD attempts: 1
+  ND reachable time is 30000 milliseconds (using 30000)
+  ND router advertisements are sent every 200 seconds
+  ND router advertisements live for 1800 seconds
+  ND advertised default router preference is Medium
+  Hosts use stateless autoconfig for addresses.`,
+'show ipv6 interface gigabitethernet0/1':`GigabitEthernet0/1 is up, line protocol is up
+  IPv6 is enabled, link-local address is FE80::1
+  No Virtual link-local address(es):
+  Global unicast address(es):
+    2001:DB8:10:12::1, subnet is 2001:DB8:10:12::/64
+  Joined group address(es):
+    FF02::1
+    FF02::2
+    FF02::1:FF00:1
+  MTU is 1500 bytes
+  ND DAD is enabled, number of DAD attempts: 1
+  ND router advertisements are sent every 200 seconds
+  ND router advertisements live for 1800 seconds`,
+'show ipv6 neighbors':`IPv6 Address                              Age Link-layer Addr State Interface
+2001:DB8:10:1::10                           1 0050.7966.680a  REACH Gi0/0
+FE80::2                                     0 ca02.18b0.0000  REACH Gi0/1
+2001:DB8:10:12::2                           4 ca02.18b0.0000  STALE Gi0/1`,
+'show running-config':`Building configuration...
+
+hostname R1
+!
+ipv6 unicast-routing
+!
+interface GigabitEthernet0/0
+ description HQ User LAN
+ ipv6 address 2001:DB8:10:1::/64 eui-64
+!
+interface GigabitEthernet0/1
+ description Link to R2
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:10:12::1/64
+!
+interface GigabitEthernet0/2
+ shutdown
+!
+ipv6 route 2001:DB8:20:1::/64 GigabitEthernet0/1 FE80::2
+!
+end`},
+R2:{
+'show ipv6 interface brief':`GigabitEthernet0/0     [up/up]
+    FE80::2
+    2001:DB8:10:12::2
+GigabitEthernet0/1     [up/up]
+    FE80::2
+    2001:DB8:20:1::1`,
+'show ipv6 route':`IPv6 Routing Table - default - 5 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, R - RIP, D - EIGRP, EX - EIGRP external
+       ND - ND Default, NDp - ND Prefix, O - OSPF Intra, OI - OSPF Inter
+C   2001:DB8:10:12::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   2001:DB8:10:12::2/128 [0/0]
+     via GigabitEthernet0/0, receive
+C   2001:DB8:20:1::/64 [0/0]
+     via GigabitEthernet0/1, directly connected
+L   2001:DB8:20:1::1/128 [0/0]
+     via GigabitEthernet0/1, receive
+L   FF00::/8 [0/0]
+     via Null0, receive`,
+'show ipv6 interface gigabitethernet0/0':`GigabitEthernet0/0 is up, line protocol is up
+  IPv6 is enabled, link-local address is FE80::2
+  No Virtual link-local address(es):
+  Global unicast address(es):
+    2001:DB8:10:12::2, subnet is 2001:DB8:10:12::/64
+  Joined group address(es):
+    FF02::1
+    FF02::2
+    FF02::1:FF00:2
+  MTU is 1500 bytes
+  ND DAD is enabled, number of DAD attempts: 1
+  ND router advertisements are sent every 200 seconds`,
+'show ipv6 interface gigabitethernet0/1':`GigabitEthernet0/1 is up, line protocol is up
+  IPv6 is enabled, link-local address is FE80::2
+  No Virtual link-local address(es):
+  Global unicast address(es):
+    2001:DB8:20:1::1, subnet is 2001:DB8:20:1::/64
+  Joined group address(es):
+    FF02::1
+    FF02::2
+    FF02::1:FF00:1
+    FF02::1:FF00:2
+  MTU is 1500 bytes
+  ND DAD is enabled, number of DAD attempts: 1
+  ND router advertisements are sent every 200 seconds`,
+'show ipv6 neighbors':`IPv6 Address                              Age Link-layer Addr State Interface
+FE80::1                                     0 ca01.2f24.0009  REACH Gi0/0
+2001:DB8:20:1::50                           2 0050.56aa.0050  REACH Gi0/1`,
+'show running-config':`Building configuration...
+
+hostname R2
+!
+ipv6 unicast-routing
+!
+interface GigabitEthernet0/0
+ description Link to R1
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:10:12::2/64
+!
+interface GigabitEthernet0/1
+ description Branch Server LAN
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:20:1::1/64
+!
+end`}
+};
+
+const SB={
+HQ:{
+'show ipv6 interface brief':`GigabitEthernet0/0     [up/up]
+    FE80::1
+    2001:DB8:0:12::1
+GigabitEthernet0/1     [up/up]
+    FE80::1
+    2001:DB8:100:1::1
+GigabitEthernet0/2     [up/up]
+    FE80::1
+    2001:DB8:FFFF:1::1
+Serial0/0/0            [up/up]
+    FE80::1
+    2001:DB8:FFFF:2::1`,
+'show ipv6 route':`IPv6 Routing Table - default - 11 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, R - RIP, D - EIGRP, O - OSPF Intra, OI - OSPF Inter
+S   ::/0 [1/0]
+     via 2001:DB8:FFFF:1::2
+C   2001:DB8:0:12::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   2001:DB8:0:12::1/128 [0/0]
+     via GigabitEthernet0/0, receive
+C   2001:DB8:100:1::/64 [0/0]
+     via GigabitEthernet0/1, directly connected
+L   2001:DB8:100:1::1/128 [0/0]
+     via GigabitEthernet0/1, receive
+S   2001:DB8:200:1::/64 [1/0]
+     via 2001:DB8:0:12::2
+C   2001:DB8:FFFF:1::/64 [0/0]
+     via GigabitEthernet0/2, directly connected
+L   2001:DB8:FFFF:1::1/128 [0/0]
+     via GigabitEthernet0/2, receive
+C   2001:DB8:FFFF:2::/64 [0/0]
+     via Serial0/0/0, directly connected
+L   2001:DB8:FFFF:2::1/128 [0/0]
+     via Serial0/0/0, receive
+L   FF00::/8 [0/0]
+     via Null0, receive`,
+'show ipv6 interface gigabitethernet0/1':`GigabitEthernet0/1 is up, line protocol is up
+  IPv6 is enabled, link-local address is FE80::1
+  Global unicast address(es):
+    2001:DB8:100:1::1, subnet is 2001:DB8:100:1::/64
+  Joined group address(es):
+    FF02::1
+    FF02::2
+    FF02::1:FF00:1
+  MTU is 1500 bytes
+  ND DAD is enabled, number of DAD attempts: 1
+  ND router advertisements are sent every 200 seconds
+  ND router advertisements live for 1800 seconds
+  Hosts use stateless autoconfig for addresses.`,
+'show ip interface brief':`Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     10.0.12.1       YES manual up                    up
+GigabitEthernet0/1     10.100.1.1      YES manual up                    up
+GigabitEthernet0/2     203.0.113.1     YES manual up                    up
+Serial0/0/0            203.0.113.5     YES manual up                    up`,
+'show running-config':`Building configuration...
+
+hostname HQ
+!
+ipv6 unicast-routing
+!
+interface GigabitEthernet0/0
+ description WAN link to BR1
+ ip address 10.0.12.1 255.255.255.252
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:0:12::1/64
+!
+interface GigabitEthernet0/1
+ description HQ LAN
+ ip address 10.100.1.1 255.255.255.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:1::1/64
+!
+interface GigabitEthernet0/2
+ description Primary Ethernet WAN to ISP-A
+ ip address 203.0.113.1 255.255.255.252
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:FFFF:1::1/64
+!
+interface Serial0/0/0
+ description Backup T1 Leased Line to ISP-A
+ ip address 203.0.113.5 255.255.255.252
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:FFFF:2::1/64
+!
+ipv6 route ::/0 2001:DB8:FFFF:1::2
+ipv6 route ::/0 2001:DB8:FFFF:2::2 200
+ipv6 route 2001:DB8:200:1::/64 2001:DB8:0:12::2
+!
+end`},
+BR1:{
+'show ipv6 interface brief':`GigabitEthernet0/0     [up/up]
+    FE80::2
+    2001:DB8:0:12::2
+GigabitEthernet0/1     [up/up]
+    FE80::2
+    2001:DB8:200:1::1
+GigabitEthernet0/2     [up/up]
+    FE80::2
+    2001:DB8:200:2::1`,
+'show ipv6 route':`IPv6 Routing Table - default - 2 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, R - RIP, D - EIGRP, O - OSPF Intra, OI - OSPF Inter
+L   FE80::/10 [0/0]
+     via Null0, receive
+L   FF00::/8 [0/0]
+     via Null0, receive`,
+'show ipv6 interface gigabitethernet0/1':`GigabitEthernet0/1 is up, line protocol is up
+  IPv6 is enabled, link-local address is FE80::2
+  Global unicast address(es):
+    2001:DB8:200:1::1, subnet is 2001:DB8:200:1::/64
+  Joined group address(es):
+    FF02::1
+    FF02::1:FF00:1
+    FF02::1:FF00:2
+  MTU is 1500 bytes
+  ND DAD is enabled, number of DAD attempts: 1
+  ND reachable time is 30000 milliseconds (using 30000)`,
+'show ipv6 interface gigabitethernet0/2':`GigabitEthernet0/2 is up, line protocol is up
+  IPv6 is enabled, link-local address is FE80::2
+  Global unicast address(es):
+    2001:DB8:200:2::1, subnet is 2001:DB8:200:2::/64
+  Joined group address(es):
+    FF02::1
+    FF02::1:FF00:1
+    FF02::1:FF00:2
+  MTU is 1500 bytes
+  ND DAD is enabled, number of DAD attempts: 1
+  ND reachable time is 30000 milliseconds (using 30000)`,
+'show ip interface brief':`Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     10.0.12.2       YES manual up                    up
+GigabitEthernet0/1     10.200.1.1      YES manual up                    up
+GigabitEthernet0/2     10.200.2.1      YES manual up                    up`,
+'show running-config':`Building configuration...
+
+hostname BR1
+!
+interface GigabitEthernet0/0
+ description WAN link to HQ
+ ip address 10.0.12.2 255.255.255.252
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:0:12::2/64
+!
+interface GigabitEthernet0/1
+ description Branch Users LAN
+ ip address 10.200.1.1 255.255.255.0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:200:1::1/64
+!
+interface GigabitEthernet0/2
+ description Branch VoIP LAN
+ ip address 10.200.2.1 255.255.255.0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:200:2::1/64
+!
+ipv6 route ::/0 2001:DB8:0:12::1
+!
+end`}
+};
+
+/* ---------- questions ---------- */
+const Q=[
+{id:'v1',topic:'IPv6 addressing & EUI-64',type:'mc',topo:null,
+ ex:{t:'Planned Dual-Stack Server IPv6 Address',c:'Uncompressed 128-bit address:\n<span class="e">2001:0DB8:0000:0040:0000:0000:03B0:0001/64</span>'},
+ stem:'Refer to the exhibit. Which shortened IPv6 address is a valid compressed representation of the server address?',
+ o:['2001:db8::40::3b0:1/64','2001:db8:0:40::3b0:1/64','2001:db8:0:4::3b:1/64','2001:db8:40::3b0:1/64'],a:1,
+ e:'IPv6 128비트 주소 축약 규칙은 딱 두 가지예요. ① 각 16비트 블록(hextet)의 <b>앞자리 0(leading zero)만</b> 생략하고 뒷자리 0은 절대 지우지 않아요(<code>0040</code> → <code>40</code>, <code>03B0</code> → <code>3B0</code>, <code>0000</code> → <code>0</code>). ② 연속된 all-zero 블록은 <code>::</code>로 줄이되, 몇 칸을 줄였는지 모호해지지 않도록 <b>주소 전체에서 단 한 번만</b> 쓸 수 있어요. 따라서 다섯·여섯째 <code>0000:0000</code>을 <code>::</code>로 압축하고 셋째 <code>0000</code>은 <code>0</code>으로 남긴 <code>2001:db8:0:40::3b0:1/64</code>가 정답이에요. A는 <code>::</code>를 두 번 써서 오답, C는 뒷자리 0을 지워 값이 <code>0004</code>·<code>003B</code>로 바뀌어 오답, D는 세 번째 <code>0000</code> 블록 자체를 빼먹어 7블록만 남은 대표 함정이에요.',
+ key:'앞자리 0만 생략(0040 → 40) · 연속 0 압축(::)은 주소당 단 1회'},
+{id:'v2',topic:'IPv6 addressing & EUI-64',type:'match',topo:null,
+ cats:['Global Unicast (2000::/3)','Unique Local (FC00::/7)','Link-Local (FE80::/10)'],
+ items:[
+  ['Publicly routable on the IPv6 Internet; includes 2001:DB8::/32 for documentation',0],
+  ['Commonly assigned to an organization as a /48 prefix and subnetted to /64',0],
+  ['IPv6 counterpart to RFC 1918 private addresses; typically deployed from FD00::/8',1],
+  ['Routable across internal enterprise routers, but not routed on the global Internet',1],
+  ['Automatically created on every IPv6-enabled interface and never forwarded by routers',2],
+  ['Used for routing protocol neighbor peering and advertised as the SLAAC default gateway',2]],
+ stem:'Drag each IPv6 address characteristic to the unicast address type it describes.',
+ how:'카드를 끌어다 놓거나, 카드를 누른 뒤 상자를 누르세요.',
+ e:'<b>Global Unicast(GUA, 2000::/3)</b>는 IPv4 공인 IP에 해당하며(<code>2001:DB8::/32</code>는 문서·예제 전용), 보통 기관에 <code>/48</code>을 할당해 16비트 서브넷을 붙여 <b><code>/64</code></b>로 써요. <b>Unique Local(ULA, FC00::/7, 실무 FD00::/8)</b>은 사내 라우터끼리는 라우팅되지만 인터넷으로는 나가지 않는 사설 IPv6예요. <b>Link-Local(LLA, FE80::/10)</b>은 IPv6를 켜면 모든 인터페이스에 필수로 생기며 <b>라우터를 절대 넘지 못하고</b>, 라우팅 프로토콜 Hello/넥스트홉과 호스트의 기본 게이트웨이에 쓰여요.',
+ key:'GUA = 2000::/3(공인) · ULA = FC00::/7·FD00::/8(사설) · LLA = FE80::/10(단일 링크 필수)'},
+{id:'v3',topic:'IPv6 addressing & EUI-64',type:'mc',topo:null,
+ ex:{t:'R1# show interfaces GigabitEthernet0/1',c:'GigabitEthernet0/1 is up, line protocol is up\n  Hardware is iGbE, address is <span class="e">0050.7966.6800</span> (bia 0050.7966.6800)\n  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec\n\nR1(config)# interface GigabitEthernet0/1\nR1(config-if)# ipv6 address 2001:db8:5:20::/64 eui-64'},
+ stem:'Refer to the exhibit. Which global unicast IPv6 address is assigned to GigabitEthernet0/1 on R1?',
+ o:['2001:DB8:5:20:50:79FF:FE66:6800','2001:DB8:5:20:250:79FF:FE66:6800','2001:DB8:5:20:250:79FE:FF66:6800','2001:DB8:5:20:150:79FF:FE66:6800'],a:1,
+ e:'<b>Modified EUI-64</b> 계산 3단계예요. ① 48비트 MAC <code>0050.7966.6800</code>을 반(24비트씩)으로 나눠요: <code>0050.79</code> | <code>66.6800</code>. ② 한가운데에 <b><code>FFFE</code></b>를 끼워 넣어 64비트로 만들어요: <code>0050:79FF:FE66:6800</code>. ③ 맨 왼쪽에서 <b>7번째 비트(U/L 비트)</b>를 뒤집어요(첫 바이트의 두 번째 16진수 자리에 <code>2</code>를 XOR): <code>00</code>(<code>0000 0000</code>) → <code>02</code>(<code>0000 0010</code>)가 되어 <code>0250:79FF:FE66:6800</code>이고, 앞자리 0을 생략하면 <b><code>250:79FF:FE66:6800</code></b>이 돼요. A는 7번째 비트를 반전하지 않았고, C는 <code>FEFF</code>로 순서를 거꾸로 넣었으며, D는 8번째 비트(<code>01</code>)를 잘못 뒤집은 오답이에요.',
+ key:'EUI-64 = MAC 반 가르고 FFFE 삽입 + 첫 바이트 둘째 자리에 2 XOR (00→02, CA→C8)'},
+{id:'v4',topic:'SLAAC & Neighbor Discovery',type:'order',topo:null,
+ ex:{t:'Scenario',c:'A new workstation boots on an IPv6 LAN where the router advertises a /64 prefix\nfor SLAAC along with the Other-Config (O) flag for Stateless DHCPv6.'},
+ stem:'Put the IPv6 autoconfiguration events in the exact order in which they occur when the host joins the network.',
+ how:'화살표로 줄을 옮겨 시간 순서대로 맞추세요.',
+ items:[
+  'Host creates its FE80::/10 link-local address and verifies uniqueness with DAD (ICMPv6 NS)',
+  'Host sends an ICMPv6 Router Solicitation message to the all-routers multicast FF02::2',
+  'Router replies with an ICMPv6 Router Advertisement to FF02::1 containing the /64 prefix and O flag',
+  'Host forms its global unicast address from the /64 prefix and queries DHCPv6 for DNS servers'],
+ start:[2,0,3,1],
+ e:'IPv6 호스트가 부팅하면 ① 먼저 스스로 <b>Link-Local(<code>FE80::/10</code>)</b> 주소를 만들고 ICMPv6 NS로 <b>DAD(중복 주소 검사)</b>를 수행해 링크 통신 자격을 얻어요. ② 그다음 주기적 광고를 기다리지 않고 모든 라우터 멀티캐스트(<b><code>FF02::2</code></b>)로 <b>RS(Router Solicitation)</b>를 보내요. ③ 라우터가 모든 노드 멀티캐스트(<b><code>FF02::1</code></b>)로 <code>/64</code> 프리픽스·기본 게이트웨이(라우터의 LLA)·플래그가 담긴 <b>RA(Router Advertisement)</b>를 응답해요. ④ 호스트는 받은 <code>/64</code> 프리픽스에 자신의 64비트 ID를 붙여 GUA를 완성하고, O 플래그에 따라 <b>Stateless DHCPv6</b>에서 DNS 서버 정보만 추가로 받아 와요.',
+ key:'LLA 생성·DAD → RS(FF02::2) → RA(FF02::1, /64 프리픽스) → GUA 완성 + Stateless DHCPv6(DNS)'},
+{id:'v5',topic:'SLAAC & Neighbor Discovery',type:'mc',topo:ndpLanT({bad:'pcb'}),
+ ex:{t:'NDP Address Resolution on VLAN 10',c:'Source Host : PC-A  (2001:DB8:1:10::A1/64)\nTarget Host : PC-B  (2001:DB8:1:10::<span class="e">2B:4F10</span>/64)\nPC-A IPv6 neighbor cache: empty'},
+ stem:'Refer to the exhibit. PC-A must resolve the Layer 2 MAC address of PC-B before sending an IPv6 packet. To which destination IPv6 address does PC-A send the ICMPv6 Neighbor Solicitation message?',
+ o:['FF02::1:FF2B:4F10','FF02::2','FF02::1','FFFF:FFFF:FFFF:FFFF:FFFF:FFFF:FFFF:FFFF'],a:0,
+ e:'IPv6에는 브로드캐스트와 ARP가 없어요! 대신 ICMPv6 기반 <b>NDP(Neighbor Discovery Protocol)</b>의 NS/NA 메시지를 쓰며, 링크의 모든 호스트를 깨우지 않기 위해 대상 IPv6 주소의 <b>하위 24비트</b>를 붙인 <b>Solicited-Node Multicast(<code>FF02::1:FFxx:xxxx</code>)</b>로 Neighbor Solicitation을 보내요. PC-B 주소의 끝 두 블록이 <code>002B:4F10</code>이므로 하위 24비트는 <code>2B:4F10</code>이고, 목적지는 <b><code>FF02::1:FF2B:4F10</code></b>이 돼요. B(<code>FF02::2</code>)는 모든 라우터, C(<code>FF02::1</code>)는 모든 노드 멀티캐스트이고, D 같은 브로드캐스트 주소는 IPv6에 존재하지 않아요.',
+ key:'ARP 대체 = ICMPv6 NS/NA · 목적지는 Solicited-Node Multicast (FF02::1:FF + 하위 24비트)'},
+{id:'v6',topic:'SLAAC & Neighbor Discovery',type:'multi',n:2,topo:null,
+ stem:'Which two statements accurately describe IPv6 link-local addresses and Cisco IOS interface addressing? (Choose two.)',
+ o:[
+  'The same manual link-local address (such as FE80::1) can be configured on multiple interfaces of the same router',
+  'Configuring a second global unicast IPv6 address on a Cisco router interface overwrites the existing global unicast address',
+  'Routers forward packets with a link-local source address across WAN links once ipv6 unicast-routing is enabled',
+  'IPv6 link-local addresses belong to the FE80::/10 prefix range (FE80:: through FEBF::)',
+  'OSPFv3 requires a global unicast address on every transit link because it cannot form adjacencies with link-local addresses'],a:[0,3],
+ e:'<b>Link-Local 주소</b>는 <b><code>FE80::/10</code></b> 대역(상위 10비트 <code>1111 1110 10</code> 고정 → <code>FE80::</code>~<code>FEBF::</code>)이며, 오직 <b>해당 로컬 링크 안에서만 유효</b>하고 라우터가 절대 다른 링크로 포워딩하지 않아요(C 오답). 따라서 한 라우터의 모든 인터페이스에 똑같이 <code>fe80::1</code>을 수동 지정해도 링크가 다르므로 전혀 충돌하지 않고 게이트웨이 관리가 쉬워져요(A 정답). 또한 IPv6 인터페이스는 IPv4와 달리 새 GUA를 추가해도 기존 주소를 덮어쓰지 않고 <b>여러 개의 GUA/ULA를 동시에</b> 가질 수 있어요(B 오답). OSPFv3 등 IPv6 라우팅 프로토콜은 GUA 없이도 Link-Local 주소만으로 이웃을 맺어요(E 오답).',
+ key:'FE80::/10(FE80~FEBF) · 라우터 통과 불가 → 여러 포트에 같은 FE80::1 재사용 가능 · 복수 GUA 공존'},
+{id:'s1',topic:'IPv6 routing',type:'simlet',topo:v6RouteT({bad:'wan'}),dev:SA,
+ stem:'Refer to the topology. PC-A on the HQ LAN configures its IPv6 address via SLAAC from R1. SRV (2001:DB8:20:1::50/64) is connected to R2 on the Branch Server LAN. PC-A can ping R1, and SRV can ping R2, but PC-A cannot ping SRV. Use the console on R1 and R2 to answer the questions.',
+ subs:[
+  {s:'R1 GigabitEthernet0/0 uses EUI-64 to generate its IPv6 interface ID. Based on R1\'s output, what is the burned-in MAC address of R1 GigabitEthernet0/0?',
+   o:['ca01.2f24.0008','c801.2f24.0008','ca01.2fff.fe24','c801.2f24.8000'],a:0,
+   e:'R1에서 <code>show ipv6 interface brief</code>(또는 <code>show ipv6 interface g0/0</code>)를 치면 Gi0/0 주소가 <code>2001:DB8:10:1:<b>C801:2FFF:FE24:8</b></code>이에요. 마지막 블록의 생략된 앞자리 0을 복원하면 <code>C801:2FFF:FE24:0008</code>이고, 가운데 <code>FFFE</code>를 빼면 <code>C801.2F24.0008</code>, 첫 바이트의 7번째 비트를 다시 뒤집으면(<code>C8</code> XOR <code>02</code> = <code>CA</code>) 실제 MAC 주소는 <b><code>ca01.2f24.0008</code></b>이에요.'},
+  {s:'Which IPv6 address does PC-A learn and install as its default gateway via SLAAC?',
+   o:['FE80::C801:2FFF:FE24:8','2001:DB8:10:1:C801:2FFF:FE24:8','FE80::1','FF02::2'],a:0,
+   e:'SLAAC에서 라우터가 보내는 ICMPv6 RA(Router Advertisement)의 출발지는 항상 해당 인터페이스의 <b>Link-Local 주소</b>이고, 호스트는 이 Link-Local 주소를 기본 게이트웨이로 등록해요(Global Unicast 주소가 아니에요!). R1의 <code>show ipv6 interface brief</code>를 보면 <code>FE80::1</code>은 R2 쪽인 <b>Gi0/1</b>에 있고, PC-A가 붙은 <b>Gi0/0</b>의 Link-Local은 <b><code>FE80::C801:2FFF:FE24:8</code></b>이에요.'},
+  {s:'Why does an IPv6 ping from PC-A (2001:DB8:10:1::10) to SRV (2001:DB8:20:1::50) fail, and which configuration fixes it?',
+   o:['R2 has no route back to 2001:DB8:10:1::/64; configure ipv6 route 2001:db8:10:1::/64 GigabitEthernet0/0 fe80::1 on R2','R2 has no route back to 2001:DB8:10:1::/64; configure ipv6 route 2001:db8:10:1::/64 fe80::1 on R2','R2 uses FE80::2 on both Gi0/0 and Gi0/1, causing a duplicate link-local address conflict','R1 is missing a route to 2001:DB8:20:1::/64; configure ipv6 route 2001:db8:20:1::/64 2001:db8:10:12::2 on R1'],a:0,
+   e:'R1의 <code>show ipv6 route</code>에는 이미 <code>S 2001:DB8:20:1::/64 via FE80::2, GigabitEthernet0/1</code>이 있어서 요청 패킷은 SRV까지 잘 가요. 반면 R2의 <code>show ipv6 route</code>를 보면 Connected/Local만 5개 있고 <b><code>2001:DB8:10:1::/64</code>로 돌아올 경로도, 기본 경로(<code>::/0</code>)도 빠져 있어요</b>! R1 Gi0/1의 Link-Local(<code>FE80::1</code>)을 넥스트홉으로 쓸 때는 반드시 R2의 출구 인터페이스(<code>GigabitEthernet0/0</code>)를 함께 지정해야 해요(B는 출구 인터페이스가 빠져 IOS가 거부함, C는 서로 다른 링크에 <code>FE80::2</code>를 재사용하는 정상 구성).'}],
+ key:'show ipv6 int brief로 EUI-64·포트별 LLA 확인 · show ipv6 route로 양방향 경로 및 LLA 출구 포트 점검'},
+{id:'v7',topic:'IPv6 routing',type:'cli',topo:ndpLanT({r1:'Gi0/1 → EUI-64',mid:'2001:db8:1:20::/64',pca:'SLAAC host',pcb:'SLAAC host',bad:'r1'}),
+ pre:'R1# configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.\nR1(config)# interface GigabitEthernet0/1',
+ ex:{t:'Requirement',c:'Assign an IPv6 global unicast address from the 2001:DB8:1:20::/64 subnet\nto R1 GigabitEthernet0/1 so that the router derives its 64-bit interface ID\nautomatically from the interface MAC address.'},
+ stem:'Refer to the exhibit. Enter the interface configuration command that completes this task.',
+ prompt:'R1(config-if)#',ok:[/^ipv6\s+add(r(e(s(s)?)?)?)?\s+2001:0?db8:0*1:0*20::\/64\s+eui-64$/],ans:'ipv6 address 2001:db8:1:20::/64 eui-64',
+ how:'아래 터미널에 명령을 입력하고 Enter를 누르세요.',
+ e:'인터페이스 모드에서 64비트 프리픽스 뒤에 <code>eui-64</code> 키워드를 붙여 <code>ipv6 address 2001:db8:1:20::/64 eui-64</code>로 입력해요. 이때 프리픽스 끝의 <b><code>::</code>를 빼먹고</b> <code>2001:db8:1:20/64</code>라고 쓰거나 <code>eui-64</code>의 하이픈(<code>-</code>)을 빼먹는 것이 시험에서 가장 흔한 문법 실수예요.',
+ key:'EUI-64 설정 문법: ipv6 address <prefix>::/64 eui-64 (::와 하이픈 필수!)'},
+{id:'v8',topic:'IPv6 routing',type:'mc',topo:null,
+ ex:{t:'R1# show ipv6 route',c:'S   ::/0 [1/0]\n     via 2001:DB8:FFFF::2\n<span class="e">S   2001:DB8:50::/48 [1/0]\n     via FE80::2, GigabitEthernet0/0</span>\nO   2001:DB8:50:10::/64 [110/20]\n     via FE80::3, GigabitEthernet0/1\nO   2001:DB8:50:20::/64 [110/20]\n     via FE80::4, GigabitEthernet0/2\nC   2001:DB8:1:1::/64 [0/0]\n     via GigabitEthernet0/3, directly connected\nL   2001:DB8:1:1::1/128 [0/0]\n     via GigabitEthernet0/3, receive'},
+ stem:'Refer to the exhibit. R1 receives a packet destined for 2001:DB8:50:12::100. How does R1 forward the packet, and what does the /128 route entry on GigabitEthernet0/3 represent?',
+ o:[
+  'Forwards it out GigabitEthernet0/0 to FE80::2; the /128 entry is the local host route for R1\'s own Gi0/3 address',
+  'Forwards it out GigabitEthernet0/1 to FE80::3 because OSPFv3 (/64) has a longer prefix than /48',
+  'Forwards it to 2001:DB8:FFFF::2 because routes with link-local next-hops cannot forward global unicast packets',
+  'Forwards it out GigabitEthernet0/0 to FE80::2; the /128 entry indicates a misconfigured prefix length on Gi0/3'],a:0,
+ e:'패킷 전달은 IPv6에서도 항상 <b>일치하는 경로 중 최장 프리픽스(Longest Prefix Match)</b>가 1순위예요. 목적지 <code>2001:DB8:50:<b>12</b>::100</code>은 네 번째 블록이 <code>12</code>이므로 OSPF의 <code>:10::/64</code>나 <code>:20::/64</code>와는 일치하지 않고, 일치하는 경로(<code>::/0</code>과 <code>2001:DB8:50::/48</code>) 중 가장 긴 <b><code>/48</code></b> 요약 경로를 따라 <code>Gi0/0</code>의 <code>FE80::2</code>로 전달돼요(Link-Local 넥스트홉으로 GUA 패킷을 넘기는 것은 IPv6의 표준 동작!). 또한 인터페이스에 <code>/64</code> 주소를 넣으면 서브넷 전체인 <b>Connected(<code>C</code>, <code>/64</code>)</b>와 라우터 자기 자신 주소인 <b>Local(<code>L</code>, <code>/128</code>)</b> 경로가 자동 생성돼요(IPv4의 <code>L /32</code>에 대응).',
+ key:'일치 여부 먼저 확인 후 최장 프리픽스 매칭 · IPv6 Local(L) 경로 마스크는 /128'},
+{id:'v9',topic:'IPv6 routing',type:'click',topo:llaClickT({bad:'isp'}),
+ hits:['R1:Gi0/0','R1:Gi0/1','R1:Gi0/2','R3:Gi0/0'],a:'R1:Gi0/2',
+ ex:{t:'Neighbor Link-Local Addressing & Static Route Command',c:'R2 Gi0/0 (MPLS PE)  : FE80::2\nR3 Gi0/0 (ISP Edge) : FE80::2\nR4 Se0/0/0 (Partner): FE80::2\n\nRequirement: Configure an IPv6 default static route on R1 toward the ISP Edge (R3):\nR1(config)# ipv6 route ::/0 <exit-interface> FE80::2'},
+ stem:'Refer to the exhibit. Because multiple neighbors use FE80::2 on their links to R1, R1 requires an outgoing interface in the route command. Which interface must be specified as <exit-interface>?',
+ how:'토폴로지의 포트 이름표를 누르거나 아래 버튼에서 고르세요.',
+ lab:{'R1:Gi0/0':'R1 Gi0/0','R1:Gi0/1':'R1 Gi0/1','R1:Gi0/2':'R1 Gi0/2','R3:Gi0/0':'R3 Gi0/0'},
+ e:'이 토폴로지는 왜 Link-Local 넥스트홉에 출구 인터페이스가 필수인지 한눈에 보여 줘요! R2·R3·R4가 모두 각자의 링크에서 <code>FE80::2</code>를 쓰고 있기 때문에, <code>ipv6 route ::/0 FE80::2</code>만 치면 R1은 어느 링크의 <code>FE80::2</code>인지 알 수 없어 <code>% Interface has to be specified for a link-local nexthop</code> 오류를 내요. 이때 넣는 인터페이스는 <b>R1에서 패킷이 빠져나가는 자신의 출구 포트</b>인 <b><code>R1 Gi0/2</code></b>예요(상대방 라우터 포트인 <code>R3 Gi0/0</code>를 적는 함정에 주의!).',
+ key:'Link-Local 넥스트홉 = 반드시 내 라우터(R1)의 출구 인터페이스 + 상대의 FE80:: 주소'},
+{id:'s2',topic:'IPv6 routing',type:'simlet',topo:dualWanT({badNode:'BR1'}),dev:SB,
+ stem:'Refer to the topology. The enterprise recently added IPv6 (Dual Stack) across HQ and BR1. IPv4 works everywhere, and HQ hosts work normally on IPv6, but Branch Users (2001:DB8:200:1::/64) fail to obtain IPv6 addresses via SLAAC and cannot pass IPv6 traffic through BR1. In addition, HQ has an IPv6 routing issue toward Branch VoIP (2001:DB8:200:2::/64). Use the console on HQ and BR1 to answer the questions.',
+ subs:[
+  {s:'All interfaces on BR1 show [up/up] with valid IPv6 addresses, yet BR1 neither sends SLAAC Router Advertisements nor forwards IPv6 packets. What is the cause?',
+   o:['ipv6 unicast-routing is not enabled globally on BR1','BR1 is missing an IPv6 default route toward HQ','Configuring FE80::2 on all three BR1 interfaces disables Neighbor Discovery','BR1 GigabitEthernet0/0 is missing an IPv4 address for Dual Stack'],a:0,
+   e:'BR1에서 <code>show running-config</code>를 보면 주소와 <code>ipv6 route ::/0 2001:DB8:0:12::1</code>까지 다 들어 있지만 전역 명령인 <b><code>ipv6 unicast-routing</code>이 빠져 있어요</b>! Cisco IOS는 IPv6 라우팅이 기본 비활성화라서, 이를 켜기 전에는 <code>show ipv6 interface g0/1</code>의 멀티캐스트 목록에 <b><code>FF02::2</code>(All-Routers)도 없고 RA도 보내지 않으며</b> 서브넷 간 IPv6 패킷을 전혀 포워딩하지 않아요.'},
+  {s:'Once ipv6 unicast-routing is enabled on BR1, how will HQ currently handle an IPv6 packet from HQ-LAN destined for a Branch VoIP phone at 2001:DB8:200:2::20?',
+   o:['HQ will match ::/0 and forward the packet out GigabitEthernet0/2 toward ISP-A (2001:DB8:FFFF:1::2)','HQ will forward the packet out GigabitEthernet0/0 to BR1 (2001:DB8:0:12::2)','HQ will drop the packet and return an ICMPv6 destination unreachable message','HQ will load-balance the packet across GigabitEthernet0/2 and Serial0/0/0'],a:0,
+   e:'HQ의 <code>show ipv6 route</code>를 보면 BR1 쪽 정적 경로가 <code>S 2001:DB8:200:<b>1</b>::/64 via 2001:DB8:0:12::2</code> 하나뿐이고 <code>2001:DB8:200:<b>2</b>::/64</code>(또는 <code>2001:DB8:200::/48</code> 요약 경로)가 빠져 있어요! 구체 경로가 없지만 HQ에 <code>S ::/0 via 2001:DB8:FFFF:1::2</code> 기본 경로가 있으므로, 패킷이 버려지지 않고 <b>ISP-A 쪽으로 잘못 새어 나가요</b>.'},
+  {s:'Based on HQ\'s configuration and routing table, which Internet redundancy model is deployed on HQ and why does only one ::/0 route appear in show ipv6 route?',
+   o:['Dual-Homed (two links to ISP-A); the second ::/0 route uses administrative distance 200 as a floating static route','Multihomed (two different ISPs); Cisco IOS does not support ECMP for IPv6 static routes','Dual-Multihomed; Serial0/0/0 is currently administratively shut down','Single-Homed; Serial0/0/0 has no IPv6 address configured'],a:0,
+   e:'HQ의 <code>show running-config</code>에서 <code>Gi0/2</code>와 <code>Se0/0/0</code>의 description을 보면 두 회선 모두 <b>동일한 단일 통신사(ISP-A)</b>에 연결된 <b>Dual-Homed</b> 구조예요(두 개의 다른 ISP에 연결해야 Multihomed). 또한 두 번째 기본 경로에 <code>ipv6 route ::/0 2001:DB8:FFFF:2::2 <b>200</b></code>으로 기본 AD(1)보다 큰 <b>AD 200(Floating Static Route)</b>을 주었기 때문에, 주 회선이 살아 있는 동안에는 라우팅 테이블에 올라오지 않고 백업으로 대기해요.'}],
+ key:'ipv6 unicast-routing 누락 → FF02::2·RA·포워딩 모두 꺼짐 · 빠진 서브넷 + ::/0 = ISP로 유출'},
+{id:'w1',topic:'WAN & VPN architectures',type:'mc',topo:mplsT({}),
+ ex:{t:'Enterprise Data Center Interconnect Requirement',c:'Site-A Cluster Node: 10.50.10.11/24 (VLAN 50)\nSite-B Cluster Node: 10.50.10.12/24 (VLAN 50)\nConstraint 1: Both sites must share the <span class="e">same 10.50.10.0/24 IP subnet</span> for L2 failover.\nConstraint 2: Customer CE routers must not run MPLS.'},
+ stem:'Refer to the exhibit. Which WAN service meets all of the enterprise requirements?',
+ o:['Layer 3 MPLS VPN','Layer 2 MPLS VPN (VPLS or VPWS)','PPPoE over DSL broadband','Standard IPsec Site-to-Site VPN'],a:1,
+ e:'MPLS VPN은 통신사 코어의 P·PE 라우터가 라벨 스위칭을 처리하므로 고객의 CE 라우터는 MPLS를 실행할 필요가 없어요. 그중 원격 지사들이 <b>동일한 IP 서브넷(<code>10.50.10.0/24</code>)을 공유</b>하며 통신사 망을 거대한 L2 스위치(다대다 <b>VPLS</b>)나 투명한 점대점 L2 회선(<b>VPWS</b>)처럼 써야 할 때는 <b>Layer 2 MPLS VPN</b>을 선택해요. 반면 <b>Layer 3 MPLS VPN</b>(A)은 CE와 PE가 L3 라우팅 피어링을 맺고 지사마다 서로 다른 IP 서브넷을 써요.',
+ key:'같은 서브넷 공유(통신사 망 = 투명한 스위치) → L2 MPLS VPN(VPLS/VPWS) · 지사별 다른 서브넷 + CE-PE 라우팅 → L3 MPLS VPN'},
+{id:'w2',topic:'WAN & VPN architectures',type:'multi',n:2,topo:null,
+ stem:'An enterprise interconnects branch routers over the public Internet and also supports traveling employees connecting from laptops. Which two statements accurately describe VPN technologies? (Choose two.)',
+ o:[
+  'Pure IPsec site-to-site tunnels do not support multicast traffic, so GRE over IPsec (or IPsec VTI) is used to run OSPFv3 or EIGRP over the VPN',
+  'Remote access VPNs commonly use SSL/TLS with client software on user endpoints to connect to a headquarters VPN gateway',
+  'Standard GRE tunnels encrypt payload traffic with AES by default without needing IPsec',
+  'Site-to-site IPsec VPNs require VPN client software to be installed on every workstation in each branch office',
+  'Cisco DMVPN requires manually configuring static point-to-point tunnels between every pair of spoke routers'],a:[0,1],
+ e:'<b>순수 IPsec Site-to-Site 터널</b>은 유니캐스트만 암호화해 실어 나르고 <b>멀티캐스트를 지원하지 않아서</b> OSPF/EIGRP Hello 패킷을 넘길 수 없어요. 그래서 멀티캐스트·다중 프로토콜을 지원하는 <b>GRE 터널을 IPsec으로 감싼 GRE over IPsec</b>(또는 IPsec VTI)을 써요(A 정답; 단, 순수 GRE 자체는 암호화 기능이 전혀 없으므로 C는 오답!). 재택·출장 사용자의 <b>Remote Access VPN</b>은 단말 클라이언트로 본사 게이트웨이에 접속하며 주로 <b>SSL/TLS</b>를 써요(B 정답). Site-to-Site VPN은 라우터/방화벽끼리 맺으므로 사내 PC에 클라이언트가 필요 없고(D 오답), <b>DMVPN</b>은 Hub-and-Spoke 설정만으로 Spoke 간 동적 터널을 맺어 줘요(E 오답).',
+ key:'순수 IPsec = 멀티캐스트 불가 → GRE over IPsec 사용(GRE 자체는 비암호화) · Remote Access = SSL/TLS 클라이언트'},
+{id:'w3',topic:'WAN & VPN architectures',type:'match',topo:null,
+ cats:['Dedicated Leased Line','MPLS VPN','DSL Broadband'],
+ items:[
+  ['Point-to-point physical circuit with dedicated symmetric bandwidth, strict SLA, high cost, and slow provisioning',0],
+  ['Traditional TDM serial standards include T1 (1.544 Mbps, 24 channels) and E1 (2.048 Mbps, 30 channels)',0],
+  ['Provider P and PE routers forward traffic using labels while customer CE routers remain MPLS-unaware',1],
+  ['Offers any-to-any virtual private WAN connectivity with class-of-service SLAs over shared carrier infrastructure',1],
+  ['Terminates at a carrier DSLAM and typically uses PPPoE for session authentication on the customer modem or router',2],
+  ['Low-cost consumer link without enterprise SLAs; used by small offices or as an Internet VPN backup circuit',2]],
+ stem:'Drag each WAN connectivity characteristic to the technology it describes.',
+ how:'카드를 끌어다 놓거나, 카드를 누른 뒤 상자를 누르세요.',
+ e:'<b>Leased Line(전용선)</b>은 두 지점 간 고정·독점 대칭 대역폭과 높은 SLA를 보장하지만 비싸고 개통이 오래 걸려요(북미 <b>T1</b> 1.544Mbps/24채널·T3 45Mbps, 유럽 <b>E1</b> 2.048Mbps/30채널·E3 34Mbps). <b>MPLS VPN</b>은 통신사 공유 코어(P/PE) 위에서 고객별 가상 사설망과 등급별 SLA, 기본 Full Mesh 연결을 제공해요. <b>DSL 브로드밴드</b>는 전화선을 통해 통신사 <b>DSLAM</b>에 붙으며 인증·세션 관리에 <b>PPPoE</b>를 쓰고, 기업용 SLA는 없지만 저렴해서 소규모 지사나 인터넷 VPN 백업 회선으로 많이 써요. (참고: 장거리 광전송에서 한 광섬유에 여러 파장을 싣는 기술은 <b>DWDM</b>이에요.)',
+ key:'Leased Line = 독점·T1/E1 · MPLS = 공유 코어(P/PE) + 가상 사설망 · DSL = PPPoE + DSLAM(저비용 백업)'},
+{id:'w4',topic:'WAN & VPN architectures',type:'mc',topo:null,
+ ex:{t:'Enterprise Internet Edge Designs',c:'Site         WAN Circuits        Connected Providers\nBranch-A     1 circuit           ISP-1\nBranch-B     2 circuits          ISP-1\n<span class="e">Regional     2 circuits          ISP-1 (1 link), ISP-2 (1 link)</span>\nHQ-Core      4 circuits          ISP-1 (2 links), ISP-2 (2 links)'},
+ stem:'Refer to the exhibit. Which option correctly classifies the Internet redundancy topologies of Branch-B, Regional, and HQ-Core?',
+ o:[
+  'Branch-B is dual-homed, Regional is multihomed, and HQ-Core is dual-multihomed',
+  'Branch-B is multihomed, Regional is dual-homed, and HQ-Core is full-mesh',
+  'Branch-B and Regional are both dual-homed because each site terminates exactly two WAN circuits',
+  'Branch-B is single-homed redundant, Regional is dual-multihomed, and HQ-Core is partial-mesh'],a:0,
+ e:'인터넷 회선 이중화(Homing) 4모델은 <b>"ISP가 몇 곳인가"</b>와 <b>"ISP당 회선이 몇 개인가"</b>로 구분해요! ① <b>Single-Homed</b>: ISP 1곳, 회선 1개(Branch-A). ② <b>Dual-Homed</b>: <b>ISP 1곳에 회선 2개</b>(Branch-B — 회선/포트 장애는 막지만 ISP-1 자체가 죽으면 끊김). ③ <b>Multihomed</b>: <b>서로 다른 ISP 2곳 이상에 각 1회선</b>(Regional — ISP 한 곳이 통째로 장애 나도 생존!). ④ <b>Dual-Multihomed</b>: <b>ISP 2곳 이상에 각각 2회선씩</b>(HQ-Core — 최고 가용성·최고 비용). 회선 개수만 보고 Dual-Homed와 Multihomed를 헷갈리는 B·C가 시험 단골 함정이에요.',
+ key:'ISP 1곳 × 2회선 = Dual-Homed · ISP 2곳 × 각 1회선 = Multihomed · ISP 2곳 × 각 2회선 = Dual-Multihomed'},
+{id:'sim',topic:'IPv6 routing',type:'sim',topo:simV6T({}),
+ stem:'Refer to the topology. R1 is being upgraded to Dual Stack. GigabitEthernet0/0 (HQ LAN, 10.10.1.1/24) and GigabitEthernet0/1 (WAN to ISP, 203.0.113.1/30) are already active with IPv4. Configure R1 to meet all four IPv6 requirements: (1) Enable IPv6 unicast packet forwarding globally on R1. (2) On GigabitEthernet0/0, configure the global unicast address 2001:db8:10:1::1/64 and the manual link-local address fe80::1. (3) On GigabitEthernet0/1, configure the global unicast address 2001:db8:0:12::1/64. (4) Configure an IPv6 default static route (::/0) toward the ISP router using the ISP\'s link-local address FE80::2. Save the configuration when you are done.',
+ how:'콘솔에서 R1에 직접 설정하세요. <code>?</code>로 명령 목록, <code>show ipv6 interface brief</code>, <code>show ipv6 route</code>, <code>ping 2001:db8:ffff::8</code>로 확인할 수 있어요.',
+ e:'정석 설정 순서: <code>enable</code> → <code>configure terminal</code> → <code>ipv6 unicast-routing</code>(기본 꺼져 있으므로 반드시 활성화!) → <code>interface GigabitEthernet0/0</code> → <code>ipv6 address 2001:db8:10:1::1/64</code> → <code>ipv6 address fe80::1 link-local</code>(link-local에는 <code>/64</code>를 붙이지 않음!) → <code>interface GigabitEthernet0/1</code> → <code>ipv6 address 2001:db8:0:12::1/64</code> → <code>exit</code> → <code>ipv6 route ::/0 GigabitEthernet0/1 fe80::2</code>(넥스트홉이 Link-Local이므로 출구 인터페이스 <code>GigabitEthernet0/1</code> 필수!) → <code>end</code> → <code>copy running-config startup-config</code>.',
+ key:'ipv6 unicast-routing + 인터페이스 GUA/LLA + ipv6 route ::/0 <출구포트> fe80::2 + 저장'}
+];
+
+/* ---------- topology drawing ---------- */
+let EXAM=false;
+function dev(n,bad){
+  const g=bad&&!EXAM?'<ellipse cx="0" cy="4" rx="56" ry="38" fill="none" stroke="#e8452c" stroke-width="2.5" stroke-dasharray="6 5" class="pulse"/>':'';
+  const c=EXAM?{rt:'#9aa1ab',rb:'#5d646e',rd:'#3d434b',st:'#b7bdc6',sf:'#6b7280',sd:'#4b5059',ln:'#222',sc:'#cfd5dd',scr:'#8d96a3'}:{rt:'#5b8ff0',rb:'url(#gR)',rd:'#0f2b66',st:'#6b9cff',sf:'url(#gS)',sd:'#122f6b',ln:'#a9c6ff',sc:'#2f5fbf',scr:'#4f8cff'};
+  let b='';
+  if(n.t==='router')b=`<ellipse cx="0" cy="14" rx="38" ry="12" fill="${c.rd}"/><rect x="-38" y="-4" width="76" height="18" fill="${c.rb}"/><ellipse cx="0" cy="-4" rx="38" ry="12" fill="${c.rt}" stroke="${EXAM?'#555':'#a9c6ff'}" stroke-width="1"/>
+   <path d="M-28 -4h12M28 -4h-12M-6 -13l-6 -3M6 5l6 3" stroke="#fff" stroke-width="2.2" stroke-linecap="round" marker-end="url(#wa)"/>`;
+  else if(n.t==='switch'||n.t==='l3')b=`<polygon points="-46,-6 -30,-20 46,-20 30,-6" fill="${c.st}"/><rect x="-46" y="-6" width="76" height="26" fill="${c.sf}"/><polygon points="30,-6 46,-20 46,6 30,20" fill="${c.sd}"/>
+   <path d="M-28 -10h20M18 -16h-20" stroke="#fff" stroke-width="2" stroke-linecap="round" marker-end="url(#wa)"/>
+   ${n.t==='l3'?`<circle cx="-8" cy="7" r="8" fill="${c.rd}" stroke="${c.ln}"/><text x="-8" y="7" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#fff">L3</text>`:`<g fill="${c.sc}">${[-38,-28,-18,-8,2,12].map(x=>`<rect x="${x}" y="4" width="6" height="4" rx="1"/>`).join('')}</g>`}`;
+  else if(n.t==='pc')b=`<rect x="-26" y="-24" width="52" height="34" rx="4" fill="${EXAM?'#e4e7ec':'#1b2a55'}" stroke="${EXAM?'#444':'#a9c6ff'}"/><rect x="-21" y="-19" width="42" height="24" rx="2" fill="${c.sc}"/><path d="M-21 -19h42v8c-14 4-28 0-42 6z" fill="${c.scr}" opacity=".6"/><rect x="-5" y="10" width="10" height="7" fill="${EXAM?'#777':'#33467f'}"/><rect x="-16" y="17" width="32" height="5" rx="2" fill="${EXAM?'#555':'#4a5d99'}"/>`;
+  else if(n.t==='server')b=`<rect x="-20" y="-28" width="40" height="54" rx="4" fill="${EXAM?'#9aa1ab':'#2c62c9'}" stroke="${EXAM?'#444':'#a9c6ff'}"/><rect x="-14" y="-20" width="28" height="5" rx="1" fill="${EXAM?'#e4e7ec':'#a9c6ff'}"/><rect x="-14" y="-11" width="28" height="5" rx="1" fill="${EXAM?'#e4e7ec':'#a9c6ff'}"/><circle cx="9" cy="16" r="3" fill="${EXAM?'#333':'#4fc1c6'}"/>`;
+  else if(n.t==='printer')b=`<rect x="-26" y="-8" width="52" height="24" rx="4" fill="${EXAM?'#9aa1ab':'#2c62c9'}" stroke="${EXAM?'#444':'#a9c6ff'}"/><rect x="-16" y="-22" width="32" height="15" fill="${EXAM?'#fff':'#e9eefc'}" stroke="${EXAM?'#444':'#a9c6ff'}"/><rect x="-16" y="10" width="32" height="12" fill="${EXAM?'#fff':'#e9eefc'}" stroke="${EXAM?'#444':'#a9c6ff'}"/>`;
+  else if(n.t==='cloud')b=`<g fill="${EXAM?'#f1f3f6':'#24366f'}" stroke="${EXAM?'#666':'#5b73bd'}"><ellipse cx="-22" cy="4" rx="22" ry="15"/><ellipse cx="20" cy="4" rx="24" ry="16"/><ellipse cx="0" cy="-8" rx="24" ry="17"/></g><ellipse cx="0" cy="4" rx="34" ry="12" fill="${EXAM?'#f1f3f6':'#24366f'}"/>`;
+  const lx=n.lp==='r'?56:n.lp==='l'?-56:0,ly=n.lp==='b'?44:-4,an=n.lp==='r'?'start':n.lp==='l'?'end':'middle';
+  const lab=`<text x="${lx}" y="${ly}" text-anchor="${an}" font-family="${EXAM?'Arial':'Red Hat Display'}" font-weight="800" font-size="16" fill="${EXAM?'#111':'#fff'}">${esc(n.n)}</text>`+(n.s?`<text x="${lx}" y="${ly+17}" text-anchor="${an}" font-size="12.5" fill="${EXAM?'#333':'#a3b2dc'}">${esc(n.s)}</text>`:'');
+  return `<g transform="translate(${n.x},${n.y})">${g}${b}${lab}</g>`;
+}
+function pill(x,y,t,hit,col){
+  const w=t.length*7.4+16;
+  const inner=`<rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="${EXAM?2:6}" fill="${EXAM?'#fff':'#0a1230'}" stroke="${col||(EXAM?'#666':'#3a4c8c')}" stroke-width="1"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="${EXAM?'Arial':'Red Hat Mono'}" font-size="12" fill="${EXAM?'#111':'#e9eefc'}">${esc(t)}</text>`;
+  return hit?`<g class="hit" tabindex="0" role="button" aria-label="${esc(hit.replace(':',' '))}" data-hit="${esc(hit)}">${inner}</g>`:inner;
+}
+function topoSVG(T,q,st){
+  if(!T)return '';
+  const N={};T.nodes.forEach(n=>N[n.id]=n);
+  let L='',P='';
+  T.links.forEach(l=>{
+    const A=N[l.a],B=N[l.b];
+    if(l.bad&&!EXAM)L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#e8452c" stroke-width="16" opacity=".28" stroke-linecap="round" class="pulse"/>`;
+    if(EXAM)L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#222" stroke-width="${l.k==='trunk'?3:1.6}"/>`;
+    else if(l.k==='trunk'){
+      L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#2a3a75" stroke-width="9" stroke-linecap="round"/>`;
+      const n=l.v.length,d=9;
+      l.v.forEach((v,i)=>L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${VC[v]||'#ccc'}" stroke-width="4" stroke-dasharray="${d} ${d*(n-1)}" stroke-dashoffset="${-i*d}"/>`);
+    }else{
+      const c=l.k==='routed'?'#d7e2ff':(VC[l.v[0]]||'#ccc');
+      L+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>`;
+    }
+    const at=t=>[A.x+(B.x-A.x)*t,A.y+(B.y-A.y)*t];
+    const isClick=q&&q.type==='click';
+    const hitOf=(node,port)=>isClick&&!st&&q.hits.includes(node+':'+port)?node+':'+port:null;
+    const colOf=(node,port)=>{const id=node+':'+port;if(!st||!isClick||EXAM)return null;if(id===q.a)return '#4fc1c6';if(id===st.v)return '#e8452c';return null};
+    if(l.pa){const[x,y]=at(.3);P+=pill(x,y,l.pa,hitOf(l.a,l.pa),colOf(l.a,l.pa));}
+    if(l.pb){const[x,y]=at(.7);P+=pill(x,y,l.pb,hitOf(l.b,l.pb),colOf(l.b,l.pb));}
+    const toPc=l.k==='access'&&B.t==='pc';
+    if(l.mid||l.k==='access'){const[x,y]=at(toPc?.66:.5);const t=l.k==='access'?(toPc?'':'access ')+'VLAN '+l.v[0]:l.mid;const dx=toPc?(B.x<A.x?-12:12):16;
+      P+=`<text x="${x+dx}" y="${y}" text-anchor="${dx<0?'end':'start'}" dominant-baseline="central" font-size="12.5" font-weight="600" fill="${EXAM?'#333':l.k==='access'?VC[l.v[0]]:'#a3b2dc'}">${esc(t)}</text>`;}
+  });
+  const D=T.nodes.map(n=>dev(n,T.badNode===n.id)).join('');
+  const xs=T.nodes.map(n=>n.x),ys=T.nodes.map(n=>n.y);
+  const lw=n=>Math.max((n.n||'').length*9.5,(n.s||'').length*7)+8;
+  const bx=T.nodes.map(n=>n.lp==='l'?[n.x-56-lw(n),n.x+60]:n.lp==='r'?[n.x-60,n.x+56+lw(n)]:[n.x-Math.max(60,lw(n)/2),n.x+Math.max(60,lw(n)/2)]);
+  const vx=Math.min(...bx.map(b=>b[0]))-12,vy=Math.min(...ys)-48,vw=Math.max(...bx.map(b=>b[1]))+12-vx,vh=Math.max(...T.nodes.map(n=>n.y+(n.lp==='b'?72:44)))-vy;
+  return `<svg class="topo" viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Network topology"><defs>
+<linearGradient id="gR" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f69d6"/><stop offset="1" stop-color="#173f92"/></linearGradient>
+<linearGradient id="gS" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2c62c9"/><stop offset="1" stop-color="#18397f"/></linearGradient>
+<marker id="wa" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L6 3L0 6z" fill="#fff"/></marker></defs>${L}${D}${P}</svg>`;
+}
+
+/* ---------- CLI helpers ---------- */
+const pm=(inp,pat)=>{const a=inp,p=pat.split(' ');return a.length===p.length&&p.every((t,k)=>a[k]&&t.startsWith(a[k]))};
+function normIf(s){
+  s=s.replace(/\s+/g,'');const m=/^([a-z-]+)(\d+(?:\/\d+)*)(\.\d+)?$/i.exec(s);if(!m)return null;
+  const w=m[1].toLowerCase();
+  const full=['gigabitethernet','fastethernet','serial','vlan','loopback','tunnel'].find(f=>f.startsWith(w));if(!full)return null;
+  return({gigabitethernet:'GigabitEthernet',fastethernet:'FastEthernet',serial:'Serial',vlan:'Vlan',loopback:'Loopback',tunnel:'Tunnel'})[full]+m[2]+(m[3]||'');
+}
+function filt(out,f){
+  if(!f)return out;
+  const t=f.trim().split(/\s+/),k=(t.shift()||'').toLowerCase();let arg=t.join(' ');
+  const ni=normIf(arg);if(ni)arg=ni;
+  const re=new RegExp(arg.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+  const L=out.split('\n');
+  if('include'.startsWith(k))return L.filter(l=>re.test(l)).join('\n');
+  if('exclude'.startsWith(k))return L.filter(l=>!re.test(l)).join('\n');
+  if('begin'.startsWith(k)){const i=L.findIndex(l=>re.test(l));return i<0?'':L.slice(i).join('\n')}
+  if('section'.startsWith(k)){const r=[];let on=false;L.forEach(l=>{if(!/^\s/.test(l))on=re.test(l);if(on)r.push(l)});return r.join('\n')}
+  return '% Invalid input detected at \'^\' marker.';
+}
+function simletExec(D,line){
+  const [rawBase,...pp]=line.split('|');
+  const base=rawBase.trim().replace(/\b([a-zA-Z-]+)\s+(\d+(?:\/\d+)*(?:\.\d+)?)\b/g,'$1$2');
+  const tk=base.split(/\s+/).filter(Boolean).map(t=>{const n=/\d/.test(t)&&normIf(t);return n?n.toLowerCase():t.toLowerCase()});
+  if(!tk.length)return '';
+  if(line.trim()==='?')return 'Available commands:\n'+Object.keys(D).map(k=>'  '+k).join('\n')+'\n  (pipe filters: | include, | section, | begin)';
+  if(pm(tk,'terminal length 0'))return '';
+  if(tk.length>2&&'show'.startsWith(tk[0])&&'running-config'.startsWith(tk[1])&&'interface'.startsWith(tk[2]||'x')){const ni=normIf(tk.slice(3).join(''));if(!ni||!D['show running-config'])return '% Incomplete command.';const r=[];let on=false;D['show running-config'].split('\n').forEach(l=>{if(!/^\s/.test(l))on=l==='interface '+ni;if(on)r.push(l)});return r.length?'Building configuration...\n\n'+r.join('\n')+'\nend':'% Invalid input detected at \'^\' marker.'}
+  const k=Object.keys(D).find(c=>pm(tk,c));
+  if(!k)return 'conf t enable'.includes(tk[0])&&tk[0].length>1?'% This console is read-only for this question. Use show commands.':'% Invalid input detected at \'^\' marker.';
+  return filt(D[k],pp.join('|'));
+}
+const _f=filt;
+
+/* ---------- mini IOS for the Sim (IPv6 Dual Stack & Static Routing) ---------- */
+function parseV6(str){
+  if(!str||typeof str!=='string')return null;
+  const s=str.trim();
+  if(!s||/^:[^:]|[^:]:$/.test(s))return null;
+  const parts=s.split('::');
+  if(parts.length>2)return null;
+  const L=parts[0]?parts[0].split(':'):[];
+  const R=parts.length===2&&parts[1]?parts[1].split(':'):[];
+  const hx=x=>/^[0-9a-f]{1,4}$/i.test(x);
+  if(!L.every(hx)||!R.every(hx))return null;
+  if(parts.length===1){if(L.length!==8)return null;return L.map(x=>parseInt(x,16))}
+  const z=8-L.length-R.length;
+  if(z<1)return null;
+  return [...L.map(x=>parseInt(x,16)),...Array(z).fill(0),...R.map(x=>parseInt(x,16))];
+}
+function fmtV6(h){
+  let bs=-1,bl=0,cs=-1,cl=0;
+  for(let i=0;i<8;i++){
+    if(h[i]===0){if(cs<0){cs=i;cl=1}else cl++;if(cl>bl){bl=cl;bs=cs}}
+    else{cs=-1;cl=0}
+  }
+  const w=h.map(x=>x.toString(16).toUpperCase());
+  if(bl<2)return w.join(':');
+  const left=w.slice(0,bs).join(':'),right=w.slice(bs+bl).join(':');
+  return left+'::'+right;
+}
+function maskV6(h,len){
+  return h.map((w,i)=>{
+    const st=i*16;
+    if(len<=st)return 0;
+    if(len>=st+16)return w;
+    const rem=len-st;
+    return w&((0xffff<<(16-rem))&0xffff);
+  });
+}
+const eqV6=(a,b)=>a.every((v,i)=>v===b[i]);
+const isLLA=h=>(h[0]&0xffc0)===0xfe80;
+const isMC=h=>(h[0]&0xff00)===0xff00;
+function eui64Words(mac){
+  const m=mac.replace(/[^0-9a-f]/gi,'');
+  const b=[0,2,4,6,8,10].map(k=>parseInt(m.slice(k,k+2),16));
+  b[0]^=0x02;
+  return[(b[0]<<8)|b[1],(b[2]<<8)|0xff,0xfe00|b[3],(b[4]<<8)|b[5]];
+}
+function autoLLA(mac){return fmtV6([0xfe80,0,0,0,...eui64Words(mac)])}
+function solNode(h){return fmtV6([0xff02,0,0,0,0,1,0xff00|(h[6]&0xff),h[7]])}
+function parsePfxV6(s){
+  const i=s?s.indexOf('/'):-1;
+  if(i<0)return null;
+  const h=parseV6(s.slice(0,i)),ls=s.slice(i+1);
+  if(!h||!/^\d+$/.test(ls))return null;
+  const len=+ls;
+  return len>=0&&len<=128?{h,len}:null;
+}
+
+function newRouter(){
+  return{
+    m:'user',ctx:null,saved:false,v6routing:false,
+    ifs:{
+      'GigabitEthernet0/0':{ip4:'10.10.1.1',mask4:'255.255.255.0',mac:'ca01.1a2b.0010',desc:'HQ LAN',sh:false,lla:null,llaManual:false,v6en:false,guas:[]},
+      'GigabitEthernet0/1':{ip4:'203.0.113.1',mask4:'255.255.255.252',mac:'ca01.1a2b.0011',desc:'WAN link to ISP',sh:false,lla:null,llaManual:false,v6en:false,guas:[]},
+      'GigabitEthernet0/2':{ip4:null,mask4:null,mac:'ca01.1a2b.0012',desc:null,sh:true,lla:null,llaManual:false,v6en:false,guas:[]}
+    },
+    v6statics:[]
+  };
+}
+function prompt(r){return 'R1'+({user:'>',priv:'#',conf:'(config)#',if:'(config-if)#'})[r.m]}
+
+function rShowRun(r){
+  let o='Building configuration...\n\nhostname R1\n!\n';
+  if(r.v6routing)o+='ipv6 unicast-routing\n!\n';
+  ['GigabitEthernet0/0','GigabitEthernet0/1','GigabitEthernet0/2'].forEach(n=>{
+    const I=r.ifs[n];
+    o+='interface '+n+'\n';
+    if(I.desc)o+=' description '+I.desc+'\n';
+    o+=I.ip4?' ip address '+I.ip4+' '+I.mask4+'\n':' no ip address\n';
+    if(I.llaManual&&I.lla)o+=' ipv6 address '+I.lla+' link-local\n';
+    I.guas.forEach(g=>{
+      o+=g.eui?' ipv6 address '+g.pfx+'/'+g.len+' eui-64\n':' ipv6 address '+g.addr+'/'+g.len+'\n';
+    });
+    if(I.v6en&&!I.llaManual&&!I.guas.length)o+=' ipv6 enable\n';
+    if(I.sh)o+=' shutdown\n';
+    o+='!\n';
+  });
+  r.v6statics.forEach(s=>{
+    o+='ipv6 route '+s.pfx+'/'+s.len+(s.outIf?' '+s.outIf:'')+(s.nh?' '+s.nh:'')+(s.ad!==1?' '+s.ad:'')+'\n';
+  });
+  if(r.v6statics.length)o+='!\n';
+  return o+'end';
+}
+
+function buildV6Rib(r){
+  if(!r.v6routing)return[
+    {code:'L',pfx:'FE80::/10',h:[0xfe80,0,0,0,0,0,0,0],len:10,ad:0,met:0,via:'via Null0, receive'},
+    {code:'L',pfx:'FF00::/8',h:[0xff00,0,0,0,0,0,0,0],len:8,ad:0,met:0,via:'via Null0, receive'}];
+  const entries=[];
+  const cand=[];
+  ['GigabitEthernet0/0','GigabitEthernet0/1','GigabitEthernet0/2'].forEach(n=>{
+    const I=r.ifs[n];if(I.sh)return;
+    I.guas.forEach(g=>{
+      const netH=maskV6(g.h,g.len),netP=fmtV6(netH);
+      cand.push({code:'C',pfx:netP+'/'+g.len,h:netH,len:g.len,ad:0,met:0,outIf:n,nh:null,via:`via ${n}, directly connected`});
+      if(g.len<128)cand.push({code:'L',pfx:g.addr+'/128',h:g.h,len:128,ad:0,met:0,outIf:n,nh:null,via:`via ${n}, receive`});
+    });
+  });
+  r.v6statics.forEach(s=>{
+    let oif=s.outIf;
+    if(oif){const I=r.ifs[oif];if(!I||I.sh||(!I.lla&&!I.guas.length))return}
+    else if(s.nhH){
+      oif=['GigabitEthernet0/0','GigabitEthernet0/1','GigabitEthernet0/2'].find(n=>{
+        const I=r.ifs[n];if(I.sh)return false;
+        return I.guas.some(g=>eqV6(maskV6(g.h,g.len),maskV6(s.nhH,g.len))&&!eqV6(g.h,s.nhH));
+      });
+      if(!oif)return;
+    }
+    const via=s.nh?(s.outIf?`via ${s.nh}, ${s.outIf}`:`via ${s.nh}`):`via ${s.outIf}, directly connected`;
+    cand.push({code:'S',pfx:s.pfx+'/'+s.len,h:s.h,len:s.len,ad:s.ad,met:0,outIf:oif,nh:s.nh,via});
+  });
+  const byP={};
+  cand.forEach(c=>{(byP[c.pfx]=byP[c.pfx]||[]).push(c)});
+  Object.values(byP).forEach(list=>{
+    const minAd=Math.min(...list.map(x=>x.ad));
+    list.filter(x=>x.ad===minAd).forEach(x=>entries.push(x));
+  });
+  entries.push({code:'L',pfx:'FF00::/8',h:[0xff00,0,0,0,0,0,0,0],len:8,ad:0,met:0,via:'via Null0, receive'});
+  return entries;
+}
+
+function rShowV6Route(r,flt){
+  let rib=buildV6Rib(r);
+  if(flt==='static')rib=rib.filter(e=>e.code==='S');
+  else if(flt==='connected')rib=rib.filter(e=>e.code==='C');
+  let o=`IPv6 Routing Table - default - ${rib.length} entries\nCodes: C - Connected, L - Local, S - Static, U - Per-user Static route\n       B - BGP, R - RIP, D - EIGRP, O - OSPF Intra, OI - OSPF Inter`;
+  rib.forEach(e=>{o+=`\n${e.code.padEnd(3)} ${e.pfx} [${e.ad}/${e.met}]\n     ${e.via}`});
+  return o;
+}
+
+function rShowV6Brief(r){
+  return['GigabitEthernet0/0','GigabitEthernet0/1','GigabitEthernet0/2'].map(n=>{
+    const I=r.ifs[n],st=I.sh?'[administratively down/down]':'[up/up]';
+    const addrs=[];
+    if(I.lla)addrs.push('    '+I.lla);
+    I.guas.forEach(g=>addrs.push('    '+g.addr));
+    if(!addrs.length)addrs.push('    unassigned');
+    return n.padEnd(23)+st+'\n'+addrs.join('\n');
+  }).join('\n');
+}
+
+function rShowV6If(r,name){
+  const list=name?[name]:['GigabitEthernet0/0','GigabitEthernet0/1','GigabitEthernet0/2'].filter(n=>r.ifs[n].lla||r.ifs[n].guas.length);
+  if(!list.length)return '';
+  return list.map(n=>{
+    const I=r.ifs[n];
+    if(!I.lla&&!I.guas.length)return `${n} is ${I.sh?'administratively down':'up'}, line protocol is ${I.sh?'down':'up'}\n  IPv6 is disabled`;
+    const sn=new Set();
+    if(I.lla)sn.add(solNode(parseV6(I.lla)));
+    I.guas.forEach(g=>sn.add(solNode(g.h)));
+    const grps=['    FF02::1',...(r.v6routing?['    FF02::2']:[]),...[...sn].map(x=>'    '+x)];
+    const gu=I.guas.length?'  Global unicast address(es):\n'+I.guas.map(g=>`    ${g.addr}, subnet is ${fmtV6(maskV6(g.h,g.len))}/${g.len}`+(g.eui?' [EUI]':'')).join('\n'):'  No global unicast address is configured';
+    return `${n} is ${I.sh?'administratively down':'up'}, line protocol is ${I.sh?'down':'up'}\n  IPv6 is enabled, link-local address is ${I.lla}\n${gu}\n  Joined group address(es):\n${grps.join('\n')}\n  MTU is 1500 bytes\n  ND DAD is enabled, number of DAD attempts: 1`+(r.v6routing?'\n  ND router advertisements are sent every 200 seconds\n  ND router advertisements live for 1800 seconds\n  Hosts use stateless autoconfig for addresses.':'');
+  }).join('\n');
+}
+
+function rPingV6(r,target){
+  const h=parseV6(target);
+  if(!h)return '% Unrecognized host or address.';
+  if(isLLA(h))return '% Output Interface required for link-local address (test global unicast connectivity, e.g. ping 2001:db8:ffff::8).';
+  const canon=fmtV6(h);
+  const head=`Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to ${canon}, timeout is 2 seconds:\n`;
+  const self=Object.values(r.ifs).some(I=>!I.sh&&I.guas.some(g=>eqV6(g.h,h)));
+  let ok=self;
+  if(!ok){
+    const g0=r.ifs['GigabitEthernet0/0'],g1=r.ifs['GigabitEthernet0/1'];
+    const pcalan=parseV6('2001:db8:10:1::10');
+    if(eqV6(h,pcalan)&&!g0.sh&&g0.guas.some(g=>g.len===64&&fmtV6(maskV6(g.h,64))==='2001:DB8:10:1::'))ok=true;
+    else if(r.v6routing&&!g1.sh&&g1.guas.some(g=>g.addr==='2001:DB8:0:12::1'&&g.len===64)){
+      const rib=buildV6Rib(r);
+      let best=-1,hit=null;
+      rib.filter(e=>e.code!=='L').forEach(e=>{
+        if(eqV6(maskV6(h,e.len),e.h)&&e.len>best){best=e.len;hit=e}
+      });
+      if(hit&&hit.outIf==='GigabitEthernet0/1'&&(hit.nh==='FE80::2'||hit.nh==='2001:DB8:0:12::2'))ok=true;
+    }
+  }
+  return head+(ok?'!!!!!\nSuccess rate is 100 percent (5/5), round-trip min/avg/max = 1/2/3 ms':'.....\nSuccess rate is 0 percent (0/5)');
+}
+
+function takeIfToken(tk,idx){
+  if(idx>=tk.length)return null;
+  const one=normIf(tk[idx]);
+  if(one)return{name:one,next:idx+1};
+  if(idx+1<tk.length&&/^[a-z-]+$/i.test(tk[idx])&&/^\d/.test(tk[idx+1])){
+    const two=normIf(tk[idx]+tk[idx+1]);
+    if(two)return{name:two,next:idx+2};
+  }
+  return null;
+}
+
+function routerExec(r,line){
+  const [rawBase,...pp]=line.split('|');
+  const t=rawBase.trim();if(!t)return '';
+  const tk=t.split(/\s+/),lk=tk.map(x=>x.toLowerCase());
+  const inv="% Invalid input detected at '^' marker.";
+  if(t==='?')return 'Available commands depend on mode:\n  user: enable, show ipv6 interface brief, show ipv6 route\n  priv: configure terminal, show ipv6 interface brief, show ipv6 interface [if], show ipv6 route, show ipv6 neighbors, show ip interface brief, show running-config, ping <ipv6>, copy running-config startup-config\n  config: ipv6 unicast-routing, interface <name>, ipv6 route <prefix>/<len> [exit-if] <next-hop> [ad], no ipv6 route <prefix>/<len>, exit, end\n  config-if: ipv6 address <addr>/<len> [eui-64], ipv6 address <fe80::x> link-local, ipv6 enable, no ipv6 address, no shutdown, exit, end';
+  const show=a=>{
+    if(a.length===2&&pm(a,'show running-config'))return rShowRun(r);
+    if(a.length===2&&pm(a,'show startup-config'))return r.saved?r.saved:'startup-config is not present';
+    if(a.length===4&&pm(a,'show ip interface brief')){
+      let o='Interface              IP-Address      OK? Method Status                Protocol';
+      ['GigabitEthernet0/0','GigabitEthernet0/1','GigabitEthernet0/2'].forEach(n=>{
+        const I=r.ifs[n],st=I.sh?'administratively down':'up',pr=I.sh?'down':'up';
+        o+='\n'+n.padEnd(23)+(I.ip4||'unassigned').padEnd(16)+'YES '+(I.ip4?'manual ':'unset  ')+st.padEnd(22)+pr;
+      });
+      return o;
+    }
+    if(a.length===4&&pm(a,'show ipv6 interface brief'))return rShowV6Brief(r);
+    if(a.length>=3&&pm(a.slice(0,3),'show ipv6 interface')){
+      if(a.length===3)return rShowV6If(r,null);
+      const it=takeIfToken(tk,3);
+      if(it&&it.next===tk.length&&r.ifs[it.name])return rShowV6If(r,it.name);
+      return null;
+    }
+    if(a.length===3&&pm(a,'show ipv6 route'))return rShowV6Route(r,null);
+    if(a.length===4&&pm(a.slice(0,3),'show ipv6 route')){
+      if('static'.startsWith(a[3]))return rShowV6Route(r,'static');
+      if('connected'.startsWith(a[3]))return rShowV6Route(r,'connected');
+    }
+    if(a.length===3&&pm(a,'show ipv6 neighbors')){
+      let o='IPv6 Address                              Age Link-layer Addr State Interface';
+      const g0=r.ifs['GigabitEthernet0/0'],g1=r.ifs['GigabitEthernet0/1'];
+      if(!g0.sh&&(g0.lla||g0.guas.length))o+='\n2001:DB8:10:1::10                           1 0050.7966.680a  REACH Gi0/0';
+      if(!g1.sh&&(g1.lla||g1.guas.length))o+='\nFE80::2                                     0 ca02.4410.0001  REACH Gi0/1';
+      return o;
+    }
+    return null;
+  };
+  const applyPipe=out=>out!=null&&pp.length?filt(out,pp.join('|')):out;
+  if(r.m==='user'){
+    if(pm(lk,'enable')){r.m='priv';return ''}
+    const s=show(lk);return s!=null&&!s.startsWith('Building')?applyPipe(s):inv;
+  }
+  if(r.m==='priv'){
+    if(pm(lk,'configure terminal')){r.m='conf';return 'Enter configuration commands, one per line.  End with CNTL/Z.'}
+    if(pm(lk,'disable')){r.m='user';return ''}
+    if(pm(lk,'terminal length 0'))return '';
+    if(pm(lk,'copy running-config startup-config')||pm(lk,'write memory')||pm(lk,'write')){r.saved=rShowRun(r);return 'Destination filename [startup-config]?\nBuilding configuration...\n[OK]'}
+    if(lk[0]&&'ping'.startsWith(lk[0])&&lk[0].length>1){
+      if(lk.length===2)return rPingV6(r,tk[1]);
+      if(lk.length===3&&'ipv6'.startsWith(lk[1]))return rPingV6(r,tk[2]);
+      return inv;
+    }
+    const s=show(lk);return s!=null?applyPipe(s):inv;
+  }
+  if(lk[0]==='do'){const sv=r.m;r.m='priv';const o=routerExec(r,rawBase.trim().slice(2).trim()+(pp.length?'|'+pp.join('|'):''));r.m=sv;return o}
+  if(pm(lk,'end')){r.m='priv';r.ctx=null;return ''}
+  if(pm(lk,'exit')){if(r.m==='conf')r.m='priv';else{r.m='conf';r.ctx=null}return ''}
+  if(r.m==='conf'||r.m==='if'){
+    if(lk[0]&&'interface'.startsWith(lk[0])&&lk[0].length>2){
+      const it=takeIfToken(tk,1);
+      if(!it||it.next!==tk.length||!r.ifs[it.name])return inv;
+      r.ctx=it.name;r.m='if';return '';
+    }
+  }
+  if(r.m==='if'){
+    const I=r.ifs[r.ctx];
+    if(pm(lk,'shutdown')){I.sh=true;return `%LINK-5-CHANGED: Interface ${r.ctx}, changed state to administratively down`}
+    if(pm(lk,'no shutdown')){I.sh=false;return `%LINK-5-CHANGED: Interface ${r.ctx}, changed state to up`}
+    if(lk[0]&&'description'.startsWith(lk[0])&&lk[0].length>3){I.desc=tk.slice(1).join(' ');return ''}
+    if(pm(lk,'ipv6 enable')){I.v6en=true;if(!I.lla)I.lla=autoLLA(I.mac);return ''}
+    if(pm(lk.slice(0,2),'ipv6 address')){
+      if(lk.length===4&&'link-local'.startsWith(lk[3])&&lk[3].length>=4){
+        if(tk[2].includes('/'))return inv;
+        const h=parseV6(tk[2]);
+        if(!h||!isLLA(h))return '% Invalid link-local address';
+        I.lla=fmtV6(h);I.llaManual=true;return '';
+      }
+      if(lk.length===4&&lk[3]==='eui-64'){
+        const p=parsePfxV6(tk[2]);
+        if(!p)return inv;
+        if(p.len!==64)return '% Prefix length must be 64 for EUI-64';
+        if(isLLA(p.h)||isMC(p.h))return '% Invalid global/unique-local prefix';
+        const base=maskV6(p.h,64),ew=eui64Words(I.mac),full=[...base.slice(0,4),...ew];
+        if(!I.lla)I.lla=autoLLA(I.mac);
+        const pfx=fmtV6(base),addr=fmtV6(full);
+        I.guas=I.guas.filter(g=>!(g.pfx===pfx&&g.len===64&&g.eui)&&g.addr!==addr);
+        I.guas.push({addr,h:full,len:64,pfx,eui:true});
+        return '';
+      }
+      if(lk.length===3){
+        const p=parsePfxV6(tk[2]);
+        if(!p||p.len<1||p.len>128)return inv;
+        if(isLLA(p.h))return '% Invalid address (use "ipv6 address <fe80::x> link-local" without a prefix length)';
+        if(isMC(p.h))return inv;
+        if(!I.lla)I.lla=autoLLA(I.mac);
+        const addr=fmtV6(p.h),pfx=fmtV6(maskV6(p.h,p.len));
+        I.guas=I.guas.filter(g=>g.addr!==addr);
+        I.guas.push({addr,h:p.h,len:p.len,pfx,eui:false});
+        return '';
+      }
+      return inv;
+    }
+    if(pm(lk.slice(0,3),'no ipv6 address')){
+      if(lk.length===3){I.guas=[];I.lla=null;I.llaManual=false;I.v6en=false;return ''}
+      if(lk.length===5&&'link-local'.startsWith(lk[4])){I.llaManual=false;I.lla=I.guas.length||I.v6en?autoLLA(I.mac):null;return ''}
+      const p=parsePfxV6(tk[3]);
+      if(p){const a=fmtV6(p.h);I.guas=I.guas.filter(g=>g.addr!==a&&g.pfx!==a);if(!I.guas.length&&!I.llaManual&&!I.v6en)I.lla=null;return ''}
+      return inv;
+    }
+    if(pm(lk.slice(0,2),'ip address'))return '% IPv4 addresses are already configured for Dual Stack in this lab.';
+    return inv;
+  }
+  if(r.m==='conf'){
+    if(pm(lk,'ipv6 unicast-routing')){r.v6routing=true;return ''}
+    if(pm(lk,'no ipv6 unicast-routing')){r.v6routing=false;return ''}
+    if(pm(lk.slice(0,2),'ip route'))return '% Use "ipv6 route" to configure an IPv6 static route.';
+    if(pm(lk.slice(0,2),'ipv6 route')&&lk.length>=4){
+      const dp=parsePfxV6(tk[2]);
+      if(!dp)return inv;
+      if(!eqV6(dp.h,maskV6(dp.h,dp.len)))return '% Inconsistent address and mask';
+      let cur=3,outIf=null,nhH=null,ad=1;
+      const it=takeIfToken(tk,cur);
+      if(it){
+        if(!r.ifs[it.name])return inv;
+        outIf=it.name;cur=it.next;
+      }
+      if(cur<tk.length&&tk[cur].includes(':')){
+        nhH=parseV6(tk[cur]);
+        if(!nhH||isMC(nhH))return inv;
+        cur++;
+      }
+      if(cur<tk.length){
+        if(!/^\d+$/.test(tk[cur]))return inv;
+        ad=+tk[cur];if(ad<1||ad>254)return inv;
+        cur++;
+      }
+      if(cur!==tk.length||(!outIf&&!nhH))return inv;
+      if(nhH&&isLLA(nhH)&&!outIf)return '% Interface has to be specified for a link-local nexthop';
+      const nh=nhH?fmtV6(nhH):null;
+      if(nh&&outIf){
+        const I=r.ifs[outIf];
+        if(I.lla===nh||I.guas.some(g=>g.addr===nh))return "% Invalid next-hop address (it's this router)";
+      }
+      const pfx=fmtV6(dp.h);
+      r.v6statics=r.v6statics.filter(s=>!(s.pfx===pfx&&s.len===dp.len&&s.outIf===outIf&&s.nh===nh));
+      r.v6statics.push({pfx,h:dp.h,len:dp.len,outIf,nh,nhH,ad});
+      return '';
+    }
+    if(pm(lk.slice(0,3),'no ipv6 route')&&lk.length>=4){
+      const dp=parsePfxV6(tk[3]);if(!dp)return inv;
+      const pfx=fmtV6(dp.h);
+      if(lk.length===4){r.v6statics=r.v6statics.filter(s=>!(s.pfx===pfx&&s.len===dp.len));return ''}
+      let cur=4,outIf=null,nh=null;
+      const it=takeIfToken(tk,cur);if(it){outIf=it.name;cur=it.next}
+      if(cur<tk.length&&tk[cur].includes(':')){const h=parseV6(tk[cur]);if(!h)return inv;nh=fmtV6(h);cur++}
+      r.v6statics=r.v6statics.filter(s=>!(s.pfx===pfx&&s.len===dp.len&&(!outIf||s.outIf===outIf)&&(!nh||s.nh===nh)));
+      return '';
+    }
+    return inv;
+  }
+  return inv;
+}
+
+function simChecks(r){
+  const g0=r.ifs['GigabitEthernet0/0'],g1=r.ifs['GigabitEthernet0/1'],cfg=rShowRun(r);
+  const g0Ok=!g0.sh&&g0.guas.some(g=>g.addr==='2001:DB8:10:1::1'&&g.len===64)&&g0.lla==='FE80::1'&&g0.llaManual;
+  const g1Ok=!g1.sh&&g1.guas.some(g=>g.addr==='2001:DB8:0:12::1'&&g.len===64);
+  const defOk=r.v6statics.some(s=>s.pfx==='::'&&s.len===0&&s.outIf==='GigabitEthernet0/1'&&s.nh==='FE80::2'&&s.ad===1);
+  return[
+    {t:'전역 IPv6 라우팅 활성화 (ipv6 unicast-routing)',ok:!!r.v6routing},
+    {t:'Gi0/0 IPv6 주소 설정 (2001:db8:10:1::1/64 및 fe80::1 link-local)',ok:g0Ok},
+    {t:'Gi0/1 IPv6 주소 설정 (2001:db8:0:12::1/64)',ok:g1Ok},
+    {t:'IPv6 기본 정적 경로 (ipv6 route ::/0 GigabitEthernet0/1 fe80::2)',ok:defOk},
+    {t:'설정 저장 (copy running-config startup-config)',ok:!!r.saved&&r.saved===cfg}];
+}
+
+/* ---------- state ---------- */
+const EXAM_MIN=27;
+let S={mode:null,i:0,A:{study:{},exam:{}},view:'home',deadline:0,finished:false};
+const hot=window.claude&&window.claude.hot;
+function save(){try{localStorage.setItem('v6q1',JSON.stringify(S))}catch(e){}}
+if(hot)hot.snapshot(()=>S);
+const app=document.getElementById('app');
+let tmp={};
+const ANS=()=>S.mode==='study'?S.A.study:S.A.exam;
+const maxPts=q=>q.type==='simlet'?q.subs.length:q.type==='sim'?3:1;
+const TN={mc:'객관식',multi:'Choose two',click:'토폴로지 클릭',match:'Drag and drop',cli:'CLI 입력',trace:'패킷 추적',order:'순서 맞추기',simlet:'Simlet',sim:'Simulation'};
+
+function header(){
+  EXAM=S.mode==='exam'&&S.view==='q';
+  document.body.classList.toggle('exam',EXAM);
+  const st=document.getElementById('stats'),map=document.getElementById('map');
+  if(EXAM){
+    document.getElementById('hTitle').textContent='Cisco 200-301 CCNA · Practice exam';
+    document.getElementById('hSub').textContent='IPv6 · WAN · 시험 모드';
+    st.innerHTML=`<div class="stat"><b>${S.i+1} of ${Q.length}</b><span>Item</span></div><div class="stat"><b id="clock">--:--</b><span>Time remaining</span></div>`;
+    map.innerHTML='';tick();return;
+  }
+  document.getElementById('hTitle').textContent='IPv6·WAN 실전 문제';
+  document.getElementById('hSub').textContent=S.mode==='review'?'시험 모드 해설 보기 · 내가 고른 답과 정답이 함께 나와요':'CCNA 200-301 · 강의 11 · 지문과 보기는 시험처럼 영어, 해설은 한국어';
+  if(S.view==='home'||!S.mode){st.innerHTML='';map.innerHTML='';return}
+  const A=ANS(),done=Object.keys(A).length,pts=Object.values(A).reduce((s,a)=>s+a.pts,0),mx=Q.reduce((s,q)=>s+maxPts(q),0);
+  st.innerHTML=`<div class="stat"><b>${done}/${Q.length}</b><span>푼 문제</span></div><div class="stat"><b>${Math.round(pts*10)/10}/${mx}</b><span>점수</span></div><div class="stat"><b><button class="btn" data-home="1" style="min-height:36px;padding:4px 12px;font-size:14px">모드 선택</button></b></div>`;
+  map.innerHTML=Q.map((q,k)=>{const a=A[q.id];const c=a?(a.pts>=maxPts(q)?'ok':a.pts>0?'part':'no'):'';return `<button data-go="${k}" class="${k===S.i&&S.view==='q'?'cur ':''}${c}" aria-label="문제 ${k+1}">${q.type==='simlet'?'S'+(k+1):q.type==='sim'?'Sim':k+1}</button>`}).join('')+`<button data-go="res" aria-label="결과">결과</button>`;
+}
+let timer=null;
+function tick(){
+  clearInterval(timer);
+  const f=()=>{const el=document.getElementById('clock');const left=Math.max(0,S.deadline-Date.now());
+    if(el){const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');el.classList.toggle('warn',left<180000)}
+    if(left<=0&&S.mode==='exam'&&!S.finished){finishExam(true)}};
+  f();timer=setInterval(f,1000);
+}
+
+function render(){
+  header();save();
+  if(S.view==='home'||!S.mode)return renderHome();
+  if(S.view==='res')return renderRes();
+  const q=Q[S.i],A=ANS(),st=A[q.id],showFb=S.mode!=='exam';tmp={};
+  const exhibitInModal=EXAM&&!['simlet','sim','click'].includes(q.type);
+  let left=q.topo?topoSVG(q.topo,q,showFb?st:null):'';
+  if(q.ex)left+=`<div class="ex"><h3>${EXAM?'':'<i></i>'}${esc(q.ex.t)}</h3><pre>${q.ex.c}</pre></div>`;
+  let body='';const lock=!!st&&showFb;
+  const exBtn=exhibitInModal&&left?`<button class="btn" id="exBtn" style="margin-bottom:12px">Exhibit</button>`:'';
+  if(q.type==='mc'||q.type==='multi'){
+    body=q.o.map((t,k)=>{let c='';if(lock){const right=q.type==='mc'?k===q.a:q.a.includes(k);const picked=q.type==='mc'?st.v===k:(st.v||[]).includes(k);c=right?'ok':picked?'no':''}
+      return `<button class="opt ${c}" data-o="${k}" ${lock?'disabled':''} aria-pressed="false"><span class="k">${'ABCDE'[k]}</span>${q.code?`<pre>${esc(t)}</pre>`:`<span>${esc(t)}</span>`}</button>`}).join('');
+    if(q.type==='multi'&&!lock&&!EXAM)body+=`<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>`;
+  }else if(q.type==='click'){
+    body=`<div class="how">${q.how}</div><div style="display:flex;flex-wrap:wrap;gap:8px">${q.hits.map(h=>{let c='';if(lock){c=h===q.a?'ok':h===st.v?'no':''}return `<button class="opt ${c}" style="width:auto;margin:0" data-h="${esc(h)}" ${lock?'disabled':''}><span>${esc(q.lab[h])}</span></button>`}).join('')}</div>`;
+  }else if(q.type==='cli'){
+    body=`<div class="how">${q.how}</div><div class="cons"><pre style="height:auto;padding-bottom:0">${esc(q.pre||'')}</pre><label for="cliIn"><span>${esc(q.prompt)}</span><input id="cliIn" autocomplete="off" autocapitalize="off" spellcheck="false" ${lock?'disabled value="'+esc(st.v||'')+'"':''}></label></div>${lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">Enter</button></div>'}`;
+  }else if(q.type==='match'){
+    body=`<div class="how">${q.how}</div><div id="mbox"></div>${lock?'':'<div class="acts"><button class="btn" id="rst">다시 놓기</button>'+(EXAM?'':'<button class="btn p" id="chk">답 확인</button>')+'</div>'}`;
+  }else if(q.type==='order'){
+    body=`<div class="how">${q.how}</div><ol class="ord" id="ord"></ol>${lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>'}`;
+  }else if(q.type==='trace'){
+    body=`<div class="scroll"><table class="trace"><thead><tr><th>Segment</th><th>802.1Q tag</th><th>Destination MAC</th></tr></thead><tbody>${q.rows.map((r,k)=>{
+      const v=lock?st.v[k]:[-1,-1];
+      const sel=(j,opts,name)=>{const c=lock?(v[j]===q.a[k][j]?'ok':'no'):'';return `<select id="tr${k}${name}" class="${c}" ${lock?'disabled':''} aria-label="${esc(r)} ${name}"><option value="-1">Select</option>${opts.map((o,m)=>`<option value="${m}" ${v[j]===m?'selected':''}>${esc(o)}</option>`).join('')}</select>`};
+      return `<tr><td>${esc(r)}</td><td>${sel(0,q.tags,'tag')}</td><td>${sel(1,q.macs,'mac')}</td></tr>`}).join('')}</tbody></table></div>${lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>'}`;
+  }else if(q.type==='simlet'){
+    const devs=Object.keys(q.dev);
+    body=`<div class="how">${EXAM?'Click a device to open its console. Type show commands and press Enter.':'장비를 고르고 show 명령을 직접 치세요. 줄임말(<code>sh ipv6 int br</code>, <code>sh ipv6 ro</code>)과 <code>| include</code>, <code>| section</code>도 돼요. <code>?</code>는 명령 목록.'}</div>
+    <div class="cons"><div class="bar"><span>Console</span>${devs.map((d,k)=>`<button class="dv ${k?'':'on'}" data-dv="${d}">${d}</button>`).join('')}</div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">${devs[0]}#</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Console input"></label></div>`+
+    q.subs.map((sq,j)=>`<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':st.v[j]===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${st.v[j]===sq.a?'ok':'no'}" style="margin-top:6px"><p style="margin:0">${sq.e}</p></div>`:''}</div>`).join('')+
+    (lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>');
+  }else if(q.type==='sim'){
+    body=`<div class="how">${q.how}</div><div class="cons"><div class="bar"><span>Console</span><button class="dv on">R1</button></div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">R1&gt;</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="R1 console input" ${lock?'disabled':''}></label></div>${lock||EXAM?'':'<div class="acts"><button class="btn" id="simReset">처음부터</button><button class="btn p" id="chk">채점</button></div>'}`;
+  }
+  body+='<div class="err" id="err"></div>';
+  let fb='';
+  if(lock){
+    let extra='';
+    if(q.type==='cli')extra=`<p>정답 명령: <code>${esc(q.ans)}</code>${st.v?' · 내 입력: <code>'+esc(st.v)+'</code>':''}</p>`;
+    if(q.type==='order'&&st.pts<1)extra='<p>정답 순서: '+q.items.map(t=>`<code>${esc(t)}</code>`).join(' → ')+'</p>';
+    if(q.type==='sim')extra='<ul>'+st.checks.map(c=>`<li>${c.ok?'✔':'✘'} ${esc(c.t)}</li>`).join('')+'</ul>';
+    const cls=st.pts>=maxPts(q)?'ok':st.pts>0?'part':'no';
+    const head=st.v==null&&q.type!=='sim'?'답하지 않았어요':cls==='ok'?'정답이에요':cls==='part'?`부분 정답 (${Math.round(st.pts*10)/10}/${maxPts(q)})`:'틀렸어요';
+    fb=`<div class="fb ${cls}"><b class="r">${head}</b>${extra}${q.type==='simlet'?'':'<p>'+q.e+'</p>'}<div class="key">핵심 · ${esc(q.key)}</div></div>`;
+  }
+  const last=S.i===Q.length-1;
+  const nav=EXAM?`<div class="acts"><span></span><button class="btn p" id="next">${last?'End exam':'Next >'}</button></div>`:
+    `<div class="acts"><button class="btn" id="prev" ${S.i?'':'style="visibility:hidden"'}>← 이전</button><button class="btn ${st?'p':''}" id="next">${last?'결과 보기':'다음 문제 →'}</button></div>`;
+  const tags=EXAM?'':`<div class="tagrow"><span class="tag t">${TN[q.type]}</span><span class="tag">${esc(q.topic)}</span></div>`;
+  const qno=EXAM?`<div class="qno">${TN[q.type]==='Simlet'||TN[q.type]==='Simulation'?TN[q.type]:'Question'}</div>`:`<div class="qno">QUESTION ${S.i+1} OF ${Q.length}</div>`;
+  const leftCol=left&&!exhibitInModal;
+  app.innerHTML=`<main>${leftCol?`<section class="left">${tags}${left}</section>`:''}<section class="right ${leftCol?'':'one'}">${leftCol?'':tags}${qno}<div class="stem">${esc(q.stem)}</div>${exBtn}${body}${fb}${nav}</section></main>`;
+  if(exhibitInModal&&left){document.getElementById('mBody').innerHTML=left;document.getElementById('exBtn').onclick=openModal}
+  bind(q,st,lock);
+}
+function openModal(){const m=document.getElementById('modal');m.classList.add('open');document.getElementById('mClose').focus()}
+function closeModal(){document.getElementById('modal').classList.remove('open');const b=document.getElementById('exBtn');if(b)b.focus()}
+document.getElementById('mClose').onclick=closeModal;
+document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function gradeVal(q,v){
+  if(v==null)return{v:null,pts:0};
+  if(q.type==='mc'||q.type==='click')return{v,pts:v===q.a?1:0};
+  if(q.type==='multi')return{v,pts:v.length===q.a.length&&q.a.every(x=>v.includes(x))?1:0};
+  if(q.type==='cli')return{v,pts:q.ok.some(r=>r.test(v.trim().toLowerCase().replace(/\s+/g,' ')))?1:0};
+  if(q.type==='match')return{v,pts:q.items.every((it,k)=>v[k]===it[1])?1:0};
+  if(q.type==='order')return{v,pts:v.every((x,k)=>x===k)?1:0};
+  if(q.type==='trace')return{v,pts:q.a.every((r,k)=>r[0]===v[k][0]&&r[1]===v[k][1])?1:0};
+  if(q.type==='simlet')return{v,pts:q.subs.filter((s,j)=>v[j]===s.a).length};
+  if(q.type==='sim'){const c=simChecks(v);return{v:null,checks:c,pts:Math.round(c.filter(x=>x.ok).length/c.length*3*10)/10}}
+}
+function record(q,v){const g=gradeVal(q,v);g.ok=g.pts>=maxPts(q);ANS()[q.id]=g}
+function err(t){const e=document.getElementById('err');if(e)e.textContent=t}
+function studyGrade(q,v){record(q,v);render();const f=app.querySelector('.fb');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'})}
+
+function collect(q){
+  const $=id=>document.getElementById(id);
+  if(q.type==='mc'||q.type==='click')return tmp.v??null;
+  if(q.type==='multi')return tmp.sel&&tmp.sel.size?[...tmp.sel].sort():null;
+  if(q.type==='cli'){const v=$('cliIn').value.trim();return v||null}
+  if(q.type==='match')return tmp.place.includes(-1)&&tmp.place.every(x=>x===-1)?null:tmp.place.slice();
+  if(q.type==='order')return tmp.ord.slice();
+  if(q.type==='trace'){const v=q.rows.map((_,k)=>[+$('tr'+k+'tag').value,+$('tr'+k+'mac').value]);return v.every(r=>r[0]<0&&r[1]<0)?null:v}
+  if(q.type==='simlet')return tmp.sub.every(x=>x==null)?null:tmp.sub.slice();
+  if(q.type==='sim')return tmp.r;
+}
+
+function bind(q,st,lock){
+  const $=id=>document.getElementById(id);
+  if(EXAM){$('next').onclick=()=>{record(q,collect(q));if(S.i<Q.length-1){S.i++;render();scrollTo(0,0)}else finishExam(false)}}
+  else{
+    $('prev').onclick=()=>{S.i--;render();scrollTo(0,0)};
+    $('next').onclick=()=>{if(S.i<Q.length-1)S.i++;else S.view='res';render();scrollTo(0,0)};
+  }
+  const exam=EXAM;
+  if(q.type==='simlet'){tmp.sub=lock?st.v.slice():q.subs.map(()=>null);setupConsole(q,lock)}
+  if(q.type==='sim'){tmp.r=newRouter();setupSim(q,lock)}
+  if(q.type==='match'){tmp.place=lock?st.v.slice():q.items.map(()=>-1);drawMatch(q,lock?st:null)}
+  if(q.type==='order'){tmp.ord=lock?st.v.slice():q.start.slice();drawOrd(q,lock?st:null)}
+  if(lock)return;
+  if(q.type==='mc')app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;if(exam){tmp.v=k;app.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('sel',x===b))}else studyGrade(q,k)});
+  if(q.type==='multi'){tmp.sel=new Set();app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;tmp.sel.has(k)?tmp.sel.delete(k):tmp.sel.add(k);b.classList.toggle('sel');b.setAttribute('aria-pressed',tmp.sel.has(k));err('')});
+    if(!exam)$('chk').onclick=()=>{if(tmp.sel.size!==q.n)return err('보기를 정확히 '+q.n+'개 골라 주세요.');studyGrade(q,[...tmp.sel].sort())}}
+  if(q.type==='click'){const pick=h=>{if(exam){tmp.v=h;app.querySelectorAll('[data-h]').forEach(x=>x.classList.toggle('sel',x.dataset.h===h));app.querySelectorAll('[data-hit] rect').forEach(r=>r.setAttribute('stroke',r.parentNode.dataset.hit===h?'#1d4f91':'#666'))}else studyGrade(q,h)};
+    app.querySelectorAll('[data-hit]').forEach(g=>{g.onclick=()=>pick(g.dataset.hit);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.hit)}}});
+    app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>pick(b.dataset.h))}
+  if(q.type==='cli'){const i=$('cliIn');const go=()=>{if(!i.value.trim())return err('명령을 입력해 주세요.');studyGrade(q,i.value.trim())};
+    i.onkeydown=e=>{err('');if(e.key==='Enter'&&!exam)go()};if(!exam)$('chk').onclick=go}
+  if(q.type==='match'){$('rst').onclick=()=>{tmp.place=q.items.map(()=>-1);tmp.pick=null;drawMatch(q,null)};
+    if(!exam)$('chk').onclick=()=>{if(tmp.place.includes(-1))return err('카드를 모두 놓아 주세요.');studyGrade(q,tmp.place.slice())}}
+  if(q.type==='order'&&!exam)$('chk').onclick=()=>studyGrade(q,tmp.ord.slice());
+  if(q.type==='trace'&&!exam){$('chk').onclick=()=>{const v=collect(q);if(!v||v.some(r=>r[0]<0||r[1]<0))return err('모든 칸을 골라 주세요.');studyGrade(q,v)};app.querySelectorAll('select').forEach(s=>s.onchange=()=>err(''))}
+  if(q.type==='simlet'){app.querySelectorAll('[data-sq]').forEach(b=>b.onclick=()=>{const j=+b.dataset.sq,k=+b.dataset.o;tmp.sub[j]=k;app.querySelectorAll(`[data-sq="${j}"]`).forEach(x=>x.classList.toggle('sel',x===b));err('')});
+    if(!exam)$('chk').onclick=()=>{if(tmp.sub.includes(null))return err('질문 '+q.subs.length+'개에 모두 답해 주세요.');studyGrade(q,tmp.sub.slice())}}
+  if(q.type==='sim'&&!exam){$('chk').onclick=()=>studyGrade(q,tmp.r);$('simReset').onclick=()=>{tmp.r=newRouter();setupSim(q,false)}}
+}
+
+function consoleUI(onCmd,getPrompt,greet){
+  const out=document.getElementById('out'),inp=document.getElementById('cin'),pr=document.getElementById('pr');
+  const hist=[];let hp=0;
+  out.textContent=greet;pr.textContent=getPrompt();
+  inp.onkeydown=e=>{
+    if(e.key==='Enter'){const c=inp.value;const p=getPrompt();const o=onCmd(c);out.textContent+=(out.textContent?'\n':'')+p+c+(o?'\n'+o:'');if(c.trim()){hist.push(c);hp=hist.length}inp.value='';pr.textContent=getPrompt();out.scrollTop=out.scrollHeight}
+    else if(e.key==='ArrowUp'){if(hp>0){hp--;inp.value=hist[hp]}e.preventDefault()}
+    else if(e.key==='ArrowDown'){if(hp<hist.length){hp++;inp.value=hist[hp]||''}e.preventDefault()}};
+  return{out,inp,pr};
+}
+function setupConsole(q){
+  let cur=Object.keys(q.dev)[0];const logs={};
+  const ui=consoleUI(c=>simletExec(q.dev[cur],c),()=>cur+'#','');
+  const sw=d=>{logs[cur]=ui.out.textContent;cur=d;ui.out.textContent=logs[d]||'';ui.pr.textContent=d+'#';app.querySelectorAll('[data-dv]').forEach(b=>b.classList.toggle('on',b.dataset.dv===d));ui.inp.focus({preventScroll:true})};
+  app.querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>sw(b.dataset.dv));
+  ui.out.textContent=Object.keys(q.dev)[0]+'# ';ui.out.textContent='';
+}
+function setupSim(q,lock){
+  const r=tmp.r;
+  consoleUI(c=>routerExec(r,c),()=>prompt(r),'Press RETURN to get started.\n');
+  if(lock)document.getElementById('out').textContent='(채점이 끝났어요. 다시 해 보려면 결과 화면에서 "틀린 문제만 다시 풀기"를 누르세요.)';
+}
+
+function drawMatch(q,st){
+  const box=document.getElementById('mbox');const P=tmp.place;
+  const chip=k=>{let c='';if(st)c=P[k]===q.items[k][1]?'ok':'no';else if(tmp.pick===k)c='pick';
+    return `<button class="chip ${c}" data-c="${k}" draggable="${!st}" ${st?'disabled':''}>${esc(q.items[k][0])}</button>`};
+  const pool=q.items.map((_,k)=>k).filter(k=>P[k]===-1);
+  box.innerHTML=(st?'':`<div class="pool" data-s="-1" aria-label="Answer options">${pool.map(chip).join('')||'<span style="color:var(--sub);font-size:14px">모든 카드를 놓았어요.</span>'}</div>`)+
+   `<div class="slots">${q.cats.map((c,s)=>`<div class="slot" data-s="${s}" tabindex="${st?-1:0}" role="button" aria-label="${esc(c)}"><h4>${esc(c)}</h4>${q.items.map((_,k)=>k).filter(k=>P[k]===s).map(chip).join('')}</div>`).join('')}</div>`;
+  if(st)return;
+  box.querySelectorAll('.chip').forEach(b=>{
+    b.onclick=e=>{e.stopPropagation();const k=+b.dataset.c;if(P[k]!==-1){P[k]=-1;tmp.pick=null}else tmp.pick=tmp.pick===k?null:k;err('');drawMatch(q,null)};
+    b.ondragstart=e=>{e.dataTransfer.setData('text/plain',b.dataset.c)}});
+  box.querySelectorAll('[data-s]').forEach(z=>{const s=+z.dataset.s;
+    const drop=k=>{P[k]=s;tmp.pick=null;err('');drawMatch(q,null)};
+    z.onclick=()=>{if(tmp.pick!=null)drop(tmp.pick)};
+    z.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&tmp.pick!=null){e.preventDefault();drop(tmp.pick)}};
+    z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');
+    z.ondrop=e=>{e.preventDefault();z.classList.remove('over');const k=+e.dataTransfer.getData('text/plain');if(!isNaN(k))drop(k)}});
+}
+function drawOrd(q,st){
+  const ol=document.getElementById('ord');const O=tmp.ord;
+  ol.innerHTML=O.map((x,p)=>`<li class="${st?(x===p?'ok':'no'):''}"><code>${esc(q.items[x])}</code>${st?'':`<button data-u="${p}" aria-label="위로" ${p?'':'disabled'}>↑</button><button data-d="${p}" aria-label="아래로" ${p<O.length-1?'':'disabled'}>↓</button>`}</li>`).join('');
+  if(st)return;
+  ol.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const p=+b.dataset.u;[O[p-1],O[p]]=[O[p],O[p-1]];drawOrd(q,null);const n=ol.querySelector(`[data-u="${p-1}"]`)||ol.querySelector(`[data-d="${p-1}"]`);if(n)n.focus()});
+  ol.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const p=+b.dataset.d;[O[p+1],O[p]]=[O[p],O[p+1]];drawOrd(q,null);const n=ol.querySelector(`[data-d="${p+1}"]`)||ol.querySelector(`[data-u="${p+1}"]`);if(n)n.focus()});
+}
+
+function finishExam(timeout){S.finished=true;S.timeout=!!timeout;clearInterval(timer);Q.forEach(q=>{if(!S.A.exam[q.id])S.A.exam[q.id]={v:null,pts:0,ok:false,...(q.type==='sim'?{checks:simChecks(newRouter())}:{})}});S.mode='review';S.view='res';render();scrollTo(0,0)}
+
+function renderHome(){
+  const ex=S.A.exam&&S.finished;
+  app.innerHTML=`<div class="res" style="max-width:1100px"><h2 style="font-size:clamp(26px,3.4vw,38px)">어떻게 풀까요?</h2><p style="color:var(--sub);margin:0">같은 ${Q.length}문제(객관식·드래그 앤 드롭·순서·토폴로지 클릭·CLI 입력·Simlet 2개·Sim 1개)를 두 가지 방식으로 풀 수 있어요.</p>
+  <div class="modes">
+   <div class="mode"><h3>공부 모드</h3><ul><li>답하면 바로 정답과 한국어 해설</li><li>문제 사이를 자유롭게 이동</li><li>문제가 되는 링크·장비를 빨간색으로 표시</li></ul><button class="btn p" id="goStudy">${Object.keys(S.A.study).length?'이어서 풀기':'공부 모드 시작'}</button></div>
+   <div class="mode"><h3>시험 모드</h3><ul><li>${EXAM_MIN}분 제한, 시간이 끝나면 자동 종료</li><li>다음으로 넘기면 돌아갈 수 없음</li><li>끝날 때까지 정답을 보여 주지 않음</li><li>Pearson VUE처럼 흰 화면, 흑백 토폴로지, Exhibit 버튼</li><li>점수는 300~1000 환산(합격선 약 825)</li></ul>
+     <div class="mock"><div><span>Cisco 200-301 CCNA</span><span>Time remaining 26:58</span></div><div>Refer to the exhibit. Which two actions are required? (Choose two.)</div></div>
+     <button class="btn p" id="goExam">${S.mode==='exam'&&!S.finished?'시험 이어서':'시험 모드 시작'}</button>${ex?'<button class="btn" id="goReview">지난 시험 결과 보기</button>':''}</div>
+  </div></div>`;
+  document.getElementById('goStudy').onclick=()=>{S.mode='study';S.view='q';S.i=S.i||0;render();scrollTo(0,0)};
+  document.getElementById('goExam').onclick=()=>{if(!(S.mode==='exam'&&!S.finished)){S.A.exam={};S.i=0;S.finished=false;S.deadline=Date.now()+EXAM_MIN*60000}S.mode='exam';S.view='q';render();scrollTo(0,0)};
+  const gr=document.getElementById('goReview');if(gr)gr.onclick=()=>{S.mode='review';S.view='res';render()};
+}
+
+function renderRes(){
+  const A=ANS(),mx=Q.reduce((s,q)=>s+maxPts(q),0),pts=Object.values(A).reduce((s,a)=>s+a.pts,0);
+  const scaled=Math.round(300+700*pts/mx),review=S.mode==='review';
+  const topics=[...new Set(Q.map(q=>q.topic))].map(t=>{const qs=Q.filter(q=>q.topic===t);const g=qs.reduce((s,q)=>s+(A[q.id]?A[q.id].pts:0),0);const n=qs.reduce((s,q)=>s+maxPts(q),0);return{t,g,n}});
+  const wrong=Q.map((q,k)=>({q,k})).filter(x=>!A[x.q.id]||!A[x.q.id].ok);
+  const pass=scaled>=825;
+  app.innerHTML=`<div class="res"><h2>${review?(S.timeout?'시간이 끝났어요 · ':'')+scaled+' / 1000':Math.round(pts*10)/10+' / '+mx+'점'}</h2>
+  <p style="color:var(--sub);margin:0">${review?(pass?'합격선(약 825)을 넘었어요.':'합격선(약 825)에 '+(825-scaled)+'점 모자라요.')+' 실제 시험의 환산 방식은 공개되지 않아서 이 점수는 참고용이에요.':Object.keys(A).length<Q.length?'아직 안 푼 문제가 '+(Q.length-Object.keys(A).length)+'개 있어요.':'틀린 문제를 다시 풀어 보세요.'}</p>
+  ${review?`<div class="gauge"><i style="width:${(scaled-300)/7}%"></i><s style="left:${(825-300)/7}%"></s></div><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--sub)"><span>300</span><span>합격선 약 825</span><span>1000</span></div>`:''}
+  <div class="bars">${topics.map(x=>`<div class="bar2"><span>${esc(x.t)}</span><span class="tr"><i style="width:${Math.round(x.g/x.n*100)}%"></i></span><span>${Math.round(x.g*10)/10}/${x.n}</span></div>`).join('')}</div>
+  ${wrong.length?`<h3 style="font:700 18px 'Red Hat Display';margin:0 0 10px">${review?'해설 보기 (틀리거나 못 푼 문제)':'다시 볼 문제'}</h3><div class="wl">${wrong.map(x=>`<button data-go="${x.k}"><b>${x.q.type==='sim'?'Sim':'Q'+(x.k+1)}</b> · ${esc(x.q.topic)} · ${esc(TN[x.q.type])}${A[x.q.id]&&A[x.q.id].v!=null||x.q.type==='sim'&&A[x.q.id]?'':' (답 안 함)'}</button>`).join('')}</div>`:''}
+  <div class="acts">${review?'<button class="btn" data-go="0">1번부터 해설 보기</button>':'<button class="btn" id="redo">틀린 문제만 다시 풀기</button>'}<button class="btn" data-home="1">모드 선택으로</button></div></div>`;
+  const rd=document.getElementById('redo');if(rd)rd.onclick=()=>{wrong.forEach(x=>delete A[x.q.id]);S.view='q';S.i=wrong.length?wrong[0].k:0;render()};
+}
+
+document.addEventListener('click',e=>{
+  const h=e.target.closest('[data-home]');if(h){if(S.mode==='review')S.mode=null;S.view='home';render();scrollTo(0,0);return}
+  const b=e.target.closest('[data-go]');if(!b||EXAM)return;const g=b.dataset.go;if(g==='res')S.view='res';else{S.view='q';S.i=+g}render();scrollTo(0,0)});
+
+function start(d){
+  if(d&&d.A)S=Object.assign(S,d);else{try{const s=JSON.parse(localStorage.getItem('v6q1'));if(s&&s.A)S=s}catch(e){}}
+  if(S.mode==='exam'&&!S.finished&&Date.now()>S.deadline){finishExam(true);return}
+  render();
+}
+hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
+}
+</script>
+</body>
+</html>
