@@ -90,15 +90,15 @@ const D=[
  {d:'Automation and Programmability',w:10,c:'#b38cff'}];
 const A='https://claude.ai/artifact/';
 const C=[
- {n:'01',t:'네트워크 기초·OSI',e:'OSI·TCP/IP, TCP vs UDP·포트, Ethernet·MAC, 케이블',g:0,s:'7mxWybQcUiP39eWtUdGUhn'},
- {n:'02',t:'IPv4 주소',e:'IP 헤더, 2진수, subnet mask, 클래스, 사설 주소',g:0,s:'N5qXGgDyzycLMtUEFzhUmk'},
- {n:'03',t:'서브넷팅·VLSM',e:'Magic number, 마스크 고르기, VLSM, 랜덤 연습기',g:0,s:'HWpkFjiN7uwKyVPFzKYUn9'},
+ {n:'01',t:'네트워크 기초·OSI',e:'OSI·TCP/IP, TCP vs UDP·포트, Ethernet·MAC, 케이블',g:0,s:'7mxWybQcUiP39eWtUdGUhn',q:[['01·02 실전','LP5T4nj6W25U1Dm2Avb5ee']]},
+ {n:'02',t:'IPv4 주소',e:'IP 헤더, 2진수, subnet mask, 클래스, 사설 주소',g:0,s:'N5qXGgDyzycLMtUEFzhUmk',q:[['01·02 실전','LP5T4nj6W25U1Dm2Avb5ee']]},
+ {n:'03',t:'서브넷팅·VLSM',e:'Magic number, 마스크 고르기, VLSM, 랜덤 연습기',g:0,s:'HWpkFjiN7uwKyVPFzKYUn9',q:[['실전 문제','DiE8yU2Dqh6MdzTE4iEPkB']]},
  {n:'04',t:'IOS·장비 기본',e:'CLI 모드, hub·switch·router, MAC 학습, 인터페이스 상태, CDP',g:0,s:'5fdMx6kRqh64WVnKvRiRAw'},
  {n:'05',t:'패킷의 일생·트러블슈팅',e:'DNS, ARP, 홉마다 MAC 변경, ping·traceroute',g:0,s:'JayWvsbBHLDzp32JoUda5G'},
- {n:'11',t:'IPv6·WAN',e:'주소 축약·종류, EUI-64, NDP·SLAAC, MPLS·VPN',g:0,s:'1AnSdcofWDSAhvJ41m5n1g'},
+ {n:'11',t:'IPv6·WAN',e:'주소 축약·종류, EUI-64, NDP·SLAAC, MPLS·VPN',g:0,s:'1AnSdcofWDSAhvJ41m5n1g',q:[['실전 문제','Dy3hAfWiaeGSwJqEhmf5VC']]},
  {n:'08',t:'VLAN·Inter-VLAN',e:'VLAN, 802.1Q trunk, DTP·VTP, voice VLAN, ROAS·SVI',g:1,s:'HTbjfjJa2RP1qL7Giv9wMi',q:[['Inter-VLAN','UaP3i93jAH1zyZaMLXZmzx']]},
  {n:'09',t:'STP·EtherChannel',e:'Root 선출, 포트 역할, RSTP, PortFast·BPDU Guard, LACP',g:1,s:'5QpZcKedtZr8uom3tQ6nBg',q:[['실전 문제','3XcRdiyeYGZepGHTdjmXJt']]},
- {n:'13',t:'클라우드·무선·자동화·AI',e:'IaaS·PaaS·SaaS, 802.11·WLC·CAPWAP, SDN, REST·JSON, Ansible',g:5,s:'YGTXi17uG7GZtrdwVLafG5',sub:'무선(WLAN·WLC)은 Network Access 영역에도 속해요'},
+ {n:'13',t:'클라우드·무선·자동화·AI',e:'IaaS·PaaS·SaaS, 802.11·WLC·CAPWAP, SDN, REST·JSON, Ansible',g:5,s:'YGTXi17uG7GZtrdwVLafG5',q:[['실전 문제','G1dcnnmPYPcD5duyskamsD']],sub:'무선(WLAN·WLC)은 Network Access 영역에도 속해요'},
  {n:'06',t:'라우팅 기초',e:'Routing table, static·default·floating, longest prefix → AD → metric',g:2,s:'781Y6PkJHvaLieAkRziK9N',q:[['실전 문제','5b6GwX2XdbWJidqCEbnkgd']]},
  {n:'07',t:'OSPF',e:'LSA·SPF, Router ID, 이웃 조건, DR/BDR, cost, 설정',g:2,s:'F9ksAEucVs9hr3jC2zc3dY',q:[['실전 문제','8T4ng7SgsPUgQaL8AhnP6f']]},
  {n:'08',t:'DHCP·HSRP',e:'DORA, relay(helper-address), HSRP·VRRP·GLBP',g:3,s:'HTbjfjJa2RP1qL7Giv9wMi',q:[['DHCP·HSRP','39n5RvzNTsyrcB2ho8CccR']],sub:'08장 공부 페이지의 DHCP·FHRP 섹션'},
@@ -121,7 +121,7 @@ const P=[
   ['02 IPv4 주소 공부 + 확인 퀴즈',[S('02')],'02'],
   ['03 서브넷팅 공부 + 연습기 20문제',[S('03')],'03'],
   ['04 IOS·장비 기본 공부 + 확인 퀴즈',[S('04')],'04'],
-  ['01~04 실전 문제 (공부 모드)',[],'q1']]},
+  ['01~04 실전 문제 (공부 모드)',[['01·02 실전',A+'LP5T4nj6W25U1Dm2Avb5ee'],['03 실전',A+'DiE8yU2Dqh6MdzTE4iEPkB']],'q1']]},
  {w:'2주차 · 라우팅',i:[
   ['05 패킷의 일생·트러블슈팅 공부',[S('05')],'05'],
   ['06 라우팅 기초 공부',[S('06')],'06'],
@@ -138,12 +138,12 @@ const P=[
   ['10 스위치 보안·ACL·NAT 공부',[S('10')],'10'],
   ['10 실전 문제 (공부 모드)',[QN('10')],'10q'],
   ['11 IPv6·WAN 공부',[S('11')],'11'],
-  ['11 실전 문제 (공부 모드)',[],'11q'],
+  ['11 실전 문제 (공부 모드)',[QN('11')],'11q'],
   ['12 보안·장비 관리·QoS 공부',[S('12')],'12']]},
  {w:'5주차 · 마무리',i:[
   ['12 실전 문제 (공부 모드)',[QN('12')],'12q'],
   ['13 클라우드·무선·자동화 공부',[S('13')],'13'],
-  ['13 실전 문제 (공부 모드)',[],'13q'],
+  ['13 실전 문제 (공부 모드)',[QN('13')],'13q'],
   ['모든 실전 문제를 시험 모드로 · 825점 이상',[],'exam'],
   ['English only 모드로 공부 페이지 전체 복습',[],'eng']]},
  {w:'매일',i:[

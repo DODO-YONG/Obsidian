@@ -13,7 +13,7 @@ A bilingual Korean and English CCNA 200-301 study guide on cloud computing servi
 ###KEY
 st13
 ###QUIZ
-
+https://claude.ai/artifact/G1dcnnmPYPcD5duyskamsD
 ###SEC
 [
 {id:'cloud',nav:'Cloud models',t:'클라우드 서비스·배포 모델',en:'Cloud service and deployment models',

@@ -13,7 +13,7 @@ A bilingual Korean and English CCNA 200-301 study guide on IPv4 addressing: the 
 ###KEY
 st02
 ###QUIZ
-
+https://claude.ai/artifact/LP5T4nj6W25U1Dm2Avb5ee
 ###SEC
 [
 {id:'l3',nav:'Layer 3 & IP header',t:'Network 계층과 IP 헤더',en:'Layer 3 and the IPv4 header',

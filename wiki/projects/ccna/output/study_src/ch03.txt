@@ -13,7 +13,7 @@ A bilingual Korean and English CCNA 200-301 study guide on IPv4 subnetting: CIDR
 ###KEY
 st03
 ###QUIZ
-
+https://claude.ai/artifact/DiE8yU2Dqh6MdzTE4iEPkB
 ###SEC
 [
 {id:'cidr',nav:'CIDR & summary',t:'CIDR와 경로 요약',en:'CIDR and route summarization',

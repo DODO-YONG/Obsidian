@@ -13,7 +13,7 @@ A bilingual Korean and English CCNA 200-301 study guide on networking fundamenta
 ###KEY
 st01
 ###QUIZ
-
+https://claude.ai/artifact/LP5T4nj6W25U1Dm2Avb5ee
 ###SEC
 [
 {id:'net',nav:'What is a network',t:'네트워크와 평가 기준',en:'What a network is and how we judge it',

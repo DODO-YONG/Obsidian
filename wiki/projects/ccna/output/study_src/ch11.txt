@@ -13,7 +13,7 @@ A bilingual Korean and English CCNA 200-301 study guide on IPv6 address notation
 ###KEY
 st11
 ###QUIZ
-
+https://claude.ai/artifact/Dy3hAfWiaeGSwJqEhmf5VC
 ###SEC
 [
 {id:'why6',nav:'Why IPv6',t:'IPv6가 필요한 이유',en:'Why IPv6',
