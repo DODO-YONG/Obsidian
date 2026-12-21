@@ -13,7 +13,7 @@ A bilingual Korean and English CCNA 200-301 study guide that follows a packet en
 ###KEY
 st05
 ###QUIZ
-
+https://claude.ai/artifact/SbPfCDLaQmHoW6jzvoeViv
 ###SEC
 [
 {id:'dns',nav:'DNS',t:'DNS: 이름을 IP로',en:'DNS name resolution',

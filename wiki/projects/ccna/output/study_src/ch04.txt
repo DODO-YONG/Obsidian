@@ -13,7 +13,7 @@ A bilingual Korean and English CCNA 200-301 study guide on Cisco IOS basics: con
 ###KEY
 st04
 ###QUIZ
-
+https://claude.ai/artifact/SzvoT4BsSbnGmgAbfdqE4u
 ###SEC
 [
 {id:'access',nav:'Access & modes',t:'장비 접속과 IOS 모드',en:'Accessing a device and IOS modes',

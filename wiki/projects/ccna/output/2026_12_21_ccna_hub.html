@@ -78,7 +78,7 @@ foot,footer{display:block;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)
 <div class="pbar"><span class="t"><i id="pfill"></i></span><span id="ptxt"></span><span id="sync" style="font-size:13px"></span><button class="preset" id="preset">체크 모두 지우기</button></div>
 <div class="weeks" id="weeks"></div></section>
 <main id="list"></main>
-<footer>실전 문제 "준비 중"은 만드는 중이에요. 완성되면 이 페이지의 버튼이 바뀌어요.</footer>
+<footer>01~13장 공부 페이지와 실전 문제가 모두 연결돼 있어요. 실전 문제는 공부 모드로 먼저 풀고, 마지막 주에 시험 모드로 풀어 보세요.</footer>
 <script>
 {
 const D=[
@@ -93,8 +93,8 @@ const C=[
  {n:'01',t:'네트워크 기초·OSI',e:'OSI·TCP/IP, TCP vs UDP·포트, Ethernet·MAC, 케이블',g:0,s:'7mxWybQcUiP39eWtUdGUhn',q:[['01·02 실전','LP5T4nj6W25U1Dm2Avb5ee']]},
  {n:'02',t:'IPv4 주소',e:'IP 헤더, 2진수, subnet mask, 클래스, 사설 주소',g:0,s:'N5qXGgDyzycLMtUEFzhUmk',q:[['01·02 실전','LP5T4nj6W25U1Dm2Avb5ee']]},
  {n:'03',t:'서브넷팅·VLSM',e:'Magic number, 마스크 고르기, VLSM, 랜덤 연습기',g:0,s:'HWpkFjiN7uwKyVPFzKYUn9',q:[['실전 문제','DiE8yU2Dqh6MdzTE4iEPkB']]},
- {n:'04',t:'IOS·장비 기본',e:'CLI 모드, hub·switch·router, MAC 학습, 인터페이스 상태, CDP',g:0,s:'5fdMx6kRqh64WVnKvRiRAw'},
- {n:'05',t:'패킷의 일생·트러블슈팅',e:'DNS, ARP, 홉마다 MAC 변경, ping·traceroute',g:0,s:'JayWvsbBHLDzp32JoUda5G'},
+ {n:'04',t:'IOS·장비 기본',e:'CLI 모드, hub·switch·router, MAC 학습, 인터페이스 상태, CDP',g:0,s:'5fdMx6kRqh64WVnKvRiRAw',q:[['실전 문제','SzvoT4BsSbnGmgAbfdqE4u']]},
+ {n:'05',t:'패킷의 일생·트러블슈팅',e:'DNS, ARP, 홉마다 MAC 변경, ping·traceroute',g:0,s:'JayWvsbBHLDzp32JoUda5G',q:[['실전 문제','SbPfCDLaQmHoW6jzvoeViv']]},
  {n:'11',t:'IPv6·WAN',e:'주소 축약·종류, EUI-64, NDP·SLAAC, MPLS·VPN',g:0,s:'1AnSdcofWDSAhvJ41m5n1g',q:[['실전 문제','Dy3hAfWiaeGSwJqEhmf5VC']]},
  {n:'08',t:'VLAN·Inter-VLAN',e:'VLAN, 802.1Q trunk, DTP·VTP, voice VLAN, ROAS·SVI',g:1,s:'HTbjfjJa2RP1qL7Giv9wMi',q:[['Inter-VLAN','UaP3i93jAH1zyZaMLXZmzx']]},
  {n:'09',t:'STP·EtherChannel',e:'Root 선출, 포트 역할, RSTP, PortFast·BPDU Guard, LACP',g:1,s:'5QpZcKedtZr8uom3tQ6nBg',q:[['실전 문제','3XcRdiyeYGZepGHTdjmXJt']]},
@@ -121,9 +121,9 @@ const P=[
   ['02 IPv4 주소 공부 + 확인 퀴즈',[S('02')],'02'],
   ['03 서브넷팅 공부 + 연습기 20문제',[S('03')],'03'],
   ['04 IOS·장비 기본 공부 + 확인 퀴즈',[S('04')],'04'],
-  ['01~04 실전 문제 (공부 모드)',[['01·02 실전',A+'LP5T4nj6W25U1Dm2Avb5ee'],['03 실전',A+'DiE8yU2Dqh6MdzTE4iEPkB']],'q1']]},
+  ['01~04 실전 문제 (공부 모드)',[['01·02 실전',A+'LP5T4nj6W25U1Dm2Avb5ee'],['03 실전',A+'DiE8yU2Dqh6MdzTE4iEPkB'],['04 실전',A+'SzvoT4BsSbnGmgAbfdqE4u']],'q1']]},
  {w:'2주차 · 라우팅',i:[
-  ['05 패킷의 일생·트러블슈팅 공부',[S('05')],'05'],
+  ['05 패킷의 일생·트러블슈팅 공부',[S('05'),QN('05')],'05'],
   ['06 라우팅 기초 공부',[S('06')],'06'],
   ['06 라우팅 실전 문제 (공부 모드)',[QN('06')],'06q'],
   ['07 OSPF 공부',[S('07')],'07'],
