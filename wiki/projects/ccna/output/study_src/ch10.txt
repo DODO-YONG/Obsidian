@@ -191,3 +191,14 @@ trap:['NAT용 ACL은 <b>변환할 대상을 고르는</b> 용도(permit = 변환
 ]
 ###SUM
 ['Port security: 기본 max 1, 기본 violation shutdown(err-disabled). restrict = 로그·카운터, protect = 조용히.','DHCP snooping: 기본 untrusted, untrusted에서 Offer/Ack 버림, binding table 생성.','DAI: snooping binding table로 ARP 검사, ARP spoofing 방지.','802.1X: supplicant(PC) – authenticator(스위치) – authentication server(RADIUS).','ACL: top-down, first match, implicit deny any. 인터페이스·방향·프로토콜당 1개.','Standard(1–99) = source만, 목적지 가까이. Extended(100–199) = 출발지 가까이.','인터페이스 = ip access-group, VTY = access-class.','NAT: inside local(사설) ↔ inside global(공인). inside/outside 인터페이스 둘 다 지정.','PAT = overload, 포트 번호로 구분. 서버 공개 = static NAT.']
+###QZ
+{
+portsec:[["Which port security violation mode drops offending frames, logs the event and increments the counter while keeping the port up?",["protect","restrict","shutdown","err-disable"],1,"restrict = 버림 + 로그·카운터, protect = 조용히 버림, shutdown = err-disabled."]],
+snoop:[["Which messages does DHCP snooping drop on an untrusted port?",["DHCPDISCOVER","DHCPREQUEST","DHCPOFFER","DHCPRELEASE"],2,"untrusted 포트에서 들어오는 서버 메시지(Offer, Ack)를 버려요."]],
+dai:[["Which table does Dynamic ARP Inspection use to validate ARP packets?",["MAC address table","Routing table","DHCP snooping binding table","CAM table of the router"],2,"DAI는 DHCP snooping binding table의 IP–MAC 짝과 비교해요."]],
+dot1x:[["In 802.1X, which role does the switch perform?",["Supplicant","Authenticator","Authentication server","Policy server"],1,"단말 = supplicant, 스위치 = authenticator, RADIUS = authentication server."]],
+acl:[["What happens to a packet that does not match any line in an ACL?",["It is permitted","It is denied by the implicit deny","It is sent to the CPU","It is logged and permitted"],1,"모든 ACL 끝에는 보이지 않는 deny any가 있어요."]],
+stdext:[["Where should a standard IPv4 ACL be placed?",["As close to the source as possible","As close to the destination as possible","On every interface","Only on VTY lines"],1,"standard는 출발지만 보니까 출발지 근처에 두면 다른 목적지 트래픽까지 막혀요 → 목적지 근처."],["Which command applies ACL 10 to restrict SSH access to the router?",["ip access-group 10 in on line vty","access-class 10 in on line vty","ip access-group 10 in on interface g0/0","access-list 10 in on line vty"],1,"VTY 라인에는 access-class를 써요. 인터페이스는 ip access-group."]],
+natterm:[["What is the inside global address?",["The private address of an inside host","The public address that represents an inside host","The address of an outside host","The address of the NAT router loopback"],1,"inside global = 내부 장비가 밖에서 보이는 공인 주소. 사설 주소는 inside local."]],
+nattypes:[["Which keyword enables PAT?",["static","pool","overload","prefix-length"],2,"overload가 있어야 여러 내부 주소가 포트 번호로 구분되어 공인 주소 하나를 같이 써요."]]
+}

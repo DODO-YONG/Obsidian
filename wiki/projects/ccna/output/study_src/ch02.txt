@@ -101,3 +101,12 @@ trap:['172.32.x.x는 사설이 아니에요(16–31만).','169.254.x.x는 RFC 19
 ]
 ###SUM
 ['IP = connectionless. TTL은 홉마다 −1, 0이면 폐기. Protocol 1 ICMP·6 TCP·17 UDP.','Broadcast는 라우터를 넘지 않음 → 라우터 인터페이스마다 broadcast domain.','자리값 128 64 32 16 8 4 2 1, 마스크 값 128·192·224·240·248·252·254·255.','host 비트 전부 0 = network, 전부 1 = broadcast. 사용 가능 host = 2ʰ − 2.','A 1–126 /8, B 128–191 /16, C 192–223 /24, D 224–239 multicast, E 240+. 127 = loopback.','사설: 10/8, 172.16/12(16–31), 192.168/16. 169.254 = APIPA(DHCP 실패).']
+###QZ
+{
+l3:[["What happens when the TTL of an IPv4 packet reaches zero?",["The router resets it to 255","The packet is discarded","The packet is sent to the default gateway","The packet is fragmented"],1,"TTL은 홉마다 1씩 줄고 0이 되면 라우터가 버려요(ICMP Time Exceeded를 돌려보냄). 루프 방지 장치예요."]],
+cast:[["Which statement about broadcast traffic is true?",["Routers forward broadcasts by default","Broadcasts are delivered to all hosts on the local subnet","Broadcasts use the 224.0.0.0/4 range","Only switches can send broadcasts"],1,"broadcast는 같은 subnet의 모두에게 가고 라우터는 넘기지 않아요. 224.0.0.0/4는 multicast."]],
+bin:[["What is the binary value of 172?",["10101100","10110100","11001010","10101010"],0,"128+32+8+4 = 172 → 10101100."]],
+mask:[["Which address can be assigned to a host in 10.5.5.0/24?",["10.5.5.0","10.5.5.255","10.5.5.254","10.5.6.1"],2,".0은 network, .255는 broadcast, 10.5.6.1은 다른 subnet이에요."],["How many usable hosts does a /25 subnet provide?",["126","128","254","62"],0,"host 비트 7 → 2⁷ − 2 = 126."]],
+class:[["What is the default subnet mask of 150.20.4.9?",["255.0.0.0","255.255.0.0","255.255.255.0","No default mask"],1,"첫 옥텟 150은 128–191 → Class B → /16."]],
+private:[["Which address is an RFC 1918 private address?",["172.32.1.1","192.169.1.1","172.20.5.5","169.254.1.1"],2,"사설 범위는 10/8, 172.16–172.31, 192.168/16이에요. 169.254는 APIPA."],["A PC shows the address 169.254.33.7. What is the most likely cause?",["The PC has a static address","The PC could not reach a DHCP server","The PC is using NAT","The PC is a loopback interface"],1,"169.254.x.x는 DHCP 서버를 못 찾아 스스로 붙인 APIPA 주소예요."]]
+}

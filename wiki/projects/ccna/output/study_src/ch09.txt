@@ -191,3 +191,15 @@ trap:['passive–passive, auto–auto는 <b>안 묶여요</b>.','<code>on</code>
 ]
 ###SUM
 ['Ethernet엔 TTL이 없어서 L2 루프 = broadcast storm·MAC flapping·중복 프레임.','BID = priority(4096 배수, 기본 32768+VLAN) + MAC. 가장 낮은 BID가 root.','RP: 비root 스위치마다 1개(최저 root cost → 이웃 BID → 이웃 port ID). DP: 링크마다 1개. 나머지 차단.','Cost: 100M=19, 1G=4, 10G=2.','802.1D: blocking 20 → listening 15 → learning 15 → forwarding. MAC 학습은 learning부터.','RSTP: discarding/learning/forwarding, alternate = 예비 RP. Rapid PVST+ = VLAN마다 RSTP.','root primary = 24576, secondary = 28672. HSRP Active와 root 맞추기.','PortFast = PC 포트 바로 forwarding, BPDU Guard → err-disabled, Root Guard → root-inconsistent.','EtherChannel 최대 8 active, flow 단위 분산, 멤버 설정 동일. LACP active/passive, PAgP desirable/auto, on. 수동+수동 = 실패.']
+###QZ
+{
+loop:[["Why can a Layer 2 loop circulate frames indefinitely?",["Switches do not learn MAC addresses","Ethernet frames have no TTL field","Broadcasts are dropped by switches","STP is enabled by default"],1,"Ethernet 헤더에는 TTL이 없어서 루프를 돌아도 프레임이 사라지지 않아요."]],
+root:[["Which switch becomes the root bridge?",["The switch with the highest MAC address","The switch with the lowest bridge ID","The switch with the most ports","The first switch powered on"],1,"bridge ID(priority + MAC)가 가장 낮은 스위치가 root예요."],["A switch shows a bridge priority of 32778 for VLAN 10. What is the configured priority?",["32778","32768","4096","10"],1,"32768(기본) + extended system ID 10(VLAN) = 32778."]],
+roles:[["What is the default STP cost of a GigabitEthernet port (short method)?",["1","4","19","100"],1,"10M 100, 100M 19, 1G 4, 10G 2."]],
+states:[["In which 802.1D state does a port begin learning MAC addresses but still not forward data?",["Blocking","Listening","Learning","Forwarding"],2,"Learning에서 MAC 학습을 시작하고, Forwarding이 돼야 데이터를 전달해요."]],
+rstp:[["Which RSTP port role provides an alternate path to the root bridge?",["Designated","Backup","Alternate","Edge"],2,"alternate port는 root로 가는 예비 경로라 RP가 죽으면 바로 이어받아요."]],
+tune:[["What priority does 'spanning-tree vlan 10 root secondary' typically set?",["24576","28672","32768","4096"],1,"root primary = 24576, secondary = 28672."]],
+protect:[["What happens when a PortFast port with BPDU Guard receives a BPDU?",["The port moves to root-inconsistent","The port is placed in err-disabled","The BPDU is ignored","The port becomes the root port"],1,"BPDU Guard는 포트를 err-disabled로 내려요. root-inconsistent는 Root Guard."]],
+ec:[["Four 1-Gbps links form an EtherChannel. What is the maximum bandwidth a single TCP flow can use?",["4 Gbps","2 Gbps","1 Gbps","500 Mbps"],2,"flow 단위 hash라 한 flow는 링크 하나만 써요 → 1 Gbps."]],
+nego:[["Which mode combination forms an LACP EtherChannel?",["passive – passive","active – passive","on – active","desirable – active"],1,"LACP는 active–active 또는 active–passive. passive끼리는 아무도 시작하지 않아요."]]
+}

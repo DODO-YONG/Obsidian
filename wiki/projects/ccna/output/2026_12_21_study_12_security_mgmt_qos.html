@@ -67,6 +67,8 @@ th{color:var(--sub);font-weight:600;font-size:14px}
 .sum{margin-top:30px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel)}
 .sum h2{font-size:26px;margin-bottom:12px}
 .sum ol{margin:0;padding-left:22px}.sum li{margin:6px 0}
+.tool{margin-top:18px;border:1px solid var(--teal);border-radius:14px;padding:16px;background:#0d2433}.tool h4{margin:0 0 6px;color:var(--teal);font:700 15px 'Red Hat Text'}.tool .q{font:700 22px var(--mono);margin:4px 0 12px;color:#fff}.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.tg label{display:flex;flex-direction:column;font-size:13px;color:var(--sub);gap:4px}.tg input{min-height:44px;font:16px var(--mono);background:#050a1e;color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px}.tg input.ok{border-color:var(--teal)}.tg input.no{border-color:var(--red)}.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.tb button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px 'Red Hat Text';cursor:pointer}.tb button:first-child{background:var(--teal);color:#05282b;border-color:var(--teal)}#tSc{color:var(--sub);font-size:14px}#tRes{margin-top:10px;font-size:15px}
+.qz{margin-top:16px;border:1px solid #3a4c8c;border-radius:12px;padding:14px 16px;background:#101a45}.qz h4{margin:0 0 4px;font:700 14px 'Red Hat Text';color:var(--yel)}.qi{padding:10px 0;border-top:1px dashed #2a3a75}.qi:first-of-type{border-top:0}.qs{margin:0 0 8px;font-weight:600}.qo{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin:6px 0;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:15px/1.5 'Red Hat Text';cursor:pointer}.qo span{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:#22306a;font-weight:700;font-size:13px}.qo:hover:not(:disabled){border-color:#4a5fb0}.qo.ok{border-color:var(--teal);background:#103c43}.qo.ok span{background:var(--teal);color:#05282b}.qo.no{border-color:var(--red);background:#401a18}.qo.no span{background:#e8452c}.qe{margin:8px 0 0;font-size:15px}.qe .qr{color:var(--teal)}.qe .qr.x{color:var(--red)}.qsc{margin:14px 0 0;color:var(--yel);font-weight:600}
 body.eo .ko{display:none!important}
 body.eo .en{border-color:var(--teal)}
 :focus-visible{outline:2px solid var(--yel);outline-offset:2px}
@@ -253,6 +255,17 @@ eng:['Voice traffic is typically marked with <b>DSCP EF (46)</b> and CoS 5.','Co
 trap:['shaping = buffer(지연↑), policing = drop. 반대로 고른 보기가 단골.','CoS는 802.1Q 태그 안이라 <b>라우터를 넘으면 사라져요</b>. 끝까지 가는 건 DSCP.','음성 지연 기준은 <b>150 ms</b>(300 아님).']}
 ];
 const SUM=['CIA: confidentiality·integrity·availability. worm = 스스로 퍼짐, spear phishing = 특정인, whaling = 임원.','IDS = 탐지만(경로 밖), IPS = inline 차단. stateful FW = 나간 연결의 응답만 허용.','enable secret(hash) > enable password. password-encryption = type 7(약함).','SSH: hostname + domain-name + RSA 키 + username + vty login local + transport input ssh. VTY ACL = access-class.','TACACS+ = TCP 49·전체 암호화·AAA 분리·장비 관리. RADIUS = UDP 1812/1813·password만·네트워크 접속.','Syslog 0 emergency ~ 7 debugging. trap 4 → 0~4 전송. 형식 %FACILITY-SEVERITY-MNEMONIC.','NTP UDP 123, stratum 낮을수록 정확, 16 = 미동기.','SNMP agent 161 / manager 162. Inform = 응답 있음. v3 authPriv = 인증+암호화.','QoS: 음성 150ms·30ms·1%, EF 46, CoS 3bit·DSCP 6bit, policing = drop, shaping = buffer, LLQ = priority queue.'];
+const QZ={
+threat:[["Which type of malware spreads by itself without user interaction?",["Virus","Worm","Trojan horse","Spyware"],1,"worm은 스스로 퍼져요. virus는 사람이 실행해야 퍼짐."]],
+fw:[["Which device is deployed inline and can drop malicious traffic?",["IDS","IPS","Syslog server","NTP server"],1,"IPS는 inline에서 차단, IDS는 사본을 받아 탐지·알림만."]],
+access:[["Both enable password and enable secret are configured. Which one is used?",["enable password","enable secret","Whichever was configured first","Neither"],1,"enable secret이 우선해요(hash로 저장)."]],
+ssh:[["Which two items are required before generating RSA keys for SSH?",["A non-default hostname and an IP domain name","An enable secret and a banner","A VTY ACL and an NTP server","A loopback and a static route"],0,"hostname(Router가 아닌 이름)과 ip domain-name이 있어야 RSA 키를 만들 수 있어요."]],
+aaa:[["Which statement describes TACACS+?",["It uses UDP and encrypts only the password","It uses TCP port 49 and encrypts the entire payload","It is an IETF open standard","It combines authentication and authorization"],1,"TACACS+ = TCP 49, 본문 전체 암호화, AAA 분리, Cisco."]],
+syslog:[["The command logging trap warning is configured. Which severity levels are sent?",["4 only","0 through 4","4 through 7","5 through 7"],1,"지정한 레벨과 그보다 심각한(숫자 작은) 메시지 → 0~4."],["In %LINK-3-UPDOWN, what does 3 represent?",["Facility","Severity","Mnemonic","Sequence number"],1,"%FACILITY-SEVERITY-MNEMONIC → 3 = Error 심각도."]],
+ntp:[["What does NTP stratum 16 indicate?",["The most accurate source","An atomic clock","An unsynchronized device","A GPS receiver"],2,"stratum은 낮을수록 정확하고, 16은 동기화 안 됨."]],
+snmp:[["Which SNMP message is acknowledged by the manager?",["Trap","Inform","Get","Set"],1,"Inform은 응답을 받고, Trap은 응답이 없어요."]],
+qos:[["Which QoS mechanism buffers excess traffic and sends it later?",["Policing","Shaping","Marking","Classification"],1,"shaping = buffer(지연), policing = drop 또는 re-mark."],["Which DSCP value is recommended for voice traffic?",["AF41","CS3","EF (46)","0"],2,"음성 = EF(46). AF41은 주로 영상."]]
+};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const main=document.getElementById('main');
@@ -262,9 +275,13 @@ main.innerHTML=SEC.map((s,i)=>`<section id="${s.id}">
  <div class="${s.fig?'grid':''}"><div class="body ko">${s.body}</div>${s.fig?`<figure>${s.fig}${s.cap?`<figcaption class="ko">${s.cap}</figcaption>`:''}</figure>`:''}</div>
  ${s.eng?`<div class="en"><h4>In English · 시험 문장 그대로</h4><ul>${s.eng.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
  ${s.cfg||s.ver?`<div class="cols">${s.cfg?`<div class="code"><h4>${s.cfgT||'Configuration'}<button data-copy="c${i}">Copy</button></h4><pre id="c${i}">${s.cfg}</pre></div>`:''}${s.ver?`<div class="code"><h4>Verification<button data-copy="v${i}">Copy</button></h4><pre id="v${i}">${s.ver}</pre></div>`:''}</div>`:''}
+ ${s.tool==='subnet'?`<div class="tool" id="tool"><h4>Subnet practice · 랜덤 문제</h4><p class="q" id="tq"></p>
+ <div class="tg"><label>Network <input id="a1" autocomplete="off" inputmode="decimal"></label><label>Broadcast <input id="a2" autocomplete="off" inputmode="decimal"></label><label>First host <input id="a3" autocomplete="off" inputmode="decimal"></label><label>Last host <input id="a4" autocomplete="off" inputmode="decimal"></label><label>Usable hosts <input id="a5" autocomplete="off" inputmode="numeric"></label><label>Mask (dotted) <input id="a6" autocomplete="off" inputmode="decimal"></label></div>
+ <div class="tb"><button id="tChk">Check</button><button id="tNew">New question</button><span id="tSc"></span></div><div id="tRes" aria-live="polite"></div></div>`:''}
  ${s.trap?`<div class="trap ko"><h4>시험 함정</h4><ul>${s.trap.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ ${QZ[s.id]?`<div class="qz"><h4>Check · 확인 퀴즈</h4>${QZ[s.id].map((q,j)=>`<div class="qi" data-a="${q[2]}"><p class="qs">${q[0]}</p>${q[1].map((o,k)=>`<button class="qo" data-k="${k}"><span>${'ABCD'[k]}</span>${o}</button>`).join('')}<p class="qe" hidden><b class="qr"></b> <span class="ko">${q[3]}</span></p></div>`).join('')}</div>`:''}
  <label class="got"><input type="checkbox" data-got="${s.id}" ${done[s.id]?'checked':''}> 이해했어요</label>
-</section>`).join('')+(SUM.length?`<div class="sum"><h2>Exam checklist<small class="ko" style="display:block;font:600 15px 'Red Hat Text';color:var(--sub)">시험 직전 이것만 다시</small></h2><ol>${SUM.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:'');
+</section>`).join('')+(SUM.length?`<div class="sum"><h2>Exam checklist<small class="ko" style="display:block;font:600 15px 'Red Hat Text';color:var(--sub)">시험 직전 이것만 다시</small></h2><ol>${SUM.map(x=>`<li>${x}</li>`).join('')}</ol><p class="qsc" id="qsc"></p></div>`:'');
 const toc=document.getElementById('toc');
 function drawToc(){toc.innerHTML=SEC.map((s,i)=>`<a href="#${s.id}" class="${done[s.id]?'done':''}">${i+1}. ${esc(s.nav||s.en)}</a>`).join('');
  const n=SEC.filter(s=>done[s.id]).length;document.getElementById('bar').style.width=(n/SEC.length*100)+'%'}
@@ -272,10 +289,30 @@ drawToc();
 main.addEventListener('change',e=>{const c=e.target.closest('[data-got]');if(!c)return;done[c.dataset.got]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}drawToc()});
 main.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).innerText;
  navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}).catch(()=>{b.textContent='복사 안 됨'})});
+
+let qok=0,qdone=0;const qtot=Object.values(QZ).reduce((a,x)=>a+x.length,0);
+const qsc=()=>{const el=document.getElementById('qsc');if(el&&qtot)el.textContent='확인 퀴즈 '+qdone+' / '+qtot+' 풀이 · 정답 '+qok+'개'};qsc();
+main.addEventListener('click',e=>{const b=e.target.closest('.qo');if(!b)return;const it=b.closest('.qi');if(it.dataset.done)return;it.dataset.done=1;
+ const a=+it.dataset.a,k=+b.dataset.k;it.querySelectorAll('.qo').forEach((x,i)=>{x.disabled=true;if(i===a)x.classList.add('ok');else if(i===k)x.classList.add('no')});
+ const r=it.querySelector('.qr');r.textContent=k===a?'정답!':'오답 · 정답은 '+'ABCD'[a];if(k!==a)r.classList.add('x');it.querySelector('.qe').hidden=false;qdone++;if(k===a)qok++;qsc()});
 const mB=document.getElementById('mBoth'),mE=document.getElementById('mEn');
 function mode(eo){document.body.classList.toggle('eo',eo);mB.classList.toggle('on',!eo);mE.classList.toggle('on',eo);mB.setAttribute('aria-pressed',!eo);mE.setAttribute('aria-pressed',eo);try{localStorage.setItem(KEY+'m',eo?'1':'')}catch(x){}}
 mB.onclick=()=>mode(false);mE.onclick=()=>mode(true);
 try{if(localStorage.getItem(KEY+'m'))mode(true)}catch(x){}
+const T=document.getElementById('tool');
+if(T){const ip2n=s=>s.split('.').reduce((a,x)=>a*256+(+x),0),n2ip=n=>[24,16,8,0].map(b=>Math.floor(n/2**b)%256).join('.');
+ let cur=null,sc=[0,0];
+ const gen=()=>{const p=[8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30][Math.floor(Math.random()*23)];const pre=p<16?[10,10,10][0]:p<20?172:192;
+  const a=pre===10?[10,Math.floor(Math.random()*256),Math.floor(Math.random()*256),Math.floor(Math.random()*254)+1]:pre===172?[172,16+Math.floor(Math.random()*16),Math.floor(Math.random()*256),Math.floor(Math.random()*254)+1]:[192,168,Math.floor(Math.random()*256),Math.floor(Math.random()*254)+1];
+  const ip=ip2n(a.join('.')),size=2**(32-p),net=Math.floor(ip/size)*size;cur={q:a.join('.')+'/'+p,ans:[n2ip(net),n2ip(net+size-1),n2ip(net+1),n2ip(net+size-2),String(size-2),n2ip(2**32-size)]};
+  document.getElementById('tq').textContent=cur.q;for(let i=1;i<=6;i++){const x=document.getElementById('a'+i);x.value='';x.className=''}document.getElementById('tRes').textContent=''};
+ document.getElementById('tNew').onclick=gen;
+ document.getElementById('tChk').onclick=()=>{let ok=0,empty=0;for(let i=1;i<=6;i++){const x=document.getElementById('a'+i),v=x.value.trim().replace(/,/g,'');if(!v){empty++;continue}const g=v===cur.ans[i-1];x.className=g?'ok':'no';ok+=g}
+  const r=document.getElementById('tRes');if(empty===6){r.textContent='칸을 하나 이상 채워 주세요.';return}
+  sc[0]+=ok===6?1:0;sc[1]++;document.getElementById('tSc').textContent='맞힌 문제 '+sc[0]+' / '+sc[1];
+  r.textContent=(ok===6?'전부 정답! ':'')+'정답: network '+cur.ans[0]+' · broadcast '+cur.ans[1]+' · hosts '+cur.ans[2]+' – '+cur.ans[3]+' ('+cur.ans[4]+'개) · mask '+cur.ans[5]};
+ gen();}
+
 }
 </script>
 </body>

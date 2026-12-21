@@ -68,6 +68,7 @@ th{color:var(--sub);font-weight:600;font-size:14px}
 .sum h2{font-size:26px;margin-bottom:12px}
 .sum ol{margin:0;padding-left:22px}.sum li{margin:6px 0}
 .tool{margin-top:18px;border:1px solid var(--teal);border-radius:14px;padding:16px;background:#0d2433}.tool h4{margin:0 0 6px;color:var(--teal);font:700 15px 'Red Hat Text'}.tool .q{font:700 22px var(--mono);margin:4px 0 12px;color:#fff}.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.tg label{display:flex;flex-direction:column;font-size:13px;color:var(--sub);gap:4px}.tg input{min-height:44px;font:16px var(--mono);background:#050a1e;color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px}.tg input.ok{border-color:var(--teal)}.tg input.no{border-color:var(--red)}.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.tb button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px 'Red Hat Text';cursor:pointer}.tb button:first-child{background:var(--teal);color:#05282b;border-color:var(--teal)}#tSc{color:var(--sub);font-size:14px}#tRes{margin-top:10px;font-size:15px}
+.qz{margin-top:16px;border:1px solid #3a4c8c;border-radius:12px;padding:14px 16px;background:#101a45}.qz h4{margin:0 0 4px;font:700 14px 'Red Hat Text';color:var(--yel)}.qi{padding:10px 0;border-top:1px dashed #2a3a75}.qi:first-of-type{border-top:0}.qs{margin:0 0 8px;font-weight:600}.qo{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin:6px 0;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:15px/1.5 'Red Hat Text';cursor:pointer}.qo span{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:#22306a;font-weight:700;font-size:13px}.qo:hover:not(:disabled){border-color:#4a5fb0}.qo.ok{border-color:var(--teal);background:#103c43}.qo.ok span{background:var(--teal);color:#05282b}.qo.no{border-color:var(--red);background:#401a18}.qo.no span{background:#e8452c}.qe{margin:8px 0 0;font-size:15px}.qe .qr{color:var(--teal)}.qe .qr.x{color:var(--red)}.qsc{margin:14px 0 0;color:var(--yel);font-weight:600}
 body.eo .ko{display:none!important}
 body.eo .en{border-color:var(--teal)}
 :focus-visible{outline:2px solid var(--yel);outline-offset:2px}
@@ -222,6 +223,15 @@ eng:['The startup configuration is stored in <b>NVRAM</b>, and the running confi
 trap:['복구 중 <code>copy startup-config running-config</code>를 빼먹으면 사실상 초기화.','복구 후 0x2102로 안 돌리면 매번 빈 설정으로 부팅.']}
 ];
 const SUM=['> user, # privileged(enable), (config)# global(conf t). end = 바로 #로.','Hub = collision 1개, switch = 포트마다 collision, router = 인터페이스마다 broadcast domain.','스위치: source MAC으로 학습, destination으로 전달, unknown unicast·broadcast는 flood. aging 300초.','L2 스위치 관리 = SVI + ip default-gateway. 라우터 인터페이스 기본 shutdown.','down/down L1, up/down L2, administratively down = shutdown. duplex mismatch = late collisions.','CDP = Cisco·기본 켜짐·60/180, LLDP = 802.1AB·30/120.','Flash = IOS, NVRAM = startup, RAM = running. 0x2102 정상, 0x2142 startup 무시.'];
+const QZ={
+access:[["Which command moves from user EXEC mode to privileged EXEC mode?",["configure terminal","enable","login","end"],1,"> 에서 enable을 치면 # (privileged)이 돼요. configure terminal은 # 에서 global config로."]],
+devices:[["How many broadcast domains exist on a router with three active interfaces, each connected to a separate switch?",["1","3","6","Depends on the number of hosts"],1,"라우터는 broadcast를 넘기지 않아서 인터페이스마다 broadcast domain이 하나씩 → 3."]],
+mac:[["A switch receives a frame with a destination MAC address that is not in its MAC address table. What does it do?",["Drops the frame","Sends an ARP request","Floods the frame out all ports except the incoming port","Sends the frame to the default gateway"],2,"unknown unicast는 받은 포트를 뺀 모든 포트로 flood해요. 스위치는 ARP를 보내지 않아요."]],
+basic:[["Which command allows a Layer 2 switch to be managed from a remote subnet?",["ip routing","ip default-gateway 192.168.0.1","ip route 0.0.0.0 0.0.0.0 192.168.0.1 under the SVI","no switchport"],1,"L2 스위치는 SVI 관리 IP + ip default-gateway로 다른 subnet과 통신해요."]],
+status:[["An interface shows 'down/down' in show ip interface brief. What is the most likely cause?",["The interface is shut down","A Layer 1 problem such as a disconnected cable","An encapsulation mismatch","A duplicate IP address"],1,"down/down = L1 문제. shutdown이면 administratively down, encapsulation 불일치는 up/down."],["Which symptom indicates a duplex mismatch?",["Late collisions on the half-duplex side","Giants on both sides","The interface is err-disabled","The interface shows administratively down"],0,"duplex mismatch의 대표 증상은 half 쪽의 late collisions예요."]],
+cdp:[["Which statement about LLDP is true?",["It is Cisco proprietary","It is defined by IEEE 802.1AB","It requires an IP address on the interface","It is always enabled by default"],1,"LLDP는 IEEE 802.1AB 표준이고 L2라 IP가 필요 없어요. 장비에 따라 기본 꺼짐."]],
+boot:[["Which configuration register value makes the router ignore the startup configuration?",["0x2102","0x2120","0x2142","0x2100"],2,"0x2142 = NVRAM 무시(비밀번호 복구용). 0x2102는 정상 부팅."],["Where is the running configuration stored?",["NVRAM","Flash","RAM","ROM"],2,"running-config는 RAM(재부팅하면 사라짐), startup-config는 NVRAM, IOS는 Flash."]]
+};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const main=document.getElementById('main');
@@ -235,8 +245,9 @@ main.innerHTML=SEC.map((s,i)=>`<section id="${s.id}">
  <div class="tg"><label>Network <input id="a1" autocomplete="off" inputmode="decimal"></label><label>Broadcast <input id="a2" autocomplete="off" inputmode="decimal"></label><label>First host <input id="a3" autocomplete="off" inputmode="decimal"></label><label>Last host <input id="a4" autocomplete="off" inputmode="decimal"></label><label>Usable hosts <input id="a5" autocomplete="off" inputmode="numeric"></label><label>Mask (dotted) <input id="a6" autocomplete="off" inputmode="decimal"></label></div>
  <div class="tb"><button id="tChk">Check</button><button id="tNew">New question</button><span id="tSc"></span></div><div id="tRes" aria-live="polite"></div></div>`:''}
  ${s.trap?`<div class="trap ko"><h4>시험 함정</h4><ul>${s.trap.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ ${QZ[s.id]?`<div class="qz"><h4>Check · 확인 퀴즈</h4>${QZ[s.id].map((q,j)=>`<div class="qi" data-a="${q[2]}"><p class="qs">${q[0]}</p>${q[1].map((o,k)=>`<button class="qo" data-k="${k}"><span>${'ABCD'[k]}</span>${o}</button>`).join('')}<p class="qe" hidden><b class="qr"></b> <span class="ko">${q[3]}</span></p></div>`).join('')}</div>`:''}
  <label class="got"><input type="checkbox" data-got="${s.id}" ${done[s.id]?'checked':''}> 이해했어요</label>
-</section>`).join('')+(SUM.length?`<div class="sum"><h2>Exam checklist<small class="ko" style="display:block;font:600 15px 'Red Hat Text';color:var(--sub)">시험 직전 이것만 다시</small></h2><ol>${SUM.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:'');
+</section>`).join('')+(SUM.length?`<div class="sum"><h2>Exam checklist<small class="ko" style="display:block;font:600 15px 'Red Hat Text';color:var(--sub)">시험 직전 이것만 다시</small></h2><ol>${SUM.map(x=>`<li>${x}</li>`).join('')}</ol><p class="qsc" id="qsc"></p></div>`:'');
 const toc=document.getElementById('toc');
 function drawToc(){toc.innerHTML=SEC.map((s,i)=>`<a href="#${s.id}" class="${done[s.id]?'done':''}">${i+1}. ${esc(s.nav||s.en)}</a>`).join('');
  const n=SEC.filter(s=>done[s.id]).length;document.getElementById('bar').style.width=(n/SEC.length*100)+'%'}
@@ -244,6 +255,12 @@ drawToc();
 main.addEventListener('change',e=>{const c=e.target.closest('[data-got]');if(!c)return;done[c.dataset.got]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}drawToc()});
 main.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).innerText;
  navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}).catch(()=>{b.textContent='복사 안 됨'})});
+
+let qok=0,qdone=0;const qtot=Object.values(QZ).reduce((a,x)=>a+x.length,0);
+const qsc=()=>{const el=document.getElementById('qsc');if(el&&qtot)el.textContent='확인 퀴즈 '+qdone+' / '+qtot+' 풀이 · 정답 '+qok+'개'};qsc();
+main.addEventListener('click',e=>{const b=e.target.closest('.qo');if(!b)return;const it=b.closest('.qi');if(it.dataset.done)return;it.dataset.done=1;
+ const a=+it.dataset.a,k=+b.dataset.k;it.querySelectorAll('.qo').forEach((x,i)=>{x.disabled=true;if(i===a)x.classList.add('ok');else if(i===k)x.classList.add('no')});
+ const r=it.querySelector('.qr');r.textContent=k===a?'정답!':'오답 · 정답은 '+'ABCD'[a];if(k!==a)r.classList.add('x');it.querySelector('.qe').hidden=false;qdone++;if(k===a)qok++;qsc()});
 const mB=document.getElementById('mBoth'),mE=document.getElementById('mEn');
 function mode(eo){document.body.classList.toggle('eo',eo);mB.classList.toggle('on',!eo);mE.classList.toggle('on',eo);mB.setAttribute('aria-pressed',!eo);mE.setAttribute('aria-pressed',eo);try{localStorage.setItem(KEY+'m',eo?'1':'')}catch(x){}}
 mB.onclick=()=>mode(false);mE.onclick=()=>mode(true);

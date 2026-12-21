@@ -68,6 +68,7 @@ th{color:var(--sub);font-weight:600;font-size:14px}
 .sum h2{font-size:26px;margin-bottom:12px}
 .sum ol{margin:0;padding-left:22px}.sum li{margin:6px 0}
 .tool{margin-top:18px;border:1px solid var(--teal);border-radius:14px;padding:16px;background:#0d2433}.tool h4{margin:0 0 6px;color:var(--teal);font:700 15px 'Red Hat Text'}.tool .q{font:700 22px var(--mono);margin:4px 0 12px;color:#fff}.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.tg label{display:flex;flex-direction:column;font-size:13px;color:var(--sub);gap:4px}.tg input{min-height:44px;font:16px var(--mono);background:#050a1e;color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px}.tg input.ok{border-color:var(--teal)}.tg input.no{border-color:var(--red)}.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.tb button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px 'Red Hat Text';cursor:pointer}.tb button:first-child{background:var(--teal);color:#05282b;border-color:var(--teal)}#tSc{color:var(--sub);font-size:14px}#tRes{margin-top:10px;font-size:15px}
+.qz{margin-top:16px;border:1px solid #3a4c8c;border-radius:12px;padding:14px 16px;background:#101a45}.qz h4{margin:0 0 4px;font:700 14px 'Red Hat Text';color:var(--yel)}.qi{padding:10px 0;border-top:1px dashed #2a3a75}.qi:first-of-type{border-top:0}.qs{margin:0 0 8px;font-weight:600}.qo{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin:6px 0;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:15px/1.5 'Red Hat Text';cursor:pointer}.qo span{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:#22306a;font-weight:700;font-size:13px}.qo:hover:not(:disabled){border-color:#4a5fb0}.qo.ok{border-color:var(--teal);background:#103c43}.qo.ok span{background:var(--teal);color:#05282b}.qo.no{border-color:var(--red);background:#401a18}.qo.no span{background:#e8452c}.qe{margin:8px 0 0;font-size:15px}.qe .qr{color:var(--teal)}.qe .qr.x{color:var(--red)}.qsc{margin:14px 0 0;color:var(--yel);font-weight:600}
 body.eo .ko{display:none!important}
 body.eo .en{border-color:var(--teal)}
 :focus-visible{outline:2px solid var(--yel);outline-offset:2px}
@@ -156,6 +157,13 @@ eng:['VLSM allows subnets of <b>different sizes</b> to be used within the same m
 trap:['작은 서브넷부터 배정하면 큰 블록이 경계에 안 맞아 겹쳐요.','7 host → /28 (−2 때문에 /29 불가).']}
 ];
 const SUM=['CIDR = 클래스 경계 없음. 요약 = 공통 앞 비트까지(10.1.0.0~10.1.3.0 → /22).','서브넷 수 2ˢ(−2 없음), host 수 2ʰ−2.','Magic number = 256 − mask 옥텟. network = 그 배수, broadcast = 다음 network − 1.','/25 126, /26 62, /27 30, /28 14, /29 6, /30 2.','host 요구 → 2ʰ−2 ≥ 필요 수. P2P = /30(지시 있으면 /31).','VLSM: 큰 서브넷부터, block 배수에서 시작.'];
+const QZ={
+cidr:[["Which single summary route covers 10.1.0.0/24 through 10.1.3.0/24?",["10.1.0.0/23","10.1.0.0/22","10.1.0.0/21","10.0.0.0/16"],1,"네 개(0~3)는 3번째 옥텟의 하위 2bit만 달라요 → 24 − 2 = /22."]],
+borrow:[["The network 10.0.0.0/8 is subnetted with a /20 mask. How many subnets are created?",["256","1,024","4,094","4,096"],3,"빌린 비트 12 → 2¹² = 4,096. 서브넷 수에는 −2를 하지 않아요."]],
+magic:[["What is the broadcast address of the subnet that contains 172.16.45.77/27?",["172.16.45.63","172.16.45.79","172.16.45.95","172.16.45.127"],2,"/27 → block 32 → 64–95 블록 → broadcast .95."],["What is the network address of 10.20.130.5/18?",["10.20.0.0","10.20.64.0","10.20.128.0","10.20.130.0"],2,"/18 → 3번째 옥텟 mask 192 → block 64 → 130 이하 64의 배수는 128."]],
+choose:[["A subnet must support 50 hosts with the fewest wasted addresses. Which mask should be used?",["255.255.255.128","255.255.255.192","255.255.255.224","255.255.255.240"],1,"2⁶ − 2 = 62 ≥ 50 → host 비트 6 → /26 = .192. /27은 30개라 부족."]],
+vlsm:[["When designing a VLSM scheme, which subnet should be allocated first?",["The point-to-point links","The smallest subnet","The largest subnet","The subnet with the lowest VLAN ID"],2,"큰 서브넷부터 주소 공간 앞에 배정해야 block 경계가 겹치지 않아요."]]
+};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const main=document.getElementById('main');
@@ -169,8 +177,9 @@ main.innerHTML=SEC.map((s,i)=>`<section id="${s.id}">
  <div class="tg"><label>Network <input id="a1" autocomplete="off" inputmode="decimal"></label><label>Broadcast <input id="a2" autocomplete="off" inputmode="decimal"></label><label>First host <input id="a3" autocomplete="off" inputmode="decimal"></label><label>Last host <input id="a4" autocomplete="off" inputmode="decimal"></label><label>Usable hosts <input id="a5" autocomplete="off" inputmode="numeric"></label><label>Mask (dotted) <input id="a6" autocomplete="off" inputmode="decimal"></label></div>
  <div class="tb"><button id="tChk">Check</button><button id="tNew">New question</button><span id="tSc"></span></div><div id="tRes" aria-live="polite"></div></div>`:''}
  ${s.trap?`<div class="trap ko"><h4>시험 함정</h4><ul>${s.trap.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ ${QZ[s.id]?`<div class="qz"><h4>Check · 확인 퀴즈</h4>${QZ[s.id].map((q,j)=>`<div class="qi" data-a="${q[2]}"><p class="qs">${q[0]}</p>${q[1].map((o,k)=>`<button class="qo" data-k="${k}"><span>${'ABCD'[k]}</span>${o}</button>`).join('')}<p class="qe" hidden><b class="qr"></b> <span class="ko">${q[3]}</span></p></div>`).join('')}</div>`:''}
  <label class="got"><input type="checkbox" data-got="${s.id}" ${done[s.id]?'checked':''}> 이해했어요</label>
-</section>`).join('')+(SUM.length?`<div class="sum"><h2>Exam checklist<small class="ko" style="display:block;font:600 15px 'Red Hat Text';color:var(--sub)">시험 직전 이것만 다시</small></h2><ol>${SUM.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:'');
+</section>`).join('')+(SUM.length?`<div class="sum"><h2>Exam checklist<small class="ko" style="display:block;font:600 15px 'Red Hat Text';color:var(--sub)">시험 직전 이것만 다시</small></h2><ol>${SUM.map(x=>`<li>${x}</li>`).join('')}</ol><p class="qsc" id="qsc"></p></div>`:'');
 const toc=document.getElementById('toc');
 function drawToc(){toc.innerHTML=SEC.map((s,i)=>`<a href="#${s.id}" class="${done[s.id]?'done':''}">${i+1}. ${esc(s.nav||s.en)}</a>`).join('');
  const n=SEC.filter(s=>done[s.id]).length;document.getElementById('bar').style.width=(n/SEC.length*100)+'%'}
@@ -178,6 +187,12 @@ drawToc();
 main.addEventListener('change',e=>{const c=e.target.closest('[data-got]');if(!c)return;done[c.dataset.got]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}drawToc()});
 main.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).innerText;
  navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}).catch(()=>{b.textContent='복사 안 됨'})});
+
+let qok=0,qdone=0;const qtot=Object.values(QZ).reduce((a,x)=>a+x.length,0);
+const qsc=()=>{const el=document.getElementById('qsc');if(el&&qtot)el.textContent='확인 퀴즈 '+qdone+' / '+qtot+' 풀이 · 정답 '+qok+'개'};qsc();
+main.addEventListener('click',e=>{const b=e.target.closest('.qo');if(!b)return;const it=b.closest('.qi');if(it.dataset.done)return;it.dataset.done=1;
+ const a=+it.dataset.a,k=+b.dataset.k;it.querySelectorAll('.qo').forEach((x,i)=>{x.disabled=true;if(i===a)x.classList.add('ok');else if(i===k)x.classList.add('no')});
+ const r=it.querySelector('.qr');r.textContent=k===a?'정답!':'오답 · 정답은 '+'ABCD'[a];if(k!==a)r.classList.add('x');it.querySelector('.qe').hidden=false;qdone++;if(k===a)qok++;qsc()});
 const mB=document.getElementById('mBoth'),mE=document.getElementById('mEn');
 function mode(eo){document.body.classList.toggle('eo',eo);mB.classList.toggle('on',!eo);mE.classList.toggle('on',eo);mB.setAttribute('aria-pressed',!eo);mE.setAttribute('aria-pressed',eo);try{localStorage.setItem(KEY+'m',eo?'1':'')}catch(x){}}
 mB.onclick=()=>mode(false);mE.onclick=()=>mode(true);

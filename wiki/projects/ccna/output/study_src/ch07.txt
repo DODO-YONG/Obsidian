@@ -120,3 +120,13 @@ trap:['network 명령의 wildcard는 <b>인터페이스를 고르는</b> 용도.
 ]
 ###SUM
 ['OSPF = link state, LSA flooding → 같은 LSDB → SPF. AD 110. 224.0.0.5 all, 224.0.0.6 DR.','RID: 수동 > 가장 높은 loopback > 가장 높은 물리. 변경 후 clear ip ospf process.','이웃: area·hello/dead(10/40)·subnet·인증·stub 같아야, RID 달라야, process ID 상관없음. MTU 불일치 = ExStart.','상태: Down → Init → 2-Way → ExStart → Exchange → Loading → Full.','DR: priority(기본 1) → RID. 0 = 제외. 선점 없음. DROTHER끼리 2-WAY 정상.','Cost = 100 Mbps ÷ BW. FE·GE 모두 1 → reference 올리기. 경로 cost = 출구 cost 합.','network 명령 = 인터페이스 선택. passive = 광고하되 hello 없음. default-information originate.']
+###QZ
+{
+ls:[["Which OSPF packet type carries LSAs?",["Hello","DBD","LSR","LSU"],3,"LSA는 LSU(Link State Update) 안에 담겨 전달돼요."]],
+rid:[["A router has no router-id command. Its interfaces are G0/0 192.168.5.1, Loopback0 172.16.0.1 and Loopback1 10.255.0.1. What is the OSPF router ID?",["192.168.5.1","172.16.0.1","10.255.0.1","0.0.0.0"],1,"수동 지정이 없으면 가장 높은 loopback(172.16.0.1)이 물리 인터페이스보다 우선이에요."]],
+nbr:[["Which mismatch prevents two OSPF routers from becoming neighbors?",["Process ID","Router priority","Hello interval","Interface description"],2,"hello/dead interval은 같아야 해요. process ID는 로컬 의미라 달라도 돼요."],["Two OSPF neighbors are stuck in the ExStart state. What is the most likely cause?",["Area mismatch","MTU mismatch","Duplicate process ID","Passive interface"],1,"MTU가 다르면 이웃은 보이지만 DBD 교환 단계(ExStart/Exchange)에서 멈춰요."]],
+dr:[["On a multi-access segment, all routers use the default priority. How is the DR chosen?",["Lowest router ID","Highest router ID","Lowest IP address","The first router configured"],1,"priority가 같으면 가장 높은 RID가 DR이에요."]],
+cost:[["With the default reference bandwidth, what is the OSPF cost of a GigabitEthernet interface?",["1","4","10","100"],0,"100 Mbps ÷ 1000 Mbps = 0.1 → 최소값 1. FastEthernet도 1이라 reference bandwidth를 올려요."]],
+areas:[["What does the route code 'O IA' indicate?",["An external route","A route from another area","A route in the same area","A default route"],1,"O IA = inter-area, 다른 area에서 온 경로예요. 외부는 E1/E2."]],
+cfg:[["Which command enables OSPF only on the interface with address 10.0.12.1?",["network 10.0.12.0 0.0.0.255 area 0","network 10.0.12.1 0.0.0.0 area 0","network 10.0.12.1 255.255.255.255 area 0","ip ospf 10.0.12.1 area 0"],1,"wildcard 0.0.0.0은 정확히 그 주소 하나만 골라요."]]
+}

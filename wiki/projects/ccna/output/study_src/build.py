@@ -9,7 +9,7 @@ for src in sys.argv[1:]:
         h=h.replace('{{'+k+'}}',parts[k])
     q=parts.get('QUIZ','')
     h=h.replace('{{QUIZ}}',f'<a class="q" href="{q}">실전 문제 풀기</a>' if q else '')
-    h=h.replace('/*DATA*/[]',parts['SEC']).replace('/*SUM*/[]',parts['SUM'])
+    h=h.replace('/*DATA*/[]',parts['SEC']).replace('/*SUM*/[]',parts['SUM']).replace('/*QZ*/{}',parts.get('QZ','{}'))
     out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'+parts['OUT']
     open(out,'w').write(h)
     s=re.findall(r'<script>(.*?)</script>',h,re.S)[-1]

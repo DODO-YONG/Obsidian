@@ -178,3 +178,15 @@ trap:['shaping = buffer(지연↑), policing = drop. 반대로 고른 보기가 
 ]
 ###SUM
 ['CIA: confidentiality·integrity·availability. worm = 스스로 퍼짐, spear phishing = 특정인, whaling = 임원.','IDS = 탐지만(경로 밖), IPS = inline 차단. stateful FW = 나간 연결의 응답만 허용.','enable secret(hash) > enable password. password-encryption = type 7(약함).','SSH: hostname + domain-name + RSA 키 + username + vty login local + transport input ssh. VTY ACL = access-class.','TACACS+ = TCP 49·전체 암호화·AAA 분리·장비 관리. RADIUS = UDP 1812/1813·password만·네트워크 접속.','Syslog 0 emergency ~ 7 debugging. trap 4 → 0~4 전송. 형식 %FACILITY-SEVERITY-MNEMONIC.','NTP UDP 123, stratum 낮을수록 정확, 16 = 미동기.','SNMP agent 161 / manager 162. Inform = 응답 있음. v3 authPriv = 인증+암호화.','QoS: 음성 150ms·30ms·1%, EF 46, CoS 3bit·DSCP 6bit, policing = drop, shaping = buffer, LLQ = priority queue.']
+###QZ
+{
+threat:[["Which type of malware spreads by itself without user interaction?",["Virus","Worm","Trojan horse","Spyware"],1,"worm은 스스로 퍼져요. virus는 사람이 실행해야 퍼짐."]],
+fw:[["Which device is deployed inline and can drop malicious traffic?",["IDS","IPS","Syslog server","NTP server"],1,"IPS는 inline에서 차단, IDS는 사본을 받아 탐지·알림만."]],
+access:[["Both enable password and enable secret are configured. Which one is used?",["enable password","enable secret","Whichever was configured first","Neither"],1,"enable secret이 우선해요(hash로 저장)."]],
+ssh:[["Which two items are required before generating RSA keys for SSH?",["A non-default hostname and an IP domain name","An enable secret and a banner","A VTY ACL and an NTP server","A loopback and a static route"],0,"hostname(Router가 아닌 이름)과 ip domain-name이 있어야 RSA 키를 만들 수 있어요."]],
+aaa:[["Which statement describes TACACS+?",["It uses UDP and encrypts only the password","It uses TCP port 49 and encrypts the entire payload","It is an IETF open standard","It combines authentication and authorization"],1,"TACACS+ = TCP 49, 본문 전체 암호화, AAA 분리, Cisco."]],
+syslog:[["The command logging trap warning is configured. Which severity levels are sent?",["4 only","0 through 4","4 through 7","5 through 7"],1,"지정한 레벨과 그보다 심각한(숫자 작은) 메시지 → 0~4."],["In %LINK-3-UPDOWN, what does 3 represent?",["Facility","Severity","Mnemonic","Sequence number"],1,"%FACILITY-SEVERITY-MNEMONIC → 3 = Error 심각도."]],
+ntp:[["What does NTP stratum 16 indicate?",["The most accurate source","An atomic clock","An unsynchronized device","A GPS receiver"],2,"stratum은 낮을수록 정확하고, 16은 동기화 안 됨."]],
+snmp:[["Which SNMP message is acknowledged by the manager?",["Trap","Inform","Get","Set"],1,"Inform은 응답을 받고, Trap은 응답이 없어요."]],
+qos:[["Which QoS mechanism buffers excess traffic and sends it later?",["Policing","Shaping","Marking","Classification"],1,"shaping = buffer(지연), policing = drop 또는 re-mark."],["Which DSCP value is recommended for voice traffic?",["AF41","CS3","EF (46)","0"],2,"음성 = EF(46). AF41은 주로 영상."]]
+}

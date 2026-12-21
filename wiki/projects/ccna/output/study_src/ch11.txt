@@ -149,3 +149,15 @@ trap:['기밀성(암호화)이 필요하면 <b>ESP</b>. AH는 암호화 안 해�
 ]
 ###SUM
 ['IPv6 128bit, broadcast 없음, 헤더 40바이트, 한 인터페이스에 주소 여러 개.','축약: 각 hextet 앞 0만 생략, :: 는 한 번만.','2000::/3 global, FD.. unique local, FE80::/10 link-local(자동, 라우팅 안 됨), FF02::1 all nodes, FF02::2 all routers.','EUI-64: 가운데 FFFE + 7번째 비트 반전(00→02).','NDP = ICMPv6: NS/NA(ARP 대신), RS/RA(라우터·prefix), DAD. SLAAC = RA prefix + 스스로 만든 ID.','ipv6 unicast-routing 필수. link-local next hop이면 출구 인터페이스도.','MPLS L3 VPN = PE가 라우팅 참여, L2(VPLS) = 같은 subnet. E-Line/E-LAN/E-Tree.','Dual = 링크 2, Multi = ISP 2+.','VPN: site-to-site(IPsec) vs remote-access(TLS). ESP = 암호화, AH = 암호화 없음. Tunnel mode = 패킷 전체.']
+###QZ
+{
+why6:[["Which statement about IPv6 is true?",["It uses broadcast for ARP","Its header has a fixed length of 40 bytes","Addresses are 64 bits long","Each interface can have only one address"],1,"IPv6 헤더는 40바이트 고정. 주소 128bit, broadcast 없음, 주소 여러 개 가능."]],
+abbr:[["Which is a valid compression of 2001:0DB8:0000:0000:00A0:0000:0000:0001?",["2001:DB8::A::1","2001:DB8::A0:0:0:1","2001:DB8:0:0:A::1","2001:DB8::00A0::1"],1,":: 는 한 번만, 각 hextet의 앞 0만 생략(00A0 → A0)."]],
+types:[["Which prefix identifies an IPv6 link-local address?",["2000::/3","FC00::/7","FE80::/10","FF00::/8"],2,"FE80::/10 = link-local(자동 생성, 라우팅 안 됨)."]],
+eui:[["Using EUI-64, what interface ID is created from MAC 0011.2233.4455?",["0011:22FF:FE33:4455","0211:22FF:FE33:4455","0011:2233:FFFE:4455","0211:2233:4455:FFFE"],1,"가운데 FFFE를 넣고 첫 바이트의 7번째 비트를 뒤집어요: 00 → 02."]],
+ndp:[["Which NDP message does a router send to advertise the IPv6 prefix for SLAAC?",["Neighbor Solicitation","Neighbor Advertisement","Router Solicitation","Router Advertisement"],3,"RA가 prefix와 gateway(라우터 link-local)를 알려 줘요."]],
+cfg6:[["Two directly connected IPv6 LANs on R1 cannot communicate. Addresses are correct. Which command is missing?",["ipv6 enable","ipv6 unicast-routing","ip routing","ipv6 address autoconfig"],1,"Cisco 라우터는 IPv6 라우팅이 기본으로 꺼져 있어요."]],
+wan:[["Which WAN service allows remote sites to share the same IP subnet?",["Layer 3 MPLS VPN","Layer 2 MPLS VPN such as VPLS","IPsec site-to-site VPN","DSL with PPPoE"],1,"L2 MPLS VPN(VPLS)은 통신사 망이 스위치처럼 동작해서 같은 subnet을 쓸 수 있어요."]],
+redun:[["A company connects to two different ISPs with one link to each. What is this design called?",["Single-homed","Dual-homed","Multihomed","Dual multihomed"],2,"ISP 여러 곳 = multi, ISP당 링크 1개 = 그냥 multihomed."]],
+vpn:[["Which IPsec protocol provides encryption?",["AH","ESP","GRE","IKE"],1,"ESP가 암호화를 제공해요. AH는 무결성·인증만."]]
+}

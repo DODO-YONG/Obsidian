@@ -102,3 +102,11 @@ trap:['<code>.</code>(timeout)과 <code>U</code>(unreachable 통지) 구별.','�
 ]
 ###SUM
 ['DNS: 이름→IP, UDP 53(TCP도). A=IPv4, AAAA=IPv6. 라우터: ip name-server, no ip domain-lookup.','ARP request = broadcast, reply = unicast. 다른 subnet이면 gateway MAC을 ARP.','라우터마다 MAC은 새로, IP는 그대로, TTL −1.','방법론: define → gather → analyze → eliminate → propose → test → solve·document. divide and conquer = L3부터.','ping ! 성공 · . timeout · U unreachable. extended ping으로 source 지정. traceroute = TTL 증가.']
+###QZ
+{
+dns:[["Users can ping a server by IP address but not by its name. What is the most likely problem?",["A missing default route","DNS resolution","A duplex mismatch","An ACL blocking ICMP"],1,"IP로는 되는데 이름으로 안 되면 이름 해석(DNS) 문제예요."]],
+arp:[["Host A (10.1.1.10/24, gateway 10.1.1.1) sends a packet to 10.2.2.20. For which IP address does Host A send an ARP request?",["10.2.2.20","10.1.1.1","10.1.1.255","255.255.255.255"],1,"목적지가 다른 subnet이므로 gateway(10.1.1.1)의 MAC을 ARP해요."],["How is an ARP reply sent?",["As a broadcast","As a unicast","As a multicast","It is not sent"],1,"ARP request는 broadcast, reply는 요청한 장비에게 unicast예요."]],
+life:[["As a packet crosses a router, which addresses change?",["The source and destination IP addresses","The source and destination MAC addresses","Only the destination IP address","No addresses change"],1,"라우터는 L2 헤더를 새로 만들어 MAC이 바뀌어요. IP는 NAT가 없으면 그대로."]],
+method:[["Which troubleshooting approach starts by testing Layer 3 connectivity with ping and then moves up or down?",["Top-down","Bottom-up","Divide and conquer","Swap components"],2,"divide and conquer는 보통 L3(ping)에서 시작해 결과에 따라 위아래로 좁혀요."]],
+tools:[["What does the U character in Cisco ping output mean?",["The ping succeeded","The request timed out","A destination unreachable message was received","The interface is down"],2,"U = ICMP unreachable 수신. 시간 초과는 '.', 성공은 '!'."],["A ping from R1 to a remote PC succeeds, but hosts on R1's LAN cannot reach it. Which test best reproduces the hosts' view?",["traceroute from R1","ping with a LAN source address","show ip arp","ping with repeat 100"],1,"라우터 ping의 출발지는 나가는 인터페이스 IP라서, LAN 주소를 source로 지정해야 돌아오는 경로까지 시험돼요."]]
+}

@@ -68,6 +68,7 @@ th{color:var(--sub);font-weight:600;font-size:14px}
 .sum h2{font-size:26px;margin-bottom:12px}
 .sum ol{margin:0;padding-left:22px}.sum li{margin:6px 0}
 .tool{margin-top:18px;border:1px solid var(--teal);border-radius:14px;padding:16px;background:#0d2433}.tool h4{margin:0 0 6px;color:var(--teal);font:700 15px 'Red Hat Text'}.tool .q{font:700 22px var(--mono);margin:4px 0 12px;color:#fff}.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.tg label{display:flex;flex-direction:column;font-size:13px;color:var(--sub);gap:4px}.tg input{min-height:44px;font:16px var(--mono);background:#050a1e;color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px}.tg input.ok{border-color:var(--teal)}.tg input.no{border-color:var(--red)}.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.tb button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px 'Red Hat Text';cursor:pointer}.tb button:first-child{background:var(--teal);color:#05282b;border-color:var(--teal)}#tSc{color:var(--sub);font-size:14px}#tRes{margin-top:10px;font-size:15px}
+.qz{margin-top:16px;border:1px solid #3a4c8c;border-radius:12px;padding:14px 16px;background:#101a45}.qz h4{margin:0 0 4px;font:700 14px 'Red Hat Text';color:var(--yel)}.qi{padding:10px 0;border-top:1px dashed #2a3a75}.qi:first-of-type{border-top:0}.qs{margin:0 0 8px;font-weight:600}.qo{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin:6px 0;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:15px/1.5 'Red Hat Text';cursor:pointer}.qo span{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:#22306a;font-weight:700;font-size:13px}.qo:hover:not(:disabled){border-color:#4a5fb0}.qo.ok{border-color:var(--teal);background:#103c43}.qo.ok span{background:var(--teal);color:#05282b}.qo.no{border-color:var(--red);background:#401a18}.qo.no span{background:#e8452c}.qe{margin:8px 0 0;font-size:15px}.qe .qr{color:var(--teal)}.qe .qr.x{color:var(--red)}.qsc{margin:14px 0 0;color:var(--yel);font-weight:600}
 body.eo .ko{display:none!important}
 body.eo .en{border-color:var(--teal)}
 :focus-visible{outline:2px solid var(--yel);outline-offset:2px}
@@ -178,6 +179,13 @@ R1# traceroute 10.1.2.10
 trap:['<code>.</code>(timeout)과 <code>U</code>(unreachable 통지) 구별.','라우터 ping 성공 ≠ PC 통신 성공 → source 지정.']}
 ];
 const SUM=['DNS: 이름→IP, UDP 53(TCP도). A=IPv4, AAAA=IPv6. 라우터: ip name-server, no ip domain-lookup.','ARP request = broadcast, reply = unicast. 다른 subnet이면 gateway MAC을 ARP.','라우터마다 MAC은 새로, IP는 그대로, TTL −1.','방법론: define → gather → analyze → eliminate → propose → test → solve·document. divide and conquer = L3부터.','ping ! 성공 · . timeout · U unreachable. extended ping으로 source 지정. traceroute = TTL 증가.'];
+const QZ={
+dns:[["Users can ping a server by IP address but not by its name. What is the most likely problem?",["A missing default route","DNS resolution","A duplex mismatch","An ACL blocking ICMP"],1,"IP로는 되는데 이름으로 안 되면 이름 해석(DNS) 문제예요."]],
+arp:[["Host A (10.1.1.10/24, gateway 10.1.1.1) sends a packet to 10.2.2.20. For which IP address does Host A send an ARP request?",["10.2.2.20","10.1.1.1","10.1.1.255","255.255.255.255"],1,"목적지가 다른 subnet이므로 gateway(10.1.1.1)의 MAC을 ARP해요."],["How is an ARP reply sent?",["As a broadcast","As a unicast","As a multicast","It is not sent"],1,"ARP request는 broadcast, reply는 요청한 장비에게 unicast예요."]],
+life:[["As a packet crosses a router, which addresses change?",["The source and destination IP addresses","The source and destination MAC addresses","Only the destination IP address","No addresses change"],1,"라우터는 L2 헤더를 새로 만들어 MAC이 바뀌어요. IP는 NAT가 없으면 그대로."]],
+method:[["Which troubleshooting approach starts by testing Layer 3 connectivity with ping and then moves up or down?",["Top-down","Bottom-up","Divide and conquer","Swap components"],2,"divide and conquer는 보통 L3(ping)에서 시작해 결과에 따라 위아래로 좁혀요."]],
+tools:[["What does the U character in Cisco ping output mean?",["The ping succeeded","The request timed out","A destination unreachable message was received","The interface is down"],2,"U = ICMP unreachable 수신. 시간 초과는 '.', 성공은 '!'."],["A ping from R1 to a remote PC succeeds, but hosts on R1's LAN cannot reach it. Which test best reproduces the hosts' view?",["traceroute from R1","ping with a LAN source address","show ip arp","ping with repeat 100"],1,"라우터 ping의 출발지는 나가는 인터페이스 IP라서, LAN 주소를 source로 지정해야 돌아오는 경로까지 시험돼요."]]
+};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const main=document.getElementById('main');
@@ -191,8 +199,9 @@ main.innerHTML=SEC.map((s,i)=>`<section id="${s.id}">
  <div class="tg"><label>Network <input id="a1" autocomplete="off" inputmode="decimal"></label><label>Broadcast <input id="a2" autocomplete="off" inputmode="decimal"></label><label>First host <input id="a3" autocomplete="off" inputmode="decimal"></label><label>Last host <input id="a4" autocomplete="off" inputmode="decimal"></label><label>Usable hosts <input id="a5" autocomplete="off" inputmode="numeric"></label><label>Mask (dotted) <input id="a6" autocomplete="off" inputmode="decimal"></label></div>
  <div class="tb"><button id="tChk">Check</button><button id="tNew">New question</button><span id="tSc"></span></div><div id="tRes" aria-live="polite"></div></div>`:''}
  ${s.trap?`<div class="trap ko"><h4>시험 함정</h4><ul>${s.trap.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ ${QZ[s.id]?`<div class="qz"><h4>Check · 확인 퀴즈</h4>${QZ[s.id].map((q,j)=>`<div class="qi" data-a="${q[2]}"><p class="qs">${q[0]}</p>${q[1].map((o,k)=>`<button class="qo" data-k="${k}"><span>${'ABCD'[k]}</span>${o}</button>`).join('')}<p class="qe" hidden><b class="qr"></b> <span class="ko">${q[3]}</span></p></div>`).join('')}</div>`:''}
  <label class="got"><input type="checkbox" data-got="${s.id}" ${done[s.id]?'checked':''}> 이해했어요</label>
-</section>`).join('')+(SUM.length?`<div class="sum"><h2>Exam checklist<small class="ko" style="display:block;font:600 15px 'Red Hat Text';color:var(--sub)">시험 직전 이것만 다시</small></h2><ol>${SUM.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:'');
+</section>`).join('')+(SUM.length?`<div class="sum"><h2>Exam checklist<small class="ko" style="display:block;font:600 15px 'Red Hat Text';color:var(--sub)">시험 직전 이것만 다시</small></h2><ol>${SUM.map(x=>`<li>${x}</li>`).join('')}</ol><p class="qsc" id="qsc"></p></div>`:'');
 const toc=document.getElementById('toc');
 function drawToc(){toc.innerHTML=SEC.map((s,i)=>`<a href="#${s.id}" class="${done[s.id]?'done':''}">${i+1}. ${esc(s.nav||s.en)}</a>`).join('');
  const n=SEC.filter(s=>done[s.id]).length;document.getElementById('bar').style.width=(n/SEC.length*100)+'%'}
@@ -200,6 +209,12 @@ drawToc();
 main.addEventListener('change',e=>{const c=e.target.closest('[data-got]');if(!c)return;done[c.dataset.got]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}drawToc()});
 main.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).innerText;
  navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}).catch(()=>{b.textContent='복사 안 됨'})});
+
+let qok=0,qdone=0;const qtot=Object.values(QZ).reduce((a,x)=>a+x.length,0);
+const qsc=()=>{const el=document.getElementById('qsc');if(el&&qtot)el.textContent='확인 퀴즈 '+qdone+' / '+qtot+' 풀이 · 정답 '+qok+'개'};qsc();
+main.addEventListener('click',e=>{const b=e.target.closest('.qo');if(!b)return;const it=b.closest('.qi');if(it.dataset.done)return;it.dataset.done=1;
+ const a=+it.dataset.a,k=+b.dataset.k;it.querySelectorAll('.qo').forEach((x,i)=>{x.disabled=true;if(i===a)x.classList.add('ok');else if(i===k)x.classList.add('no')});
+ const r=it.querySelector('.qr');r.textContent=k===a?'정답!':'오답 · 정답은 '+'ABCD'[a];if(k!==a)r.classList.add('x');it.querySelector('.qe').hidden=false;qdone++;if(k===a)qok++;qsc()});
 const mB=document.getElementById('mBoth'),mE=document.getElementById('mEn');
 function mode(eo){document.body.classList.toggle('eo',eo);mB.classList.toggle('on',!eo);mE.classList.toggle('on',eo);mB.setAttribute('aria-pressed',!eo);mE.setAttribute('aria-pressed',eo);try{localStorage.setItem(KEY+'m',eo?'1':'')}catch(x){}}
 mB.onclick=()=>mode(false);mE.onclick=()=>mode(true);

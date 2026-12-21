@@ -162,3 +162,16 @@ trap:['예측 = predictive, 생성 = generative. 정답 라벨 있음 = supervis
 ]
 ###SUM
 ['IaaS = OS부터 내가, PaaS = 앱만 내가, SaaS = 쓰기만. Public/Private/Hybrid.','Type 1 hypervisor = bare-metal. Container = 커널 공유, 가벼움.','2.4 GHz 비중첩 채널 1·6·11. 802.11ac = 5 GHz만. 무선 = half-duplex CSMA/CA. BSSID = AP MAC.','Lightweight AP(local) 포트 = access, WLC = trunk. CAPWAP 5246 control·5247 data. FlexConnect = 지사 로컬 스위칭.','WPA2 = AES-CCMP, WPA3 = SAE·GCMP·PMF. Personal = PSK, Enterprise = 802.1X/RADIUS.','Data plane = 전달, control plane = 결정(OSPF·STP), management = SSH·SNMP. North = 앱(REST), South = 장비(OpenFlow·NETCONF).','REST: POST create, GET read, PUT/PATCH update, DELETE. 200·201 성공, 401 인증 안 됨, 403 권한 없음, 404 없음, 5xx 서버.','JSON: {} object, [] array, key는 큰따옴표. YAML = Ansible.','Ansible = agentless·push·YAML, Puppet/Chef = agent·pull, Terraform = declarative·HCL·state.','Predictive AI = 예측, Generative AI = 생성, supervised = 라벨 있는 데이터.']
+###QZ
+{
+cloud:[["In which cloud service model does the customer manage the operating system?",["SaaS","PaaS","IaaS","None"],2,"IaaS는 OS부터 위를 고객이 관리해요. PaaS는 앱만, SaaS는 사용만."]],
+virt:[["Which statement about containers is true?",["Each container includes a full guest OS","Containers share the host OS kernel","Containers require a type 2 hypervisor","Containers cannot run on Linux"],1,"container는 호스트 커널을 공유해서 VM보다 가볍고 빨라요."]],
+wlan:[["Which channels are non-overlapping in the 2.4 GHz band?",["1, 5, 9","1, 6, 11","2, 7, 12","1, 4, 8, 11"],1,"2.4 GHz에서 겹치지 않는 채널은 1, 6, 11."]],
+ap:[["How should the switch port connected to a lightweight AP in local mode be configured?",["As a trunk allowing all WLAN VLANs","As an access port in the AP management VLAN","As a routed port","As an EtherChannel member"],1,"local mode AP는 사용자 트래픽을 CAPWAP으로 WLC에 보내서 access 포트면 돼요. WLC 쪽이 trunk."],["Which UDP port does CAPWAP use for control traffic?",["5246","5247","1812","161"],0,"CAPWAP control = 5246(DTLS 암호화), data = 5247."]],
+wsec:[["Which feature does WPA3-Personal use instead of PSK?",["TKIP","SAE","WEP","LEAP"],1,"WPA3-Personal은 SAE로 오프라인 사전 공격을 막아요."]],
+sdn:[["Which API allows an SDN controller to program network devices?",["Northbound API","Southbound API","Eastbound API","Web API"],1,"southbound = 컨트롤러 → 장비(OpenFlow, NETCONF). northbound = 앱 ↔ 컨트롤러."]],
+rest:[["Which HTTP status code means the client is authenticated but not allowed to access the resource?",["200","401","403","404"],2,"401 = 인증 안 됨, 403 = 인증은 됐지만 권한 없음."],["Which HTTP verb is used to create a new resource?",["GET","POST","PUT","DELETE"],1,"CRUD: Create = POST, Read = GET, Update = PUT/PATCH, Delete = DELETE."]],
+json:[["Which JSON element is enclosed in square brackets?",["Object","Array","String","Key"],1,"[ ] = array, { } = object."]],
+cm:[["Which configuration management tool is agentless and uses YAML playbooks?",["Puppet","Chef","Ansible","Terraform"],2,"Ansible = agentless, push, YAML playbook."]],
+ai:[["Which type of AI forecasts future events such as link congestion from historical data?",["Generative AI","Predictive AI","Reinforcement learning","Robotic process automation"],1,"과거 데이터로 미래를 예측하는 건 predictive AI. 새 내용을 만드는 건 generative AI."]]
+}

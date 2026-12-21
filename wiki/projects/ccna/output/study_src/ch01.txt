@@ -107,3 +107,12 @@ trap:['장거리 = single-mode. "multimode가 더 멀리"는 오답.','PC↔라�
 ]
 ###SUM
 ['OSI: 7 App, 6 Presentation(암호화·형식), 5 Session, 4 Transport(port, segment), 3 Network(IP, router, packet), 2 Data Link(MAC, switch, frame), 1 Physical(bit).','TCP/IP: Application(5–7), Transport(4), Internet(3), Link(1–2).','TCP = 연결·ACK·순서·windowing, UDP = best effort·실시간. 3-way: SYN, SYN-ACK, ACK.','Port: SSH 22, Telnet 23, SMTP 25, DNS 53(UDP+TCP), DHCP 67/68, TFTP 69, HTTP 80, NTP 123, SNMP 161/162, HTTPS 443, Syslog 514.','MAC 48bit, OUI 앞 24bit(IEEE), broadcast FFFF.FFFF.FFFF, FCS = 오류 검출.','UTP 100 m, Cat5e 1G, Cat6a 10G. 다른 종류 = straight, 같은 종류 = crossover(Auto MDI-X).','SMF = 레이저·장거리, MMF = LED·단거리. PoE = 전원 공급.']
+###QZ
+{
+net:[["Which topology connects every device directly to every other device and provides the highest redundancy?",["Star","Full mesh","Partial mesh","Bus"],1,"모든 장비가 서로 직접 연결된 것이 full mesh예요. 링크가 가장 많아 비싸지만 가장 튼튼해요. star는 중앙 장비 하나에 모두 연결."]],
+osi:[["At which OSI layer does a router make forwarding decisions?",["Layer 1","Layer 2","Layer 3","Layer 4"],2,"라우터는 IP 주소(L3)로 경로를 정해요. 스위치는 L2(MAC)."],["Which layer is responsible for data encryption and format conversion?",["Session","Presentation","Transport","Application"],1,"형식 변환·암호화·압축은 Presentation(L6)이에요."]],
+tcpip:[["Which TCP/IP layer corresponds to the OSI Network layer?",["Link","Transport","Internet","Application"],2,"TCP/IP의 Internet 계층 = OSI L3 Network. Link는 L1·L2, Application은 L5~7."]],
+tcp:[["Which pair of features does TCP provide that UDP does not?",["Port numbers and checksums","Acknowledgments and retransmission","Best-effort delivery","Multicast support"],1,"ACK와 재전송(+ 순서, windowing)이 TCP의 신뢰성이에요. port 번호와 checksum은 UDP에도 있어요."],["Which protocol uses UDP port 69?",["TFTP","SNMP","DNS","SSH"],0,"TFTP = UDP 69. SNMP는 161, DNS 53, SSH는 TCP 22."]],
+eth:[["How many bits of a MAC address identify the manufacturer?",["12","24","32","48"],1,"MAC 48bit 중 앞 24bit가 OUI(제조사, IEEE 할당)예요."]],
+cable:[["A 10-Gbps link must connect two buildings 3 km apart. Which medium should be used?",["Cat 6a UTP","Multimode fiber","Single-mode fiber","Cat 8 UTP"],2,"UTP는 100 m가 한계이고 multimode는 수백 m. km 단위 장거리는 single-mode fiber예요."],["Which cable type is traditionally required to connect two switches without Auto MDI-X?",["Straight-through","Crossover","Rollover","Coaxial"],1,"같은 종류 장비끼리는 crossover. rollover는 console 케이블이에요."]]
+}

@@ -99,3 +99,12 @@ eng:['A loopback interface never goes down unless it is administratively shut do
 ]
 ###SUM
 ['Connected 0, Static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120, iBGP 200.','[AD/metric] via next hop. Gateway of last resort = default route.','선택 순서: longest prefix → AD → metric(같으면 ECMP).','Floating static = 주 경로보다 높은 AD. default = 0.0.0.0 0.0.0.0.','Distance vector(RIP, hop) vs link state(OSPF, cost). EGP = BGP.','Loopback = 안 죽는 주소(Router ID). Passive = 광고하되 hello 없음.']
+###QZ
+{
+job:[["What does a router do when no route matches the destination and no default route exists?",["Floods the packet","Sends it to the first interface","Drops the packet","Broadcasts an ARP request"],2,"맞는 경로도 default도 없으면 버리고 출발지에 ICMP unreachable을 보내요."]],
+table:[["In the entry 'O 10.1.0.0/24 [110/2] via 10.0.0.2', what does 2 represent?",["Administrative distance","Hop count","Metric","Number of paths"],2,"[AD/metric] — 110이 OSPF AD, 2가 cost(metric)."]],
+static:[["An engineer wants a static route to be used only if the OSPF route fails. Which AD should the static route have?",["1","100","110","115"],3,"floating static은 OSPF(110)보다 AD가 커야 해요. 1이나 100이면 오히려 OSPF보다 우선해요."]],
+select:[["A router has routes to 10.1.0.0/16 via OSPF and 10.1.3.0/24 via static. Which is used for a packet to 10.1.3.9?",["The OSPF route because of the lower metric","The static route because of the longer prefix","Both, for load balancing","Neither"],1,"longest prefix match가 가장 먼저예요. /24가 /16보다 구체적이라 static 경로가 쓰여요."],["Which source has the lowest default administrative distance?",["OSPF","EIGRP","Static route","eBGP"],2,"Static 1 < eBGP 20 < EIGRP 90 < OSPF 110 (connected 0은 보기에 없음)."]],
+dyn:[["Which routing protocol type gives every router a complete map of the topology?",["Distance vector","Link state","Path vector","Static"],1,"link state(OSPF, IS-IS)는 모든 라우터가 같은 LSDB를 가져요."]],
+lo:[["What does a passive interface do in a routing protocol?",["Shuts down the interface","Advertises the interface subnet but does not send hello messages","Stops advertising the interface subnet","Forms adjacencies only with static neighbors"],1,"passive = 광고는 하되 hello를 안 보내 이웃을 맺지 않아요."]]
+}
