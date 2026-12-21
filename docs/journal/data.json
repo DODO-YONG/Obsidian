@@ -1,6 +1,30 @@
 {
  "days": [
   {
+   "headline": "커밋 13건",
+   "projects": [
+    {
+     "name": "작업 기록",
+     "emoji": "📝",
+     "items": [
+      "CCNA 강의 노트 13강: Packt CCNA 200-301 자료로 한국어 강의 자료(용어·문제 영어)",
+      "CCNA Inter-VLAN 실전 문제 페이지(12문제·7유형·토폴로지)",
+      "CCNA Inter-VLAN 문제: 시험 모드·Simlet·Sim 추가",
+      "CCNA DHCP·HSRP 실전 문제 페이지 + 목차에 문제 페이지 표",
+      "CCNA 실전 문제: 09 STP·EtherChannel, 10 보안·ACL·NAT, 12 장비 보안·관리·QoS + 토폴로지 라벨 잘림 수정",
+      "CCNA 실전 문제: 06 라우팅 기초",
+      "CCNA 실전 문제: 07 OSPF",
+      "CCNA 08~13장 이론 공부 페이지(한·영 혼합) + 목차 표 갱신"
+     ]
+    }
+   ],
+   "learned": "",
+   "date": "2026-12-21",
+   "weekday": "월",
+   "commits": 13,
+   "en": null
+  },
+  {
    "headline": "깃허브 프로필에 적힌 과거 경력 정보를 정확하게 바로잡은 하루였습니다.",
    "projects": [
     {
@@ -1151,6 +1175,17 @@
  ],
  "weeks": [
   {
+   "title": "커밋 13건",
+   "summary": [],
+   "projects": [],
+   "decisions": [],
+   "next": [],
+   "start": "2026-12-21",
+   "end": "2026-12-27",
+   "commits": 13,
+   "en": null
+  },
+  {
    "title": "깃허브 프로필 경력 정보 정정",
    "summary": [
     "이번 주에는 깃허브 프로필에 적힌 이전 직장 경력 정보를 사실에 맞게 바로잡았습니다.",
@@ -1626,5 +1661,5 @@
    }
   }
  ],
- "updated": "2026-12-20 22:01"
+ "updated": "2026-12-21 22:01"
 }
