@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CCNA 학습 허브</title>
-<meta name="claude:search" content="A hub page for CCNA 200-301 self-study that links every chapter's bilingual Korean and English study page and its exam-style practice quiz. Thirteen chapter rows grouped by exam domain show the topic, a study button and a practice button, with a suggested study order and exam domain weights. Dark navy design with chapter cards.">
+<meta name="claude:search" content="A hub page for CCNA 200-301 self-study with a five-week study checklist and progress bar that links every chapter's bilingual Korean and English study page and its exam-style practice quiz. Thirteen chapter rows grouped by exam domain show the topic, a study button and a practice button, with a suggested study order and exam domain weights. Dark navy design with chapter cards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -40,6 +40,21 @@ h2 small{font:600 14px "Red Hat Text";color:var(--sub)}
 .btns a.q{background:var(--teal);color:#05282b;border-color:var(--teal)}
 .btns span{color:var(--sub);background:var(--panel2);border-style:dashed}
 .btns a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.plan{max-width:1240px;margin:0 auto;padding:26px max(5vw,16px) 0}
+.plan h2{margin:0 0 6px}
+.pbar{display:flex;align-items:center;gap:12px;margin:6px 0 14px;font-size:14.5px;color:var(--sub)}
+.pbar .t{flex:1;height:12px;border-radius:6px;background:#1b2757;overflow:hidden;border:1px solid var(--line)}.pbar .t i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.wk{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px}
+.wk h3{margin:0 0 6px;font:800 16px "Red Hat Display";color:var(--yel)}
+.it{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px dashed #26366e;font-size:14.5px}
+.it:first-of-type{border-top:0}
+.it input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:var(--teal)}
+.it label{cursor:pointer}
+.it.done label{color:var(--sub);text-decoration:line-through}
+.it a{display:inline-block;margin:3px 6px 0 0;font-size:13px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--teal)}
+.it em{font-style:normal;font-size:12.5px;color:var(--sub)}
+.preset{min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 13px "Red Hat Text";cursor:pointer}
 foot,footer{display:block;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--sub);font-size:14px}
 </style>
 </head>
@@ -59,6 +74,9 @@ foot,footer{display:block;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)
  <div class="step"><b>2 · 실전 문제 (공부 모드)</b>바로 해설을 보며 틀린 개념 메우기.</div>
  <div class="step"><b>3 · 실전 문제 (시험 모드)</b>시간 제한·되돌아가기 없음. 825점 이상 목표.</div>
 </div>
+<section class="plan" aria-labelledby="planH"><h2 id="planH">공부 순서 체크리스트<small>5주 계획 · 하루 1~2시간 · 체크는 이 브라우저에 저장</small></h2>
+<div class="pbar"><span class="t"><i id="pfill"></i></span><span id="ptxt"></span><button class="preset" id="preset">체크 모두 지우기</button></div>
+<div class="weeks" id="weeks"></div></section>
 <main id="list"></main>
 <footer>실전 문제 "준비 중"은 만드는 중이에요. 완성되면 이 페이지의 버튼이 바뀌어요.</footer>
 <script>
@@ -92,6 +110,57 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 document.getElementById('dom').innerHTML=D.map(x=>`<div class="dr"><span>${esc(x.d)}</span><span class="t"><i style="width:${x.w*4}%;background:${x.c}"></i></span><b>${x.w}%</b></div>`).join('');
 document.getElementById('list').innerHTML=D.map((x,i)=>{const cs=C.filter(c=>c.g===i);if(!cs.length)return '';
  return `<h2><span style="color:${x.c}">●</span> ${esc(x.d)}<small>출제 비중 ${x.w}%</small></h2><div class="grid">${cs.map(c=>`<div class="ch"><div class="n">강의 ${c.n}</div><h3>${esc(c.t)}</h3><p>${esc(c.e)}</p>${c.sub?`<p style="font-size:13.5px">${esc(c.sub)}</p>`:''}<div class="btns"><a class="s" href="${A+c.s}">공부 페이지</a>${c.q?c.q.map(q=>`<a class="q" href="${A+q[1]}">${esc(q[0])}</a>`).join(''):'<span>실전 문제 준비 중</span>'}</div></div>`).join('')}</div>`}).join('');
+
+const L=(id)=>{const c=C.find(x=>x.s===id);return c};
+const S=(n)=>['공부',A+C.find(c=>c.n===n).s];
+const Q=(key)=>{const c=C.find(c=>c.q&&c.q.some(q=>q[1]===key));return c?['실전',A+key]:null};
+const QN=(n)=>{const c=C.find(c=>c.n===n&&c.q);return c?['실전',A+c.q[0][1]]:null};
+const P=[
+ {w:'1주차 · 기초',i:[
+  ['01 네트워크 기초·OSI 공부 + 확인 퀴즈',[S('01')],'01'],
+  ['02 IPv4 주소 공부 + 확인 퀴즈',[S('02')],'02'],
+  ['03 서브넷팅 공부 + 연습기 20문제',[S('03')],'03'],
+  ['04 IOS·장비 기본 공부 + 확인 퀴즈',[S('04')],'04'],
+  ['01~04 실전 문제 (공부 모드)',[],'q1']]},
+ {w:'2주차 · 라우팅',i:[
+  ['05 패킷의 일생·트러블슈팅 공부',[S('05')],'05'],
+  ['06 라우팅 기초 공부',[S('06')],'06'],
+  ['06 라우팅 실전 문제 (공부 모드)',[QN('06')],'06q'],
+  ['07 OSPF 공부',[S('07')],'07'],
+  ['07 OSPF 실전 문제 (공부 모드)',[QN('07')],'07q']]},
+ {w:'3주차 · 스위칭',i:[
+  ['08 VLAN·Trunk·DHCP·HSRP 공부',[S('08')],'08'],
+  ['Inter-VLAN 실전 문제 (공부 모드)',[['실전',A+'UaP3i93jAH1zyZaMLXZmzx']],'08q1'],
+  ['DHCP·HSRP 실전 문제 (공부 모드)',[['실전',A+'39n5RvzNTsyrcB2ho8CccR']],'08q2'],
+  ['09 STP·EtherChannel 공부',[S('09')],'09'],
+  ['09 실전 문제 (공부 모드)',[QN('09')],'09q']]},
+ {w:'4주차 · 보안·IPv6',i:[
+  ['10 스위치 보안·ACL·NAT 공부',[S('10')],'10'],
+  ['10 실전 문제 (공부 모드)',[QN('10')],'10q'],
+  ['11 IPv6·WAN 공부',[S('11')],'11'],
+  ['11 실전 문제 (공부 모드)',[],'11q'],
+  ['12 보안·장비 관리·QoS 공부',[S('12')],'12']]},
+ {w:'5주차 · 마무리',i:[
+  ['12 실전 문제 (공부 모드)',[QN('12')],'12q'],
+  ['13 클라우드·무선·자동화 공부',[S('13')],'13'],
+  ['13 실전 문제 (공부 모드)',[],'13q'],
+  ['모든 실전 문제를 시험 모드로 · 825점 이상',[],'exam'],
+  ['English only 모드로 공부 페이지 전체 복습',[],'eng']]},
+ {w:'매일',i:[
+  ['서브넷팅 연습기 10문제',[S('03')],'daily1'],
+  ['틀린 확인 퀴즈 다시 보기',[],'daily2']]}
+];
+let ck={};try{ck=JSON.parse(localStorage.getItem('ccnaHubPlan')||'{}')}catch(e){}
+const tot=P.reduce((a,w)=>a+w.i.filter(x=>!x[2].startsWith('daily')).length,0);
+function drawPlan(){
+ document.getElementById('weeks').innerHTML=P.map((w,wi)=>`<div class="wk"><h3>${esc(w.w)}</h3>${w.i.map((it,ii)=>{const id='pc_'+it[2];const links=it[1].filter(Boolean).map(l=>`<a href="${l[1]}">${esc(l[0])} →</a>`).join('');const soon=it[1].length&&!it[1].some(Boolean)||(/실전/.test(it[0])&&!it[1].some(Boolean)&&!/모든/.test(it[0]))?'<em>실전 문제 준비 중</em>':'';
+  return `<div class="it ${ck[it[2]]?'done':''}"><input type="checkbox" id="${id}" data-k="${it[2]}" ${ck[it[2]]?'checked':''}><div><label for="${id}">${esc(it[0])}</label><div>${links}${soon}</div></div></div>`}).join('')}</div>`).join('');
+ const n=P.reduce((a,w)=>a+w.i.filter(x=>!x[2].startsWith('daily')&&ck[x[2]]).length,0);
+ document.getElementById('pfill').style.width=(n/tot*100)+'%';document.getElementById('ptxt').textContent=n+' / '+tot+' 완료';
+}
+drawPlan();
+document.getElementById('weeks').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;ck[k]=e.target.checked;try{localStorage.setItem('ccnaHubPlan',JSON.stringify(ck))}catch(x){}drawPlan();const el=document.querySelector('[data-k="'+k+'"]');if(el)el.focus()});
+const pr=document.getElementById('preset');let arm=0;pr.onclick=()=>{if(!arm){arm=1;pr.textContent='한 번 더 누르면 지워져요';setTimeout(()=>{arm=0;pr.textContent='체크 모두 지우기'},3000);return}arm=0;pr.textContent='체크 모두 지우기';ck={};try{localStorage.removeItem('ccnaHubPlan')}catch(x){}drawPlan()};
 addEventListener('claude:export',e=>e.detail.setRows('#list',C.map(c=>({'강의':c.n,'주제':c.t,'공부 페이지':A+c.s,'실전 문제':c.q?c.q.map(q=>A+q[1]).join(' '):'준비 중'}))));
 }
 </script>
