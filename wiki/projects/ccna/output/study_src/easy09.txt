@@ -72,15 +72,20 @@ T: HSRP Active | 게이트웨이 두 대 중 지금 일하는 쪽 (08장)
 T: 매크로 | 명령 하나가 알맞은 값을 계산해서 대신 넣어 주는 것
 R: priority가 낮을수록 root. primary = 24576, secondary = 28672.
 @@protect
-W: PC를 꽂는 포트를 <b>빨리 열어 주는 기능</b>(PortFast)과, 그 포트로 <b>엉뚱한 스위치가 들어오는 걸 막는 기능</b>(BPDU Guard, Root Guard)이에요.
-W: <b>PortFast</b>는 30초 확인을 건너뛰고 바로 열어요. <b>BPDU Guard</b>는 스위치가 꽂히면 포트를 꺼요. <b>Root Guard</b>는 다른 스위치가 반장 자리를 빼앗지 못하게 해요.
-X: 회의실 벽 포트에 PortFast를 켰더니 노트북이 바로 연결돼요. 그런데 누가 거기에 자기 스위치를 꽂았어요. 스위치는 BPDU를 보내니까, BPDU Guard가 그걸 보고 "PC가 아니네!" 하고 포트를 꺼요.
+W: 사무실 벽에는 랜선을 꽂는 구멍이 있고, 그 구멍은 스위치의 포트와 이어져 있어요. 원래 <b>직원이 PC를 꽂으라고</b> 만든 자리예요. 이 섹션은 이런 <b>PC용 포트</b>를 편하고 안전하게 쓰는 기능들이에요.
+W: <b>PortFast</b>는 PC를 꽂자마자 바로 쓰게 해 줘요. 원래 스위치는 포트에 뭔가 연결되면 루프가 생기는지 30초쯤 확인한 뒤에 열어요. PC 한 대는 루프를 만들지 않으니 이 확인을 건너뛰는 거예요.
+W: <b>BPDU Guard</b>는 PC용 포트에 <b>누군가 PC 대신 다른 스위치를 연결하면</b> 그 포트를 꺼 버려요. 허락 없이 연결한 스위치 때문에 루프가 생길 수 있어서예요. 스위치인지는 <b>BPDU</b>로 알아요. BPDU는 스위치끼리 주고받는 쪽지라서 PC는 보통 보내지 않아요.
+W: <b>Root Guard</b>는 <b>반장 스위치(root bridge)가 바뀌는 걸 막아요</b>. 반장은 번호가 가장 낮은 스위치가 되니까, 새로 연결한 스위치의 번호가 더 낮으면 반장이 그쪽으로 바뀌고 데이터가 다니는 길도 엉뚱하게 바뀌어요. Root Guard를 켠 포트로 "내 번호가 더 낮아"라는 BPDU가 들어오면, 스위치가 그 포트를 막아서 원래 반장을 지켜요.
+X: <b>BPDU Guard</b>: 직원이 랜선 구멍이 모자라서 집에서 가져온 작은 스위치를 회의실 벽에 연결했어요. 그 스위치가 BPDU를 보내면 회사 스위치가 "여기는 PC 자리인데 스위치가 연결됐네" 하고 그 포트를 꺼요.
+X: <b>Root Guard</b>: 회사의 반장은 SW1(번호 24576)이에요. 다른 부서가 관리하는 스위치를 연결했는데 번호가 4096이에요. 그냥 두면 이 스위치가 새 반장이 돼요. 그쪽 포트에 Root Guard를 켜 두면 그 포트가 막히고 SW1이 계속 반장이에요.
+T: BPDU | 스위치끼리 주고받는 STP 쪽지. 여기에 자기 번호(Bridge ID)가 적혀 있어요.
 T: Guard | 지켜 주는 기능
-T: err-disabled | 문제가 생겨서 스위치가 스스로 꺼 버린 포트 상태
-T: Superior BPDU | "내가 더 좋은 반장이야"라고 주장하는 BPDU
-T: root-inconsistent | Root Guard가 포트를 잠시 막아 둔 상태. 그 BPDU가 멈추면 저절로 풀려요.
-U: err-disabled로 꺼진 포트는 <b>원인을 먼저 없애고</b>(꽂힌 스위치 빼기) <code>shutdown</code> → <code>no shutdown</code>을 치면 다시 켜져요.
-R: PortFast = 빨리 열기, BPDU Guard = 스위치가 꽂히면 끄기, Root Guard = 반장 자리 지키기.
+T: err-disabled | 문제가 생겨서 스위치가 스스로 꺼 버린 포트 상태. BPDU Guard가 포트를 끄면 이 상태가 돼요.
+T: Superior BPDU | 지금 반장보다 더 낮은 번호가 적힌 BPDU. "내가 반장이 돼야 해"라는 뜻이에요.
+T: root-inconsistent | Root Guard가 포트를 잠시 막아 둔 상태. 그 BPDU가 더 안 오면 저절로 풀려요.
+C: 둘 다 BPDU를 보고 움직이지만 기준이 달라요. BPDU Guard는 <b>BPDU가 오기만 하면</b> 꺼요. Root Guard는 <b>지금 반장보다 번호가 낮은 BPDU</b>가 올 때만 막아요. 그래서 BPDU Guard는 PC용 포트에, Root Guard는 다른 스위치가 연결된 포트에 써요.
+U: BPDU Guard 때문에 꺼진 포트는 <b>먼저 연결된 스위치를 빼고</b>, <code>shutdown</code> → <code>no shutdown</code>을 치면 다시 켜져요.
+R: PortFast = PC용 포트를 바로 열기. BPDU Guard = PC용 포트에 스위치가 연결되면 그 포트를 끄기. Root Guard = 다른 스위치가 새 반장이 되지 못하게 막기.
 @@ec
 W: <b>EtherChannel</b>은 스위치 사이의 <b>선 여러 개를 묶어서 하나처럼 쓰는 기능</b>이에요. 묶인 선은 <b>Port-channel</b>이라는 이름의 포트 하나로 보여요.
 X: 1차선 도로 4개를 합쳐 4차선 도로로 만드는 것과 같아요. 한 차선이 막혀도 나머지로 계속 가요.

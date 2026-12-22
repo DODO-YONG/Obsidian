@@ -160,12 +160,12 @@ DSW2(config)# spanning-tree vlan 10 root secondary`,
 trap:['priority를 <b>4096 배수가 아닌 값</b>(예: 5000)으로 넣으면 오류.','root primary는 이후 더 낮은 스위치가 들어오면 자동으로 다시 내려가지 않아요(한 번 계산한 값).']},
 
 {id:'protect',nav:'PortFast & guards',t:'PortFast와 보호 기능',en:'PortFast, BPDU Guard and Root Guard',
-why:`PC 포트는 루프를 만들 일이 없는데 30초씩 기다리는 건 낭비예요. 반대로 누가 몰래 스위치를 꽂아 root를 빼앗거나 루프를 만들면 큰일이에요. 그래서 "빨리 열기"와 "막기" 기능이 함께 있어요.`,
+why:`PC 포트는 루프를 만들 일이 없는데 30초씩 기다리는 건 낭비예요. 반대로 PC용 포트에 누가 허락 없이 스위치를 연결하면 루프가 생기거나 root bridge가 그 스위치로 바뀔 수 있어요. 그래서 "빨리 열기"와 "막기" 기능이 함께 있어요.`,
 body:`<div class="tbl"><table><tr><th>기능</th><th>어디에</th><th>무엇을</th></tr>
 <tr><td><b>PortFast</b></td><td>PC·서버·프린터 access 포트</td><td>Listening·Learning을 건너뛰고 <b>바로 forwarding</b>. RSTP의 edge port</td></tr>
-<tr><td><b>BPDU Guard</b></td><td>PortFast 포트</td><td>BPDU를 받으면 포트를 <b>err-disabled</b>로 내림(누가 스위치를 꽂은 것)</td></tr>
+<tr><td><b>BPDU Guard</b></td><td>PortFast 포트</td><td>BPDU를 받으면 포트를 <b>err-disabled</b>로 바꿔서 꺼요. PC는 보통 BPDU를 보내지 않으니, BPDU가 왔다면 스위치가 연결됐다는 뜻이에요</td></tr>
 <tr><td>BPDU Filter</td><td>(드물게)</td><td>BPDU를 보내지도 받지도 않음 → 위험</td></tr>
-<tr><td><b>Root Guard</b></td><td>하위 스위치 쪽 DP</td><td>더 좋은(superior) BPDU가 오면 <b>root-inconsistent</b>로 막음. 멈추면 <b>자동 복구</b></td></tr>
+<tr><td><b>Root Guard</b></td><td>root가 되면 안 되는 스위치가 연결된 포트(DP)</td><td>지금 root보다 낮은 Bridge ID가 적힌 BPDU(superior BPDU)가 오면 포트를 <b>root-inconsistent</b>로 막아요. 그 BPDU가 더 안 오면 <b>자동 복구</b></td></tr>
 <tr><td>Loop Guard</td><td>RP·alternate</td><td>BPDU가 갑자기 끊기면(단방향 링크) forwarding으로 바뀌지 않게 막음</td></tr></table></div>
 <p><b>err-disabled</b> 복구: 원인 제거 후 <code>shutdown</code> → <code>no shutdown</code>, 또는 <code>errdisable recovery cause bpduguard</code>로 자동 복구.</p>`,
 eng:['<b>PortFast</b> immediately transitions an access port to the forwarding state.','<b>BPDU Guard</b> places a PortFast-enabled port in the <b>err-disabled</b> state when it receives a BPDU.','<b>Root Guard</b> puts a port in the root-inconsistent state when it receives a superior BPDU.'],
@@ -178,7 +178,7 @@ SW1(config)# spanning-tree portfast bpduguard default
 SW1(config-if)# spanning-tree guard root`,
 ver:`SW1# show interfaces status err-disabled
 SW1# show spanning-tree inconsistentports`,
-trap:['PortFast를 <b>스위치 간 포트</b>에 켜면 루프 위험.','BPDU Guard → <b>err-disabled</b>(수동 복구), Root Guard → <b>root-inconsistent</b>(자동 복구). 헷갈리기 쉬워요.']},
+trap:['PortFast는 PC용 포트에만 켜요. <b>스위치끼리 연결한 포트</b>에 켜면 루프 확인을 건너뛰고 바로 열려서 루프가 생길 수 있어요.','BPDU Guard → <b>err-disabled</b>(수동 복구), Root Guard → <b>root-inconsistent</b>(자동 복구). 헷갈리기 쉬워요.']},
 
 {id:'ec',nav:'EtherChannel',t:'EtherChannel: 링크 묶기',en:'EtherChannel concepts',
 why:`스위치 사이에 1Gbps 선을 4줄 깔아도 STP는 <b>루프라서 3줄을 막아요</b>. 아깝죠. EtherChannel은 여러 물리 링크를 <b>논리 링크 하나(Port-channel)</b>로 묶어서 STP가 한 줄로 보게 해요. 모두 쓰고, 한 줄이 끊겨도 나머지로 계속 가요.`,

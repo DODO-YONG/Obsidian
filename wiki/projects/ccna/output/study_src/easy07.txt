@@ -24,7 +24,7 @@ T: Area ID | 같은 구역에 있어야 이웃이 돼요
 T: MTU | 한 번에 보내는 최대 크기. 다르면 중간 단계에서 멈춰요.
 T: DBD | 내가 가진 지도의 목차
 T: Process ID | 내 라우터 안에서만 쓰는 번호. 서로 달라도 괜찮아요.
-U: OSPF로 길이 안 보이면 길보다 <b>이웃부터</b> 확인해요. <code>show ip ospf neighbor</code>에 아무도 없으면 area·시간·subnet이 다른지 보고, ExStart에서 멈춰 있으면 MTU를 봐요.
+U: OSPF로 길이 안 보이면 길보다 <b>이웃부터</b> 확인해요. <code>show ip ospf neighbor</code>에 아무도 없으면 area·시간·subnet이 다른지 보고, 이웃 상태가 <b>ExStart</b>(지도를 나누기 직전 단계)에서 멈춰 있으면 양쪽 포트의 <b>MTU</b>(한 번에 보내는 최대 크기)가 다른지 봐요.
 R: 같아야 하는 것: <b>area, hello/dead 시간, subnet, 인증</b>. 달라야 하는 것: <b>router ID</b>.
 @@dr
 W: 한 네트워크에 라우터가 여러 대면 모두가 서로 이야기하느라 복잡해져요. 그래서 <b>대표(DR)</b>와 <b>부대표(BDR)</b>를 뽑아요. 나머지(DROTHER)는 대표하고만 정보를 나눠요.

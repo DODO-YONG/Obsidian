@@ -49,7 +49,7 @@ T: err-disabled | 문제가 생겨서 장비가 스스로 끈 상태
 T: Duplex mismatch | 한쪽은 동시에 말하고, 다른 쪽은 번갈아 말해서 꼬이는 것
 T: CRC error | 데이터가 오다가 깨진 횟수. 케이블을 의심해요.
 T: Late collision | 늦게 일어난 충돌. duplex가 안 맞을 때 half 쪽에서 보여요.
-U: "인터넷이 느려요"라는 말을 들으면 <code>show interfaces</code>를 봐요. <b>CRC가 계속 늘면 케이블</b>, <b>late collision이 늘면 duplex</b>를 의심해요.
+U: "인터넷이 느려요"라는 말을 들으면 <code>show interfaces</code>를 봐요. <b>CRC</b>(오다가 깨진 데이터 수)가 계속 늘면 <b>케이블</b>이 상했는지 봐요. <b>Late collision</b>(늦게 일어난 충돌)이 늘면 <b>양쪽 duplex 설정</b>이 다른지 봐요.
 R: down/down = <b>선 문제</b>, up/down = <b>설정 문제</b>, administratively down = <b>no shutdown</b>을 쳐요.
 @@cdp
 W: <b>CDP</b>와 <b>LLDP</b>는 장비가 <b>옆 장비에게 자기소개를 하는 기능</b>이에요. 그래서 어느 포트에 무엇이 꽂혀 있는지 명령 하나로 알 수 있어요.

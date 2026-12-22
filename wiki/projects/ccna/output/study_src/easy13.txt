@@ -18,7 +18,7 @@ T: Type 1 / Type 2 | 하드웨어에 바로 설치 / Windows 같은 OS 위에 �
 T: OS | 운영체제. Windows, macOS, Linux
 T: Kernel | OS의 핵심 부분
 T: Virtual switch | VM끼리 이어 주는, 프로그램으로 된 스위치
-U: 서버 한 대에 VLAN 10의 VM과 VLAN 20의 VM이 같이 있으면, 그 서버로 가는 스위치 포트는 PC용 access가 아니라 <b>trunk</b>로 해요.
+U: 서버 한 대에 VLAN 10의 VM과 VLAN 20의 VM이 같이 있으면, 서버로 가는 선 하나에 <b>두 VLAN의 데이터가 함께</b> 지나가요. access 포트는 보통 VLAN 하나만 지나가니까, 이 포트는 <b>trunk</b>로 해요.
 R: VM = OS가 통째로 들어 있음(무거움), Container = OS를 같이 씀(가벼움).
 @@wlan
 W: <b>무선 LAN</b>은 우리가 아는 <b>Wi-Fi</b>예요. <b>802.11</b>은 Wi-Fi의 표준 번호이고, 뒤의 글자(a, b, g, n, ac, ax)는 버전이에요.
