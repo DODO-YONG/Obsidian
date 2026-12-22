@@ -139,6 +139,7 @@ body.exam .cons{border-radius:0;border-color:#555}
 #modal .hd button{background:#fff;color:#1d3557;border:0;min-height:36px;padding:0 14px;border-radius:3px;font-weight:700}
 #modal .bd{padding:14px}
 @media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}}
+.opt span:not(.k){min-width:0;overflow-wrap:anywhere} .fb .exp{margin:8px 0 0;line-height:1.7;overflow-wrap:anywhere} .fb .exp ul{margin:6px 0 10px;padding-left:20px} .fb .exp li{margin:3px 0}
 </style>
 </head>
 <body>
@@ -645,43 +646,43 @@ const Q=[
  ex:{t:'SW3# show spanning-tree vlan 20',c:'VLAN0020\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    <span class="e">24596</span>\n             Address     001c.0e11.2200\n             Cost        4\n             Port        25 (GigabitEthernet0/1)\n\n  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)\n             Address     0050.56cc.3300\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nGi0/1               Root FWD 4         128.25   P2p\nGi0/2               Altn BLK 4         128.26   P2p'},
  stem:'Refer to the exhibit. Which statement about the Spanning Tree topology for VLAN 20 is true?',
  o:['The Root Bridge was configured with a base bridge priority of 24576','SW3 is the Root Bridge for VLAN 20 because its priority is higher','SW3 is running legacy IEEE 802.1D PVST+','SW3 reaches the Root Bridge across two FastEthernet hops'],a:0,
- e:'Extended System ID가 켜져 있으면 Bridge Priority는 <b>기본 우선순위(4096의 배수) + VLAN 번호</b>예요. VLAN 20의 Root ID Priority가 <code>24596</code>이므로 설정된 기본 우선순위는 <code>24596 - 20 = 24576</code>(<code>root primary</code> 기본값)이에요. HSRP와 달리 STP는 숫자가 <b>낮을수록</b> 우선하므로 SW3는 Root가 아니에요. <code>protocol rstp</code>는 Rapid PVST+이고, Cost 4는 1 Gbps 단일 홉이에요(FastEthernet은 홉당 19).',
- key:'STP BID Priority = 4096 배수 + VLAN ID · 낮을수록 우선'},
+ e:'스위치의 priority는 설정한 값에 <b>VLAN 번호를 더해서</b> 보여요. VLAN 20에서 root bridge의 priority가 24596이니까, 설정한 값은 <code>24596 − 20 = 24576</code>이에요.<br><br><b>다른 보기:</b><ul><li>STP에서는 priority가 <b>낮은</b> 스위치가 root예요. SW3은 32788로 더 높아서 root가 아니에요.</li><li><code>protocol rstp</code>라고 나오면 옛날 방식이 아니라 Rapid PVST+예요.</li><li>Cost 4는 1 Gbps 선 하나예요. FastEthernet은 선 하나에 19예요.</li></ul>',
+ key:'화면에 보이는 priority에서 VLAN 번호를 빼면 설정한 값이 나와요. 낮은 쪽이 root예요.'},
 {id:'q2',topic:'STP topology & roles',type:'click',topo:dualT({s1:'Root · Pri 24586',s2:'Non-Root · Pri 32778',pa1:'Gi0/10',pb1:'Gi0/1',pa2:'Gi0/5',pb2:'Gi0/2'}),
  hits:['SW1:Gi0/10','SW1:Gi0/5','SW2:Gi0/1','SW2:Gi0/2'],a:'SW2:Gi0/2',
  ex:{t:'Scenario',c:'SW1 is the Root Bridge for VLAN 10.\nBoth links operate at 1 Gbps (cost 4) with default STP port priorities (128).'},
  stem:'Refer to the exhibit. Which interface is elected as the Root Port on SW2?',
  how:'토폴로지의 포트 이름표를 누르거나 아래 버튼에서 고르세요.',
  lab:{'SW1:Gi0/10':'SW1 Gi0/10','SW1:Gi0/5':'SW1 Gi0/5','SW2:Gi0/1':'SW2 Gi0/1','SW2:Gi0/2':'SW2 Gi0/2'},
- e:'Root Port는 Non-Root 스위치(SW2)에서 하나만 뽑혀요(Root인 SW1의 포트는 둘 다 Designated Port). SW2의 Gi0/1과 Gi0/2는 Root Path Cost(4)와 상대 스위치 BID(SW1)가 모두 같아요. 이때 다음 tie-breaker는 내 포트 번호가 아니라 <b>상대(송신) 스위치의 Port ID</b>예요! SW1의 <code>Gi0/5</code>(128.5)가 <code>Gi0/10</code>(128.10)보다 낮으므로, <code>SW1 Gi0/5</code>와 연결된 <b>SW2 Gi0/2</b>가 Root Port가 돼요. 내 번호가 낮다고 SW2 Gi0/1을 고르는 것이 시험 단골 함정이에요.',
- key:'동일 이웃·동일 비용 tie-breaker = 상대(Sender) Port ID가 낮은 쪽!'},
+ e:'SW1과 SW2 사이에 선이 두 개 있어요. SW2는 root인 SW1로 가는 포트를 하나만 골라야 해요. 순서대로 비교해 볼게요.<ul><li><b>cost</b>: 둘 다 4라서 비겨요.</li><li><b>상대 스위치</b>: 둘 다 SW1이라서 비겨요.</li><li><b>상대 포트 번호</b>: SW1의 <code>Gi0/5</code>와 <code>Gi0/10</code> 중에서 <b>5가 더 낮아요</b>.</li></ul><code>Gi0/5</code>와 연결된 쪽이 <b>SW2 Gi0/2</b>니까 이것이 root port예요.<br><br>내 포트 번호가 낮은 Gi0/1을 고르기 쉬워요. 하지만 먼저 보는 것은 내 번호가 아니라 <b>상대 쪽 번호</b>예요.',
+ key:'cost도 같고 상대 스위치도 같으면, 내 포트가 아니라 상대 쪽 포트 번호가 낮은 선을 골라요.'},
 {id:'q3',topic:'STP topology & roles',type:'order',topo:null,
  stem:'When a non-root switch evaluates multiple paths to the Root Bridge, place the STP criteria used to elect the Root Port in order from first evaluated (1) to final tie-breaker (4).',
  how:'화살표로 줄을 옮겨 순서를 맞추세요.',
  items:['Lowest cumulative root path cost','Lowest sender (neighbor) Bridge ID','Lowest sender (neighbor) Port ID','Lowest local (receiver) Port ID'],start:[1,3,0,2],
- e:'Root Port 선출 4단계 순서: ① <b>누적 Root Path Cost 최소</b> → ② <b>상대(송신) 스위치 BID 최소</b> → ③ <b>상대(송신) 스위치 Port ID 최소</b> → ④ <b>로컬(수신) Port ID 최소</b>. 4번 로컬 Port ID는 같은 스위치 포트 두 개가 허브(공유 세그먼트)를 통해 같은 상대 포트 하나에 물렸을 때만 쓰이는 마지막 기준이에요.',
- key:'Root Port 선출: Cost → Sender BID → Sender Port ID → Local Port ID'},
+ e:'위에서부터 비교하다가 차이가 나면 거기서 정해요.<ul><li><b>1. cost의 합</b>: root까지 가장 가까운 길을 골라요.</li><li><b>2. 상대 스위치의 Bridge ID</b>: 거리가 같으면 번호가 낮은 스위치 쪽을 골라요.</li><li><b>3. 상대 스위치의 포트 번호</b>: 상대도 같으면 상대 쪽 포트 번호가 낮은 것을 골라요.</li><li><b>4. 내 포트 번호</b>: 그것도 같으면 내 포트 번호가 낮은 것을 골라요. 두 포트가 허브를 거쳐 상대의 같은 포트에 연결됐을 때만 여기까지 와요.</li></ul>',
+ key:'거리, 상대 스위치, 상대 포트, 내 포트 순서로 비교해요. 내 것은 맨 마지막이에요.'},
 {id:'s1',topic:'STP topology & roles',type:'simlet',topo:triT({hosts:true}),dev:SA,
  stem:'Refer to the topology. All three switches run STP for VLAN 10, and SW1 was intended to be the distribution switch. Users report suboptimal traffic paths and a 30-second delay whenever PC-A reconnects to SW2, whereas PC-B connects immediately on SW3. Use the console on SW1, SW2, and SW3 to answer the questions.',
  subs:[
   {s:'Which switch is currently elected as the Root Bridge for VLAN 10, and why?',o:['SW3, because all switches use priority 32778 and SW3 has the lowest MAC address (000c.2911.3300)','SW1, because distribution switches automatically receive priority 24586','SW3, because it has the highest MAC address in the topology','SW2, because all three of its active interfaces are forwarding'],a:0,
-   e:'세 스위치에서 <code>show spanning-tree vlan 10</code>을 보면 모두 기본 우선순위 <code>32778</code>(32768 + VLAN 10)을 쓰고 있어요. 우선순위가 같으면 MAC 주소가 가장 낮은 스위치가 이기므로 <code>000c.2911.3300</code>을 가진 <b>SW3</b>가 Root Bridge(<code>This bridge is the root</code>)가 됐어요.'},
+   e:'세 스위치에서 <code>show spanning-tree vlan 10</code>을 보면 priority가 모두 32778로 같아요. 아무도 priority를 바꾸지 않은 거예요. 이럴 때는 <b>MAC 주소가 가장 낮은 스위치</b>가 root가 돼요. <code>000c.2911.3300</code>인 SW3이 가장 낮아요.<br><br>가운데에 있는 스위치라고 자동으로 root가 되지는 않아요. 원하는 스위치를 root로 만들려면 priority를 직접 낮춰야 해요.'},
   {s:'Which interface is currently in the STP blocking state for VLAN 10?',o:['SW1 Gi0/1','SW2 Gi0/1','SW2 Gi0/2','SW3 Gi0/2'],a:0,
-   e:'SW3가 Root이므로 SW1 Gi0/2(cost 4)와 SW2 Gi0/2(cost 4)가 각 스위치의 Root Port예요. 남은 SW1–SW2 링크에서는 두 스위치의 Root Path Cost가 4로 같아서 BID를 비교하는데, SW2 MAC(<code>0050.56aa.2200</code>)이 SW1 MAC(<code>0050.56bb.1100</code>)보다 낮아 SW2 Gi0/1이 Designated Port가 되고 <b>SW1 Gi0/1</b>이 <code>Altn BLK</code>가 돼요.'},
+   e:'root는 SW3이에요. SW1과 SW2는 각자 SW3으로 바로 가는 Gi0/2를 root port로 써요. 남은 것은 <b>SW1과 SW2 사이의 선</b>이에요.<br><br>이 선에서는 한쪽 포트만 열고 다른 쪽은 막아요. root까지의 거리가 4로 같으니까 Bridge ID를 비교해요. priority도 같아서 MAC을 보면 SW2(<code>0050.56aa...</code>)가 SW1(<code>0050.56bb...</code>)보다 낮아요.<br><br>그래서 SW2의 Gi0/1은 열리고 <b>SW1의 Gi0/1이 막혀요</b>.'},
   {s:'Why does PC-A wait 30 seconds before forwarding traffic on SW2 Fa0/1 while PC-B forwards immediately on SW3 Fa0/1?',o:['PortFast is not configured on SW2 Fa0/1, whereas SW3 Fa0/1 has PortFast enabled','SW2 Fa0/1 negotiated half duplex (Shr) instead of point-to-point','BPDU Guard placed SW2 Fa0/1 into the err-disabled state','SW2 is running MSTP while SW3 is running PVST+'],a:0,
-   e:'<code>show running-config</code>와 <code>show spanning-tree vlan 10</code>을 비교하면 SW3 Fa0/1에는 <code>spanning-tree portfast</code>(<code>P2p Edge</code>)가 있어서 즉시 Forwarding 되지만, SW2 Fa0/1에는 PortFast가 없어 PVST+(<code>protocol ieee</code>)의 Listening(15초) + Learning(15초) = 30초를 기다려요.'}],
- key:'우선순위 미설정 시 가장 낮은 MAC(구형 스위치)이 Root가 되어 경로가 우회될 수 있음'},
+   e:'두 포트의 설정을 비교하면 SW3 Fa0/1에는 <code>spanning-tree portfast</code>가 있고, SW2 Fa0/1에는 없어요.<br><br>PortFast가 없으면 포트가 켜질 때 Listening 15초, Learning 15초를 거쳐요. 그래서 <b>30초</b>를 기다려요. PC가 연결된 포트에는 선이 고리처럼 이어질 걱정이 없으니까 PortFast로 바로 열어도 돼요.<br><br>포트가 err-disabled였다면 30초 뒤에도 연결되지 않았을 거예요.'}],
+ key:'priority를 정해 두지 않으면 MAC 주소가 가장 낮은 스위치가 root가 돼요. 오래된 스위치가 root가 될 수 있어서 직접 정하는 게 좋아요.'},
 {id:'q5',topic:'STP versions & timers',type:'multi',n:2,topo:null,
  stem:'Which two statements accurately compare Rapid PVST+ (802.1w) with legacy PVST+ (802.1D)? (Choose two.)',
  o:['Rapid PVST+ combines the 802.1D Disabled, Blocking, and Listening states into a single Discarding state','Rapid PVST+ uses a Proposal/Agreement handshake on full-duplex point-to-point links for rapid convergence','Rapid PVST+ runs a single STP instance shared across all VLANs','Rapid PVST+ keeps the 15-second Listening state before entering Learning','Rapid PVST+ elects Backup ports on point-to-point links between switches'],a:[0,1],
- e:'RSTP/Rapid PVST+는 포트 상태를 <b>Discarding · Learning · Forwarding</b> 3개로 줄였어요(기존 Disabled·Blocking·Listening → Discarding, 즉 RSTP에는 Listening이 없어요). 또한 Full-Duplex Point-to-Point 링크에서 타이머 대기 대신 <b>Proposal/Agreement</b> 동기화로 수 초 안에 수렴해요. Rapid PVST+는 VLAN마다 인스턴스를 돌리고(단일 인스턴스는 CST, 그룹 매핑은 MSTP), Backup 포트는 허브 같은 공유(Shared) 세그먼트에서만 생겨요.',
- key:'RSTP 상태 3개: Discarding · Learning · Forwarding (Listening 없음)'},
+ e:'<b>첫 번째 정답:</b> 옛날 방식의 Disabled, Blocking, Listening은 모두 데이터를 보내지 않는 상태예요. 새 방식은 이 셋을 <b>Discarding</b> 하나로 합쳤어요. 그래서 상태가 Discarding, Learning, Forwarding 세 개예요.<br><br><b>두 번째 정답:</b> 새 방식은 시간을 기다리지 않아요. 옆 스위치에게 "이 포트를 열어도 될까요?"(Proposal)라고 묻고 "네"(Agreement)라는 답을 받으면 바로 열어요.<br><br><b>다른 보기:</b> Rapid PVST+는 VLAN마다 따로 계산해요. Listening 15초는 없어졌어요. Backup 포트는 스위치끼리 직접 이은 선이 아니라 허브에 두 포트를 연결했을 때 생겨요.',
+ key:'새 방식의 상태는 Discarding, Learning, Forwarding 세 개예요. Listening은 없어요.'},
 {id:'q6',topic:'STP versions & timers',type:'mc',topo:null,
  ex:{t:'SW2# show spanning-tree vlan 10',c:'Interface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nGi0/1               Root FWD 4         128.25   P2p\nFa0/10              Desg FWD 19        128.10   Shr\n<span class="e">Fa0/11              Back BLK 19        128.11   Shr</span>'},
  stem:'Refer to the exhibit. SW2 is running Rapid PVST+. Why is interface Fa0/11 assigned the Backup (Back) role with link type Shr?',
  o:['Fa0/10 and Fa0/11 connect to the same shared half-duplex segment (such as a hub), where Fa0/10 is already the Designated Port','Fa0/11 is a redundant full-duplex uplink providing an alternate path to the Root Bridge','Fa0/11 received a superior BPDU while Root Guard was active','Fa0/11 stopped receiving BPDUs across a unidirectional fiber link'],a:0,
- e:'RSTP에서 <b>Alternate(Altn)</b>는 Root Port의 예비(다른 스위치로부터 BPDU 수신)이고, <b>Backup(Back)</b>은 같은 스위치의 두 포트가 허브 같은 <b>Half-Duplex 공유 세그먼트(<code>Shr</code>)</b>에 연결되어 자기 자신이 보낸 BPDU를 다시 받을 때 Designated Port(Fa0/10)의 예비로 막히는 포트예요. Shared 링크에서는 Proposal/Agreement 고속 수렴도 동작하지 않아요.',
- key:'Alternate = Root Port 예비(P2p) · Backup = 공유 세그먼트(Shr, 허브) DP 예비'},
+ e:'Type 칸의 <b>Shr</b>은 shared, 곧 허브처럼 여러 장비가 함께 쓰는 선이라는 뜻이에요. SW2의 Fa0/10과 Fa0/11이 <b>같은 허브</b>에 연결돼 있어요. 둘 다 열면 데이터가 빙빙 도니까 Fa0/10만 열고 Fa0/11은 예비로 막아 둬요.<br><br>예비 포트는 두 종류예요.<ul><li><b>Alternate</b>: 다른 스위치를 거쳐 root로 가는 <b>다른 길</b>의 예비예요.</li><li><b>Backup</b>: 같은 곳에 이미 내 포트가 하나 더 열려 있을 때의 예비예요. 요즘은 허브를 거의 안 써서 드물어요.</li></ul>',
+ key:'Alternate는 root로 가는 다른 길의 예비이고, Backup은 같은 허브에 연결한 내 다른 포트의 예비예요.'},
 {id:'q7',topic:'STP protection & root',type:'match',topo:null,
  cats:['BPDU Guard','Root Guard','Loop Guard'],
  items:[
@@ -693,33 +694,33 @@ const Q=[
   ['Prevents bridging loops caused by unidirectional fiber link failures',2]],
  stem:'Drag each STP protection behavior to the feature that provides it.',
  how:'카드를 끌어다 놓거나, 카드를 누른 뒤 상자를 누르세요.',
- e:'<b>BPDU Guard</b>: 단말(PortFast) 포트에 어떤 BPDU든 들어오면 즉시 <code>err-disabled</code>로 내리고 수동(또는 errdisable recovery) 복구. <b>Root Guard</b>: 하위 스위치 방향 DP에서 더 낮은 BID(Superior BPDU)를 받으면 <code>root-inconsistent</code>로 막고 중단 시 자동 복구. <b>Loop Guard</b>: 광케이블 단선 등 단방향 장애로 Root/Altn 포트에 BPDU가 끊기면 DP로 바뀌지 않게 <code>loop-inconsistent</code>로 막고 재수신 시 자동 복구.',
- key:'단말 BPDU 수신 = BPDU Guard(err-disabled) · 우수 BPDU = Root Guard · BPDU 끊김 = Loop Guard'},
+ e:'스위치끼리 주고받는 STP 메시지를 <b>BPDU</b>라고 해요. 세 기능은 이 메시지에 다르게 반응해요.<ul><li><b>BPDU Guard</b>: PC용 포트에 BPDU가 들어오면, 누가 스위치를 연결했다고 보고 포트를 <b>꺼요</b>(err-disabled). 관리자가 다시 켜야 해요.</li><li><b>Root Guard</b>: 다른 스위치가 더 좋은 BPDU를 보내 root 자리를 빼앗으려 하면 그 포트를 <b>막아요</b>(root-inconsistent).</li><li><b>Loop Guard</b>: 계속 오던 BPDU가 갑자기 <b>끊기면</b> 포트를 막아요(loop-inconsistent). 광케이블에서 한쪽 방향만 고장 났을 때 데이터가 빙빙 도는 것을 막아 줘요.</li></ul>',
+ key:'PC용 포트에 BPDU가 오면 BPDU Guard, root를 빼앗으려 하면 Root Guard, 오던 BPDU가 끊기면 Loop Guard가 막아요.'},
 {id:'q8',topic:'STP protection & root',type:'mc',topo:guardT({bad:'rogue'}),
  ex:{t:'Acc1 console & show spanning-tree inconsistentports',c:'<span class="e">%SPANTREE-2-ROOTGUARD_BLOCK: Root guard blocking port FastEthernet0/24 on VLAN0010.</span>\n\nName                 Interface              Inconsistency\n-------------------- ---------------------- ------------------\nVLAN0010             FastEthernet0/24       Root Inconsistent'},
  stem:'Refer to the exhibit. Rogue-SW with bridge priority 4096 was connected to Acc1 Fa0/24 and triggered the message shown. What happens after Rogue-SW is disconnected from Fa0/24?',
  o:['Fa0/24 automatically recovers from the root-inconsistent state once superior BPDUs stop arriving','Fa0/24 remains shut down in err-disabled state until an administrator runs shutdown and no shutdown','Acc1 adopts priority 4096 and becomes the new Root Bridge for VLAN 10','BPDU Filter activates on Fa0/24 and disables STP permanently'],a:0,
- e:'<b>Root Guard</b>는 포트를 <code>err-disabled</code>로 내리는 게 아니라 해당 VLAN에서 <b><code>root-inconsistent</code></b>(트래픽 차단) 상태로 둘 뿐이에요. 따라서 Rogue-SW가 제거되어 더 우수한(Superior) BPDU가 더 이상 들어오지 않으면 관리자 개입 없이 <b>자동으로 복구</b>돼요. 수동 <code>shut</code>/<code>no shut</code>이 필요한 건 BPDU Guard예요.',
- key:'Root Guard = root-inconsistent + Superior BPDU 중단 시 자동 복구'},
+ e:'<b>Root Guard</b>는 포트를 아예 끄지 않아요. root 자리를 빼앗으려는 BPDU가 오는 동안만 막아 둬요. 그래서 Rogue-SW를 떼면 그 BPDU가 멈추고, 포트는 <b>저절로</b> 다시 열려요.<br><br>관리자가 <code>shutdown</code>, <code>no shutdown</code>을 해야 하는 것은 포트를 끄는 <b>BPDU Guard</b>예요.<br><br>Rogue-SW의 priority가 Acc1로 옮겨 가는 일은 없어요.',
+ key:'Root Guard로 막힌 포트는 원인이 사라지면 저절로 열려요. BPDU Guard로 꺼진 포트는 직접 켜야 해요.'},
 {id:'q9',topic:'STP protection & root',type:'cli',topo:guardT({c1:'Target Primary Root · VLAN 10',c2:'Secondary · Pri 28672'}),
  pre:'Core1# configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.',
  ex:{t:'Requirement',c:'Core1 is the HSRP Active router for VLAN 10.\nUse the STP macro command so Core1 automatically sets its priority\nto become the primary Root Bridge for VLAN 10.'},
  stem:'Refer to the exhibit. Enter the global configuration command on Core1 that meets the requirement.',
  prompt:'Core1(config)#',ok:[/^sp(a(n(n(i(n(g(-t(r(e(e)?)?)?)?)?)?)?)?)?)?\s+v(l(a(n)?)?)?\s+10\s+r(o(o(t)?)?)?\s+p(r(i(m(a(r(y)?)?)?)?)?)?$/],ans:'spanning-tree vlan 10 root primary',
  how:'아래 터미널에 명령을 입력하고 Enter를 누르세요.',
- e:'<code>spanning-tree vlan 10 root primary</code>는 현재 Root의 기본 우선순위가 24576보다 높으면 이 스위치를 <b>24576</b>으로(이미 더 낮으면 그보다 4096 낮게) 맞춰 줘요. 이중화 코어에서는 HSRP Active 장비와 STP Root Bridge를 같은 장비로 정렬해야 트래픽이 스위치 간 링크를 불필요하게 우회하지 않아요(반대쪽은 <code>root secondary</code> → 28672).',
- key:'spanning-tree vlan <id> root primary (24576) / root secondary (28672)'},
+ e:'<code>root primary</code>는 이 스위치를 root로 만드는 <b>간편 명령</b>이에요. priority를 24576으로 낮춰 주고, 지금 root가 이미 그만큼 낮으면 더 낮은 값으로 정해 줘요.<br><br>HSRP의 Active 라우터와 STP의 root는 <b>같은 장비</b>로 맞추는 게 좋아요. 다르면 데이터가 root까지 갔다가 gateway로 다시 돌아가느라 길이 길어져요.<br><br>다른 Core 스위치에는 <code>root secondary</code>(28672)를 넣어서 예비로 둬요.',
+ key:'root primary는 priority를 보통 24576으로, root secondary는 28672로 정해요.'},
 {id:'q10',topic:'STP protection & root',type:'mc',topo:null,
  ex:{t:'SW1# show running-config interface FastEthernet0/15',c:'interface FastEthernet0/15\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\n <span class="e">spanning-tree bpdufilter enable</span>'},
  stem:'Refer to the exhibit. What is the effect of configuring spanning-tree bpdufilter enable directly on interface FastEthernet0/15?',
  o:['Fa0/15 stops both sending and receiving BPDUs, effectively disabling STP on that port and risking a Layer 2 loop','Fa0/15 enters err-disabled state immediately if any BPDU arrives','Fa0/15 stops sending BPDUs, but if a BPDU arrives it automatically reverts to normal STP operation','Fa0/15 drops superior BPDUs while forwarding inferior BPDUs'],a:0,
- e:'<b>BPDU Filter</b>는 어디에 설정하느냐에 따라 동작이 완전히 달라요! 전역 명령(<code>spanning-tree portfast bpdufilter default</code>)은 PortFast 포트에서 BPDU 송신을 멈추되 수신하면 즉시 일반 STP 포트로 돌아와요(보기 C). 반면 <b>인터페이스에 직접</b> <code>spanning-tree bpdufilter enable</code>을 넣으면 BPDU 송수신을 모두 무시해서 <b>사실상 그 포트의 STP를 꺼 버려</b> 스위치를 꽂으면 곧바로 루프가 터져요.',
- key:'인터페이스 bpdufilter enable = BPDU 송수신 모두 무시(사실상 STP 끄기, 위험!)'},
+ e:'<b>BPDU Filter</b>는 어디에 넣느냐에 따라 결과가 달라요.<ul><li><b>포트에 직접</b> 넣으면 BPDU를 보내지도 않고 받지도 않아요. 그 포트에서 STP를 끈 것과 같아요. 누가 스위치를 연결해 선이 고리처럼 이어져도 막지 못해요.</li><li><b>전체 설정</b>에 넣으면(<code>spanning-tree portfast bpdufilter default</code>) BPDU가 들어왔을 때 보통 포트로 돌아가요. 그래서 더 안전해요.</li></ul>문제는 포트에 직접 넣었으니 첫 번째예요. 포트를 끄는 것은 BPDU Filter가 아니라 BPDU Guard예요.',
+ key:'BPDU Filter를 포트에 직접 넣으면 그 포트의 STP가 꺼져서 위험해요.'},
 {id:'q11',topic:'EtherChannel',type:'multi',n:2,topo:null,
  stem:'An engineer is bundling physical ports between two switches into a Layer 2 EtherChannel. Which two parameters must match on all member ports on both switches? (Choose two.)',
  o:['Speed and duplex settings','Switchport mode (access or trunk), native VLAN, and allowed VLAN list','Physical port numbers on both switches (for example, Gi0/1 to Gi0/1)','STP PortFast enabled on every member uplink','Unique IP addresses configured on each physical member port'],a:[0,1],
- e:'EtherChannel로 묶이는 모든 포트는 <b>속도(Speed)·듀플렉스(Duplex)</b>, <b>Access/Trunk 모드</b>, Access일 때 <b>Access VLAN</b>, Trunk일 때 <b>Native VLAN과 Allowed VLAN 목록</b>이 모두 일치해야 해요. 양쪽 물리 포트 번호(예: SW1 Gi0/1 ↔ SW2 Gi0/12)는 달라도 상관없고, 스위치 간 업링크에는 PortFast를 켜지 않으며, IP 주소는 L3 EtherChannel일 때도 물리 포트가 아니라 <code>interface port-channel</code>에만 넣어요.',
- key:'EtherChannel 일치 조건: Speed · Duplex · Access/Trunk 모드 · Native/Allowed VLAN'},
+ e:'<b>EtherChannel</b>은 선 여러 개를 하나처럼 묶는 기능이에요. 하나처럼 움직이려면 묶는 포트들의 설정이 같아야 해요.<ul><li>속도와 duplex</li><li>access인지 trunk인지</li><li>access면 VLAN 번호, trunk면 native VLAN과 지나갈 수 있는 VLAN 목록</li></ul><b>다른 보기:</b> 양쪽의 포트 번호는 달라도 돼요. PortFast는 PC용 포트에 쓰는 기능이에요. 주소가 필요하면 포트마다 넣지 않고 묶은 포트(<code>interface port-channel</code>)에 한 번만 넣어요.',
+ key:'묶을 포트는 속도, duplex, access나 trunk 모드, VLAN 설정이 모두 같아야 해요.'},
 {id:'q12',topic:'EtherChannel',type:'match',topo:null,
  cats:['Forms an LACP EtherChannel','Forms a PAgP EtherChannel','Does NOT form an EtherChannel'],
  items:[
@@ -731,29 +732,29 @@ const Q=[
   ['SW1: active  ↔  SW2: on',2]],
  stem:'Drag each channel-group mode combination between SW1 and SW2 to the resulting EtherChannel outcome.',
  how:'카드를 끌어다 놓거나, 카드를 누른 뒤 상자를 누르세요.',
- e:'<b>LACP(802.3ad 표준)</b>는 <code>active–active</code>, <code>active–passive</code>에서만 맺어져요(<code>passive–passive</code>는 협상을 시작하는 쪽이 없어 실패). <b>PAgP(Cisco 독자)</b>는 <code>desirable–desirable</code>, <code>desirable–auto</code>에서만 맺어져요(<code>auto–auto</code> 실패). <b>Static(<code>on</code>)</b>은 양쪽 다 <code>on–on</code>이어야 하며, 한쪽만 <code>on</code>이고 반대쪽이 <code>active</code>나 <code>desirable</code>이면 협상 패킷을 안 보내서 절대 채널이 형성되지 않아요.',
- key:'LACP: active+(active/passive) · PAgP: desirable+(desirable/auto) · Static: on+on만!'},
+ e:'묶자고 <b>먼저 말하는 쪽</b>이 하나는 있어야 해요. 그리고 양쪽이 <b>같은 방식</b>이어야 해요.<ul><li><b>LACP</b>(공개 표준): <code>active</code>는 먼저 말하고 <code>passive</code>는 기다려요. 둘 다 passive면 아무도 말하지 않아서 안 묶여요.</li><li><b>PAgP</b>(Cisco 전용): <code>desirable</code>은 먼저 말하고 <code>auto</code>는 기다려요. 둘 다 auto면 안 묶여요.</li><li><b>on</b>: 대화 없이 바로 묶어요. 그래서 <b>양쪽 다 on</b>이어야 해요. 한쪽이 active면 답을 기다리다가 실패해요.</li></ul>',
+ key:'LACP는 한쪽 이상이 active, PAgP는 한쪽 이상이 desirable이어야 해요. on은 양쪽 모두 on이어야 해요.'},
 {id:'s2',topic:'EtherChannel',type:'simlet',topo:dualT({po:'Po1',pcs:true,bad:'both',s1:'Distribution',s2:'Access'}),dev:SB,
  stem:'Refer to the topology. An administrator attempted to bundle Gi0/1 and Gi0/2 into a 2 Gbps Layer 2 EtherChannel (Po1) carrying VLANs 10 and 20 between SW1 and SW2. However, bandwidth has not increased and hosts in VLAN 20 cannot communicate across the switches. Use the console on SW1 and SW2 to answer the questions.',
  subs:[
   {s:'What do Po1(SD) and Gi0/1(I) in the SW1 output indicate, and why did Port-channel 1 fail to form?',o:['Layer 2 Port-channel 1 is down and ports run stand-alone because both switches use LACP passive mode','Layer 3 Port-channel 1 is shut down because SW1 runs LACP while SW2 runs PAgP','Port-channel 1 is suspended by Loop Guard due to unidirectional links','Layer 2 Port-channel 1 is up, and (I) indicates the ports are actively in use'],a:0,
-   e:'<code>show etherchannel summary</code>에서 <code>S</code>는 Layer 2, <code>D</code>는 Down, <code>(I)</code>는 Stand-alone(번들 안 되고 개별 포트로 동작)이에요. 양쪽 <code>show running-config</code>를 보면 SW1과 SW2 모두 <code>channel-group 1 mode passive</code>로 되어 있어 아무도 LACP 협상을 시작하지 않아요. 최소 한쪽을 <code>mode active</code>로 바꿔야 <code>Po1(SU)</code>와 <code>(P)</code>가 돼요.'},
+   e:'괄호 안의 글자를 읽어 볼게요.<ul><li><b>S</b>: 2층(Layer 2)에서 묶었다는 뜻이에요.</li><li><b>D</b>: 묶인 포트가 꺼져(Down) 있어요.</li><li><b>I</b>: 묶이지 못하고 혼자(stand-alone) 동작해요.</li></ul>두 스위치의 설정을 보면 모두 <code>mode passive</code>예요. 둘 다 상대가 먼저 말하기를 기다리고 있어서 묶이지 않아요. 한쪽을 <code>mode active</code>로 바꾸면 <code>Po1(SU)</code>와 <code>(P)</code>로 바뀌어요. U는 사용 중, P는 묶였다는 뜻이에요.'},
   {s:'While Port-channel 1 is down and the interfaces operate stand-alone, how does VLAN 10 traffic flow between SW1 and SW2?',o:['Traffic uses only Gi0/1 because STP places SW2 Gi0/2 into the Alternate Blocking state','Traffic is load-balanced across both Gi0/1 and Gi0/2 at 2 Gbps','STP blocks SW1 Gi0/1 because SW2 is the Root Bridge for VLAN 10','Both Gi0/1 and Gi0/2 enter err-disabled state until Po1 comes up'],a:0,
-   e:'포드가 <code>(I)</code>(stand-alone)이면 두 링크는 평범한 개별 트렁크 2개로 동작해요. SW2에서 <code>show spanning-tree vlan 10</code>(또는 <code>show interfaces trunk</code>)을 보면 SW1이 Root(priority 24586)이고 SW2는 루프를 막기 위해 <b>Gi0/1만 Root FWD</b>로 쓰고 <b>Gi0/2는 Altn BLK</b>로 막아 두었어요.'},
+   e:'묶이지 않으면 두 선은 그냥 따로따로인 선 두 개예요. 둘 다 열면 데이터가 빙빙 돌 수 있으니 STP가 하나를 막아요.<br><br>SW2에서 <code>show spanning-tree vlan 10</code>을 보면 Gi0/1은 <code>Root FWD</code>로 열려 있고, <b>Gi0/2는 <code>Altn BLK</code>로 막혀 있어요</b>. 그래서 선이 두 개여도 하나만 쓰고, 속도도 늘지 않아요.<br><br>root는 priority가 더 낮은 SW1이에요.'},
   {s:'Even on the forwarding link, why can VLAN 20 traffic not pass between SW1 and SW2?',o:['SW2 restricts the allowed VLAN list on its trunk interfaces to VLAN 10 only','VLAN 20 is missing from the VLAN database on SW1','A native VLAN mismatch placed VLAN 20 into root-inconsistent state','SW1 Gi0/1 and Gi0/2 are configured as access ports in VLAN 10'],a:0,
-   e:'두 스위치 모두 <code>show vlan brief</code>에 VLAN 20이 active로 있지만, SW2의 <code>show interfaces trunk</code>와 <code>show running-config</code>를 보면 <code>switchport trunk allowed vlan 10</code>만 설정되어 있어 VLAN 20이 빠져 있어요. LACP 모드를 고친 뒤에도 양쪽 <code>Port-channel1</code>의 Allowed VLAN 목록을 일치시켜야 해요.'}],
- key:'Po1(SD)+Gi0/1(I) = L2 채널 다운·개별 동작 · 정상 L2 번들은 Po1(SU)+Gi0/1(P)'},
+   e:'두 스위치에 VLAN 20은 있어요. 그런데 SW2에서 <code>show interfaces trunk</code>를 보면 지나갈 수 있는 VLAN이 <b>10뿐</b>이에요. 설정에 <code>switchport trunk allowed vlan 10</code>만 있어서 VLAN 20은 이 선을 지나가지 못해요.<br><br>VLAN 20을 더해야 해요. 선을 묶은 다음에는 양쪽 Port-channel1의 VLAN 목록이 같은지도 확인하세요.'}],
+ key:'Po1(SD)와 Gi0/1(I)는 묶이지 못한 상태이고, Po1(SU)와 Gi0/1(P)는 잘 묶인 상태예요.'},
 {id:'q14',topic:'EtherChannel',type:'mc',topo:dualT({l3:true,po:'Po1',k:'routed',v:[],pcs:true,srv:true,s1:'L3 switch · 10.0.0.1/30',s2:'L3 switch · 10.0.0.2/30',pca:'10.1.10.10',pcb:'10.2.20.10'}),
  ex:{t:'SW1# show etherchannel summary & show interfaces po1',c:'Group  Port-channel  Protocol    Ports\n------+-------------+-----------+-----------------------------------------------\n1      <span class="e">Po1(RU)</span>         LACP      Gi0/1(P)    Gi0/2(P)    Gi0/3(P)    Gi0/4(P)\n\nPort-channel1 is up, line protocol is up (connected)\n  Internet address is 10.0.0.1/30\n  MTU 1500 bytes, BW 4000000 Kbit/sec, DLY 10 usec'},
  stem:'Refer to the exhibit. Four 1 Gbps links are bundled into Port-channel 1 between SW1 and SW2. PC-A starts a single TCP file transfer to Server-1. Which statement is true?',
  o:['Po1 is an operational Layer 3 EtherChannel, and the single TCP flow can use at most 1 Gbps because one flow is hashed onto one member link','Po1 is an operational Layer 3 EtherChannel, and the single TCP flow reaches 4 Gbps by sending packets round-robin across all four links','Po1 is a Layer 2 trunk EtherChannel, and STP blocks three of the four member ports','To build Po1 as shown, unique IP addresses were configured directly on Gi0/1 through Gi0/4 before bundling'],a:0,
- e:'<code>Po1(RU)</code>에서 <b>R</b>은 Layer 3(라우티드 포트채널), <b>U</b>는 In Use(정상 동작), <b>(P)</b>는 번들 참여예요. EtherChannel은 패킷 순서 뒤바뀜(out-of-order)을 막기 위해 <b>Per-Flow 해싱</b>으로 부하를 나눠요. 따라서 단일 TCP 세션은 항상 물리 링크 1개만 타므로 최대 속도는 <b>1 Gbps</b>이고, 여러 세션이 모일 때 합산 4 Gbps를 활용해요. L3 EtherChannel은 물리 포트에 <code>no switchport</code>만 주고 IP 주소는 <code>interface port-channel 1</code>에 넣어요.',
- key:'Po1(RU) = 정상 L3 EtherChannel · 단일 Flow 최대 속도 = 멤버 링크 1개 속도'},
+ e:'<code>Po1(RU)</code>에서 <b>R</b>은 3층(라우터처럼 주소를 가진 포트), <b>U</b>는 사용 중이라는 뜻이에요. 잘 묶여 있어요.<br><br>그런데 파일 전송 <b>하나</b>는 선 하나만 써요. 한 전송의 패킷을 여러 선에 나누면 순서가 뒤바뀔 수 있어서, 같은 전송은 늘 같은 선으로 보내요. 그래서 최대 <b>1 Gbps</b>예요.<br><br>여러 사람이 동시에 전송하면 다른 선에도 나뉘어서, 모두 합쳐 4 Gbps까지 쓸 수 있어요.<br><br>주소는 포트 네 개에 각각 넣지 않고 <code>interface port-channel 1</code>에 한 번만 넣어요.',
+ key:'선을 여러 개 묶어도 전송 하나는 선 하나의 속도까지만 나와요. 여러 전송이 있을 때 나눠서 써요.'},
 {id:'sim',topic:'EtherChannel',type:'sim',topo:dualT({po:'Po1',pcs:true,s1:'Configure SW1',s2:'LACP passive · trunk'}),
  stem:'SW2 is already configured with LACP passive mode on Gi0/1 and Gi0/2, and its Port-channel 1 is an 802.1Q trunk. On SW1, bundle Gi0/1 and Gi0/2 into Port-channel 1 using LACP so that it actively negotiates the channel, and configure Port-channel 1 as a trunk. Also configure SW1 as the primary Root Bridge for VLAN 10, and enable PortFast and BPDU Guard on access port Fa0/1. Save the configuration when you are done.',
  how:'콘솔에서 SW1에 직접 설정하세요. <code>interface range gi0/1 - 2</code>도 지원하며, <code>?</code>, <code>show etherchannel summary</code>, <code>show spanning-tree vlan 10</code>, <code>show interfaces trunk</code>로 결과를 확인할 수 있어요.',
- e:'정석 설정: <code>interface range Gi0/1 - 2</code> → <code>channel-group 1 mode active</code> → <code>interface Port-channel1</code> → <code>switchport mode trunk</code> → <code>interface Fa0/1</code> → <code>spanning-tree portfast</code> → <code>spanning-tree bpduguard enable</code> → <code>exit</code> → <code>spanning-tree vlan 10 root primary</code> → <code>end</code> → <code>copy running-config startup-config</code>. SW2가 <code>passive</code>이므로 SW1은 반드시 <code>mode active</code>여야 LACP 채널이 성립해요.',
- key:'LACP active + interface port-channel 1 trunk + root primary + PortFast/BPDU Guard'}
+ e:'<b>입력 순서</b><ul><li><code>interface range Gi0/1 - 2</code>에서 <code>channel-group 1 mode active</code>로 두 포트를 묶어요.</li><li><code>interface Port-channel1</code>에서 <code>switchport mode trunk</code>를 넣어요.</li><li><code>interface Fa0/1</code>에서 <code>spanning-tree portfast</code>와 <code>spanning-tree bpduguard enable</code>을 넣어요.</li><li><code>exit</code>으로 나와서 <code>spanning-tree vlan 10 root primary</code>를 넣어요.</li><li><code>end</code>로 나와서 <code>copy running-config startup-config</code>로 저장해요.</li></ul><b>조심할 것:</b> SW2가 기다리는 쪽인 <code>passive</code>예요. SW1이 먼저 말하도록 꼭 <code>active</code>로 넣어야 해요.',
+ key:'상대가 passive면 나는 active로 묶어요. trunk 설정은 묶은 포트인 Port-channel1에 넣어요.'}
 ];
 
 /* ---------- topology drawing ---------- */
@@ -1243,7 +1244,7 @@ function render(){
     const devs=Object.keys(q.dev);
     body=`<div class="how">${EXAM?'Click a device to open its console. Type show commands and press Enter.':'장비를 고르고 show 명령을 직접 치세요. 줄임말(<code>sh span vlan 10</code>, <code>sh eth sum</code>)과 <code>| include</code>, <code>| section</code>도 돼요. <code>?</code>는 명령 목록.'}</div>
     <div class="cons"><div class="bar"><span>Console</span>${devs.map((d,k)=>`<button class="dv ${k?'':'on'}" data-dv="${d}">${d}</button>`).join('')}</div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">${devs[0]}#</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Console input"></label></div>`+
-    q.subs.map((sq,j)=>`<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':st.v[j]===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${st.v[j]===sq.a?'ok':'no'}" style="margin-top:6px"><p style="margin:0">${sq.e}</p></div>`:''}</div>`).join('')+
+    q.subs.map((sq,j)=>`<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':st.v[j]===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${st.v[j]===sq.a?'ok':'no'}" style="margin-top:6px"><div class="exp" style="margin:0">${sq.e}</div></div>`:''}</div>`).join('')+
     (lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>');
   }else if(q.type==='sim'){
     body=`<div class="how">${q.how}</div><div class="cons"><div class="bar"><span>Console</span><button class="dv on">SW1</button></div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">SW1&gt;</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="SW1 console input" ${lock?'disabled':''}></label></div>${lock||EXAM?'':'<div class="acts"><button class="btn" id="simReset">처음부터</button><button class="btn p" id="chk">채점</button></div>'}`;
@@ -1257,7 +1258,7 @@ function render(){
     if(q.type==='sim')extra='<ul>'+st.checks.map(c=>`<li>${c.ok?'✔':'✘'} ${esc(c.t)}</li>`).join('')+'</ul>';
     const cls=st.pts>=maxPts(q)?'ok':st.pts>0?'part':'no';
     const head=st.v==null&&q.type!=='sim'?'답하지 않았어요':cls==='ok'?'정답이에요':cls==='part'?`부분 정답 (${Math.round(st.pts*10)/10}/${maxPts(q)})`:'틀렸어요';
-    fb=`<div class="fb ${cls}"><b class="r">${head}</b>${extra}${q.type==='simlet'?'':'<p>'+q.e+'</p>'}<div class="key">핵심 · ${esc(q.key)}</div></div>`;
+    fb=`<div class="fb ${cls}"><b class="r">${head}</b>${extra}${q.type==='simlet'?'':'<div class="exp">'+q.e+'</div>'}<div class="key">핵심 · ${esc(q.key)}</div></div>`;
   }
   const last=S.i===Q.length-1;
   const nav=EXAM?`<div class="acts"><span></span><button class="btn p" id="next">${last?'End exam':'Next >'}</button></div>`:

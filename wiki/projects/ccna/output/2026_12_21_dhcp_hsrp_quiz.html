@@ -139,6 +139,7 @@ body.exam .cons{border-radius:0;border-color:#555}
 #modal .hd button{background:#fff;color:#1d3557;border:0;min-height:36px;padding:0 14px;border-radius:3px;font-weight:700}
 #modal .bd{padding:14px}
 @media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}}
+.opt span:not(.k){min-width:0;overflow-wrap:anywhere} .fb .exp{margin:8px 0 0;line-height:1.7;overflow-wrap:anywhere} .fb .exp ul{margin:6px 0 10px;padding-left:20px} .fb .exp li{margin:3px 0}
 </style>
 </head>
 <body>
@@ -394,97 +395,97 @@ const Q=[
  stem:'PC-A boots and obtains an IP address from R1. Put the DHCP messages in the order in which they are exchanged.',
  how:'화살표로 줄을 옮겨 순서를 맞추세요.',
  items:['DHCPDISCOVER (client → broadcast)','DHCPOFFER (server → client)','DHCPREQUEST (client → broadcast)','DHCPACK (server → client)'],start:[2,0,3,1],
- e:'순서는 <b>D-O-R-A</b>: Discover → Offer → Request → Acknowledge예요. 클라이언트는 아직 IP가 없어서 Discover와 Request를 <b>broadcast</b>(255.255.255.255, 출발지 0.0.0.0)로 보내요. Request도 broadcast인 이유는 여러 서버가 Offer를 보냈을 때 "이 서버 것을 쓴다"는 걸 모두에게 알리기 위해서예요.',
- key:'DORA · 클라이언트 → UDP 67(서버), 서버 → UDP 68(클라이언트)'},
+ e:'앞 글자를 따서 <b>DORA</b>로 외워요.<ul><li><b>Discover</b>: PC가 "주소를 줄 서버 있나요?"라고 물어요.</li><li><b>Offer</b>: 서버가 "이 주소 어때요?"라고 제안해요.</li><li><b>Request</b>: PC가 "그 주소를 쓸게요"라고 해요.</li><li><b>Ack</b>: 서버가 "좋아요, 쓰세요"라고 확정해요.</li></ul>PC는 아직 주소가 없어서 Discover를 모두에게(broadcast) 보내요. Request도 모두에게 보내요. 서버가 여러 대일 때 어느 서버의 주소를 골랐는지 다 같이 알아야 하기 때문이에요.',
+ key:'Discover, Offer, Request, Ack 순서예요. 서버는 UDP 67, PC는 UDP 68을 써요.'},
 {id:'d2',topic:'DHCP relay',type:'click',topo:dhcpT({}),
  hits:['R1:Gi0/0','R1:Gi0/1','SW1:Gi0/1','SRV:NIC'],a:'R1:Gi0/0',
  ex:{t:'Requirement',c:'The DHCP server 10.10.20.10 has a pool for 10.10.10.0/24.\nPC-A and PC-B are in 10.10.10.0/24 and receive no address.\nR1 must forward DHCP requests to the server.'},
  stem:'Refer to the exhibit. On which interface must the command ip helper-address 10.10.20.10 be configured?',
  how:'토폴로지의 포트 이름표를 누르거나 아래 버튼에서 고르세요.',
  lab:{'R1:Gi0/0':'R1 Gi0/0','R1:Gi0/1':'R1 Gi0/1','SW1:Gi0/1':'SW1 Gi0/1','SRV:NIC':'Server NIC'},
- e:'<code>ip helper-address</code>는 <b>클라이언트의 broadcast를 받는 인터페이스</b>, 즉 클라이언트 쪽 gateway 인터페이스(R1 Gi0/0)에 넣어요. 라우터는 broadcast를 넘기지 않으니, 여기서 받은 DHCP broadcast를 서버 주소로 <b>unicast</b>로 바꿔 보내요. 서버 쪽 Gi0/1에 넣는 것이 가장 흔한 오답이에요.',
- key:'ip helper-address = 클라이언트 쪽 인터페이스에'},
+ e:'PC는 DHCP 서버를 찾을 때 모두에게 물어봐요. 그런데 라우터는 이런 메시지를 다른 네트워크로 넘기지 않아요. <b>ip helper-address</b>를 넣으면 라우터가 그 메시지를 받아서 서버에게 대신 전해 줘요.<br><br>그러니 PC의 메시지가 <b>들어오는 포트</b>에 넣어야 해요. PC-A, PC-B 쪽인 <b>R1 Gi0/0</b>이에요.<br><br>서버 쪽인 Gi0/1에 넣는 실수를 많이 해요. PC의 메시지는 그 포트로 들어오지 않아서 효과가 없어요.',
+ key:'ip helper-address는 서버 쪽이 아니라 PC가 있는 쪽 포트에 넣어요.'},
 {id:'d3',topic:'DHCP operation',type:'multi',n:2,topo:null,
  stem:'Which two statements about DHCP are true? (Choose two.)',
  o:['A DHCP client sends DHCPDISCOVER messages to UDP port 67','DHCPDISCOVER is sent as a unicast to the default gateway','The DHCP server listens on UDP port 68','A router forwards DHCP broadcasts to other subnets by default','A client uses the source IP address 0.0.0.0 in its first DHCPDISCOVER'],a:[0,4],
- e:'서버는 <b>UDP 67</b>, 클라이언트는 <b>UDP 68</b>을 써요. 첫 Discover는 아직 주소가 없어서 출발지 <b>0.0.0.0</b>, 목적지 255.255.255.255(broadcast)예요. 라우터는 broadcast를 다른 subnet으로 넘기지 않아서 서버가 다른 subnet에 있으면 <code>ip helper-address</code>가 필요해요.',
- key:'Server 67 · Client 68 · 첫 Discover 0.0.0.0 → 255.255.255.255'},
+ e:'DHCP <b>서버는 UDP 67</b>, <b>PC는 UDP 68</b>에서 들어요. 그래서 PC는 서버가 듣는 67번으로 보내요.<br><br>PC는 처음에 주소가 없어요. 그래서 보낸 쪽 주소를 <b>0.0.0.0</b>이라고 적고, 누가 서버인지도 모르니까 모두에게(<code>255.255.255.255</code>) 보내요.<br><br><b>다른 보기:</b> Discover는 gateway 한 곳이 아니라 모두에게 보내요. 라우터는 이 메시지를 다른 네트워크로 넘기지 않아서, 서버가 다른 네트워크에 있으면 <code>ip helper-address</code>가 필요해요.',
+ key:'서버는 67번, PC는 68번에서 들어요. 처음에는 0.0.0.0에서 255.255.255.255로 보내요.'},
 {id:'s1',topic:'DHCP relay',type:'simlet',topo:dhcpT({srvName:'R2 (DHCP server)',rs:'DHCP relay'}),dev:SA,
  stem:'Refer to the topology. R2 (10.10.20.10) is the DHCP server for both 10.10.10.0/24 (PC-A, PC-B behind R1) and its own LAN 10.10.30.0/24. Hosts behind R1 receive no address. Hosts on R2\'s LAN receive addresses but cannot reach other networks. Use the console on R1 and R2 to answer the questions.',
  subs:[
   {s:'Why do PC-A and PC-B not receive IP addresses?',o:['The helper address on R1 Gi0/0 points to the wrong IP address','The LAN10 pool on R2 has no default-router','R1 has no route to the 10.10.20.0/24 network','The helper address must be configured on R1 Gi0/1'],a:0,
-   e:'R1 <code>show running-config</code>(또는 <code>show ip interface g0/0</code>의 Helper address)를 보면 <b>10.10.20.100</b>으로 돼 있어요. 서버는 10.10.20.10이에요(R1 <code>show arp</code>에도 .10만 보여요). 해결: <code>ip helper-address 10.10.20.10</code>.'},
+   e:'R1에서 <code>show running-config</code>를 보면 helper address가 <b>10.10.20.100</b>이에요. 그런데 진짜 서버인 R2의 주소는 <b>10.10.20.10</b>이에요. 숫자 하나가 틀려서 요청이 없는 장비로 가고 있어요.<br><br><code>ip helper-address 10.10.20.10</code>으로 고치면 돼요.<br><br>helper address가 PC 쪽인 Gi0/0에 있는 것은 맞아요. 주소만 틀렸어요.'},
   {s:'Why can hosts on R2\'s LAN (10.10.30.0/24) not reach other networks?',o:['Pool LAN30 does not provide a default gateway','The excluded range includes the whole subnet','R2 has no default route','Pool LAN30 has no DNS server'],a:0,
-   e:'R2의 pool LAN30에는 <code>default-router</code>가 없어요. 그래서 호스트가 IP는 받지만 gateway가 비어 있어 다른 네트워크로 못 나가요. 해결: <code>ip dhcp pool LAN30</code> → <code>default-router 10.10.30.1</code>. R2에는 default route가 있어요.'},
+   e:'R2의 <code>LAN30</code> pool을 보면 <b>default-router</b>가 없어요. pool은 DHCP가 나눠 줄 주소와 정보를 모아 둔 설정이에요. default-router가 없으면 PC가 IP 주소는 받아도 <b>gateway가 어디인지 몰라서</b> 다른 네트워크로 못 나가요.<br><br><code>ip dhcp pool LAN30</code>에서 <code>default-router 10.10.30.1</code>을 넣으면 돼요.<br><br>R2 자신은 기본 경로가 있고, DNS 서버가 없어도 IP 주소로는 통신할 수 있어요.'},
   {s:'How many addresses are currently leased from pool LAN30, and which is the next address the server will try to offer?',o:['3 leased, next 10.10.30.24','20 leased, next 10.10.30.21','3 leased, next 10.10.30.1','0 leased, next 10.10.30.21'],a:0,
-   e:'<code>show ip dhcp pool</code>에서 LAN30의 Leased addresses가 3이고 Current index가 <b>10.10.30.24</b>예요. <code>show ip dhcp binding</code>에도 .21~.23 세 개가 보여요. .1~.20은 excluded라 나눠 주지 않아요.'}],
- key:'DHCP 문제 순서: 클라이언트가 못 받음 → helper/pool/excluded, 받았는데 못 나감 → default-router'},
+   e:'<code>show ip dhcp pool</code>에서 LAN30을 찾아 두 가지를 읽어요.<ul><li><b>Leased addresses</b>가 3이에요. 지금 3개를 빌려줬어요.</li><li><b>Current index</b>가 <code>10.10.30.24</code>예요. 다음에 줄 주소예요.</li></ul><code>show ip dhcp binding</code>에도 <code>.21</code>, <code>.22</code>, <code>.23</code> 세 개가 나와요. <code>.1</code>부터 <code>.20</code>까지는 나눠 주지 않기로 해서 <code>.21</code>부터 시작했어요.'}],
+ key:'주소를 못 받으면 helper address와 pool을 보고, 주소는 받았는데 밖으로 못 나가면 default-router를 보세요.'},
 {id:'d4',topic:'DHCP server',type:'mc',topo:lanT({badNode:'PR'}),
  ex:{t:'R1# show running-config | section dhcp',c:'ip dhcp pool LAN\n network 192.168.10.0 255.255.255.0\n default-router 192.168.10.1\n dns-server 8.8.8.8\n\nR1# show ip dhcp conflict\nIP address        Detection method   Detection time\n<span class="e">192.168.10.2      Ping               Dec 21 2026 09:02 AM</span>'},
  stem:'Refer to the exhibit. The printer is statically configured with 192.168.10.2, and the router uses 192.168.10.1. The administrator wants DHCP to assign addresses only from 192.168.10.11 to 192.168.10.254. Which command must be added?',
  o:['ip dhcp excluded-address 192.168.10.1 192.168.10.10','ip dhcp excluded-address 192.168.10.11 192.168.10.254','network 192.168.10.11 255.255.255.0 under the pool','ip dhcp pool LAN range 192.168.10.11 192.168.10.254'],a:0,
- e:'<code>ip dhcp excluded-address</code>에는 <b>나눠 주지 않을</b> 범위를 적어요(전역 설정). .1~.10을 빼면 .11부터 나눠 줘요. B는 반대로 나눠 줄 범위를 빼 버려요. Cisco IOS pool에는 range 명령이 없어요. 서버는 주기 전에 ping으로 확인해서, 이미 쓰는 주소면 <code>show ip dhcp conflict</code>에 올리고 건너뛰어요.',
- key:'excluded-address = 주지 않을 범위 (pool 밖, 전역 설정)'},
+ e:'<code>ip dhcp excluded-address</code>에는 <b>나눠 주지 않을</b> 주소를 적어요. <code>.11</code>부터 나눠 주고 싶으니까 그 앞인 <code>.1</code>부터 <code>.10</code>까지를 빼면 돼요.<br><br><b>다른 보기:</b> <code>.11</code>부터 <code>.254</code>까지를 적으면 나눠 줄 주소를 모두 빼 버려요. Cisco 라우터의 pool에는 <code>range</code> 명령이 없어요. <code>network</code>에는 네트워크 전체를 적어야 해요.<br><br>참고로 서버는 주소를 주기 전에 ping을 해 봐요. 이미 쓰는 주소면 <code>show ip dhcp conflict</code>에 적고 건너뛰어요.',
+ key:'excluded-address에는 나눠 주지 않을 주소를 적어요. pool 안이 아니라 전체 설정 화면에서 넣어요.'},
 {id:'d5',topic:'DHCP client',type:'cli',topo:lanT({rs:'Gi0/1 → ISP',bad:'wan'}),pre:'R1# configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.\nR1(config)# interface GigabitEthernet0/1',
  ex:{t:'Requirement',c:'The ISP assigns the public address of R1 Gi0/1 dynamically with DHCP.'},
  stem:'Refer to the exhibit. Enter the command that makes R1 Gi0/1 obtain its IP address from the ISP by using DHCP.',
  prompt:'R1(config-if)#',ok:[/^ip\s+add(r(e(s(s)?)?)?)?\s+dhcp$/],ans:'ip address dhcp',
  how:'아래 터미널에 명령을 입력하고 Enter를 누르세요.',
- e:'라우터 인터페이스를 DHCP 클라이언트로 만들 때는 인터페이스 모드에서 <code>ip address dhcp</code>를 써요. 받은 주소는 <code>show ip interface brief</code>의 Method 칸에 <b>DHCP</b>로 나와요.',
- key:'라우터를 DHCP client로: ip address dhcp'},
+ e:'라우터 포트에는 보통 주소를 직접 적어요. ISP가 주소를 나눠 줄 때는 숫자 대신 <b>dhcp</b>라고 적으면 돼요. 그러면 라우터가 PC처럼 주소를 받아 와요.<br><br>받은 뒤에 <code>show ip interface brief</code>를 보면 Method 칸에 <code>DHCP</code>라고 나와요.',
+ key:'라우터 포트가 주소를 받아 오게 하려면 ip address dhcp를 넣어요.'},
 {id:'d6',topic:'DHCP operation',type:'match',topo:null,
  cats:['Sent by the DHCP client','Sent by the DHCP server'],
  items:[['DHCPDISCOVER',0],['DHCPOFFER',1],['DHCPREQUEST',0],['DHCPACK',1],['DHCPRELEASE',0],['DHCPNAK',1]],
  stem:'Drag each DHCP message to the device that sends it.',
  how:'카드를 끌어다 놓거나, 카드를 누른 뒤 상자를 누르세요.',
- e:'클라이언트: <b>Discover</b>(서버 찾기), <b>Request</b>(이 주소 쓸게요), <b>Release</b>(주소 반납). 서버: <b>Offer</b>(이 주소 어때요), <b>Ack</b>(확정), <b>NAK</b>(그 주소는 안 돼요, 예: 다른 subnet으로 옮긴 노트북이 옛 주소를 요청할 때).',
- key:'Client: Discover·Request·Release / Server: Offer·Ack·NAK'},
+ e:'누가 하는 말인지 생각하면 쉬워요.<br><br><b>PC가 보내요</b><ul><li><b>Discover</b>: 서버를 찾아요.</li><li><b>Request</b>: 이 주소를 쓰겠다고 해요.</li><li><b>Release</b>: 다 썼으니 돌려준다고 해요.</li></ul><b>서버가 보내요</b><ul><li><b>Offer</b>: 이 주소를 제안해요.</li><li><b>Ack</b>: 써도 된다고 확정해요.</li><li><b>Nak</b>: 그 주소는 안 된다고 거절해요. 예를 들어 노트북을 다른 네트워크로 옮긴 뒤 옛날 주소를 달라고 할 때예요.</li></ul>',
+ key:'PC는 Discover, Request, Release를 보내고, 서버는 Offer, Ack, Nak을 보내요.'},
 {id:'h1',topic:'HSRP',type:'mc',topo:hsrpT({bad:'r1'}),
  ex:{t:'R1# show standby',c:'GigabitEthernet0/1 - Group 1\n  State is Standby\n  Virtual IP address is 10.10.10.1\n  Active virtual MAC address is 0000.0c07.ac01\n  Hello time 3 sec, hold time 10 sec\n  <span class="e">Preemption disabled</span>\n  Active router is 10.10.10.3, priority 100\n  Standby router is local\n  Priority 120 (configured 120)'},
  stem:'Refer to the exhibit. R1 was rebooted and came back online. Why is R1 in the Standby state even though its priority is higher than R2?',
  o:['R1 and R2 are running different HSRP versions','HSRP elects the router with the lowest priority as Active','R2 has the higher interface IP address, which overrides priority','Preemption is not enabled on R1'],a:3,
- e:'출력에 <code>Preemption disabled</code>가 있어요. HSRP는 기본으로 preempt가 꺼져 있어서, R1이 재부팅되는 동안 Active가 된 R2가 그대로 Active를 유지해요. R1에 <code>standby 1 preempt</code>를 넣으면 priority가 높은 R1이 다시 Active를 가져와요. IP 주소는 priority가 같을 때만 쓰는 tie-breaker예요.',
- key:'HSRP preempt 기본 꺼짐 · 높은 priority가 이기려면 preempt 필요'},
+ e:'<b>HSRP</b>는 라우터 두 대가 gateway 주소 하나를 함께 맡는 기능이에요. 일하는 쪽이 <b>Active</b>, 기다리는 쪽이 <b>Standby</b>예요.<br><br>R1이 꺼진 동안 R2가 Active가 됐어요. R1이 돌아왔고 priority도 더 높지만, 자리를 자동으로 되찾지는 못해요. 되찾는 기능인 <b>preempt</b>가 처음에는 꺼져 있기 때문이에요. 출력에도 <code>Preemption disabled</code>라고 나와요.<br><br>R1에 <code>standby 1 preempt</code>를 넣으면 다시 Active가 돼요.<br><br>priority는 높은 쪽이 이겨요. IP 주소는 priority가 같을 때만 비교해요.',
+ key:'HSRP는 priority가 높아도 preempt를 켜지 않으면 Active 자리를 되찾지 못해요.'},
 {id:'h2',topic:'HSRP',type:'multi',n:2,topo:null,
  stem:'Which two statements describe HSRP default behavior? (Choose two.)',
  o:['The default priority is 100','Preemption is enabled by default','HSRP version 1 uses the virtual MAC address 0000.0c07.acXX','HSRP is an IEEE open standard','The default hello timer is 1 second'],a:[0,2],
- e:'기본 priority는 <b>100</b>, preempt는 <b>꺼짐</b>, hello 3초·hold 10초예요. 가상 MAC은 v1이 <code>0000.0c07.acXX</code>(XX = group 16진수), v2가 <code>0000.0c9f.fXXX</code>예요. HSRP는 Cisco 전용이고, 개방 표준은 VRRP예요.',
- key:'HSRP 기본값: priority 100 · preempt off · hello 3 / hold 10'},
+ e:'따로 설정하지 않았을 때 HSRP의 값이에요.<ul><li>priority는 <b>100</b>이에요.</li><li>preempt는 <b>꺼져</b> 있어요.</li><li>Hello는 3초마다 보내고, 10초 동안 못 받으면 상대가 죽었다고 봐요.</li><li>가상 MAC은 version 1에서 <code>0000.0c07.acXX</code>예요. XX는 group 번호를 16진수로 쓴 거예요.</li></ul>HSRP는 Cisco가 만든 기능이에요. 여러 회사가 쓰는 공개 표준은 <b>VRRP</b>예요.',
+ key:'HSRP의 처음 값은 priority 100, preempt 꺼짐, hello 3초, hold 10초예요.'},
 {id:'h3',topic:'FHRP compared',type:'match',topo:null,
  cats:['HSRP','VRRP','GLBP'],
  items:[['Cisco proprietary, one Active and one Standby router',0],['Virtual MAC 0000.0c07.acXX (version 1)',0],['IEEE/IETF open standard with Master and Backup roles',1],['Preemption is enabled by default',1],['Load balances across routers in one group with AVG and AVFs',2],['Cisco proprietary and can use up to four virtual MAC addresses',2]],
  stem:'Drag each characteristic to the first hop redundancy protocol it describes.',
  how:'카드를 끌어다 놓거나, 카드를 누른 뒤 상자를 누르세요.',
- e:'<b>HSRP</b>: Cisco, Active/Standby, v1 MAC 0000.0c07.acXX. <b>VRRP</b>: 개방 표준(RFC 5798), Master/Backup, preempt 기본 켜짐. <b>GLBP</b>: Cisco, 한 group 안에서 AVG가 여러 AVF에 서로 다른 가상 MAC(최대 4개)을 나눠 줘서 load balancing.',
- key:'Open standard = VRRP · 한 group 안 load balancing = GLBP'},
+ e:'셋 다 gateway가 고장 나도 통신이 끊기지 않게 해 주는 기능이에요.<ul><li><b>HSRP</b>: Cisco 전용이에요. 한 대가 일하고(Active) 한 대가 기다려요(Standby).</li><li><b>VRRP</b>: 공개 표준이에요. 이름이 Master와 Backup이고, preempt가 처음부터 켜져 있어요.</li><li><b>GLBP</b>: Cisco 전용이에요. 여러 라우터가 <b>동시에</b> 나눠서 일해요. 대표인 AVG가 라우터마다 다른 가상 MAC을 정해 주고(최대 4개), 실제로 전달하는 라우터를 AVF라고 불러요.</li></ul>',
+ key:'공개 표준은 VRRP, 한 group 안에서 여러 대가 동시에 일하는 것은 GLBP예요.'},
 {id:'s2',topic:'HSRP',type:'simlet',topo:hsrpT({}),dev:SB,
  stem:'Refer to the topology. R1 and R2 provide the gateway 10.10.10.1 for the LAN with HSRP group 10. The design requires R1 to be the Active router whenever it is available. Use the console on R1 and R2 to answer the questions.',
  subs:[
   {s:'Which router is currently the Active router for group 10?',o:['R2 (10.10.10.3)','R1 (10.10.10.2)','Both routers are Active','Neither, the group is in Speak state'],a:0,
-   e:'<code>show standby brief</code>에서 R1은 State가 Standby, Active 칸이 10.10.10.3이에요. R2에서는 State가 Active예요.'},
+   e:'R1에서 <code>show standby brief</code>를 보면 State가 Standby이고, Active 칸에 <code>10.10.10.3</code>이라고 나와요. 이 주소가 R2예요. R2에서 보면 State가 Active예요.'},
   {s:'Which command on R1 Gi0/1 makes R1 the Active router as the design requires?',o:['standby 10 preempt','standby 10 priority 90','standby version 1','standby 10 ip 10.10.10.2'],a:0,
-   e:'R1 priority 110 > R2 100인데도 Standby인 건 둘 다 <b>P(preempt) 표시가 없기</b> 때문이에요. R1에 <code>standby 10 preempt</code>를 넣으면 바로 Active를 가져와요. priority를 90으로 내리면 오히려 반대가 돼요.'},
+   e:'R1의 priority는 110으로 R2(100)보다 높아요. 그런데도 Standby예요. 출력의 <b>P</b> 칸이 비어 있죠. preempt가 꺼져 있다는 뜻이에요.<br><br>R1에 <code>standby 10 preempt</code>를 넣으면 바로 Active 자리를 가져와요.<br><br>priority를 90으로 내리면 R2보다 낮아져서 오히려 반대가 돼요.'},
   {s:'Which MAC address do hosts learn for their default gateway 10.10.10.1?',o:['0000.0c9f.f00a','0000.0c07.ac0a','0000.0c07.ac10','The burned-in MAC of R2 Gi0/1'],a:0,
-   e:'두 라우터 모두 <code>standby version 2</code>라서 가상 MAC이 <code>0000.0c9f.fXXX</code> 형식이고, group 10(16진수 00a) → <b>0000.0c9f.f00a</b>예요. v1이었다면 0000.0c07.ac0a였을 거예요. 호스트는 실제 MAC이 아니라 가상 MAC을 배워서 Active가 바뀌어도 ARP를 새로 할 필요가 없어요.'}],
- key:'show standby brief: P 칸 = preempt, State/Active 칸으로 누가 Active인지'},
+   e:'PC는 라우터의 진짜 MAC이 아니라 <b>가상 MAC</b>을 배워요. 그래야 일하는 라우터가 바뀌어도 PC는 그대로 쓸 수 있어요.<br><br>두 라우터에 <code>standby version 2</code>가 있어요. version 2의 가상 MAC은 <code>0000.0c9f.f</code>로 시작하고 뒤에 group 번호를 16진수로 붙여요. group 10은 16진수로 <code>00a</code>니까 <b>0000.0c9f.f00a</b>예요.<br><br><code>0000.0c07.ac0a</code>는 version 1일 때의 주소예요.'}],
+ key:'show standby brief에서 P 칸은 preempt, State와 Active 칸은 지금 누가 일하는지 보여 줘요.'},
 {id:'h4',topic:'HSRP',type:'cli',topo:hsrpT({bad:'r1'}),pre:'R1# configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.\nR1(config)# interface GigabitEthernet0/1\nR1(config-if)# standby 1 ip 10.10.10.1\nR1(config-if)# standby 1 priority 110',
  ex:{t:'Requirement',c:'R1 must take over the Active role for HSRP group 1\nas soon as it recovers from a failure.'},
  stem:'Refer to the exhibit. Enter the command that completes the configuration on R1.',
  prompt:'R1(config-if)#',ok:[/^standby\s+1\s+pre(e(m(p(t)?)?)?)?$/],ans:'standby 1 preempt',
  how:'아래 터미널에 명령을 입력하고 Enter를 누르세요.',
- e:'priority만 높여서는 장애에서 돌아온 R1이 Active를 되찾지 못해요. <code>standby 1 preempt</code>가 있어야 해요. group 번호(1)를 빼고 <code>standby preempt</code>라고 치면 group 0에 적용되니 주의해요.',
- key:'standby <group> preempt'},
+ e:'priority를 110으로 높였어도, 고장에서 돌아온 R1이 자리를 되찾으려면 <b>preempt</b>가 있어야 해요.<br><br>group 번호 1을 꼭 적어야 해요. <code>standby preempt</code>라고만 쓰면 group 0에 들어가서 group 1에는 아무 효과가 없어요.',
+ key:'자리를 되찾게 하는 명령은 standby 1 preempt예요. 가운데 숫자는 group 번호예요.'},
 {id:'h5',topic:'HSRP',type:'mc',topo:hsrpT({}),
  ex:{t:'R1# show standby brief',c:'                     P indicates configured to preempt.\n                     |\nInterface   Grp  Pri P State   Active          Standby         Virtual IP\nGi0/1       5    100   Active  local           10.10.10.3      10.10.10.1\n\nR2# show standby brief\nInterface   Grp  Pri P State   Active          Standby         Virtual IP\nGi0/1       5    100   Standby 10.10.10.2      local           10.10.10.1'},
  stem:'Refer to the exhibit. Both routers use the default HSRP priority. PC-A sends an ARP request for its default gateway 10.10.10.1. Which statement is true?',
  o:['R1 replies with the virtual MAC address 0000.0c07.ac05','R2 replies because it has the higher IP address','Both routers reply with their burned-in MAC addresses','R1 replies with its burned-in MAC address'],a:0,
- e:'Active인 R1만 가상 IP에 대한 ARP에 답하고, 답으로 <b>가상 MAC</b>을 줘요. version 1(기본)·group 5 → <code>0000.0c07.ac05</code>. 출력에서 Active는 R1이에요. priority가 같을 때는 높은 IP가 이기는 게 선출 규칙이지만, preempt가 없으면 먼저 Active가 된 라우터가 그대로 유지돼요. Standby(R2)는 ARP에 답하지 않아요.',
- key:'가상 IP의 ARP 응답 = Active 라우터 + 가상 MAC'},
+ e:'가상 IP <code>10.10.10.1</code>에 대한 질문에는 <b>Active 라우터만</b> 답해요. 출력을 보면 R1이 Active예요.<br><br>R1은 자기의 진짜 MAC이 아니라 <b>가상 MAC</b>을 알려 줘요. version 1이고 group이 5니까 <code>0000.0c07.ac05</code>예요.<br><br>R2의 주소가 더 높지만, 이미 R1이 Active이고 preempt도 꺼져 있어서 바뀌지 않아요. 기다리는 R2는 답하지 않아요.',
+ key:'가상 IP를 물으면 Active 라우터가 가상 MAC으로 답해요.'},
 {id:'sim',topic:'DHCP server',type:'sim',topo:lanT({prs:'static 192.168.10.5'}),
  stem:'Configure R1 as the DHCP server for the 192.168.10.0/24 LAN. Do not lease 192.168.10.1 through 192.168.10.10. Clients must receive the default gateway 192.168.10.1 and the DNS server 8.8.8.8. Use the pool name LAN. Save the configuration when you are done.',
  how:'콘솔에서 R1에 직접 설정하세요. <code>?</code>로 명령 목록, <code>show ip dhcp pool</code>, <code>show ip dhcp binding</code>으로 확인할 수 있어요.',
- e:'정석 설정: <code>ip dhcp excluded-address 192.168.10.1 192.168.10.10</code> → <code>ip dhcp pool LAN</code> → <code>network 192.168.10.0 255.255.255.0</code> → <code>default-router 192.168.10.1</code> → <code>dns-server 8.8.8.8</code> → <code>end</code> → <code>copy running-config startup-config</code>. excluded-address는 pool 안이 아니라 <b>전역 설정</b>이에요.',
- key:'DHCP 서버 = excluded-address(전역) + pool(network·default-router·dns-server)'}
+ e:'<b>입력 순서</b><ul><li><code>ip dhcp excluded-address 192.168.10.1 192.168.10.10</code>으로 나눠 주지 않을 주소를 정해요. pool에 들어가기 <b>전에</b> 전체 설정 화면에서 넣어요.</li><li><code>ip dhcp pool LAN</code>으로 pool을 만들어요.</li><li><code>network 192.168.10.0 255.255.255.0</code>으로 나눠 줄 네트워크를 정해요.</li><li><code>default-router 192.168.10.1</code>로 gateway를 알려 줘요.</li><li><code>dns-server 8.8.8.8</code>로 DNS 서버를 알려 줘요.</li><li><code>end</code>로 나와서 <code>copy running-config startup-config</code>로 저장해요.</li></ul>',
+ key:'나눠 주지 않을 주소를 먼저 빼고, pool에 네트워크, gateway, DNS 서버를 넣어요.'}
 ];
 
 /* ---------- topology drawing ---------- */
@@ -719,7 +720,7 @@ function render(){
     const devs=Object.keys(q.dev);
     body=`<div class="how">${EXAM?'Click a device to open its console. Type show commands and press Enter.':'장비를 고르고 show 명령을 직접 치세요. 줄임말(<code>sh ip int br</code>)과 <code>| include</code>, <code>| section</code>도 돼요. <code>?</code>는 명령 목록.'}</div>
     <div class="cons"><div class="bar"><span>Console</span>${devs.map((d,k)=>`<button class="dv ${k?'':'on'}" data-dv="${d}">${d}</button>`).join('')}</div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">${devs[0]}#</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Console input"></label></div>`+
-    q.subs.map((sq,j)=>`<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':st.v[j]===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${st.v[j]===sq.a?'ok':'no'}" style="margin-top:6px"><p style="margin:0">${sq.e}</p></div>`:''}</div>`).join('')+
+    q.subs.map((sq,j)=>`<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':st.v[j]===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${st.v[j]===sq.a?'ok':'no'}" style="margin-top:6px"><div class="exp" style="margin:0">${sq.e}</div></div>`:''}</div>`).join('')+
     (lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>');
   }else if(q.type==='sim'){
     body=`<div class="how">${q.how}</div><div class="cons"><div class="bar"><span>Console</span><button class="dv on">R1</button></div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">R1&gt;</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="R1 console input" ${lock?'disabled':''}></label></div>${lock||EXAM?'':'<div class="acts"><button class="btn" id="simReset">처음부터</button><button class="btn p" id="chk">채점</button></div>'}`;
@@ -733,7 +734,7 @@ function render(){
     if(q.type==='sim')extra='<ul>'+st.checks.map(c=>`<li>${c.ok?'✔':'✘'} ${esc(c.t)}</li>`).join('')+'</ul>';
     const cls=st.pts>=maxPts(q)?'ok':st.pts>0?'part':'no';
     const head=st.v==null&&q.type!=='sim'?'답하지 않았어요':cls==='ok'?'정답이에요':cls==='part'?`부분 정답 (${Math.round(st.pts*10)/10}/${maxPts(q)})`:'틀렸어요';
-    fb=`<div class="fb ${cls}"><b class="r">${head}</b>${extra}${q.type==='simlet'?'':'<p>'+q.e+'</p>'}<div class="key">핵심 · ${esc(q.key)}</div></div>`;
+    fb=`<div class="fb ${cls}"><b class="r">${head}</b>${extra}${q.type==='simlet'?'':'<div class="exp">'+q.e+'</div>'}<div class="key">핵심 · ${esc(q.key)}</div></div>`;
   }
   const last=S.i===Q.length-1;
   const nav=EXAM?`<div class="acts"><span></span><button class="btn p" id="next">${last?'End exam':'Next >'}</button></div>`:

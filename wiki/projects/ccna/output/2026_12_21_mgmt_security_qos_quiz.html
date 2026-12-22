@@ -139,6 +139,7 @@ body.exam .cons{border-radius:0;border-color:#555}
 #modal .hd button{background:#fff;color:#1d3557;border:0;min-height:36px;padding:0 14px;border-radius:3px;font-weight:700}
 #modal .bd{padding:14px}
 @media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}}
+.opt span:not(.k){min-width:0;overflow-wrap:anywhere} .fb .exp{margin:8px 0 0;line-height:1.7;overflow-wrap:anywhere} .fb .exp ul{margin:6px 0 10px;padding-left:20px} .fb .exp li{margin:3px 0}
 </style>
 </head>
 <body>
@@ -529,20 +530,20 @@ const Q=[
   ['Mitigated on routers by verifying source reachability with uRPF',2]],
  stem:'Drag each attack characteristic or primary mitigation to the matching security threat.',
  how:'카드를 끌어다 놓거나, 카드를 누른 뒤 상자를 누르세요.',
- e:'<b>Phishing(사회공학)</b>은 기술적 장비만으로는 막기 어려워 <b>보안 인식 교육</b>과 이메일 보안(Cisco ESA), MFA가 핵심 방어예요. <b>DDoS</b>는 C2 서버가 조종하는 좀비 PC(<b>Botnet</b>)로 TCP SYN Flood 등을 일으키며 IPS·방화벽 연결 오프로드로 대응해요. <b>IP Spoofing</b>은 출발지 IP를 위조하는 공격으로, 수신 인터페이스로 역경로 도달이 가능한지 검사하는 <b>uRPF</b>(L2 ARP 위조는 DAI)로 막아요.',
- key:'Phishing → 보안 인식 교육 · DDoS/Botnet → IPS/스크러빙 · IP Spoofing → uRPF'},
+ e:'공격 세 가지와 막는 방법이에요.<ul><li><b>Phishing</b>: 가짜 이메일로 사람을 속여 비밀번호를 알아내요. 사람을 속이는 공격이라서 <b>직원 보안 교육</b>이 가장 중요해요.</li><li><b>DDoS</b>: 공격자가 몰래 조종하는 컴퓨터 여러 대(botnet)가 한꺼번에 접속해서 서버를 멈추게 해요. 이상한 트래픽을 찾아 막는 <b>IPS</b>와, 나쁜 트래픽을 걸러 주는 서비스(scrubbing)를 써요.</li><li><b>IP Spoofing</b>: 보낸 쪽 IP 주소를 가짜로 적어요. 라우터의 <b>uRPF</b>가 "이 주소로 돌아가는 길이 있는지" 확인하고, 없으면 버려요.</li></ul>',
+ key:'Phishing은 직원 교육으로, DDoS는 IPS와 scrubbing으로, IP Spoofing은 uRPF로 막아요.'},
 {id:'t2',topic:'Security threats & IPsec',type:'mc',topo:vpnT({fw:true,ids:true,r1n:'Appliance-B',r1s:'Inline perimeter',hqn:'Sensor-A',hqs:'SPAN port copy',hqm:'Mirrored copy'}),
  ex:{t:'Security Architecture Notes',c:'Sensor-A: Receives a mirrored SPAN copy of LAN traffic and sends\n          signature alerts to the SIEM, but cannot drop packets.\nAppliance-B: Sits inline at the Internet edge, tracks active sessions in a\n             connection table to permit return traffic automatically, and\n             blocks Layer 7 exploit payloads in real time.'},
  stem:'Refer to the exhibit. Which security device roles correspond to Sensor-A and Appliance-B?',
  o:['Sensor-A is an IDS; Appliance-B is a stateful NGFW with inline IPS','Sensor-A is an IPS; Appliance-B is a stateless packet-filtering ACL','Sensor-A is a stateful firewall; Appliance-B is an out-of-band IDS','Sensor-A is an NMS; Appliance-B is a stateless ACL using the established keyword'],a:0,
- e:'트래픽 복사본(SPAN)을 옆에서 받아 <b>경보(Alert)</b>만 보내면 <b>IDS</b>, 경로에 <b>직렬(Inline)</b>로 들어가 L7 공격을 실시간 차단하면 <b>IPS</b>예요. 또한 연결 상태 테이블(Connection Table)로 내부에서 시작된 세션의 응답 트래픽을 자동 허용하는 장비는 <b>Stateful Firewall / NGFW</b>예요. 라우터 ACL은 상태 테이블이 없는 Stateless 필터이며, <code>established</code> 키워드도 TCP ACK/RST 플래그만 볼 뿐 세션을 추적하지 않아요.',
- key:'IDS = 복사본 감시·경보 / IPS = 직렬(Inline) 차단 / Stateful FW = 연결 테이블 유지'},
+ e:'장비가 <b>어디에 있는지</b>와 <b>막을 수 있는지</b>를 보세요.<ul><li><b>Sensor-A</b>: 트래픽의 <b>복사본</b>을 받아서 보고 알리기만 해요. 막지는 못해요. 이런 장비가 <b>IDS</b>예요.</li><li><b>Appliance-B</b>: 트래픽이 지나가는 <b>길 위</b>에 있어서 공격을 바로 막아요. 이것이 <b>IPS</b> 기능이에요. 안에서 시작한 연결을 기억했다가 그 답을 통과시키는 것은 <b>stateful firewall</b>이에요. 둘을 함께 하는 장비가 NGFW예요.</li></ul><b>다른 보기:</b> 라우터의 ACL은 연결을 기억하지 않아요. <code>established</code>를 붙여도 TCP 표시(ACK, RST)만 볼 뿐이에요.',
+ key:'IDS는 복사본을 보고 알리기만 하고, IPS는 길 위에서 직접 막아요. stateful firewall은 연결을 기억해요.'},
 {id:'t3',topic:'Security threats & IPsec',type:'mc',topo:vpnT({}),
  ex:{t:'Site-to-Site VPN Policy',c:'HQ (10.1.1.0/24) and Branch (10.2.2.0/24) connect across the Internet.\nThe VPN between R1 (203.0.113.2) and R2 (198.51.100.2) must:\n  1. Encrypt payload data for confidentiality (AES)\n  2. Verify packet integrity, origin authenticity, and anti-replay\n  3. Hide the original internal 10.x.x.x IP headers inside new public IP headers'},
  stem:'Refer to the exhibit. Which IPsec protocol and mode must be selected for IKE Phase 2 to satisfy all three requirements?',
  o:['ESP in Tunnel Mode','ESP in Transport Mode','AH in Tunnel Mode','AH in Transport Mode'],a:0,
- e:'기밀성(<b>암호화</b>)까지 제공하려면 인증·무결성만 제공하는 AH가 아니라 <b>ESP(Encapsulating Security Payload)</b>를 써야 해요. 또한 원본 사설 IP 헤더(<code>10.x.x.x</code>)까지 통째로 암호화하고 바깥에 새 공인 IP 헤더를 붙이는 Site-to-Site 기본 방식은 <b>Tunnel Mode</b>예요. Transport Mode는 페이로드만 암호화하고 원본 IP 헤더를 그대로 노출해요(주로 GRE over IPsec이나 호스트 간 통신에 사용).',
- key:'IPsec Site-to-Site 표준 = ESP(암호화+무결성+인증) + Tunnel Mode(원본 IP 헤더까지 보호)'},
+ e:'두 가지를 골라야 해요.<br><br><b>무엇으로 보호할까?</b> 내용을 암호화해야 하니까 <b>ESP</b>예요. AH는 내용이 바뀌지 않았는지만 확인하고 암호화는 못 해요.<br><br><b>어디까지 감쌀까?</b> 원래 IP 주소(<code>10.x.x.x</code>)까지 숨겨야 하니까 <b>Tunnel Mode</b>예요. 패킷 전체를 암호화하고 바깥에 새 공인 IP 주소를 붙여요.<br><br>Transport Mode는 내용만 암호화하고 원래 IP 주소는 그대로 보여요.',
+ key:'암호화가 필요하면 ESP, 원래 IP 주소까지 숨기려면 Tunnel Mode예요.'},
 {id:'a1',topic:'Device hardening & AAA',type:'match',topo:null,
  cats:['TACACS+','RADIUS'],
  items:[
@@ -554,95 +555,95 @@ const Q=[
   ['Combines authentication and authorization (IETF standard for user access)',1]],
  stem:'Drag each protocol characteristic to TACACS+ or RADIUS.',
  how:'카드를 끌어다 놓거나, 카드를 누른 뒤 상자를 누르세요.',
- e:'<b>TACACS+</b>는 <b>TCP 49</b>를 쓰고 <b>패킷 본문 전체를 암호화</b>하며 Authentication·Authorization·Accounting을 완전히 분리해 라우터/스위치의 명령어 단위 CLI 권한 제어(Device Administration)에 적합해요. <b>RADIUS</b>는 개방 표준(IETF)으로 <b>UDP 1812/1813</b>을 쓰고 <b>비밀번호만 암호화</b>하며 인증과 인가가 결합돼 있어 802.1X·Wi-Fi·VPN 같은 사용자 망 접속(Network Access)에 주로 써요.',
- key:'TACACS+ = TCP 49·전체 암호화·A/A/A 분리·장비 관리 / RADIUS = UDP 1812/1813·비밀번호만 암호화·망 접속'},
+ e:'둘 다 "누가 로그인하는지, 무엇을 해도 되는지"를 서버 한 곳에서 관리하게 해 주는 방식이에요.<ul><li><b>TACACS+</b>: 주로 <b>관리자가 라우터나 스위치에 로그인할 때</b> 써요. TCP 49를 쓰고, 패킷 내용 전체를 암호화해요. 명령어마다 허락할지 따로 정할 수 있어요.</li><li><b>RADIUS</b>: 주로 <b>사용자가 Wi-Fi나 VPN에 접속할 때</b> 써요. UDP 1812와 1813을 쓰고, 비밀번호만 암호화해요. 로그인 확인과 권한 주기를 한 번에 처리해요. 공개 표준이에요.</li></ul>',
+ key:'TACACS+는 장비 관리용이고 TCP 49와 전체 암호화, RADIUS는 사용자 접속용이고 UDP 1812/1813과 비밀번호만 암호화예요.'},
 {id:'a2',topic:'Device hardening & AAA',type:'mc',topo:null,
  ex:{t:'R1# show running-config (excerpt)',c:'service password-encryption\n!\n<span class="e">enable secret 9 $9$nh3K8z$7QvY2mP0xR1aBcDeFgHiJkLmNoPqRsTuVwXyZ</span>\nenable password 7 0822455D0A16\n!\naaa new-model\n<span class="e">aaa authentication login default group TAC-ISE local</span>\n!\nline console 0\n password 7 121A0C041104'},
  stem:'Refer to the exhibit. Which statement accurately describes how R1 handles passwords and login authentication?',
  o:['enable secret always overrides enable password, and R1 uses the local user database only if the TAC-ISE servers fail to respond','Administrators can enter either the enable password or the enable secret to enter privileged EXEC mode','service password-encryption converts Type 7 passwords into irreversible hashes stronger than enable secret','If a reachable TAC-ISE server rejects an invalid password, R1 automatically retries the login against the local database'],a:0,
- e:'<code>enable secret</code>(해시 저장)과 <code>enable password</code>가 함께 있으면 언제나 <b><code>enable secret</code>이 우선</b>해요. <code>service password-encryption</code>이 만드는 Type 7은 쉽게 복호화되는 단순 난독화이지 강력한 해시가 아니에요. 또한 <code>group TAC-ISE local</code>에서 <code>local</code> 폴백은 AAA 서버에 <b>네트워크 장애로 응답이 없을 때만</b> 동작하며, 서버가 살아 있는데 비밀번호가 틀려 거부(Reject)된 경우에는 로컬 DB로 넘어가지 않아요.',
- key:'enable secret > enable password · Type 7 = 약한 난독화 · AAA local = 서버 무응답 시 백업'},
+ e:'<b>비밀번호:</b> <code>enable secret</code>과 <code>enable password</code>가 둘 다 있으면 라우터는 <b>항상 enable secret만</b> 써요.<br><br><b>로그인:</b> <code>group TAC-ISE local</code>은 먼저 TACACS+ 서버에 물어보고, 서버가 <b>대답하지 않을 때만</b> 라우터에 저장된 사용자(local)를 쓴다는 뜻이에요.<br><br><b>다른 보기:</b><ul><li><code>service password-encryption</code>이 만드는 Type 7은 쉽게 풀 수 있어요. 옆에서 슬쩍 보는 것만 막아 줘요.</li><li>서버가 "비밀번호가 틀렸다"고 대답하면 거기서 끝이에요. local로 다시 확인하지 않아요.</li></ul>',
+ key:'enable secret이 enable password보다 먼저예요. 끝에 적은 local은 서버가 대답하지 않을 때만 써요.'},
 {id:'a3',topic:'Device hardening & AAA',type:'cli',topo:mgmtT({badNode:'PC2',bad:'pc2'}),
  pre:'R1# configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.\nR1(config)# access-list 10 permit host 10.0.0.10\nR1(config)# line vty 0 15\nR1(config-line)# login local\nR1(config-line)# transport input ssh',
  ex:{t:'Requirement',c:'Only Admin-PC (10.0.0.10) matched by ACL 10 may open\ninbound SSH sessions to R1 VTY lines 0 through 15.'},
  stem:'Refer to the exhibit. Enter the VTY line configuration command that applies ACL 10 to restrict incoming remote management connections.',
  prompt:'R1(config-line)#',ok:[/^access-c(l(a(s(s)?)?)?)?\s+10\s+in$/],ans:'access-class 10 in',
  how:'아래 터미널에 명령을 입력하고 Enter를 누르세요.',
- e:'VTY 라인에 ACL을 걸 때는 물리/논리 인터페이스용 명령인 <code>ip access-group</code>이 아니라 <b><code>access-class &lt;ACL&gt; in</code></b>을 써야 해요. 시험에서 가장 자주 나오는 명령어 함정이에요.',
- key:'인터페이스 ACL = ip access-group / VTY 라인 ACL = access-class <ACL> in'},
+ e:'<b>VTY</b>는 SSH나 Telnet으로 멀리서 접속할 때 쓰는 라우터의 입구예요. ACL을 거는 명령이 포트와 달라요.<ul><li>포트에 걸 때: <code>ip access-group</code></li><li>VTY에 걸 때: <b><code>access-class</code></b></li></ul>접속해 들어오는 것을 막으니까 방향은 <code>in</code>이에요. 그래서 <code>access-class 10 in</code>이에요.',
+ key:'포트에는 ip access-group, VTY에는 access-class를 써요.'},
 {id:'s1',topic:'Device management',type:'simlet',topo:mgmtT({srvs:'NTP & Syslog 10.0.1.100',badNode:'SW1',bad:'srv'}),dev:SA,
  stem:'Refer to the topology. Mgmt-Srv (10.0.1.100) acts as both the NTP server and the Syslog server (UDP 514). Admin-PC (10.0.0.10) can connect to R1 (10.0.0.1) via SSHv2, but SSHv2 connections to SW1 (10.0.0.2) fail. In addition, R1 log entries have unsynchronized timestamps starting with *, and Mgmt-Srv is not receiving %LINEPROTO-5-UPDOWN messages from R1. Use the console on R1 and SW1 to answer the questions.',
  subs:[
   {s:'Why do SSHv2 connections from Admin-PC to SW1 (10.0.0.2) fail?',
    o:['RSA keys of at least 768 bits have not been generated on SW1','SW1 is missing ip default-gateway 10.0.0.1','SW1 VTY lines are configured with transport input telnet','SW1 still uses the default hostname Switch'],a:0,
-   e:'SW1에서 <code>show ip ssh</code>를 치면 <b><code>SSH Disabled - version 2.0</code></b>와 함께 <code>%Please create RSA keys (of at least 768 bits size) to enable SSH v2.</code>가 나와요. 호스트명(<code>SW1</code>)·도메인(<code>corp.local</code>)·로컬 계정·<code>ip default-gateway 10.0.0.1</code>·<code>transport input ssh</code>는 모두 설정돼 있지만 <code>crypto key generate rsa modulus 2048</code>을 실행하지 않았어요.'},
+   e:'SSH는 내용을 암호화하니까 <b>RSA 키</b>가 있어야 해요. SW1에서 <code>show ip ssh</code>를 보면 <code>SSH Disabled</code>라고 나오고, 768비트 이상의 RSA 키를 만들라는 안내가 있어요.<br><br><code>crypto key generate rsa modulus 2048</code>로 키를 만들면 돼요.<br><br>이름, 도메인, gateway, <code>transport input ssh</code>는 모두 맞게 들어가 있어서 다른 보기는 원인이 아니에요.'},
   {s:'Why is R1\'s clock unsynchronized (stratum 16) while SW1 is synchronized?',
    o:['R1 points to ntp server 10.0.1.200 instead of 10.0.1.100','R1 GigabitEthernet0/1 is administratively shut down','ACL 10 on R1 blocks incoming UDP port 123 packets','Mgmt-Srv is at stratum 16 and cannot serve time'],a:0,
-   e:'R1 <code>show ntp associations</code>를 보면 <code>~10.0.1.200</code>이 <b><code>.INIT.</code> / <code>st 16</code> / <code>reach 0</code></b> 상태예요. 반면 R1 <code>show arp</code>와 SW1 <code>show ntp associations</code>(<code>*~10.0.1.100</code>, stratum 2 → SW1 stratum 3)에서 실제 서버 주소는 <b>10.0.1.100</b>이에요. Stratum 16은 미동기화 상태를 뜻해요.'},
+   e:'<b>NTP</b>는 장비의 시계를 서버와 맞추는 기능이에요. R1에서 <code>show ntp associations</code>를 보면 서버 주소가 <b>10.0.1.200</b>이고 reach가 0이에요. 한 번도 대답을 못 받았다는 뜻이에요.<br><br>진짜 서버는 <code>10.0.1.100</code>이에요. SW1은 이 주소를 써서 시계가 잘 맞아요. R1의 주소만 잘못 적은 거예요.<br><br><b>stratum</b>은 정확한 시계에서 몇 단계 떨어져 있는지를 나타내요. 16은 아직 맞추지 못했다는 뜻이에요.'},
   {s:'Why do %LINEPROTO-5-UPDOWN events appear in R1\'s local buffer but not on the external Syslog server 10.0.1.100?',
    o:['Trap logging on R1 is set to level errors (0–3), excluding severity 5 notifications','No logging host IP address is configured on R1','terminal monitor has not been enabled on R1','Buffer logging is set to informational, which blocks external UDP 514 messages'],a:0,
-   e:'R1 <code>show logging</code>을 보면 <code>Buffer logging: level informational</code>(0~6)이라 레벨 5인 <code>%LINEPROTO-5-UPDOWN</code>이 로컬 RAM 버퍼에는 남지만, 외부 서버로 보내는 <b><code>Trap logging: level errors</code></b>는 레벨 <b>0~3</b>까지만 전송해요. 레벨 5(Notice)까지 보내려면 <code>logging trap notifications</code>(또는 <code>informational</code>)로 높여야 해요.'}],
- key:'show ip ssh(RSA 키 확인) · show ntp associations(st 16 = 미동기화) · show logging(Buffer vs Trap 레벨)'},
+   e:'로그에는 0부터 7까지 번호가 있고, <b>작을수록 심각해요</b>. <code>%LINEPROTO-5-UPDOWN</code>은 가운데 숫자가 5라서 5번이에요.<br><br>R1에서 <code>show logging</code>을 보면 이렇게 나와요.<ul><li><b>Buffer logging</b>(라우터 안에 저장): informational. 0부터 6까지 저장하니까 5번이 보여요.</li><li><b>Trap logging</b>(바깥 서버로 전송): errors. 0부터 3까지만 보내니까 <b>5번은 안 보내요</b>.</li></ul><code>logging trap notifications</code>로 바꾸면 5번까지 보내요.'}],
+ key:'SSH가 안 되면 show ip ssh, 시계는 show ntp associations, 서버에 로그가 안 오면 show logging의 Trap 줄을 보세요.'},
 {id:'m1',topic:'Device management',type:'order',topo:null,
  stem:'Place the Syslog severity levels in order from the MOST severe condition (top, lowest severity number) to the LEAST severe condition (bottom, highest severity number).',
  how:'화살표로 줄을 옮겨 심각도가 가장 높은 것부터 낮은 순서로 맞추세요.',
  items:['Emergency','Critical','Warning','Notice','Debugging'],start:[3,0,4,1,2],
- e:'Syslog 심각도는 <b>숫자가 작을수록 더 위급</b>해요. 8단계 전체 순서는 <b>0 Emergency → 1 Alert → 2 Critical → 3 Error → 4 Warning → 5 Notice(Notifications) → 6 Informational → 7 Debugging</b>이에요(앞글자 암기: <b>E-A-C-E-W-N-I-D</b>).',
- key:'0 Emergency · 1 Alert · 2 Critical · 3 Error · 4 Warning · 5 Notice · 6 Info · 7 Debug'},
+ e:'번호가 <b>작을수록 심각해요</b>. 0번은 장비를 못 쓰는 상태이고, 7번은 문제를 찾을 때 보는 자세한 기록이에요.<br><br>전체 순서는 <b>0 Emergency, 1 Alert, 2 Critical, 3 Error, 4 Warning, 5 Notice, 6 Informational, 7 Debugging</b>이에요.<br><br>앞 글자로 만든 문장으로 외우면 쉬워요. <b>E</b>very <b>A</b>wesome <b>C</b>isco <b>E</b>ngineer <b>W</b>ill <b>N</b>eed <b>I</b>ce cream <b>D</b>aily.',
+ key:'0 Emergency, 1 Alert, 2 Critical, 3 Error, 4 Warning, 5 Notice, 6 Informational, 7 Debugging이에요.'},
 {id:'m2',topic:'Device management',type:'mc',topo:null,
  ex:{t:'R1# show running-config | include logging',c:'logging host 10.0.1.100\n<span class="e">logging trap warning</span>\nlogging buffered debugging\n\nR1# show logging | include UPDOWN\n*Dec 21 14:22:09.412: %LINK-<span class="e">3</span>-UPDOWN: Interface Gi0/2, changed state to down\n*Dec 21 14:22:10.412: %LINEPROTO-<span class="e">5</span>-UPDOWN: Line protocol on Interface Gi0/2, changed state to down'},
  stem:'Refer to the exhibit. An engineer connects to R1 over SSH to watch real-time logs while Gi0/2 goes down and generates the two messages shown. Which statement is true?',
  o:['Only %LINK-3-UPDOWN is sent to 10.0.1.100, and the engineer must run terminal monitor in privileged EXEC mode to view live logs over SSH','Both messages are sent to 10.0.1.100 because logging trap warning forwards severity levels 4 through 7','Only %LINEPROTO-5-UPDOWN is sent to 10.0.1.100 because higher severity numbers represent more critical events','Live Syslog messages appear automatically on SSH VTY sessions whenever logging synchronous is configured'],a:0,
- e:'<code>%FACILITY-SEVERITY-MNEMONIC</code> 형식에서 <code>%LINK-3-UPDOWN</code>은 레벨 <b>3(Error)</b>, <code>%LINEPROTO-5-UPDOWN</code>은 레벨 <b>5(Notice)</b>예요. <code>logging trap warning</code>(레벨 4)은 <b>0~4</b>만 외부 서버로 보내므로 레벨 3만 전송돼요. 또한 콘솔과 달리 VTY(SSH/Telnet) 원격 세션은 실시간 로그 출력이 기본 꺼져 있어서 특권 모드에서 <b><code>terminal monitor</code></b>를 쳐야 해요(<code>logging synchronous</code>는 입력 중인 명령 줄이 로그에 깨지지 않게 해 줄 뿐이에요).',
- key:'logging trap N → 0~N 전송 · VTY 실시간 로그 켜기 = terminal monitor'},
+ e:'메시지 가운데의 숫자가 심각한 정도예요. <code>%LINK-3-UPDOWN</code>은 3, <code>%LINEPROTO-5-UPDOWN</code>은 5예요.<br><br><code>logging trap warning</code>은 <b>0부터 4까지</b> 서버로 보내라는 뜻이에요. 그래서 3번만 가고 5번은 안 가요.<br><br>SSH로 접속하면 로그가 화면에 바로 나오지 않아요. 보려면 <b>terminal monitor</b>를 넣어야 해요.<br><br><code>logging synchronous</code>는 명령을 치는 중에 로그가 끼어들어 글자가 섞이는 것을 막아 줄 뿐이에요.',
+ key:'logging trap에 적은 번호부터 0까지, 더 심각한 것만 보내요. SSH에서 로그를 바로 보려면 terminal monitor를 넣어요.'},
 {id:'m3',topic:'Device management',type:'multi',n:2,topo:null,
  stem:'Which two statements accurately describe SNMP operations and security versions? (Choose two.)',
  o:['SNMP agents send unsolicited Trap and Inform messages to the NMS on UDP port 162','SNMPv3 configured with the priv keyword (authPriv) provides both authentication and packet encryption','SNMP managers poll agent MIB variables using Get requests on UDP port 162','SNMPv2c encrypts community strings such as public and private with AES by default','SNMP Trap notifications require an acknowledgment from the NMS, whereas Inform requests are unacknowledged'],a:[0,1],
- e:'NMS(Manager)가 Agent의 MIB를 조회·변경(<code>Get</code>/<code>GetBulk</code>/<code>Set</code>)할 때는 <b>UDP 161</b>, Agent가 NMS로 능동 알림(<code>Trap</code>/<code>Inform</code>)을 보낼 때는 <b>UDP 162</b>를 써요. <code>Trap</code>은 비확인(unacknowledged), <code>Inform</code>은 NMS 확인 응답(ACK)을 받아요. SNMPv1/v2c의 Community String은 평문이라 취약하고, <b>SNMPv3 <code>priv</code>(<code>authPriv</code>)</b>가 SHA 인증과 AES 암호화를 모두 제공해요.',
- key:'Get/Set = UDP 161 · Trap/Inform = UDP 162 · Inform만 ACK · 권장 = SNMPv3 authPriv'},
+ e:'<b>SNMP</b>는 관리 서버(NMS)가 여러 장비의 상태를 살피는 방식이에요. 장비 쪽 프로그램을 agent라고 해요.<br><br><b>첫 번째 정답:</b> 장비가 먼저 알릴 때(Trap, Inform)는 <b>UDP 162</b>로 보내요. 서버가 장비에게 물어볼 때(Get)는 UDP 161이에요.<br><br><b>두 번째 정답:</b> SNMPv3의 <b>priv</b>(authPriv)는 누구인지 확인하고 내용도 암호화해요.<br><br><b>다른 보기:</b> SNMPv2c의 community string은 암호화되지 않아서 누구나 읽을 수 있어요. 받았다는 답이 필요한 것은 Trap이 아니라 <b>Inform</b>이에요.',
+ key:'서버가 물어볼 때는 UDP 161, 장비가 알릴 때는 UDP 162예요. 확인하고 암호화까지 하는 것은 SNMPv3 authPriv예요.'},
 {id:'q1',topic:'QoS',type:'multi',n:2,topo:null,
  stem:'Which two statements match Cisco QoS design recommendations for real-time VoIP voice payload traffic? (Choose two.)',
  o:['One-way latency should be 150 ms or less, jitter 30 ms or less, and packet loss 1% or less','Voice payload packets should be marked with Layer 3 DSCP EF (46) and Layer 2 CoS 5','Layer 2 CoS uses a 6-bit field in the IPv4 header that survives across Layer 3 router hops','Voice payload should be marked with DSCP CS1 (8) to enter the strict priority queue','One-way latency up to 400 ms and jitter up to 100 ms provide toll-quality voice calls'],a:[0,1],
- e:'실시간 음성(VoIP) 단방향 품질 기준은 <b>Latency ≤ 150 ms, Jitter ≤ 30 ms, Loss ≤ 1%</b>예요. 마킹은 L2 802.1Q 트렁크 헤더(3비트, 라우터 통과 시 제거됨)에서 <b>CoS 5</b>, L3 IP 헤더(6비트, 종단 간 유지)에서 <b>DSCP EF(십진수 46)</b>를 써요. 참고로 통화 시그널링은 CoS 3 / DSCP CS3(24), 영상은 AF41(34), 덜 중요한 Scavenger 트래픽이 CS1(8)이에요.',
- key:'Voice 기준: ≤150 ms · ≤30 ms · ≤1% · CoS 5(L2 3bit) · DSCP EF 46(L3 6bit)'},
+ e:'전화는 소리가 늦거나 끊기면 바로 티가 나서 기준이 엄격해요.<ul><li><b>Latency</b>(가는 데 걸리는 시간): 한쪽 방향 150 ms 이하</li><li><b>Jitter</b>(도착 간격이 들쭉날쭉한 정도): 30 ms 이하</li><li><b>Loss</b>(사라지는 패킷): 1% 이하</li></ul>전화 패킷에는 먼저 보내 달라는 표시를 해요. 2층에는 <b>CoS 5</b>, 3층에는 <b>DSCP EF(46)</b>를 써요.<br><br><b>다른 보기:</b> CoS는 trunk의 태그에 들어 있는 3비트라서 라우터를 지나면 사라져요. 끝까지 남는 것은 IP 헤더의 DSCP예요. CS1은 덜 중요한 데이터에 쓰는 표시예요.',
+ key:'전화 기준은 150 ms, 30 ms, 1% 이하예요. 표시는 CoS 5와 DSCP EF(46)예요.'},
 {id:'q2',topic:'QoS',type:'mc',topo:qosT({badNode:'PC',bad:'pc'}),
  ex:{t:'Access Layer Audit',c:'IP-Phone on SW1 Fa0/1 marks voice frames with CoS 5 / DSCP EF (46).\nPC-A on SW1 Fa0/2 is controlled by a local user who modified OS settings\nto mark bulk file transfers with DSCP EF (46).'},
  stem:'Refer to the exhibit. How should the QoS trust boundary be enforced in this campus network?',
  o:['Configure SW1 to trust QoS markings from IP-Phone on Fa0/1, while resetting untrusted PC-A traffic on Fa0/2 to CoS 0 / DSCP 0','Trust all CoS and DSCP markings from both IP-Phone and PC-A until packets reach ISP-PE','Strip all QoS markings on SW1 Fa0/1 so R1 treats VoIP and bulk data equally','Rely exclusively on Layer 2 CoS markings end-to-end across R1 and ISP-PE without DSCP'],a:0,
- e:'<b>Trust Boundary(신뢰 경계)</b>는 보통 <b>액세스 스위치</b>에 두어요. Cisco IP Phone이 보내는 마킹(CoS 5 / DSCP EF)은 신뢰해 유지하되, 사용자가 임의로 EF를 찍어 우선 큐를 독점할 수 있는 일반 PC 포트는 신뢰하지 않고 기본값(<b>CoS 0 / DSCP 0</b>)으로 초기화하거나 ACL·NBAR로 출발지 가까운 곳에서 다시 분류·마킹해야 해요.',
- key:'Trust Boundary = 액세스 스위치(IP Phone은 trust, 일반 PC 마킹은 0으로 재마킹)'},
+ e:'<b>Trust boundary</b>는 장비가 붙인 우선순위 표시를 <b>어디서부터 믿을지</b> 정한 경계예요.<br><br>회사가 관리하는 전화기의 표시는 믿어도 돼요. 그런데 PC-A는 사용자가 파일 전송에 전화용 표시(EF)를 붙였어요. 그대로 믿으면 파일이 전화보다 먼저 나가서 통화가 끊겨요.<br><br>그래서 PC와 가장 가까운 스위치 SW1에서 PC의 표시를 <b>0으로 바꿔요</b>. 뒤쪽 라우터까지 가기 전에 고치는 게 좋아요.',
+ key:'PC와 가장 가까운 스위치에서 전화기의 표시는 믿고, PC의 표시는 0으로 바꿔요.'},
 {id:'q3',topic:'QoS',type:'mc',topo:qosT({bad:'wan'}),
  ex:{t:'WAN Link Behavior',c:'R1 Gi0/1 connects to ISP-PE Gi0/0 over a 1-Gbps physical port with a 20-Mbps CIR.\nISP-PE immediately drops any inbound frames above 20 Mbps, causing TCP retransmissions.\nThe engineer wants R1 to hold temporary bursts in a queue and smooth output to 20 Mbps.'},
  stem:'Refer to the exhibit. Which QoS mechanism is ISP-PE applying inbound, and which mechanism should the engineer configure outbound on R1?',
  o:['ISP-PE is policing (drops or re-marks excess traffic); R1 should configure shaping (buffers bursts in queues)','ISP-PE is shaping (drops excess traffic); R1 should configure policing (buffers bursts in queues)','Both routers should configure inbound policing because policing eliminates packet drops','R1 should configure inbound shaping on Gi0/1 to buffer bursts before sending them to the WAN'],a:0,
- e:'초과 트래픽을 버퍼링 없이 즉시 <b>드롭(Drop) 또는 재마킹(Re-mark)</b>하는 것은 <b>Policing</b>(주로 통신사 PE Inbound SLA 단속, 드롭 시 TCP 재전송 발생)이에요. 반대로 초과 버스트를 <b>큐에 버퍼링(Buffer)</b>해 계약 속도(CIR)에 맞춰 매끄럽게 내보내는 것은 <b>Shaping</b>(주로 고객 CE WAN 포트 Outbound에 Nested LLQ와 함께 적용, 대기 지연 증가 가능)이에요.',
- key:'Policing = 초과분 즉시 Drop/Re-mark(주로 Inbound) · Shaping = 버퍼링 평활화(주로 CE Outbound)'},
+ e:'정해진 속도를 넘었을 때 하는 일이 달라요.<ul><li><b>Policing</b>: 넘친 만큼 <b>바로 버리거나</b> 우선순위 표시를 낮춰요. 통신사가 많이 써요. ISP-PE가 지금 이렇게 하고 있어요.</li><li><b>Shaping</b>: 넘친 만큼 <b>잠깐 모아 뒀다가</b> 천천히 보내요. 조금 늦어지지만 덜 버려져요. 나가는 방향에 써요.</li></ul>R1이 먼저 20 Mbps에 맞춰 보내면 ISP가 버릴 일이 없어요. 그래서 R1에는 나가는 방향으로 shaping을 넣어요.',
+ key:'policing은 넘치면 버리고, shaping은 모아 뒀다가 천천히 보내요.'},
 {id:'q4',topic:'QoS',type:'click',topo:qosT({r1s:'MQC Shaping + LLQ'}),
  hits:['SW1:Fa0/1','SW1:Gi0/1','R1:Gi0/0','R1:Gi0/1'],a:'R1:Gi0/1',
  ex:{t:'R1 MQC Configuration',c:'policy-map WAN-EDGE\n class class-default\n  shape average 20000000\n  service-policy LLQ-VOICE\n\n! R1 connects the 1-Gbps LAN to the ISP 20-Mbps WAN CIR.'},
  stem:'Refer to the exhibit. On which interface must service-policy output WAN-EDGE be applied so that R1 shapes outbound WAN traffic to 20 Mbps and prioritizes voice packets?',
  how:'토폴로지의 포트 이름표를 누르거나 아래 버튼에서 고르세요.',
  lab:{'SW1:Fa0/1':'SW1 Fa0/1','SW1:Gi0/1':'SW1 Gi0/1','R1:Gi0/0':'R1 Gi0/0','R1:Gi0/1':'R1 Gi0/1'},
- e:'큐잉(CBWFQ/LLQ)과 Traffic Shaping은 혼잡이 생기는 <b>병목 출구 인터페이스(Outbound)</b>에서 동작해요. 1 Gbps LAN에서 20 Mbps WAN으로 나가는 병목인 <b>R1 Gi0/1</b>에 <code>service-policy output WAN-EDGE</code>를 적용해야 통신사 폴리서에 잘리기 전에 음성을 최우선 전송하고 버스트를 평활화할 수 있어요.',
- key:'MQC 순서: class-map → policy-map → WAN 출구 인터페이스에 service-policy output'},
+ e:'패킷이 밀리는 곳은 넓은 길에서 <b>좁은 길로 나가는 포트</b>예요. LAN은 1 Gbps이고 통신사와 약속한 속도는 20 Mbps라서, 통신사 쪽인 <b>R1 Gi0/1</b>에서 밀려요.<br><br>여기에 <code>service-policy output WAN-EDGE</code>를 넣으면 나가는 속도를 20 Mbps에 맞추고 전화 패킷을 먼저 보내요.<br><br>LAN 쪽 포트에 넣으면 통신사로 나가는 트래픽에는 효과가 없어요.',
+ key:'속도를 맞추고 순서를 정하는 정책은 좁은 WAN 쪽 포트에, 나가는 방향으로 넣어요.'},
 {id:'s2',topic:'QoS',type:'simlet',topo:qosT({r1s:'WAN Edge & Agent',isps:'10-Mbps WAN',lanm:'VLAN 10 / 20',phs:'10.10.20.50 (DSCP EF)',pcn:'Mgmt LAN',pcs:'.10 Admin / .25 Backup / .100 NMS'}),dev:SB,
  stem:'Refer to the topology. R1 connects the campus LAN (VLAN 10 management 10.10.10.0/24 and VLAN 20 voice 10.10.20.0/24) to a 10-Mbps WAN link on Gi0/1. Users report three issues: (1) VoIP calls (marked DSCP EF by IP phones) suffer audio drops during heavy data transfers, (2) SNMPv3 packets for user nmsadmin are not encrypted, and (3) Backup-Admin (10.10.10.25) cannot SSH to R1 while Admin-PC (10.10.10.10) can. Use the R1 console to answer the questions.',
  subs:[
   {s:'Why are VoIP voice payload packets being dropped on R1 Gi0/1 despite the WAN-QOS policy?',
    o:['Class-map VOICE matches DSCP AF31 (26) instead of EF (46), so voice packets fall into class-default','Policy-map WAN-QOS is applied inbound instead of outbound on Gi0/1','Class VOICE is configured with bandwidth percent instead of priority percent','Class SIGNALING is dropping CS3 packets due to queue exhaustion'],a:0,
-   e:'<code>show policy-map interface g0/1</code>(또는 <code>show class-map</code>)을 보면 <code>Class-map: VOICE</code>가 <code>ip dscp af31 (26)</code>로 잘못 매칭돼 <b><code>0 packets, 0 bytes</code></b>예요. 그 결과 IP Phone이 보낸 <b>DSCP EF(46)</b> 음성 패킷이 전부 <code>class-default</code>(18,420 drops)로 빠져 드롭되고 있어요. <code>class-map VOICE</code> 안에서 <code>match ip dscp ef</code>로 고쳐야 해요.'},
+   e:'R1에서 <code>show policy-map interface g0/1</code>을 보면 VOICE에 걸린 패킷이 <b>0개</b>예요. 조건이 <code>af31 (26)</code>으로 되어 있는데, 전화기는 <b>EF(46)</b> 표시를 붙여 보내기 때문이에요.<br><br>그래서 전화 패킷이 나머지를 모아 두는 <code>class-default</code>로 들어가 다른 데이터와 섞이고 버려져요.<br><br>class-map VOICE의 조건을 <code>match ip dscp ef</code>로 고치면 돼요.'},
   {s:'Why are SNMPv3 messages for user nmsadmin authenticated with SHA but not encrypted?',
    o:['Group NMS-GRP uses security model v3 auth (authNoPriv), leaving Privacy Protocol set to None','R1 has SNMPv2c community strings overriding SNMPv3','Group NMS-GRP is configured with v3 noauth','SNMPv3 AES encryption requires TCP port 162'],a:0,
-   e:'<code>show snmp group</code>에서 <code>security model:v3 auth</code>(<code>authNoPriv</code>)로 설정돼 있고, <code>show snmp user</code>에서도 <code>Authentication Protocol: SHA</code>, <b><code>Privacy Protocol: None</code></b>으로 나와요. 인증과 AES 암호화를 모두 쓰려면 그룹을 <b><code>snmp-server group NMS-GRP v3 priv</code></b>(<code>authPriv</code>)로 만들고 사용자에 <code>priv aes 128 &lt;키&gt;</code>를 지정해야 해요.'},
+   e:'SNMPv3에는 세 단계가 있어요.<ul><li><b>noauth</b>: 누구인지 확인하지 않고 암호화도 안 해요.</li><li><b>auth</b>: 누구인지 확인만 해요.</li><li><b>priv</b>: 확인하고 <b>암호화도</b> 해요.</li></ul><code>show snmp group</code>을 보면 NMS-GRP가 <code>v3 auth</code>예요. <code>show snmp user</code>에도 Privacy Protocol이 None이라고 나와요.<br><br>그룹을 <code>v3 priv</code>로 바꾸고, 사용자에도 AES 암호를 정해 줘야 해요.'},
   {s:'Why is Backup-Admin (10.10.10.25) unable to SSH to R1 while Admin-PC (10.10.10.10) succeeds?',
    o:['access-class 10 in on the VTY lines permits only 10.10.10.10, denying 10.10.10.25 implicitly','VTY lines 5 through 15 are configured with transport input telnet','ACL 10 is applied to GigabitEthernet0/0.10 with ip access-group 10 in','R1 is running SSH version 1.5, which rejects SSHv2 connections'],a:0,
-   e:'<code>show running-config</code>와 <code>show access-lists</code>를 보면 VTY 0~15에 <code>access-class 10 in</code>이 걸려 있는데, ACL 10에는 <code>10 permit 10.10.10.10 (42 matches)</code> 한 줄뿐이에요. 마지막의 암묵적 거부(implicit deny) 때문에 <code>10.10.10.25</code>의 SSH 접속이 차단돼요.'}],
- key:'show policy-map interface(매칭 패킷 0 확인) · show snmp group/user(v3 priv = authPriv) · show access-lists'},
+   e:'<code>show running-config</code>를 보면 VTY에 <code>access-class 10 in</code>이 있어요. ACL 10이 허락한 주소만 SSH로 들어올 수 있어요.<br><br><code>show access-lists</code>를 보면 ACL 10에는 <code>permit 10.10.10.10</code> 한 줄뿐이에요. ACL 끝에는 보이지 않는 <b>전부 막기</b>가 있어서 <code>10.10.10.25</code>는 막혀요.<br><br>ACL 10에 <code>10.10.10.25</code>를 허락하는 줄을 더하면 돼요.'}],
+ key:'QoS는 show policy-map interface에서 걸린 패킷이 0인지 보고, SNMPv3 암호화는 priv인지 보고, SSH가 막히면 VTY의 ACL을 보세요.'},
 {id:'sim',topic:'Device hardening & AAA',type:'sim',topo:mgmtT({r1s:'Gi0/0 10.0.0.1/24'}),
  stem:'Configure the router (currently using the default hostname Router) for secure SSH access on GigabitEthernet0/0 (10.0.0.1/24). Set the hostname to R1 and the IP domain name to corp.local. Generate a 2048-bit RSA key pair. Create a local user named admin with the encrypted secret CiscoSSH1. Configure all VTY lines (0 through 15) to authenticate against the local user database and accept only SSH connections. Save the configuration when you are done.',
  how:'콘솔에서 직접 설정하세요. <code>?</code>로 명령 목록, <code>show ip ssh</code>, <code>show running-config</code>로 확인할 수 있어요.',
- e:'정석 설정 순서: <code>enable</code> → <code>configure terminal</code> → <code>hostname R1</code> → <code>ip domain-name corp.local</code> → <code>crypto key generate rsa modulus 2048</code> (권장: <code>ip ssh version 2</code>) → <code>username admin secret CiscoSSH1</code> → <code>line vty 0 15</code> → <code>login local</code> → <code>transport input ssh</code> → <code>end</code> → <code>copy running-config startup-config</code>. 기본 호스트명(<code>Router</code>) 상태이거나 <code>ip domain-name</code>이 없으면 RSA 키 생성이 거부돼요.',
- key:'SSH 설정 = hostname + ip domain-name + RSA 키(2048) + username secret + line vty 0 15(login local · transport input ssh)'}
+ e:'<b>입력 순서</b><ul><li><code>hostname R1</code>과 <code>ip domain-name corp.local</code>로 이름과 도메인을 정해요. RSA 키의 이름에 쓰여서 먼저 넣어야 해요.</li><li><code>crypto key generate rsa modulus 2048</code>로 키를 만들어요.</li><li><code>username admin secret CiscoSSH1</code>로 사용자를 만들어요.</li><li><code>line vty 0 15</code>에서 <code>login local</code>을 넣어요. 방금 만든 사용자로 로그인하게 해요.</li><li><code>transport input ssh</code>를 넣어요. Telnet은 막고 SSH만 받아요.</li><li><code>end</code>로 나와서 <code>copy running-config startup-config</code>로 저장해요.</li></ul><b>많이 틀리는 곳:</b> 이름을 바꾸지 않았거나 도메인이 없으면 키를 만들 수 없어요.',
+ key:'이름과 도메인을 정하고, RSA 키와 사용자를 만든 다음, VTY에 login local과 transport input ssh를 넣어요.'}
 ];
 
 /* ---------- topology drawing ---------- */
@@ -1011,7 +1012,7 @@ function render(){
     const devs=Object.keys(q.dev);
     body=`<div class="how">${EXAM?'Click a device to open its console. Type show commands and press Enter.':'장비를 고르고 show 명령을 직접 치세요. 줄임말(<code>sh ip int br</code>)과 <code>| include</code>, <code>| section</code>도 돼요. <code>?</code>는 명령 목록.'}</div>
     <div class="cons"><div class="bar"><span>Console</span>${devs.map((d,k)=>`<button class="dv ${k?'':'on'}" data-dv="${d}">${d}</button>`).join('')}</div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">${devs[0]}#</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Console input"></label></div>`+
-    q.subs.map((sq,j)=>`<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':st.v[j]===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${st.v[j]===sq.a?'ok':'no'}" style="margin-top:6px"><p style="margin:0">${sq.e}</p></div>`:''}</div>`).join('')+
+    q.subs.map((sq,j)=>`<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':st.v[j]===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${st.v[j]===sq.a?'ok':'no'}" style="margin-top:6px"><div class="exp" style="margin:0">${sq.e}</div></div>`:''}</div>`).join('')+
     (lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>');
   }else if(q.type==='sim'){
     body=`<div class="how">${q.how}</div><div class="cons"><div class="bar"><span>Console</span><button class="dv on">R1</button></div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">R1&gt;</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="R1 console input" ${lock?'disabled':''}></label></div>${lock||EXAM?'':'<div class="acts"><button class="btn" id="simReset">처음부터</button><button class="btn p" id="chk">채점</button></div>'}`;
@@ -1025,7 +1026,7 @@ function render(){
     if(q.type==='sim')extra='<ul>'+st.checks.map(c=>`<li>${c.ok?'✔':'✘'} ${esc(c.t)}</li>`).join('')+'</ul>';
     const cls=st.pts>=maxPts(q)?'ok':st.pts>0?'part':'no';
     const head=st.v==null&&q.type!=='sim'?'답하지 않았어요':cls==='ok'?'정답이에요':cls==='part'?`부분 정답 (${Math.round(st.pts*10)/10}/${maxPts(q)})`:'틀렸어요';
-    fb=`<div class="fb ${cls}"><b class="r">${head}</b>${extra}${q.type==='simlet'?'':'<p>'+q.e+'</p>'}<div class="key">핵심 · ${esc(q.key)}</div></div>`;
+    fb=`<div class="fb ${cls}"><b class="r">${head}</b>${extra}${q.type==='simlet'?'':'<div class="exp">'+q.e+'</div>'}<div class="key">핵심 · ${esc(q.key)}</div></div>`;
   }
   const last=S.i===Q.length-1;
   const nav=EXAM?`<div class="acts"><span></span><button class="btn p" id="next">${last?'End exam':'Next >'}</button></div>`:

@@ -139,6 +139,7 @@ body.exam .cons{border-radius:0;border-color:#555}
 #modal .hd button{background:#fff;color:#1d3557;border:0;min-height:36px;padding:0 14px;border-radius:3px;font-weight:700}
 #modal .bd{padding:14px}
 @media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}}
+.opt span:not(.k){min-width:0;overflow-wrap:anywhere} .fb .exp{margin:8px 0 0;line-height:1.7;overflow-wrap:anywhere} .fb .exp ul{margin:6px 0 10px;padding-left:20px} .fb .exp li{margin:3px 0}
 </style>
 </head>
 <body>
@@ -561,8 +562,8 @@ const Q=[
   ['Data','Segment','Packet','Frame','Bits'],
   ['Application (End host)','Transport (End host / ports)','Internet (Router)','Link (Switch)','Link (Hub / cabling)']],
  a:[[1,1],[2,2],[3,3],[4,4]],
- e:'아래서부터 <b>L1 Bits(Hub·케이블) → L2 Frame(Switch·MAC) → L3 Packet(Router·IP) → L4 Segment(Port·TCP/UDP)</b>, L5~L7은 Data예요. TCP/IP 4계층에서는 OSI L5~L7이 <b>Application</b>, L4가 <b>Transport</b>, L3가 <b>Internet</b>, L1+L2가 합쳐져 <b>Link(Network Access)</b> 계층에 대응해요.',
- key:'L4 Segment(Transport) · L3 Packet(Internet/Router) · L2 Frame(Link/Switch) · L1 Bits(Link/Hub)'},
+ e:'<b>PDU</b>는 각 층에서 데이터를 부르는 이름이에요. 데이터가 아래층으로 내려가면서 앞에 정보가 하나씩 붙고, 그때마다 이름이 바뀌어요.<ul><li><b>4층 Transport</b>: 포트 번호를 붙여요. 이름은 <b>Segment</b>예요.</li><li><b>3층 Network</b>: IP 주소를 붙여요. 이름은 <b>Packet</b>이고, 라우터가 이 층에서 일해요.</li><li><b>2층 Data-Link</b>: MAC 주소를 붙여요. 이름은 <b>Frame</b>이고, 스위치가 이 층에서 일해요.</li><li><b>1층 Physical</b>: 전기나 빛 신호로 바꿔 보내요. 이름은 <b>Bits</b>이고, 허브와 케이블이 이 층이에요.</li></ul>TCP/IP 모델은 층을 더 적게 나눠요. OSI 5~7층을 합쳐 <b>Application</b>, 4층은 <b>Transport</b>, 3층은 <b>Internet</b>, 1~2층을 합쳐 <b>Link</b>라고 불러요.',
+ key:'4층은 Segment, 3층은 Packet, 2층은 Frame, 1층은 Bits라고 불러요. 라우터는 3층, 스위치는 2층에서 일해요.'},
 
 {id:'b2',topic:'Transport Layer (TCP/UDP)',type:'order',topo:osiT({srvn:'Web-SRV',srv:'203.0.113.50 (TCP 443)'}),
  ex:{t:'Session Parameters',c:'Client : PC-A    192.168.10.15, ephemeral port 51420\nServer : Web-SRV 203.0.113.50,  well-known TCP port 443 (HTTPS)'},
@@ -574,8 +575,8 @@ const Q=[
   'PC-A → Web-SRV: TCP ACK (sport 51420 → dport 443)',
   'PC-A ↔ Web-SRV: Encrypted HTTPS application data segments'],
  start:[2,0,3,1],
- e:'TCP는 <b>connection-oriented</b> 프로토콜이라 애플리케이션 데이터를 보내기 전에 반드시 <b>3-way handshake (SYN → SYN-ACK → ACK)</b>로 세션을 먼저 맺어요. 클라이언트가 임의 출발지 포트(51420)에서 목적지 포트 443으로 SYN을 보내면, 서버는 출발지/목적지 포트를 뒤집어(443 → 51420) SYN-ACK로 답하고, 클라이언트가 ACK를 보낸 뒤에야 데이터가 오가요.',
- key:'TCP 3-Way Handshake: SYN → SYN-ACK → ACK → Data'},
+ e:'TCP는 데이터를 보내기 전에 상대가 받을 준비가 됐는지 먼저 확인해요. 이 확인이 세 번 오가서 <b>3-way handshake</b>라고 불러요.<ul><li><b>SYN</b>: PC-A가 "연결해도 될까요?"라고 물어요.</li><li><b>SYN-ACK</b>: 서버가 "좋아요, 저도 연결할게요"라고 답해요.</li><li><b>ACK</b>: PC-A가 "답을 잘 받았어요"라고 알려요.</li></ul>이 세 번이 끝나야 HTTPS 데이터가 오가요.<br><br>포트 번호도 단서예요. PC-A가 보낼 때는 51420에서 443으로 가고, 서버가 답할 때는 반대로 443에서 51420으로 가요.',
+ key:'TCP는 SYN, SYN-ACK, ACK 순서로 연결을 맺은 다음에 데이터를 보내요.'},
 
 {id:'b3',topic:'Transport Layer (TCP/UDP)',type:'match',topo:null,
  cats:['Uses TCP at Layer 4','Uses UDP at Layer 4'],
@@ -588,8 +589,8 @@ const Q=[
   ['Standard DNS client query (port 53)',1]],
  stem:'Drag each application traffic type and well-known port to the Transport layer protocol it uses.',
  how:'카드를 끌어다 놓거나, 카드를 누른 뒤 상자를 누르세요.',
- e:'<b>TCP</b>는 신뢰성이 중요한 FTP(20/21), SSH(22), Telnet(23), SMTP(25), HTTP(80), HTTPS(443)에 쓰여요. <b>UDP</b>는 가볍고 빠른 처리가 필요한 DHCP(67/68), TFTP(69), SNMP(161/162), Syslog(514)에 쓰여요. 시험 단골 포인트로 <b>DNS(53)는 TCP와 UDP를 둘 다</b> 쓰는데, 일반 클라이언트 이름 질의는 <b>UDP 53</b>, 서버 간 zone transfer(또는 큰 응답)는 <b>TCP 53</b>을 써요.',
- key:'TCP: 20/21·22·23·25·80·443 · UDP: 67/68·69·161/162·514 · DNS 53 = 일반 질의 UDP + zone transfer TCP'},
+ e:'<b>TCP</b>는 잘 도착했는지 확인하면서 보내요. 그래서 내용이 빠지면 안 되는 일에 써요. SSH(22)와 HTTPS(443)가 여기에 들어가요.<br><br><b>UDP</b>는 확인하지 않고 바로 보내요. 짧고 빠른 일에 써요. TFTP(69)와 SNMP(161)가 여기에 들어가요.<br><br><b>DNS(53)는 둘 다 써요.</b> PC가 "이 사이트 주소가 뭐예요?"라고 묻는 짧은 질문은 UDP로 보내요. DNS 서버끼리 주소 목록 전체를 복사하는 <b>zone transfer</b>는 하나라도 빠지면 안 되니까 TCP로 보내요.',
+ key:'TCP를 쓰는 것은 FTP 20/21, SSH 22, Telnet 23, SMTP 25, HTTP 80, HTTPS 443이에요. UDP를 쓰는 것은 DHCP 67/68, TFTP 69, SNMP 161/162, Syslog 514예요. DNS 53은 둘 다 써요.'},
 
 {id:'b4',topic:'Transport Layer (TCP/UDP)',type:'multi',n:2,topo:null,
  stem:'A network architect is selecting a Layer 4 protocol for real-time VoIP voice and live video conferencing. Which two statements accurately compare UDP with TCP? (Choose two.)',
@@ -600,8 +601,8 @@ const Q=[
   'UDP establishes a virtual circuit before sending data, whereas TCP is connectionless',
   'Session multiplexing with port numbers is supported only by TCP and not by UDP'],
  a:[0,2],
- e:'실시간 음성·영상은 뒤늦게 재전송된 패킷이 오히려 통화 품질을 해치므로 오버헤드가 작고(헤더 <b>8바이트</b>, TCP는 20바이트 이상) 재전송 지연이 없는 <b>UDP(best effort)</b>를 써요. 반면 <b>TCP</b>는 3-way handshake 연결, <b>sequencing, ACK, retransmission</b>과 <b>windowing(flow control)</b>을 제공해요. 포트 번호를 이용한 <b>session multiplexing</b>은 TCP와 UDP 둘 다 지원해요.',
- key:'UDP = connectionless·best effort·8B 헤더·음성/영상 | TCP = sequencing·ACK·재전송·windowing'},
+ e:'통화 중에 소리 한 조각이 사라졌다고 해 볼게요. 그 조각을 다시 받아도 대화는 이미 지나갔어요. 그래서 음성과 영상은 다시 보내지 않고 계속 보내는 <b>UDP</b>를 써요. UDP는 앞에 붙는 정보(헤더)도 <b>8바이트</b>로 작아요.<br><br><b>TCP</b>는 조각마다 번호(sequence number)를 붙이고, 받았다는 답(ACK)을 받고, 빠진 조각은 다시 보내요. 그래서 믿을 수 있어요.<br><br><b>다른 보기:</b> 받는 쪽에 맞춰 보내는 양을 조절하는 windowing은 UDP가 아니라 TCP가 해요. 먼저 연결을 맺는 것도 TCP예요. 포트 번호로 여러 프로그램을 구분하는 일은 TCP와 UDP가 모두 해요.',
+ key:'UDP는 확인 없이 빨리 보내서 음성과 영상에 써요. TCP는 번호를 붙이고, 확인하고, 빠진 것을 다시 보내요.'},
 
 {id:'b5',topic:'Ethernet & Cabling',type:'mc',topo:null,
  ex:{t:'Captured Ethernet II Frame (PC-A → R1)',c:'Ethernet II Frame\n  Field 1 (6 bytes) : <span class="e">0050.56c0.0008</span>\n  Field 2 (6 bytes) : a4c3.f01b.4420\n  Type    (2 bytes) : 0x0800 (IPv4)\n  Payload           : [ IPv4 Packet ]\n  Trailer (4 bytes) : 0x9b4e12a7 (FCS)'},
@@ -612,8 +613,8 @@ const Q=[
   'Each MAC address is 32 bits long, with the first 16 bits assigned by IANA as the OUI',
   'When the 4-byte FCS check fails on a switch, Layer 2 Ethernet automatically requests retransmission from PC-A'],
  a:0,
- e:'Ethernet 헤더는 스위치가 빠르게 포워딩 결정을 내릴 수 있도록 <b>Destination MAC이 항상 먼저</b> 오고 그다음에 Source MAC, Type이 와요. MAC 주소는 총 <b>48비트(16진수 12자리)</b>이며, 앞 <b>24비트(6자리, 0050.56)</b>는 <b>IEEE</b>가 제조사에 할당하는 <b>OUI</b>, 뒤 24비트는 제조사가 부여하는 일련번호예요. 끝의 <b>FCS</b>는 오류 검출(CRC)만 하고 깨진 프레임을 버릴 뿐, L2에서는 재전송하지 않아요(재전송은 상위 TCP 몫).',
- key:'MAC = 48비트(12 hex) · 앞 24비트 = IEEE OUI · Ethernet 헤더는 Destination MAC이 먼저 · 끝은 FCS'},
+ e:'Ethernet frame에서는 <b>받는 쪽(destination) MAC 주소가 맨 앞</b>에 와요. 스위치가 어디로 보낼지 빨리 알 수 있어야 하기 때문이에요. 그래서 Field 1이 받는 쪽, Field 2가 보낸 쪽이에요.<br><br>MAC 주소는 48비트이고, 16진수로 12자리예요. 앞의 절반인 24비트(6자리, 여기서는 <code>0050.56</code>)는 제조사를 나타내는 번호예요. 이 번호를 <b>OUI</b>라고 하고, IEEE라는 단체가 회사마다 나눠 줘요.<br><br><b>다른 보기:</b> MAC 주소는 32비트가 아니에요. 32비트는 IPv4 주소예요. 맨 끝의 <b>FCS</b>는 frame이 깨졌는지 검사하는 값인데, 깨졌으면 그냥 버려요. 다시 보내 달라고 하는 일은 TCP가 해요.',
+ key:'Ethernet frame은 받는 쪽 MAC이 먼저 와요. MAC은 48비트이고 앞 24비트가 제조사 번호(OUI)예요.'},
 
 {id:'b6',topic:'Ethernet & Cabling',type:'click',topo:cableT(),
  hits:['LINK-A','LINK-B','LINK-C','LINK-D'],a:'LINK-C',
@@ -621,8 +622,8 @@ const Q=[
  stem:'Refer to the exhibit. Auto MDI-X is disabled on every device. Which link requires an Ethernet crossover cable instead of a straight-through cable?',
  how:'토폴로지의 링크 이름표(Link A~D)를 직접 누르거나 아래 버튼에서 고르세요.',
  lab:{'LINK-A':'Link A (R1 ↔ SW1)','LINK-B':'Link B (SW1 ↔ PC-A)','LINK-C':'Link C (SW1 ↔ SW2)','LINK-D':'Link D (SW2 ↔ SRV1)'},
- e:'Auto MDI-X가 꺼져 있을 때 <b>다른 종류</b> 장비 연결(Router↔Switch, PC↔Switch, Server↔Switch)은 <b>Straight-through</b> 케이블을 쓰고, <b>같은 종류</b> 장비 직결(<b>Switch↔Switch</b>, Router↔Router, PC↔PC)과 같은 MDI 핀 배열을 쓰는 <b>PC↔Router</b> 직결은 송수신 선을 교차한 <b>Crossover</b> 케이블을 써야 해요. 따라서 두 스위치를 잇는 <b>Link C (SW1 ↔ SW2)</b>가 정답이에요.',
- key:'Straight-through: PC/Server/Router ↔ Switch | Crossover: Switch↔Switch, PC↔PC, Router↔Router, PC↔Router'},
+ e:'케이블 안에는 보내는 선과 받는 선이 따로 있어요. 한쪽이 보내는 선이 다른 쪽의 받는 선에 닿아야 통신이 돼요.<br><br>PC와 스위치처럼 <b>종류가 다른 장비</b>는 두 선의 자리가 원래 반대예요. 그래서 그대로 이어진 <b>straight-through</b> 케이블을 써요. 스위치와 스위치처럼 <b>종류가 같은 장비</b>는 자리가 똑같아서, 케이블 안에서 선을 바꿔 준 <b>crossover</b> 케이블이 필요해요.<br><br>그림에서 같은 장비끼리 이은 곳은 SW1과 SW2를 잇는 <b>Link C</b>뿐이에요.<br><br>요즘 장비는 <b>Auto MDI-X</b>가 알아서 맞춰 주지만, 이 문제에서는 그 기능을 껐어요. 그리고 PC와 라우터를 직접 이을 때도 crossover를 써요. 둘은 선의 자리가 같기 때문이에요.',
+ key:'종류가 다른 장비는 straight-through, 스위치끼리처럼 종류가 같은 장비는 crossover를 써요. PC와 라우터를 직접 이을 때도 crossover예요.'},
 
 {id:'b7',topic:'Ethernet & Cabling',type:'mc',topo:null,
  ex:{t:'Campus Cabling Requirements',c:'Link 1 (Inter-building backbone): Core-A to Core-B\n  - Distance : 1,800 m (1.8 km)\n  - Speed    : 10 Gbps\n\nLink 2 (Horizontal floor run): Wiring Closet to CAD Workstation\n  - Distance : 85 m\n  - Speed    : 10 Gbps over RJ-45 copper'},
@@ -633,8 +634,8 @@ const Q=[
   'Link 1: Cat 6a UTP | Link 2: Cat 5e UTP',
   'Link 1: Single-mode fiber | Link 2: Cat 5 UTP'],
  a:0,
- e:'건물 간 1.8 km·10 Gbps 장거리 백본(Link 1)은 레이저 광원과 가는 코어를 쓰는 <b>Single-mode fiber(SMF)</b>가 알맞아요(Multimode는 수백 m 수준, UTP는 최대 <b>100 m</b> 한계). 실내 85 m·10 Gbps 구리선(Link 2)은 <b>Cat 6a</b>(또는 Cat 7, 100 m까지 10 Gbps)를 써야 해요. 일반 <b>Cat 6</b>는 10 Gbps를 약 <b>55 m</b>까지만 지원하고, Cat 5e는 1 Gbps, Cat 5는 100 Mbps가 한계예요.',
- key:'UTP 한계 100 m (Cat 5 100M · 5e 1G · 6 10G/55m · 6a 10G/100m) · 장거리 km 백본 = Single-mode fiber'},
+ e:'거리와 속도를 둘 다 맞춰야 해요.<br><br><b>Link 1</b>은 1.8 km예요. UTP는 100 m까지만 되고, multimode 광케이블도 10 Gbps로는 수백 m가 한계예요. 멀리 가는 것은 레이저를 쓰는 <b>single-mode fiber</b>예요.<br><br><b>Link 2</b>는 85 m를 10 Gbps로 보내야 해요. <b>Cat 6a</b>는 100 m까지 10 Gbps가 돼요.<br><br><b>헷갈리기 쉬운 것:</b> Cat 6도 10 Gbps가 되지만 약 <b>55 m</b>까지만이에요. 그래서 85 m에는 쓸 수 없어요. Cat 5e는 1 Gbps, Cat 5는 100 Mbps까지예요.',
+ key:'UTP는 100 m까지만 써요. 10 Gbps는 Cat 6이 약 55 m, Cat 6a가 100 m까지 돼요. 몇 km씩 갈 때는 single-mode fiber를 써요.'},
 
 {id:'b8',topic:'Ethernet & Cabling',type:'mc',topo:poeT(),
  ex:{t:'Deployment Survey',c:'Endpoint  : Ceiling-mounted Wireless AP (AP-1)\nSwitch    : SW1 (24-port Gigabit switch, non-PoE model)\nCable run : 45 m Cat 6 UTP from closet to ceiling\nConstraint: No AC power outlet near the ceiling; SW1 cannot be replaced.'},
@@ -645,8 +646,8 @@ const Q=[
   'Replace the straight-through patch cord with a crossover cable to enable PoE on SW1 Gi0/5',
   'Splice a second 120 m Cat 5e UTP run from another closet for a total cable length of 165 m'],
  a:0,
- e:'<b>PoE(Power over Ethernet)</b>는 UTP 구리선으로 데이터와 전력을 함께 공급하는 기술이에요(IP 전화기, 무선 AP, IP 카메라). 스위치가 PoE를 지원하지 않을 때는 중간에 <b>PoE power injector</b>를 끼워 전력을 실어 보내면 돼요. 광섬유(fiber)는 빛으로 통신하므로 전력을 보낼 수 없고, UTP 총 길이는 100 m를 넘으면 안 돼요.',
- key:'PoE = UTP로 데이터+전원 공급 · 비-PoE 스위치에는 PoE power injector 사용'},
+ e:'<b>PoE</b>는 인터넷 선 하나로 데이터와 전기를 같이 보내는 기술이에요. 천장에 다는 무선 AP처럼 콘센트가 없는 곳에서 써요.<br><br>그런데 SW1은 PoE가 안 되는 스위치이고, 바꿀 수도 없어요. 이럴 때는 스위치와 AP 사이에 <b>PoE power injector</b>를 끼워요. 이 작은 장치가 선에 전기를 실어 줘요.<br><br><b>다른 보기:</b> 광케이블은 빛으로 통신하니까 전기를 보낼 수 없어요. crossover는 선의 순서만 바꾼 케이블이라 전기를 만들지 못해요. UTP를 165 m로 늘리면 100 m 한계를 넘어요.',
+ key:'PoE는 UTP 선으로 데이터와 전기를 같이 보내요. 스위치가 PoE를 못 하면 중간에 PoE power injector를 끼워요.'},
 
 {id:'b9',topic:'OSI & TCP/IP Model',type:'mc',topo:osiT({r1:'R1 → R2 → Target',srvn:'Target',srv:'172.20.10.50'}),
  ex:{t:'IPv4 Header Arriving on R1 Gi0/0',c:'IPv4 Header\n  Source Address      : 192.168.10.15\n  Destination Address : 172.20.10.50 (2 router hops away)\n  TTL (Time To Live)  : <span class="e">1</span>\n  Protocol            : 17 (UDP)\n  DSCP                : EF (46)'},
@@ -657,8 +658,8 @@ const Q=[
   'R1 resets the TTL to 255 and sends a Layer 3 IP acknowledgment back to 192.168.10.15',
   'R1 forwards the packet to R2 because DSCP EF voice packets are exempt from TTL expiration'],
  a:0,
- e:'IP 헤더의 <b>TTL(Time To Live)</b>은 패킷이 <b>라우터(L3)</b>를 지날 때마다 1씩 줄어들고, <b>0이 되면 즉시 폐기</b>해 라우팅 루프로 패킷이 영원히 도는 것을 막아요(필요시 ICMP Time Exceeded를 보냄). L2 스위치는 IP 헤더나 TTL을 건드리지 않아요. 또한 IP는 <b>connectionless</b> 프로토콜이라 L3 차원의 ACK가 없고, DSCP(QoS 표시)가 있어도 TTL 규칙은 똑같이 적용돼요.',
- key:'IP = connectionless · TTL은 라우터마다 −1, 0이면 폐기(루프 방지) · Protocol 6=TCP, 17=UDP, 1=ICMP'},
+ e:'<b>TTL</b>은 패킷이 앞으로 라우터를 몇 번 더 지날 수 있는지 적은 숫자예요. 라우터는 패킷을 받을 때마다 1을 빼고, <b>0이 되면 버려요</b>. 이 숫자가 없으면 길이 잘못 이어졌을 때 패킷이 같은 자리를 끝없이 돌아요.<br><br>이 패킷은 TTL이 1인 채로 R1에 도착했어요. R1이 1을 빼면 0이 되니까, 갈 길을 알고 있어도 버려요. 그리고 보낸 쪽에 "Time Exceeded"라는 ICMP 메시지로 알려요.<br><br><b>다른 보기:</b> TTL을 줄이는 것은 스위치가 아니라 라우터예요. IP에는 받았다고 답하는 기능이 없어요. 음성 패킷에 붙는 DSCP EF는 먼저 보내 달라는 표시일 뿐이고, TTL은 똑같이 줄어요.',
+ key:'라우터를 지날 때마다 TTL이 1씩 줄고, 0이 되면 패킷을 버려요. 그래서 패킷이 끝없이 돌지 않아요.'},
 
 {id:'b10',topic:'IPv4 Addressing & Classes',type:'mc',topo:null,
  ex:{t:'Decimal-to-Binary Worksheet',c:'IPv4 Address : 172.25.236.179\nSubnet Mask  : 255.255.240.0\n\nPlace values : 128  64  32  16   8   4   2   1\nOctet 1 (172):   1   0   1   0   1   1   0   0\nOctet 3 (236): <span class="e">  ?   ?   ?   ?   ?   ?   ?   ?</span>'},
@@ -669,8 +670,8 @@ const Q=[
   '11101100 and /21',
   '11011100 and /19'],
  a:0,
- e:'자리값 <code>128 64 32 16 8 4 2 1</code>을 왼쪽부터 빼 보면 236 = 128 + 64 + 32 + 8 + 4이므로 128·64·32·8·4 자리가 켜진 <b>11101100</b>이에요(16·2·1은 0). 마스크 <code>255.255.240.0</code>에서 240은 128+64+32+16 = <code>11110000</code>(1이 4개)이므로 전체 1의 개수는 8 + 8 + 4 = <b>/20</b>이에요. 마스크 암기표 <code>128, 192, 224, 240, 248, 252, 254, 255</code>에서 240이 네 번째 값인 걸로도 바로 구할 수 있어요.',
- key:'236 = 128+64+32+8+4 → 11101100 · 마스크 값: 128(/1), 192(/2), 224(/3), 240(/4), 248(/5), 252(/6), 254(/7), 255(/8)'},
+ e:'<b>236을 2진수로 바꾸기:</b> 큰 자리값부터 뺄 수 있으면 1, 없으면 0을 적어요.<ul><li>128을 빼요: 1 (108 남음)</li><li>64를 빼요: 1 (44 남음)</li><li>32를 빼요: 1 (12 남음)</li><li>16은 못 빼요: 0</li><li>8을 빼요: 1 (4 남음)</li><li>4를 빼요: 1 (0 남음)</li><li>2와 1은 못 빼요: 0, 0</li></ul>그래서 <b>11101100</b>이에요.<br><br><b>마스크를 /숫자로 바꾸기:</b> /숫자는 마스크에 1이 모두 몇 개인지 센 값이에요. 255에는 1이 8개, 240(<code>11110000</code>)에는 4개 있어요. <code>255.255.240.0</code>은 8 + 8 + 4 + 0이니까 <b>/20</b>이에요.',
+ key:'큰 자리값부터 빼면 2진수가 돼요. /숫자는 마스크에 있는 1의 개수예요. 240에는 1이 4개라서 255.255.240.0은 /20이에요.'},
 
 {id:'b11',topic:'IPv4 Addressing & Classes',type:'multi',n:2,topo:null,
  stem:'An engineer is assigning internal IPv4 addresses that must come from RFC 1918 private address space and not be routable on the public Internet. Which two addresses are valid RFC 1918 private addresses? (Choose two.)',
@@ -681,8 +682,8 @@ const Q=[
   '172.31.255.254',
   '192.169.1.10'],
  a:[1,3],
- e:'RFC 1918 사설 주소 세 대역은 <b>10.0.0.0/8</b>(10.0.0.0~10.255.255.255), <b>172.16.0.0/12</b>(172.<b>16</b>.0.0~172.<b>31</b>.255.255), <b>192.168.0.0/16</b>(192.168.0.0~192.168.255.255)뿐이에요. <code>172.32.10.25</code>와 <code>192.169.1.10</code>은 범위를 벗어난 공인(public) 주소이고, <code>127.0.0.1</code>은 자기 자신을 시험하는 <b>loopback(127.0.0.0/8)</b> 주소예요.',
- key:'RFC 1918 Private: 10.0.0.0/8 · 172.16.0.0–172.31.255.255(/12) · 192.168.0.0/16 (172.32는 Public!)'},
+ e:'<b>사설 주소</b>는 회사나 집 안에서만 쓰는 IP 주소예요. RFC 1918이라는 문서에서 세 묶음을 정해 뒀어요.<ul><li><code>10.</code>으로 시작하는 주소 전부</li><li><code>172.16.</code>부터 <code>172.31.</code>까지</li><li><code>192.168.</code>로 시작하는 주소 전부</li></ul>그래서 <code>10.250.40.1</code>과 <code>172.31.255.254</code>가 정답이에요.<br><br><b>다른 보기:</b> <code>172.32</code>는 31을 하나 넘었고, <code>192.169</code>는 168이 아니에요. 둘 다 인터넷에서 쓰는 공인 주소예요. <code>127.0.0.1</code>은 내 컴퓨터가 자기 자신을 가리키는 loopback 주소예요.',
+ key:'사설 주소는 10.x.x.x, 172.16.x.x부터 172.31.x.x, 192.168.x.x 이렇게 세 묶음이에요. 172.32는 사설 주소가 아니에요.'},
 
 {id:'b12',topic:'IPv4 Addressing & Classes',type:'mc',topo:null,
  ex:{t:'Candidate Host IPv4 Configurations',c:'Candidate A : 127.16.1.10     255.0.0.0\nCandidate B : 150.25.0.255    255.255.0.0\nCandidate C : 192.168.5.255   255.255.255.0\nCandidate D : 224.0.0.10      255.255.255.0'},
@@ -693,8 +694,8 @@ const Q=[
   'Candidate C (192.168.5.255 255.255.255.0)',
   'Candidate D (224.0.0.10 255.255.255.0)'],
  a:1,
- e:'<b>Candidate B</b>의 첫 옥텟 150은 Class B(128~191)이고 마스크가 <code>/16(255.255.0.0)</code>이에요. 이 네트워크의 network address는 <code>150.25.0.0</code>, broadcast address는 <code>150.25.255.255</code>이므로 <code>150.25.0.255</code>는 호스트 비트(<code>00000000.11111111</code>)가 전부 0도 전부 1도 아닌 <b>정상 호스트 주소</b>예요! A는 <code>127.0.0.0/8</code> <b>loopback</b>(Class A 유효 범위는 1~126), C는 <code>/24</code>의 <b>broadcast</b> 주소, D는 첫 옥텟 224~239인 <b>Class D multicast</b> 주소라 호스트에 줄 수 없어요.',
- key:'Class A 1–126(127은 loopback) · B 128–191 · C 192–223 · D 224–239(Multicast) · E 240–255 · /16에서 .0.255는 유효 호스트!'},
+ e:'끝이 <code>.255</code>라고 해서 무조건 broadcast 주소는 아니에요. <b>마스크를 먼저 봐야 해요.</b><br><br>Candidate B의 마스크는 <code>/16</code>이라서 뒤의 두 칸이 모두 장비 번호 자리예요. broadcast 주소는 두 칸이 다 255인 <code>150.25.255.255</code>예요. <code>150.25.0.255</code>는 그 중간에 있는 <b>평범한 주소</b>라서 장비에 줄 수 있어요.<br><br><b>다른 보기:</b><ul><li>A는 127로 시작하니까 loopback 주소예요.</li><li>C는 마스크가 <code>/24</code>예요. 마지막 한 칸만 장비 번호 자리라서 <code>.255</code>가 정말 broadcast 주소예요.</li><li>D는 224로 시작하는 multicast 주소예요. 여러 장비에 한꺼번에 보낼 때 써요.</li></ul>',
+ key:'Class A는 1~126, B는 128~191, C는 192~223, D는 224~239로 시작해요. /16에서는 끝이 .0.255인 주소도 장비에 줄 수 있어요.'},
 
 {id:'b13',topic:'IPv4 Addressing & Classes',type:'cli',topo:simLanT({sw1:'Sales LAN 192.168.20.0/24',pc1:'192.168.20.15/24',bad0:true}),
  pre:'R1# configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.\nR1(config)# interface GigabitEthernet0/0',
@@ -704,42 +705,42 @@ const Q=[
  ok:[/^ip\s+add(r(e(s(s)?)?)?)?\s+192\.168\.20\.254\s+255\.255\.255\.0$/],
  ans:'ip address 192.168.20.254 255.255.255.0',
  how:'아래 터미널에 명령을 입력하고 Enter를 누르세요.',
- e:'<code>192.168.20.0/24</code>에서 <code>.0</code>은 network address, <code>.255</code>는 broadcast address이므로 마지막 사용 가능한 호스트 주소는 <b>192.168.20.254</b>예요. 또한 Cisco IOS의 <code>ip address</code> 명령은 <code>/24</code> 같은 slash 표기가 아니라 반드시 <b>dotted decimal(255.255.255.0)</b>로 마스크를 넣어야 해요.',
- key:'192.168.20.0/24 유효 호스트: .1 ~ .254 · IOS는 마스크를 dotted decimal로 입력'},
+ e:'<code>/24</code>에서는 마지막 한 칸이 장비 번호 자리예요. 맨 앞의 <code>.0</code>은 네트워크 이름, 맨 끝의 <code>.255</code>는 모두에게 보내는 broadcast 주소라서 장비에 줄 수 없어요. 그래서 쓸 수 있는 마지막 주소는 하나 앞인 <b>192.168.20.254</b>예요.<br><br>Cisco 라우터의 <code>ip address</code> 명령에는 <code>/24</code>라고 쓸 수 없어요. 마스크를 <code>255.255.255.0</code>처럼 풀어서 써야 해요.',
+ key:'192.168.20.0/24에서 장비에 줄 수 있는 주소는 .1부터 .254까지예요. 라우터에는 마스크를 255.255.255.0처럼 풀어서 입력해요.'},
 
 {id:'s1',topic:'Ethernet & Cabling',type:'simlet',topo:campusSimletT(),dev:SA,
  stem:'Refer to the topology. Users on Floor 2 behind SW2 report slow file transfers to the headquarters LAN. Open the consoles on R1 and SW1 and use show commands (such as show interfaces, show cdp neighbors, and show ip interface brief) to answer the three questions.',
  subs:[
   {s:'What is the 24-bit IEEE OUI of the burned-in MAC address on R1 GigabitEthernet0/0?',
    o:['0050.56','1a01.00','0050.56bf','001e.be'],a:0,
-   e:'R1에서 <code>show interfaces</code>(또는 <code>show interfaces g0/0</code>)를 치면 <code>address is 0050.56bf.1a01 (bia 0050.56bf.1a01)</code>이 나와요. 48비트 MAC 주소의 앞 <b>24비트(16진수 6자리 = 0050.56)</b>가 OUI예요. <code>0050.56bf</code>는 32비트이고, <code>001e.be</code>는 SW1 쪽 OUI예요.'},
+   e:'R1에서 <code>show interfaces g0/0</code>을 치면 <code>address is 0050.56bf.1a01 (bia ...)</code>라는 줄이 나와요. 이것이 이 포트의 MAC 주소예요. OUI는 앞의 24비트, 16진수로 <b>앞 6자리</b>니까 <b>0050.56</b>이에요.<br><br><code>0050.56bf</code>는 8자리라서 32비트예요. <code>001e.be</code>는 R1이 아니라 SW1의 제조사 번호예요.'},
   {s:'According to CDP on SW1, which neighbor device and remote port connect to SW1 Gi0/2, and which local port on SW1 connects to the PoE Cisco IP Phone?',
    o:['SW2 (Gig 0/2) on Gi0/2, and Phone-HQ1 on Fa0/2','R1 (Gig 0/0) on Gi0/2, and Phone-HQ1 on Fa0/1','SW2 (Gig 0/1) on Gi0/2, and Phone-HQ1 on Gi0/1','Phone-HQ1 (Port 1) on Gi0/2, and SW2 on Fa0/2'],a:0,
-   e:'SW1에서 <code>show cdp neighbors</code>를 실행하면 <code>Local Intrfce</code>(내 포트)와 <code>Port ID</code>(이웃 포트)를 함께 볼 수 있어요. <code>Gig 0/2</code>에는 <b>SW2의 Gig 0/2</b>가, <code>Fas 0/2</code>에는 Capability <code>H P M</code>인 IP 전화기 <b>Phone-HQ1(CP-8841)</b>이 연결돼 있어요(PC-A가 꽂힌 Fa0/1은 일반 PC라 CDP에 안 나와요).'},
+   e:'SW1에서 <code>show cdp neighbors</code>를 치면 옆에 직접 연결된 Cisco 장비가 나와요. 볼 칸은 두 개예요. <b>Local Intrfce</b>는 내 포트, <b>Port ID</b>는 상대 포트예요.<br><br>내 포트 <code>Gig 0/2</code>에는 <b>SW2의 Gig 0/2</b>가 연결돼 있고, 내 포트 <code>Fas 0/2</code>에는 IP 전화기 <b>Phone-HQ1</b>이 연결돼 있어요.<br><br>PC-A도 Fa0/1에 연결돼 있지만 목록에 없어요. 일반 PC는 CDP를 보내지 않기 때문이에요.'},
   {s:'Why are users behind SW2 experiencing degraded throughput across the headquarters LAN?',
    o:['SW1 Gi0/2 is running at Half-duplex, 100Mb/s and accumulating 469 CRC errors that fail the Layer 2 FCS check','R1 Gi0/0 is administratively down in show ip interface brief','SW1 Gi0/1 is operating at 10Mb/s half-duplex with late collisions','SW1 Vlan1 is configured with a loopback address in 127.0.0.0/8'],a:0,
-   e:'SW1 <code>show ip interface brief</code>에서는 모든 포트가 <code>up/up</code>이지만, <code>show interfaces</code>(또는 <code>show interfaces g0/2</code>)를 보면 <b>Gi0/2</b>가 <code>Half-duplex, 100Mb/s</code>로 고정돼 <code>482 input errors, 469 CRC, 114 late collisions</code>가 쌓이고 있어요. CRC 오류는 물리 신호 손상이나 duplex 불일치로 프레임 끝의 <b>FCS</b> 검사가 실패했음을 보여 줘요.'}],
- key:'show ip int brief(상태 요약) → show cdp neighbors(연결 이웃·포트) → show interfaces(BIA MAC·duplex·speed·CRC)'},
+   e:'<code>show ip interface brief</code>에는 모든 포트가 <code>up/up</code>으로 나와요. 그래서 연결은 됐지만 느린 이유는 <code>show interfaces g0/2</code>로 더 자세히 봐야 해요.<br><br>Gi0/2는 <b>Half-duplex, 100Mb/s</b>이고 <b>CRC 오류가 469개</b>예요. Half-duplex는 보내기와 받기를 동시에 못 하는 상태예요. CRC 오류는 frame이 오다가 깨져서 끝의 FCS 검사를 통과하지 못했다는 뜻이에요. 깨진 frame은 버리고 다시 보내야 하니까 느려져요.'}],
+ key:'포트가 켜졌는지는 show ip interface brief로 보고, 옆 장비는 show cdp neighbors로, 느린 이유는 show interfaces로 찾아요.'},
 
 {id:'s2',topic:'IPv4 Addressing & Classes',type:'simlet',topo:branchSimletT(),dev:SB,
  stem:'Refer to the topology. Hosts in the Engineering LAN behind R1 cannot reach their default gateway, and Branch router R2 cannot ping R1 across the direct link even though the cable LEDs are green. Use the consoles on R1 and R2 to investigate and answer the three questions.',
  subs:[
   {s:'Why does SW-Eng not appear in show cdp neighbors on R1, and why can Engineering hosts not reach their default gateway 172.18.0.1?',
    o:['R1 GigabitEthernet0/1 is administratively down because the interface has not been enabled with no shutdown','172.18.0.1 is a public IPv4 address outside the RFC 1918 Class B private block','172.18.0.1 is the network address of 172.18.0.0/16 and cannot be assigned to a router','R1 GigabitEthernet0/1 has no IPv4 address configured'],a:0,
-   e:'R1 <code>show ip interface brief</code>에서 <code>GigabitEthernet0/1</code>은 <code>172.18.0.1</code>이 설정돼 있지만 상태가 <b>administratively down / down</b>이에요(<code>shutdown</code> 상태). 인터페이스가 꺼져 있으니 게이트웨이 응답도 못 하고 L2 CDP 프레임도 오가지 않아 <code>show cdp neighbors</code>에 SW-Eng가 안 보여요.'},
+   e:'R1에서 <code>show ip interface brief</code>를 보면 Gi0/1에 주소 <code>172.18.0.1</code>은 있어요. 그런데 상태가 <b>administratively down</b>이에요. 관리자가 <code>shutdown</code>으로 꺼 뒀거나 아직 켜지 않았다는 뜻이에요. 라우터 포트는 처음에 꺼져 있어서 <code>no shutdown</code>으로 켜야 해요.<br><br>포트가 꺼져 있으니 gateway로 답할 수 없고, CDP도 오가지 않아서 SW-Eng가 안 보여요.'},
   {s:'Both R1 Gi0/2 and R2 Gi0/0 show up/up and see each other in CDP, yet R2 cannot ping R1 (10.0.0.1). Based on show interfaces, what is the root cause?',
    o:['R2 Gi0/0 is configured with 10.1.0.2/24, which places 10.0.0.1 outside R2\'s 10.1.0.0/24 subnet','10.0.0.1 is the broadcast address of the 10.0.0.0/8 Class A network','The UTP cable between R1 Gi0/2 and R2 Gi0/0 is unplugged at Layer 1','10.0.0.0/8 is reserved for local loopback testing and cannot forward packets'],a:0,
-   e:'<code>show interfaces</code>를 비교하면 R1 <code>Gi0/2</code>는 <code>10.0.0.1/8</code>이지만 R2 <code>Gi0/0</code>는 <b>10.1.0.2/24</b>로 잘못 들어가 있어요. <code>/24</code> 마스크를 쓰는 R2 입장에서 자신의 네트워크 부분은 <code>10.1.0</code>이므로 <code>10.0.0.1</code>을 다른 서브넷으로 판단해 직접 통신하지 못해요.'},
+   e:'두 라우터의 주소와 마스크를 나란히 놓고 보세요. R1은 <code>10.0.0.1/8</code>이고 R2는 <code>10.1.0.2/24</code>예요.<br><br>R2의 마스크는 <code>/24</code>라서 <code>10.1.0.</code>으로 시작하는 주소만 바로 옆에 있다고 생각해요. <code>10.0.0.1</code>은 다른 네트워크로 보이니까 R1에 직접 보내지 않아요. 그래서 ping이 안 돼요.<br><br>CDP에 서로 보이는 이유는 CDP가 IP 주소 없이 2층에서 동작하기 때문이에요. 케이블은 멀쩡하고 주소 설정이 문제예요.'},
   {s:'Based on the prefix length configured on R1 GigabitEthernet0/1, what is the broadcast address of the Engineering LAN and how many usable host addresses exist on that subnet?',
    o:['172.18.255.255 and 65,534 usable hosts','172.18.0.255 and 254 usable hosts','172.255.255.255 and 16,777,214 usable hosts','172.18.255.254 and 65,536 usable hosts'],a:0,
-   e:'R1 <code>show interfaces g0/1</code>에서 주소는 <code>172.18.0.1/16</code>(기본 Class B 마스크 <code>255.255.0.0</code>)이에요. 호스트 비트가 16개이므로 호스트 비트를 모두 1로 채운 broadcast 주소는 <b>172.18.255.255</b>이고, 사용 가능한 호스트 수는 2<sup>16</sup> − 2 = <b>65,534</b>개예요.'}],
- key:'up/up인데 통신 실패 → show interfaces에서 양쪽 IP·prefix(/길이)가 같은 서브넷인지 확인'},
+   e:'<code>show interfaces g0/1</code>에 나온 주소는 <code>172.18.0.1/16</code>이에요. 앞의 두 칸(<code>172.18</code>)이 네트워크이고 뒤의 두 칸이 장비 번호예요.<br><br>broadcast 주소는 장비 번호 자리를 모두 가장 큰 값으로 채운 것이니까 <b>172.18.255.255</b>예요.<br><br>장비 번호 자리는 16비트예요. 2<sup>16</sup>은 65,536이고, 네트워크 주소와 broadcast 주소 두 개를 빼면 <b>65,534개</b>를 쓸 수 있어요.'}],
+ key:'포트가 up/up인데 통신이 안 되면, 양쪽의 IP 주소와 마스크가 같은 네트워크인지 비교하세요.'},
 
 {id:'sim',topic:'IPv4 Addressing & Classes',type:'sim',topo:simLanT({bad0:true,bad1:true}),
  stem:'Configure R1 as the default gateway for both classful private LANs. On GigabitEthernet0/0 (Office LAN), assign the FIRST usable host address on the 192.168.10.0 network with its default Class C subnet mask, and enable the interface. On GigabitEthernet0/1 (Lab LAN), assign the LAST usable host address on the 172.20.0.0 network with its default Class B subnet mask, and enable the interface. Save the configuration to startup-config when you are done.',
  how:'콘솔에서 R1을 설정하세요(<code>enable</code> → <code>configure terminal</code> → <code>interface g0/0</code>). <code>?</code>로 도움말, <code>show ip interface brief</code>와 <code>show interfaces</code>로 확인할 수 있어요.',
- e:'정석 설정: <code>enable</code> → <code>configure terminal</code> → <code>interface g0/0</code> → <code>ip address 192.168.10.1 255.255.255.0</code> → <code>no shutdown</code> → <code>interface g0/1</code> → <code>ip address 172.20.255.254 255.255.0.0</code> → <code>no shutdown</code> → <code>end</code> → <code>copy running-config startup-config</code>. Class B(<code>/16</code>)인 <code>172.20.0.0</code> 네트워크의 broadcast는 <code>172.20.255.255</code>이므로 마지막 유효 호스트는 <code>172.20.0.254</code>가 아니라 <b>172.20.255.254</b>예요!',
- key:'Class C 192.168.10.0/24 첫 호스트 = .10.1 · Class B 172.20.0.0/16 마지막 호스트 = .20.255.254 + no shutdown + 저장'}
+ e:'<b>입력 순서</b><ul><li><code>enable</code>, <code>configure terminal</code>로 설정 화면에 들어가요.</li><li><code>interface g0/0</code>에서 <code>ip address 192.168.10.1 255.255.255.0</code>을 넣고 <code>no shutdown</code>으로 켜요.</li><li><code>interface g0/1</code>에서 <code>ip address 172.20.255.254 255.255.0.0</code>을 넣고 <code>no shutdown</code>으로 켜요.</li><li><code>end</code>로 나와서 <code>copy running-config startup-config</code>로 저장해요.</li></ul><b>가장 많이 틀리는 곳:</b> <code>172.20.0.0</code>은 마스크가 <code>/16</code>이라 뒤의 두 칸이 모두 장비 번호예요. broadcast 주소가 <code>172.20.255.255</code>니까 마지막 주소는 <code>172.20.0.254</code>가 아니라 <b>172.20.255.254</b>예요.',
+ key:'192.168.10.0/24의 첫 주소는 192.168.10.1이고, 172.20.0.0/16의 마지막 주소는 172.20.255.254예요. 포트는 no shutdown으로 켜고 꼭 저장하세요.'}
 ];
 
 /* ---------- topology drawing ---------- */
@@ -1065,7 +1066,7 @@ function render(){
     const devs=Object.keys(q.dev);
     body=`<div class="how">${EXAM?'Click a device to open its console. Type show commands and press Enter.':'장비를 고르고 show 명령을 직접 치세요. 줄임말(<code>sh int</code>, <code>sh cdp nei</code>, <code>sh ip int br</code>)과 <code>| include</code>, <code>| section</code>도 돼요. <code>?</code>는 명령 목록.'}</div>
     <div class="cons"><div class="bar"><span>Console</span>${devs.map((d,k)=>`<button class="dv ${k?'':'on'}" data-dv="${d}">${d}</button>`).join('')}</div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">${devs[0]}#</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Console input"></label></div>`+
-    q.subs.map((sq,j)=>{const sv=lock&&st.v?st.v[j]:null;return `<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':sv===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${sv===sq.a?'ok':'no'}" style="margin-top:6px"><p style="margin:0">${sq.e}</p></div>`:''}</div>`}).join('')+
+    q.subs.map((sq,j)=>{const sv=lock&&st.v?st.v[j]:null;return `<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':sv===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${sv===sq.a?'ok':'no'}" style="margin-top:6px"><div class="exp" style="margin:0">${sq.e}</div></div>`:''}</div>`}).join('')+
     (lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>');
   }else if(q.type==='sim'){
     body=`<div class="how">${q.how}</div><div class="cons"><div class="bar"><span>Console</span><button class="dv on">R1</button></div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">R1&gt;</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="R1 console input" ${lock?'disabled':''}></label></div>${lock||EXAM?'':'<div class="acts"><button class="btn" id="simReset">처음부터</button><button class="btn p" id="chk">채점</button></div>'}`;
@@ -1079,7 +1080,7 @@ function render(){
     if(q.type==='sim')extra='<ul>'+st.checks.map(c=>`<li>${c.ok?'✔':'✘'} ${esc(c.t)}</li>`).join('')+'</ul>';
     const cls=st.pts>=maxPts(q)?'ok':st.pts>0?'part':'no';
     const head=st.v==null&&q.type!=='sim'?'답하지 않았어요':cls==='ok'?'정답이에요':cls==='part'?`부분 정답 (${Math.round(st.pts*10)/10}/${maxPts(q)})`:'틀렸어요';
-    fb=`<div class="fb ${cls}"><b class="r">${head}</b>${extra}${q.type==='simlet'?'':'<p>'+q.e+'</p>'}<div class="key">핵심 · ${esc(q.key)}</div></div>`;
+    fb=`<div class="fb ${cls}"><b class="r">${head}</b>${extra}${q.type==='simlet'?'':'<div class="exp">'+q.e+'</div>'}<div class="key">핵심 · ${esc(q.key)}</div></div>`;
   }
   const last=S.i===Q.length-1;
   const nav=EXAM?`<div class="acts"><span></span><button class="btn p" id="next">${last?'End exam':'Next >'}</button></div>`:

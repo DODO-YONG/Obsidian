@@ -139,6 +139,7 @@ body.exam .cons{border-radius:0;border-color:#555}
 #modal .hd button{background:#fff;color:#1d3557;border:0;min-height:36px;padding:0 14px;border-radius:3px;font-weight:700}
 #modal .bd{padding:14px}
 @media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}}
+.opt span:not(.k){min-width:0;overflow-wrap:anywhere} .fb .exp{margin:8px 0 0;line-height:1.7;overflow-wrap:anywhere} .fb .exp ul{margin:6px 0 10px;padding-left:20px} .fb .exp li{margin:3px 0}
 </style>
 </head>
 <body>
@@ -409,106 +410,106 @@ const Q=[
  ex:{t:'R1# show running-config | section interface',c:'interface GigabitEthernet0/0\n no ip address\n no shutdown\n!\ninterface GigabitEthernet0/0.10\n encapsulation dot1Q 10\n ip address 192.168.10.1 255.255.255.0\n!\ninterface GigabitEthernet0/0.30\n <span class="e">encapsulation dot1Q 3</span>\n ip address 192.168.30.1 255.255.255.0'},
  stem:'Refer to the exhibit. PC-A can ping its default gateway, but PC-B cannot. SW1 Gi0/1 is a trunk that allows all VLANs. What is the cause of the problem?',
  o:['The subinterface number must be changed to Gi0/0.3','The 802.1Q VLAN ID on subinterface Gi0/0.30 is wrong','IP routing is disabled on R1','The trunk must be configured with ISL encapsulation'],a:1,
- e:'subinterface가 어느 VLAN을 맡는지는 <code>encapsulation dot1Q</code> 뒤의 숫자가 정해요. 여기선 3이라서 SW1이 VLAN 30 태그를 붙여 보낸 frame을 R1이 받지 못해요. 번호 <code>.30</code>은 이름표일 뿐이라 A는 틀렸고, 라우터는 IP routing이 기본으로 켜져 있어서 C도 아니에요. ISL은 요즘 장비가 지원하지 않아요.',
- key:'Subinterface number = 이름표 · encapsulation dot1Q <VLAN> = 실제 VLAN'},
+ e:'<b>subinterface</b>는 라우터의 포트 하나를 여러 개처럼 나눠 쓰는 가상 포트예요. 어느 VLAN을 맡을지는 <code>encapsulation dot1Q</code> 뒤의 숫자가 정해요.<br><br>Gi0/0.30에는 <b>3</b>이라고 적혀 있어요. SW1은 PC-B의 frame에 VLAN <b>30</b> 표시(태그)를 붙여 보내는데, R1에는 30을 맡은 곳이 없어서 받지 못해요. <code>encapsulation dot1Q 30</code>으로 고치면 돼요.<br><br><b>다른 보기:</b> 이름 뒤의 <code>.30</code>은 구분하려고 붙인 번호라서 바꿀 필요가 없어요. 라우터는 IP routing이 처음부터 켜져 있어요. ISL은 요즘 장비에서 쓰지 않는 옛날 방식이에요.',
+ key:'subinterface 이름의 번호는 이름표일 뿐이에요. 어느 VLAN을 맡는지는 encapsulation dot1Q 뒤의 숫자를 보세요.'},
 {id:'q2',topic:'L3 switch (SVI)',type:'multi',n:2,topo:l3({badNode:'DSW1'}),
  ex:{t:'DSW1# show running-config (partial)',c:'hostname DSW1\n!\nvlan 10\nvlan 20\n!\ninterface Vlan10\n ip address 10.1.10.1 255.255.255.0\n!\ninterface Vlan20\n ip address 10.1.20.1 255.255.255.0\n <span class="e">shutdown</span>\n!\nDSW1# show ip route\n<span class="e">% IP routing table does not exist</span>'},
  stem:'Refer to the exhibit. PC-A (VLAN 10) must communicate with PC-B (VLAN 20). Both PCs use the SVI on DSW1 as their default gateway. Which two actions are required? (Choose two.)',
  o:['Enter ip routing in global configuration mode','Enter no switchport under interface Vlan10','Enter no shutdown under interface Vlan20','Enter encapsulation dot1q 20 under interface Vlan20','Configure ip default-gateway 10.1.10.1'],a:[0,2],
- e:'L3 스위치는 SVI를 만들어도 <code>ip routing</code>이 꺼져 있으면 VLAN 사이를 라우팅하지 않아요. "% IP routing table does not exist"가 그 표시예요. 그리고 Vlan20 SVI가 <code>shutdown</code> 상태라 PC-B의 gateway가 살아 있지 않아요. <code>no switchport</code>는 물리 포트를 routed port로 바꾸는 명령이라 SVI에는 쓰지 않고, <code>encapsulation dot1q</code>는 라우터 subinterface에서 쓰는 명령이에요.',
- key:'L3 스위치 Inter-VLAN = ip routing + VLAN별 SVI(no shutdown)'},
+ e:'<b>SVI</b>는 스위치 안에 만드는 가상 포트예요(<code>interface Vlan10</code>처럼 써요). PC의 gateway가 돼요. 이 그림에는 문제가 두 개 있어요.<ul><li><code>IP routing table does not exist</code>라고 나와요. VLAN 사이를 이어 주는 기능이 꺼져 있다는 뜻이에요. <b>ip routing</b>으로 켜요.</li><li>Vlan20에 <code>shutdown</code>이 있어요. PC-B의 gateway가 꺼져 있으니 <b>no shutdown</b>으로 켜요.</li></ul><b>다른 보기:</b> <code>no switchport</code>는 실제 포트를 라우터 포트처럼 바꾸는 명령이라 Vlan10에는 쓰지 않아요. <code>encapsulation dot1q</code>는 라우터의 subinterface에서 써요. <code>ip default-gateway</code>는 길을 찾지 않는 L2 스위치에서 써요.',
+ key:'L3 스위치로 VLAN 사이를 이으려면 ip routing을 켜고, VLAN마다 SVI를 만들어 켜야 해요.'},
 {id:'q3',topic:'Router on a stick',type:'click',topo:roas({k:'access',tv:[10],mid:'link to R1'}),
  hits:['R1:Gi0/0','SW1:Gi0/1','SW1:Fa0/1','SW1:Fa0/2'],a:'SW1:Gi0/1',
  ex:{t:'SW1# show interfaces status',c:'Port      Name        Status       Vlan       Duplex  Speed Type\nGi0/1     Link to R1  connected    <span class="e">10</span>         a-full  a-1000 10/100/1000BaseTX\nFa0/1     PC-A        connected    10         a-full  a-100 10/100BaseTX\nFa0/2     PC-B        connected    20         a-full  a-100 10/100BaseTX'},
  stem:'Refer to the exhibit. R1 is configured with subinterfaces Gi0/0.10 and Gi0/0.20 using the correct 802.1Q VLAN IDs. PC-A can reach its gateway, but PC-B cannot. Which interface is misconfigured?',
  how:'토폴로지의 포트 이름표를 누르거나 아래 버튼에서 고르세요.',
- e:'<code>show interfaces status</code>의 Vlan 칸에 숫자(10)가 보이면 access 포트예요. trunk라면 "trunk"라고 나와요. Router on a stick에서는 라우터와 연결된 스위치 포트가 반드시 trunk여야 VLAN 20 frame도 R1까지 올라가요. 해결: SW1 Gi0/1에 <code>switchport mode trunk</code>.',
- key:'show interfaces status: Vlan 칸이 숫자면 access, "trunk"면 trunk',
+ e:'<code>show interfaces status</code>의 Vlan 칸을 보세요. 여기에 <b>숫자가 나오면 access 포트</b>, <code>trunk</code>라고 나오면 trunk 포트예요.<br><br>라우터와 연결된 SW1 Gi0/1에 10이라고 나와요. access 포트라서 VLAN 10만 지나갈 수 있어요. VLAN 20인 PC-B의 frame은 R1까지 가지 못해요.<br><br>라우터 포트 하나로 여러 VLAN을 처리하려면, 연결된 스위치 포트는 여러 VLAN이 지나가는 <b>trunk</b>여야 해요. SW1 Gi0/1에 <code>switchport mode trunk</code>를 넣어요.',
+ key:'show interfaces status의 Vlan 칸이 숫자면 access, trunk라고 나오면 trunk 포트예요.',
  lab:{'R1:Gi0/0':'R1 Gi0/0','SW1:Gi0/1':'SW1 Gi0/1','SW1:Fa0/1':'SW1 Fa0/1','SW1:Fa0/2':'SW1 Fa0/2'}},
 {id:'s1',topic:'Router on a stick',type:'simlet',topo:roas({v:[20,30],ip:['10.1.20.10','10.1.30.10'],rs:'Gi0/0.10 .20 .30'}),dev:SA,
  stem:'Refer to the topology. PC-A (10.1.20.10/24, gateway 10.1.20.1) is in VLAN 20 and PC-B (10.1.30.10/24, gateway 10.1.30.1) is in VLAN 30. Neither PC can reach its gateway. Use the console to run show commands on R1 and SW1, then answer the questions.',
  subs:[
   {s:'Why can PC-A not reach its default gateway?',o:['The trunk on SW1 Gi0/1 does not allow VLAN 20','Subinterface Gi0/0.20 uses the wrong 802.1Q VLAN ID','VLAN 20 does not exist on SW1','There is a native VLAN mismatch on the trunk'],a:0,
-   e:'SW1 <code>show interfaces trunk</code>의 allowed 목록이 <code>1-10,30-4094</code>라 VLAN 20이 빠져 있어요. VLAN 20은 <code>show vlan brief</code>에 있고, R1의 Gi0/0.20은 dot1Q 20으로 맞아요. 해결: <code>switchport trunk allowed vlan add 20</code>.'},
+   e:'SW1에서 <code>show interfaces trunk</code>를 보면 지나갈 수 있는 VLAN 목록이 <code>1-10,30-4094</code>예요. 11부터 29까지가 빠져 있어서 <b>VLAN 20이 지나가지 못해요</b>.<br><br><code>switchport trunk allowed vlan add 20</code>으로 목록에 더하면 돼요.<br><br>VLAN 20은 <code>show vlan brief</code>에 있고, R1의 Gi0/0.20도 20으로 맞게 설정돼 있으니 그쪽은 문제가 아니에요.'},
   {s:'Why can PC-B not reach its default gateway?',o:['Subinterface Gi0/0.30 has an IP address in the wrong subnet','SW1 Fa0/2 is assigned to the wrong VLAN','The trunk does not allow VLAN 30','Gi0/0.30 is administratively down'],a:0,
-   e:'R1 <code>show ip interface brief</code>에서 Gi0/0.30이 <b>10.1.31.1</b>이에요. PC-B의 gateway는 10.1.30.1이라 subnet이 달라요. VLAN 30은 trunk에 허용돼 있고(Fa0/2도 VLAN 30), 인터페이스도 up/up이에요. 해결: Gi0/0.30에 <code>ip address 10.1.30.1 255.255.255.0</code>.'},
+   e:'R1에서 <code>show ip interface brief</code>를 보면 Gi0/0.30의 주소가 <b>10.1.31.1</b>이에요. PC-B는 gateway가 <code>10.1.30.1</code>이라고 알고 있어요. 세 번째 칸이 달라서 그 주소를 쓰는 장비가 없는 거예요.<br><br>Gi0/0.30에 <code>ip address 10.1.30.1 255.255.255.0</code>을 넣으면 돼요.<br><br>VLAN 30은 trunk를 지나갈 수 있고, Fa0/2도 VLAN 30이고, 포트도 켜져 있어요.'},
   {s:'Which statement about the trunk between R1 and SW1 is true?',o:['The native VLAN is 1 on both ends','The native VLAN is 10 on R1 and 1 on SW1','The trunk was formed by DTP negotiation','VLAN 10 is pruned from the trunk'],a:0,
-   e:'SW1의 Native vlan 칸은 1이고, R1 <code>show vlans</code>에서도 VLAN 1이 Gi0/0의 native로 나와요(별도 <code>native</code> 설정이 없으면 1). Mode가 <code>on</code>이라 DTP 협상이 아니라 <code>switchport mode trunk</code>로 고정된 거예요.'}],
- key:'Simlet은 "무엇을 볼지"가 실력: trunk 문제 → show interfaces trunk, IP 문제 → show ip interface brief'},
+   e:'<b>native VLAN</b>은 trunk에서 태그를 붙이지 않고 보내는 VLAN이에요. 따로 바꾸지 않으면 1이에요.<br><br>SW1의 <code>show interfaces trunk</code>에서 Native vlan 칸이 1이고, R1의 <code>show vlans</code>에서도 native가 VLAN 1이에요. 양쪽이 같아서 정상이에요.<br><br>DTP는 스위치끼리 trunk로 할지 자동으로 정하는 기능이에요. Mode 칸이 <code>on</code>이면 자동이 아니라 <code>switchport mode trunk</code>로 직접 정한 거예요.'}],
+ key:'trunk가 의심되면 show interfaces trunk, 주소가 의심되면 show ip interface brief를 보세요.'},
 {id:'q4',topic:'Methods compared',type:'match',topo:null,
  cats:['Router on a stick','Layer 3 switch (SVI)','Separate router interfaces'],
  items:[['Uses one physical router interface with multiple subinterfaces',0],['Requires the ip routing command and one SVI per VLAN',1],['Consumes one router port for every VLAN',2],['Inter-VLAN traffic crosses the same trunk link twice',0],['Routes packets in switch hardware (ASIC) at high speed',1],['Each router port connects to a switch access port',2]],
  stem:'Drag each characteristic to the inter-VLAN routing method it describes. Each method has two characteristics.',
  how:'카드를 끌어다 놓거나, 카드를 누른 뒤 방법 상자를 누르세요. 놓인 카드를 다시 누르면 되돌아가요.',
- e:'<b>Router on a stick</b>: 물리 포트 하나 + subinterface, VLAN 간 트래픽이 trunk 한 줄을 오르내려서(hairpin) 병목이 생겨요. <b>L3 switch</b>: <code>ip routing</code> + VLAN마다 SVI, ASIC으로 빠르게 라우팅해요. <b>Separate interfaces</b>: VLAN마다 라우터 포트 하나씩, 스위치 쪽은 access 포트라서 확장성이 없어요.',
- key:'시험 단골: "hairpin / single trunk" = ROAS, "SVI + ip routing" = L3 switch'},
+ e:'VLAN 사이를 이어 주는 방법 세 가지예요.<ul><li><b>Router on a stick</b>: 라우터 포트 <b>하나</b>를 여러 개로 나눠 써요. 데이터가 같은 선으로 올라갔다가 다시 내려와서 그 선이 붐빌 수 있어요.</li><li><b>Layer 3 switch</b>: 스위치가 직접 이어 줘요. <code>ip routing</code>을 켜고 VLAN마다 SVI를 만들어요. 전용 칩으로 처리해서 가장 빨라요.</li><li><b>Separate router interfaces</b>: VLAN마다 라우터 포트를 <b>하나씩</b> 써요. 스위치 쪽은 access 포트예요. VLAN이 많아지면 포트가 모자라요.</li></ul>',
+ key:'포트 하나를 나눠 쓰면 router on a stick, ip routing과 SVI를 쓰면 L3 스위치예요.'},
 {id:'q5',topic:'L3 switch (SVI)',type:'cli',topo:l3({badNode:'DSW1'}),
  ex:{t:'DSW1 console',c:'DSW1# show ip interface brief | include Vlan\nVlan10   10.1.10.1   YES manual up   up\nVlan20   10.1.20.1   YES manual up   up\nDSW1# show ip route\n<span class="e">% IP routing table does not exist</span>\nDSW1# ping 10.1.20.10 source vlan 10\n<span class="e">.....</span>'},
  stem:'Refer to the exhibit. Both SVIs are up/up, and each PC can ping its own gateway. Enter the single command that allows DSW1 to route between VLAN 10 and VLAN 20.',
  prompt:'DSW1(config)#',ok:[/^ip\s+rout(i(n(g)?)?)?$/],ans:'ip routing',
  how:'아래 터미널에 명령을 입력하고 Enter를 누르세요.',
- e:'L3 스위치는 기본으로 L2 스위치처럼 동작해요. 전역 설정에서 <code>ip routing</code>을 켜야 routing table이 생기고 SVI 사이를 라우팅해요. 켠 뒤 <code>show ip route</code>를 보면 10.1.10.0/24와 10.1.20.0/24가 <code>C</code>(connected)로 올라와요.',
- key:'"% IP routing table does not exist" = ip routing 꺼짐'},
+ e:'SVI가 두 개 다 켜져 있고 PC도 자기 gateway와는 통신이 돼요. 그런데 VLAN 사이로는 안 가요. <code>IP routing table does not exist</code>를 보면 이유를 알 수 있어요. 스위치의 <b>길 찾기 기능이 꺼져 있어요</b>.<br><br>전체 설정 화면에서 <code>ip routing</code>을 넣으면 켜져요. 그다음 <code>show ip route</code>를 보면 두 네트워크가 <code>C</code>(직접 연결)로 나타나요.',
+ key:'IP routing table does not exist가 나오면 ip routing이 꺼져 있는 거예요.'},
 {id:'q6',topic:'Packet flow',type:'trace',topo:roas({}),
  ex:{t:'Addressing',c:'PC-A  192.168.10.10/24  GW 192.168.10.1  MAC aaaa.aaaa.aaaa\nPC-B  192.168.20.10/24  GW 192.168.20.1  MAC bbbb.bbbb.bbbb\nR1 Gi0/0 (.10 and .20)                    MAC 0011.2233.4455\n\nPC-A> ping 192.168.20.10   (ARP caches are already populated)'},
  stem:'Refer to the exhibit. PC-A sends an ICMP echo request to PC-B. Complete the table: which 802.1Q tag and destination MAC address does the frame carry on each segment?',
  rows:['PC-A → SW1 (Fa0/1)','SW1 → R1 (trunk)','R1 → SW1 (trunk)','SW1 → PC-B (Fa0/2)'],
  tags:['No tag','VLAN 10','VLAN 20'],macs:['0011.2233.4455 (R1)','bbbb.bbbb.bbbb (PC-B)','aaaa.aaaa.aaaa (PC-A)','ffff.ffff.ffff (broadcast)'],
  a:[[0,0],[1,0],[2,1],[0,1]],
- e:'access 포트에서는 태그가 없고, trunk에 실릴 때만 802.1Q 태그가 붙어요. R1은 Gi0/0.10으로 받아서 routing table을 보고 Gi0/0.20으로 내보내요. 그래서 다시 내려가는 frame은 <b>VLAN 20</b> 태그를 달고 목적지 MAC은 <b>PC-B</b>로 새로 써져요. 목적지 IP 192.168.20.10은 처음부터 끝까지 그대로예요.',
- key:'라우터를 지나면 VLAN 태그와 MAC이 바뀌고, IP는 그대로'},
+ e:'두 가지로 나눠 생각해 보세요.<br><br><b>태그:</b> PC와 연결된 access 포트에는 태그가 없고, 스위치와 라우터 사이의 trunk에서만 붙어요. R1으로 올라갈 때는 PC-A의 <b>VLAN 10</b>, R1에서 내려올 때는 PC-B의 <b>VLAN 20</b>이에요.<br><br><b>받는 쪽 MAC:</b> PC-A는 다른 네트워크로 보내니까 먼저 gateway인 <b>R1</b>에게 보내요. R1은 받아서 <b>PC-B</b>의 MAC으로 새로 적어 보내요.<br><br>받는 쪽 IP인 <code>192.168.20.10</code>은 처음부터 끝까지 그대로예요.',
+ key:'라우터를 지나면 VLAN 태그와 MAC은 바뀌고, IP 주소는 그대로예요.'},
 {id:'q7',topic:'Trunk troubleshooting',type:'mc',topo:roas({v:[10,20],bad:'trunk'}),
  ex:{t:'SW1# show interfaces trunk',c:'Port      Mode   Encapsulation  Status     Native vlan\nGi0/1     on     802.1q         trunking   1\n\nPort      Vlans allowed on trunk\nGi0/1     <span class="e">1-10,30-4094</span>\n\nPort      Vlans allowed and active in management domain\nGi0/1     1,10,30'},
  stem:'Refer to the exhibit. Users in VLAN 20 cannot reach their default gateway on R1, while VLAN 10 users can. Which command on SW1 Gi0/1 fixes the problem without affecting other VLANs?',
  o:['switchport trunk allowed vlan 20','switchport trunk allowed vlan add 20','switchport trunk native vlan 20','switchport access vlan 20'],a:1,
- e:'allowed 목록(1-10, 30-4094)에 VLAN 20이 빠져 있어요. <code>switchport trunk allowed vlan 20</code>은 목록을 <b>20 하나로 덮어써서</b> VLAN 10과 30까지 끊어 버려요. 기존 목록에 더하려면 <code>add</code>를 써야 해요. 시험에서 정말 자주 나오는 함정이에요.',
- key:'allowed vlan X = 덮어쓰기 · allowed vlan add X = 추가'},
+ e:'지나갈 수 있는 목록(<code>1-10,30-4094</code>)에 VLAN 20이 없어요. 기존 목록은 그대로 두고 20만 <b>더해야</b> 하니까 <code>add</code>가 있는 명령을 써요.<br><br><b>가장 많이 틀리는 보기:</b> <code>switchport trunk allowed vlan 20</code>은 더하는 것이 아니라 목록을 <b>20 하나로 바꿔요</b>. 그러면 잘 되던 VLAN 10과 30까지 끊겨요.<br><br>native vlan은 태그 없이 보내는 VLAN을 정하는 명령이고, access vlan은 PC와 연결된 포트에 쓰는 명령이에요.',
+ key:'allowed vlan 20은 목록을 20 하나로 바꾸고, allowed vlan add 20은 기존 목록에 20을 더해요.'},
 {id:'q8',topic:'L3 switch (SVI)',type:'mc',topo:l3({v:[10,30],ip:['10.1.10.10','10.1.30.10'],badNode:'DSW1'}),
  ex:{t:'DSW1 output',c:'DSW1# show ip interface brief | include Vlan\nVlan10   10.1.10.1   YES manual up     up\nVlan30   10.1.30.1   YES manual <span class="e">down   down</span>\n\nDSW1# show vlan brief\nVLAN Name        Status    Ports\n1    default     active    Gi1/0/3-23\n10   SALES       active    Gi1/0/1\n<span class="e">20   HR          active    Gi1/0/2</span>'},
  stem:'Refer to the exhibit. Interface Vlan30 is down/down even though no shutdown was entered. PC-B is connected to Gi1/0/2. What is the cause?',
  o:['ip routing is not enabled on DSW1','VLAN 30 does not exist and no port is assigned to it','Interface Vlan30 requires the no switchport command','Vlan30 has an overlapping IP subnet with Vlan10'],a:1,
- e:'SVI가 up/up이 되려면 ① VLAN이 VLAN database에 있어야 하고 ② 그 VLAN에 up 상태인 access 포트나 trunk가 하나 이상 있어야 해요. <code>show vlan brief</code>에 VLAN 30이 없고, PC-B가 연결된 Gi1/0/2는 VLAN 20에 들어가 있어요. 해결: Gi1/0/2에 <code>switchport access vlan 30</code>(없는 VLAN이면 이때 자동으로 만들어져요).',
- key:'SVI down/down = VLAN 없음 또는 그 VLAN에 활성 포트 없음'},
+ e:'SVI가 켜지려면 두 가지가 필요해요.<ul><li>그 VLAN이 스위치에 <b>있어야</b> 해요.</li><li>그 VLAN을 쓰는 <b>포트가 하나 이상 켜져 있어야</b> 해요.</li></ul><code>show vlan brief</code>에 VLAN 30이 아예 없어요. PC-B가 연결된 Gi1/0/2는 VLAN 20에 들어 있고요. 그래서 <code>no shutdown</code>을 해도 켜지지 않아요.<br><br>Gi1/0/2에 <code>switchport access vlan 30</code>을 넣으면 돼요. 없는 VLAN이면 이때 자동으로 만들어져요.',
+ key:'SVI가 down/down이면 그 VLAN이 없거나, 그 VLAN을 쓰는 켜진 포트가 없는 거예요.'},
 {id:'q9',topic:'Native VLAN',type:'mc',topo:roas({v:[10,20],bad:'trunk',rs:'Gi0/0.99 native'}),
  ex:{t:'SW1 log',c:'<span class="e">%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on\n GigabitEthernet0/1 (1), with R1 GigabitEthernet0/0 (99).</span>\n\nR1# show running-config interface GigabitEthernet0/0.99\ninterface GigabitEthernet0/0.99\n encapsulation dot1Q 99 native\n ip address 192.168.99.1 255.255.255.0'},
  stem:'Refer to the exhibit. The company policy requires VLAN 99 as the native VLAN on all trunks. Which command must be configured to resolve the message?',
  o:['R1(config-subif)# encapsulation dot1Q 1 native','SW1(config-if)# switchport trunk native vlan 99','SW1(config)# vlan 99 native','SW1(config-if)# switchport trunk allowed vlan remove 1'],a:1,
- e:'CDP 메시지를 읽으면 SW1 Gi0/1의 native VLAN은 1, R1 쪽은 99예요. 정책이 99이므로 스위치 trunk 포트에 <code>switchport trunk native vlan 99</code>를 넣어 양쪽을 맞춰요. 라우터 subinterface에서는 native VLAN을 <code>encapsulation dot1Q 99 native</code>로 지정해요. native VLAN 프레임은 태그 없이 다녀서, 양쪽이 다르면 VLAN이 섞여요.',
- key:'Native VLAN은 trunk 양쪽이 같아야 함 (불일치 시 CDP가 알려 줌)'},
+ e:'<b>native VLAN</b>은 trunk에서 태그 없이 다니는 VLAN이에요. 양쪽이 다르게 알고 있으면 다른 VLAN의 데이터가 섞여요.<br><br>메시지를 보면 SW1 Gi0/1은 1, R1은 99예요. 회사 규칙이 99니까 <b>SW1을 99로</b> 바꿔야 해요. 명령은 trunk 포트에서 <code>switchport trunk native vlan 99</code>예요.<br><br>R1을 1로 바꾸면 메시지는 없어지지만 회사 규칙에 어긋나요.',
+ key:'native VLAN은 trunk 양쪽이 같아야 해요. 다르면 CDP가 메시지로 알려 줘요.'},
 {id:'q10',topic:'Router on a stick',type:'order',topo:roas({v:[10,30],ip:['10.1.10.10','10.1.30.10']}),
  ex:{t:'Task',c:'Add VLAN 30 (10.1.30.0/24) to R1 using router on a stick.\nGateway address: 10.1.30.1\nR1 Gi0/0 is currently administratively down.'},
  stem:'Put the commands in the correct order to configure R1 so that hosts in VLAN 30 can use 10.1.30.1 as their gateway.',
  how:'화살표로 줄을 옮겨 순서를 맞추세요.',
  items:['interface GigabitEthernet0/0','no shutdown','interface GigabitEthernet0/0.30','encapsulation dot1Q 30','ip address 10.1.30.1 255.255.255.0'],start:[3,0,4,2,1],
- e:'물리 포트 Gi0/0을 먼저 <code>no shutdown</code>해야 subinterface가 up이 돼요(물리 포트 상태를 따라가요). subinterface 안에서는 <b>encapsulation이 IP보다 먼저</b> 와야 해요. 순서가 바뀌면 IOS가 IP 설정을 거부해요.',
- key:'ROAS 순서: 물리 no shutdown → subinterface → encapsulation → ip address'},
+ e:'<b>순서와 이유</b><ul><li><code>interface GigabitEthernet0/0</code>, <code>no shutdown</code>: 실제 포트를 먼저 켜요. 실제 포트가 꺼져 있으면 나눠 만든 포트도 꺼져 있어요.</li><li><code>interface GigabitEthernet0/0.30</code>: VLAN 30을 맡을 가상 포트를 만들어요.</li><li><code>encapsulation dot1Q 30</code>: VLAN 30을 맡긴다고 알려 줘요.</li><li><code>ip address ...</code>: 마지막에 주소를 넣어요.</li></ul>주소를 encapsulation보다 먼저 넣으면 라우터가 받아 주지 않아요. 어느 VLAN인지 모르기 때문이에요.',
+ key:'실제 포트를 켜고, 가상 포트를 만들고, encapsulation을 넣은 다음 주소를 넣어요.'},
 {id:'sim',topic:'Router on a stick',type:'sim',topo:roas({}),
  stem:'Configure R1 for router on a stick. Hosts in VLAN 10 must use 192.168.10.1/24 and hosts in VLAN 20 must use 192.168.20.1/24 as their default gateway. SW1 is already configured, and its Gi0/1 is an 802.1Q trunk. Save the configuration when you are done.',
  how:'콘솔에서 R1에 직접 설정하세요. <code>?</code>를 치면 쓸 수 있는 명령이 나와요. <code>ping 192.168.10.10</code>, <code>ping 192.168.20.10</code>으로 확인할 수 있어요.',
- e:'정석 설정: <code>interface g0/0</code> → <code>no shutdown</code> → <code>interface g0/0.10</code> → <code>encapsulation dot1Q 10</code> → <code>ip address 192.168.10.1 255.255.255.0</code> → VLAN 20도 같은 방식 → <code>end</code> → <code>copy running-config startup-config</code>. 실제 시험의 Sim도 이렇게 결과 설정으로 채점하고, 저장하지 않으면 감점될 수 있어요.',
- key:'Sim 마지막엔 항상 copy running-config startup-config'},
+ e:'<b>입력 순서</b><ul><li><code>interface g0/0</code>에서 <code>no shutdown</code>으로 실제 포트를 켜요.</li><li><code>interface g0/0.10</code>에서 <code>encapsulation dot1Q 10</code>을 넣고 <code>ip address 192.168.10.1 255.255.255.0</code>을 넣어요.</li><li><code>interface g0/0.20</code>에서 <code>encapsulation dot1Q 20</code>을 넣고 <code>ip address 192.168.20.1 255.255.255.0</code>을 넣어요.</li><li><code>end</code>로 나와서 <code>copy running-config startup-config</code>로 저장해요.</li></ul>저장하라는 말이 있으면 꼭 저장하세요. 설정이 맞아도 저장을 빠뜨리면 점수를 잃을 수 있어요.',
+ key:'실제 포트를 켜고, VLAN마다 가상 포트를 만들어 encapsulation과 주소를 넣은 다음 저장해요.'},
 {id:'q11',topic:'Router on a stick',type:'mc',code:true,topo:roas({v:[10,40],ip:['10.1.10.10','10.4.0.10']}),
  ex:{t:'Requirement',c:'Hosts in VLAN 40 use 10.4.0.1/24 as their default gateway.\nSW1 Gi0/1 is an 802.1Q trunk that allows VLANs 10 and 40.'},
  stem:'Which configuration on R1 meets the requirement?',
  o:['interface Gi0/0.400\n encapsulation dot1Q 40\n ip address 10.4.0.1 255.255.255.0','interface Gi0/0.40\n ip address 10.4.0.1 255.255.255.0','interface Gi0/0.40\n encapsulation dot1Q 400\n ip address 10.4.0.1 255.255.255.0','interface Vlan40\n ip address 10.4.0.1 255.255.255.0'],a:0,
- e:'subinterface 번호는 아무 숫자나 쓸 수 있어요(관례상 VLAN 번호와 맞출 뿐이에요). VLAN을 결정하는 건 <code>encapsulation dot1Q 40</code>이라서 A가 정답이에요. B는 encapsulation이 없어 IP를 넣을 수 없고, C는 VLAN 400을 맡게 되며, D의 <code>interface Vlan40</code>은 라우터가 아니라 L3 스위치의 SVI예요.',
- key:'보기에 번호가 안 맞는 subinterface가 나와도 encapsulation 숫자만 보면 됨'},
+ e:'이름 뒤의 번호는 아무 숫자나 써도 돼요. VLAN을 정하는 것은 <b>encapsulation dot1Q 40</b>이에요. 그래서 이름이 <code>Gi0/0.400</code>이어도 첫 번째 보기가 맞아요.<br><br><b>다른 보기:</b><ul><li>encapsulation이 없으면 주소를 넣을 수 없어요.</li><li><code>dot1Q 400</code>이면 VLAN 40이 아니라 400을 맡아요.</li><li><code>interface Vlan40</code>은 L3 스위치에서 쓰는 SVI예요. 이 문제의 R1은 라우터예요.</li></ul>',
+ key:'이름의 번호가 이상해 보여도 encapsulation dot1Q 뒤의 숫자만 맞으면 돼요.'},
 {id:'q12',topic:'L3 switch (SVI)',type:'multi',n:2,topo:l3({up:true,bad:'up'}),
  ex:{t:'DSW1# show running-config interface GigabitEthernet1/0/24',c:'interface GigabitEthernet1/0/24\n description Uplink to ISP\n switchport mode access\n switchport access vlan 1'},
  stem:'Refer to the exhibit. Gi1/0/24 must become a Layer 3 interface with the address 203.0.113.2/30 toward the ISP router. Which two commands are required on Gi1/0/24? (Choose two.)',
  o:['no switchport','switchport mode trunk','ip address 203.0.113.2 255.255.255.252','encapsulation dot1Q 1','ip routing'],a:[0,2],
- e:'<code>no switchport</code>로 L2 포트를 <b>routed port</b>로 바꾼 다음 IP를 직접 넣어요. routed port는 어느 VLAN에도 속하지 않아요. <code>ip routing</code>도 필요하지만 인터페이스가 아니라 <b>전역 설정</b> 명령이라 "on Gi1/0/24"라는 조건에 맞지 않아요.',
- key:'Routed port = no switchport + ip address (VLAN 없음)'},
+ e:'스위치 포트는 원래 IP 주소를 넣을 수 없어요. <b>no switchport</b>를 넣으면 라우터 포트처럼 바뀌고, 그다음 <b>ip address</b>로 주소를 넣을 수 있어요. 이런 포트를 <b>routed port</b>라고 해요. 어느 VLAN에도 들어가지 않아요.<br><br><code>ip routing</code>도 길 찾기에 필요한 명령이에요. 하지만 포트가 아니라 <b>전체 설정 화면</b>에서 넣어요. 문제는 Gi1/0/24에 넣을 명령을 물었으니 답이 아니에요.',
+ key:'스위치 포트에 주소를 넣으려면 no switchport로 바꾼 다음 ip address를 넣어요.'},
 {id:'s2',topic:'L3 switch (SVI)',type:'simlet',topo:l3({up:true,v:[10,30],ip:['10.1.10.10','10.1.30.10']}),dev:SB,
  stem:'Refer to the topology. DSW1 is the default gateway for all VLANs and connects to the ISP on Gi1/0/24. PC-B must be in VLAN 30. Use the console on DSW1 to answer the questions.',
  subs:[
   {s:'Which SVI is administratively down?',o:['Vlan10','Vlan20','Vlan30','GigabitEthernet1/0/24'],a:1,
-   e:'<code>show ip interface brief</code>에서 Vlan20만 "administratively down"이에요(running-config에 <code>shutdown</code>). Vlan30은 "down"이라 원인이 다른 거예요.'},
+   e:'<b>administratively down</b>은 관리자가 <code>shutdown</code>으로 껐다는 뜻이에요. <code>show ip interface brief</code>를 보면 Vlan20만 이렇게 나와요.<br><br>Vlan30도 꺼져 있지만 그냥 <code>down</code>이라고 나와요. 관리자가 끈 게 아니라 다른 이유가 있는 거예요.'},
   {s:'Which action brings interface Vlan30 to the up/up state?',o:['Assign Gi1/0/2 to VLAN 30 with switchport access vlan 30','Enter no shutdown under interface Vlan30','Enter ip routing in global configuration mode','Enter no switchport under interface Vlan30'],a:0,
-   e:'<code>show vlan brief</code>에 VLAN 30이 없고, PC-B 포트 Gi1/0/2는 VLAN 1(default)에 있어요. <code>switchport access vlan 30</code>을 넣으면 VLAN 30이 자동으로 만들어지고 활성 포트도 생겨서 Vlan30이 up/up이 돼요. Vlan30은 이미 shutdown이 아니고, ip routing은 이미 켜져 있어요.'},
+   e:'<code>show vlan brief</code>를 보면 VLAN 30이 없고, PC-B가 연결된 Gi1/0/2는 VLAN 1에 있어요. VLAN 30을 쓰는 포트가 하나도 없어서 Vlan30이 켜지지 못해요.<br><br>Gi1/0/2에 <code>switchport access vlan 30</code>을 넣으면 VLAN 30이 자동으로 만들어지고, 켜진 포트도 생겨서 Vlan30이 켜져요.<br><br>Vlan30은 이미 <code>shutdown</code>이 아니고, <code>ip routing</code>도 이미 켜져 있어요.'},
   {s:'Where does DSW1 forward a packet destined to 8.8.8.8?',o:['To 203.0.113.1 out Gi1/0/24','It drops the packet because there is no route','Out interface Vlan10','To 10.1.10.1'],a:0,
-   e:'<code>show ip route</code>의 <code>S* 0.0.0.0/0 via 203.0.113.1</code>(gateway of last resort)이 맞는 경로예요. 203.0.113.0/30은 Gi1/0/24에 연결돼 있어요.'}],
- key:'"administratively down" = shutdown, "down/down" = 다른 원인(VLAN·포트)'}
+   e:'<code>8.8.8.8</code>로 가는 길이 표에 따로 없으면 <b>기본 경로</b>를 써요. <code>show ip route</code>에 <code>S* 0.0.0.0/0 via 203.0.113.1</code>이 있어요. 맞는 길이 없으면 <code>203.0.113.1</code>(ISP)에게 넘기라는 뜻이에요. 이 주소는 Gi1/0/24 쪽에 있어요.'}],
+ key:'administratively down은 관리자가 끈 것이고, 그냥 down이면 VLAN이나 포트에 다른 원인이 있어요.'}
 ];
 
 /* ---------- topology drawing ---------- */
@@ -737,7 +738,7 @@ function render(){
     const devs=Object.keys(q.dev);
     body=`<div class="how">${EXAM?'Click a device to open its console. Type show commands and press Enter.':'장비를 고르고 show 명령을 직접 치세요. 줄임말(<code>sh ip int br</code>)과 <code>| include</code>, <code>| section</code>도 돼요. <code>?</code>는 명령 목록.'}</div>
     <div class="cons"><div class="bar"><span>Console</span>${devs.map((d,k)=>`<button class="dv ${k?'':'on'}" data-dv="${d}">${d}</button>`).join('')}</div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">${devs[0]}#</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Console input"></label></div>`+
-    q.subs.map((sq,j)=>`<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':st.v[j]===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${st.v[j]===sq.a?'ok':'no'}" style="margin-top:6px"><p style="margin:0">${sq.e}</p></div>`:''}</div>`).join('')+
+    q.subs.map((sq,j)=>`<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':st.v[j]===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${st.v[j]===sq.a?'ok':'no'}" style="margin-top:6px"><div class="exp" style="margin:0">${sq.e}</div></div>`:''}</div>`).join('')+
     (lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>');
   }else if(q.type==='sim'){
     body=`<div class="how">${q.how}</div><div class="cons"><div class="bar"><span>Console</span><button class="dv on">R1</button></div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">R1&gt;</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="R1 console input" ${lock?'disabled':''}></label></div>${lock||EXAM?'':'<div class="acts"><button class="btn" id="simReset">처음부터</button><button class="btn p" id="chk">채점</button></div>'}`;
@@ -751,7 +752,7 @@ function render(){
     if(q.type==='sim')extra='<ul>'+st.checks.map(c=>`<li>${c.ok?'✔':'✘'} ${esc(c.t)}</li>`).join('')+'</ul>';
     const cls=st.pts>=maxPts(q)?'ok':st.pts>0?'part':'no';
     const head=st.v==null&&q.type!=='sim'?'답하지 않았어요':cls==='ok'?'정답이에요':cls==='part'?`부분 정답 (${Math.round(st.pts*10)/10}/${maxPts(q)})`:'틀렸어요';
-    fb=`<div class="fb ${cls}"><b class="r">${head}</b>${extra}${q.type==='simlet'?'':'<p>'+q.e+'</p>'}<div class="key">핵심 · ${esc(q.key)}</div></div>`;
+    fb=`<div class="fb ${cls}"><b class="r">${head}</b>${extra}${q.type==='simlet'?'':'<div class="exp">'+q.e+'</div>'}<div class="key">핵심 · ${esc(q.key)}</div></div>`;
   }
   const last=S.i===Q.length-1;
   const nav=EXAM?`<div class="acts"><span></span><button class="btn p" id="next">${last?'End exam':'Next >'}</button></div>`:
