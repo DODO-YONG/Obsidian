@@ -106,18 +106,20 @@ eng:['SW3 selects the port toward SW2 as its root port because the <b>cumulative
 trap:['root에 <b>직접 연결된 포트가 항상 RP인 건 아니에요</b>. cost를 꼭 더해 보세요.','링크가 2개일 때 내 Gi0/1이 번호가 낮다고 고르면 오답. <b>상대 포트</b>를 보세요.']},
 
 {id:'states',nav:'States & timers',t:'802.1D 포트 상태와 타이머',en:'802.1D port states and timers',
-why:`포트가 켜지자마자 forwarding하면 루프가 잠깐이라도 생길 수 있어요. 그래서 클래식 STP는 <b>천천히, 확인하면서</b> 포트를 열어요. 그 대가로 느려요.`,
-body:`<div class="tbl"><table><tr><th>State</th><th>BPDU 처리</th><th>MAC 학습</th><th>데이터 전달</th><th>시간</th></tr>
-<tr><td>Disabled</td><td>-</td><td>-</td><td>-</td><td>shutdown</td></tr>
-<tr><td><b>Blocking</b></td><td>받기만</td><td>×</td><td>×</td><td>Max age 20초</td></tr>
-<tr><td><b>Listening</b></td><td>보내고 받음</td><td>×</td><td>×</td><td>Forward delay 15초</td></tr>
-<tr><td><b>Learning</b></td><td>보내고 받음</td><td><b>○</b></td><td>×</td><td>Forward delay 15초</td></tr>
-<tr><td><b>Forwarding</b></td><td>보내고 받음</td><td>○</td><td><b>○</b></td><td>-</td></tr></table></div>
-<p>타이머: <b>Hello 2초</b>, <b>Max age 20초</b>(BPDU가 이만큼 안 오면 경로가 죽었다고 판단), <b>Forward delay 15초</b>.</p>
-<p>그래서 장애 후 다시 forwarding까지 <b>30~50초</b>(20 + 15 + 15). PC가 켜질 때도 30초를 기다려야 해서 DHCP가 실패하기도 해요 → 해결책이 <b>PortFast</b>와 <b>RSTP</b>.</p>
-<p>Learning과 Listening 구별: <b>Learning에서만 MAC을 배워요</b>. 둘 다 데이터는 못 보내요.</p>`,
+why:`스위치 포트를 <b>신호등</b>이라고 생각해 보세요. 케이블을 꽂아도 바로 초록불이 되지 않아요. 바로 열었다가 루프가 생기면 네트워크 전체가 멈출 수 있어서, <b>확인하면서 천천히</b> 열어요.`,
+body:`<ol><li><b>Blocking</b>: 빨간불. 막혀 있지만 BPDU는 들어요.</li>
+<li><b>Listening</b> (15초): "열어도 안전한가?" 다른 스위치와 확인해요.</li>
+<li><b>Learning</b> (15초): "누가 어디 있지?" MAC 주소를 외워요. 데이터는 아직 안 보내요.</li>
+<li><b>Forwarding</b>: 초록불. 이제 데이터를 보내요.</li></ol>
+<p><b>외우기: 듣고(Listening) → 배우고(Learning) → 보낸다(Forwarding)</b></p>
+<p><b>보통 30초</b>: PC를 꽂으면 15 + 15 = 30초를 기다려요.</p>
+<p><b>멀리서 끊기면 최대 50초</b>: 스위치는 먼 링크가 끊긴 걸 바로 몰라요. 늘 오던 BPDU가 안 오니까 20초를 기다려 본 다음 움직여요. 20 + 15 + 15 = 50초.</p>
+<p><b>타이머 3개</b>: Hello <b>2초</b>(BPDU 보내는 간격), Forward delay <b>15초</b>(Listening·Learning에 각각), Max age <b>20초</b>(BPDU를 기다려 주는 시간).</p>
+<p>PC 포트에서 30초를 없애려면 <b>PortFast</b>를 켜요. 확인 단계를 건너뛰고 바로 초록불이에요.</p>`,
+fig:`<svg viewBox="0 0 440 330" role="img" aria-label="802.1D port states as a traffic light: blocking, listening, learning, forwarding"><g font-family="Red Hat Text" fill="#e9eefc"><rect x="16" y="12" width="68" height="272" rx="20" fill="#0b1433" stroke="#26366e" stroke-width="2"/><circle cx="50" cy="46" r="22" fill="#e5484d"/><text x="102" y="44" font-size="18" font-weight="700">Blocking</text><text x="102" y="64" font-size="14" fill="#a3b2dc">Closed. Still hears BPDUs</text><text x="424" y="51" font-size="18" font-weight="700" fill="#f7e463" text-anchor="end">20 s*</text><circle cx="50" cy="114" r="22" fill="#f5a623"/><text x="102" y="112" font-size="18" font-weight="700">Listening</text><text x="102" y="132" font-size="14" fill="#a3b2dc">Is it safe to open?</text><text x="424" y="119" font-size="18" font-weight="700" fill="#f7e463" text-anchor="end">15 s</text><circle cx="50" cy="182" r="22" fill="#f7e463"/><text x="102" y="180" font-size="18" font-weight="700">Learning</text><text x="102" y="200" font-size="14" fill="#a3b2dc">Learns MACs, no data yet</text><text x="424" y="187" font-size="18" font-weight="700" fill="#f7e463" text-anchor="end">15 s</text><circle cx="50" cy="250" r="22" fill="#3ecf8e"/><text x="102" y="248" font-size="18" font-weight="700">Forwarding</text><text x="102" y="268" font-size="14" fill="#a3b2dc">Open. Sends data</text><text x="16" y="314" font-size="13" fill="#a3b2dc">* Max age: only when BPDUs stop arriving</text></g></svg>`,
+cap:'위에서 아래로 한 칸씩 내려가며 열려요.',
 eng:['In the <b>learning</b> state, a port populates the MAC address table but does not forward frames.','The default STP timers are <b>hello 2 seconds</b>, <b>max age 20 seconds</b> and <b>forward delay 15 seconds</b>.','Classic 802.1D STP can take <b>30 to 50 seconds</b> to converge.'],
-trap:['MAC 학습은 <b>Learning</b>부터. Listening에서는 안 배워요.','Blocking 포트도 <b>BPDU는 받아요</b>.']},
+trap:['MAC 학습은 <b>Learning</b>부터. Listening에서는 안 배워요.','Blocking 포트도 <b>BPDU는 받아요</b>.','<b>Disabled</b>는 shutdown된 포트예요. 신호등이 꺼진 상태로 보면 돼요.']},
 
 {id:'rstp',nav:'RSTP',t:'RSTP와 Rapid PVST+',en:'RSTP (802.1w) and Rapid PVST+',
 why:`30~50초는 너무 길어요. <b>RSTP</b>는 타이머를 기다리지 않고 이웃과 <b>직접 협상(proposal/agreement)</b>해서 보통 1~2초 안에 수렴해요.`,
@@ -227,7 +229,7 @@ loop:[["Why can a Layer 2 loop circulate frames indefinitely?",["Switches do not
 root:[["Which switch becomes the root bridge?",["The switch with the highest MAC address","The switch with the lowest bridge ID","The switch with the most ports","The first switch powered on"],1,"bridge ID(priority + MAC)가 가장 낮은 스위치가 root예요."],["A switch shows a bridge priority of 32778 for VLAN 10. What is the configured priority?",["32778","32768","4096","10"],1,"32768(기본) + extended system ID 10(VLAN) = 32778."]],
 roles:[["What is the default STP cost of a GigabitEthernet port (short method)?",["1","4","19","100"],1,"10M 100, 100M 19, 1G 4, 10G 2."]],
 rolesx:[["In the triangle above, the SW1–SW3 link is upgraded to 1 Gbps. Which port does SW3 select as its root port?",["The port toward SW2","The port toward SW1","Both ports","Neither port, because SW3 becomes the root"],1,"직접 가면 4, SW2로 돌면 8이라서 이제 SW1 쪽 포트가 RP예요."],["All three links in the triangle are now 1 Gbps, and SW3 has a lower bridge ID than SW2. Which port is blocked?",["SW3's port toward SW2","SW3's port toward SW1","SW2's port toward SW3","SW2's port toward SW1"],2,"SW2–SW3 링크는 cost가 4로 같아서 BID가 낮은 SW3 쪽이 DP예요. 그래서 SW2 쪽 포트가 막혀요."],["SW2 has two equal-cost links to the root bridge SW1. SW2 Gi0/1 connects to SW1 Gi0/8, and SW2 Gi0/2 connects to SW1 Gi0/3. Port priorities are default. Which port is the root port on SW2?",["Gi0/1, because its local port number is lower","Gi0/2, because the sender port ID is lower","Both, because the costs are equal","Gi0/1, because the sender port ID is higher"],1,"내 포트가 아니라 상대 포트를 봐요. Gi0/3이 Gi0/8보다 낮으니 거기에 연결된 Gi0/2가 RP예요."]],
-states:[["In which 802.1D state does a port begin learning MAC addresses but still not forward data?",["Blocking","Listening","Learning","Forwarding"],2,"Learning에서 MAC 학습을 시작하고, Forwarding이 돼야 데이터를 전달해요."]],
+states:[["A port is learning MAC addresses but is not forwarding data yet. Which 802.1D state is it in?",["Blocking","Listening","Learning","Forwarding"],2,"MAC은 외우지만 데이터는 아직 안 보내는 상태가 Learning이에요."],["You connect a PC to a switch port. With default 802.1D timers, how long does it take before the PC can send data?",["2 seconds","15 seconds","30 seconds","50 seconds"],2,"Listening 15초 + Learning 15초 = 30초예요."],["Users complain that their PCs wait about 30 seconds for network access after being plugged in. Which feature fixes this?",["PortFast","BPDU Guard","EtherChannel","Root Guard"],0,"PortFast는 Listening과 Learning을 건너뛰고 바로 Forwarding으로 가요. PC처럼 끝에 있는 장비 포트에만 켜요."]],
 rstp:[["Which RSTP port role provides an alternate path to the root bridge?",["Designated","Backup","Alternate","Edge"],2,"alternate port는 root로 가는 예비 경로라 RP가 죽으면 바로 이어받아요."]],
 tune:[["What priority does 'spanning-tree vlan 10 root secondary' typically set?",["24576","28672","32768","4096"],1,"root primary = 24576, secondary = 28672."]],
 protect:[["What happens when a PortFast port with BPDU Guard receives a BPDU?",["The port moves to root-inconsistent","The port is placed in err-disabled","The BPDU is ignored","The port becomes the root port"],1,"BPDU Guard는 포트를 err-disabled로 내려요. root-inconsistent는 Root Guard."]],
