@@ -7,6 +7,7 @@ T: Violation | 규칙을 어긴 것. 허락 안 된 MAC이 들어온 경우예�
 T: Sticky | "들러붙는"이라는 뜻. 지금 꽂힌 장비의 MAC을 자동으로 설정에 적어 둬요.
 T: err-disabled | 문제가 생겨서 스위치가 포트를 꺼 버린 상태
 T: MAC table | 어느 MAC이 어느 포트에 있는지 적어 둔 스위치의 표
+U: 전화기 뒤에 PC를 꽂은 자리는 정상인데도 MAC이 <b>2개</b> 보여요. 기본 허용은 1개라서 <code>maximum</code>을 늘려 줘야 해요.
 R: 위반하면 shutdown = 포트 끄기(기본), restrict = 막고 기록, protect = 조용히 막기.
 @@snoop
 W: <b>DHCP</b>는 PC가 켜질 때 IP 주소를 자동으로 나눠 주는 서비스예요. <b>DHCP snooping</b>은 <b>가짜 DHCP 서버를 막는</b> 스위치 기능이에요. snoop은 "살펴보다"라는 뜻이에요.
@@ -18,6 +19,7 @@ T: Discover / Offer / Request / Ack | PC "주소 주세요" / 서버 "이거 어
 T: Binding table | 누가 어떤 IP를 받았는지 적어 둔 표
 T: Lease(임대) | 주소를 빌려 쓰는 기간
 T: Option 82 | "이 요청이 어느 스위치의 어느 포트에서 왔는지" 적어 붙이는 꼬리표
+U: 나쁜 뜻이 없어도 생겨요. 직원이 집에서 쓰던 공유기를 회사 벽 포트에 꽂으면, 공유기가 엉뚱한 IP를 나눠 줘서 옆 사람들의 인터넷이 끊겨요.
 R: 서버 쪽 포트만 trust. 나머지 포트에서 오는 서버 메시지(Offer, Ack)는 버려요.
 @@dai
 W: <b>ARP</b>는 "이 IP 가진 사람 누구야? MAC 알려 줘" 하고 묻는 방법이에요. 그런데 ARP는 대답이 진짜인지 확인하지 않아요.
@@ -28,6 +30,7 @@ T: Spoofing | 다른 사람인 척 속이는 것
 T: Man-in-the-middle | 둘 사이에 몰래 끼어들어 엿보거나 바꾸는 공격
 T: Gratuitous ARP | 아무도 안 물었는데 스스로 "내 주소는 이거야" 하고 알리는 ARP
 T: ARP ACL | 고정 IP 장비처럼 표에 없는 장비를 직접 허락하는 목록
+U: 프린터나 서버처럼 <b>IP를 직접 넣은 장비</b>는 DHCP 표에 없어요. DAI를 켜면 이 장비들이 막히니 ARP ACL로 미리 허락해 둬요.
 R: DAI = 가짜 ARP 막기. DHCP snooping의 표를 보고 판단하니 snooping을 먼저 켜요.
 @@dot1x
 W: <b>802.1X</b>는 포트에 꽂은 사람에게 <b>로그인을 시키는 방식</b>이에요. 로그인에 성공해야 포트가 열려요. 802.1X는 이 방식의 표준 번호예요.
@@ -46,6 +49,7 @@ T: Permit / Deny | 통과 / 차단
 T: Implicit deny | 적지 않아도 맨 끝에 항상 있는 "나머지는 모두 차단"
 T: Wildcard mask | 주소에서 어디까지 같아야 하는지 정하는 숫자. 0은 "꼭 같아야", 255는 "아무거나"
 T: Inbound / Outbound | 라우터로 들어올 때 / 라우터에서 나갈 때 검사
+C: ACL은 <b>적어만 두면 아무 일도 안 해요</b>. 포트 같은 곳에 걸어야(적용해야) 동작해요. 막는 데만 쓰지도 않아요. NAT에서는 "누구를 바꿀지" 고르는 명단으로 써요.
 R: 위에서 아래로 읽고, 처음 맞는 줄에서 멈춰요. 끝에는 항상 보이지 않는 "모두 차단"이 있어요.
 @@stdext
 W: ACL에는 두 종류가 있어요. <b>Standard</b>는 <b>누가 보냈는지만</b> 보고, <b>Extended</b>는 <b>누가, 어디로, 무엇을</b> 보냈는지까지 봐요. extended는 "확장된"이라는 뜻이에요.
@@ -56,6 +60,7 @@ T: Port number | 어떤 서비스인지 나타내는 번호. 웹은 80·443, SSH
 T: eq 443 | equal, "포트 번호가 443과 같으면"
 T: Named ACL | 번호 대신 이름을 붙인 ACL
 T: VTY | 원격으로 접속할 때 쓰는 가상의 문
+C: 웹 접속을 막을 때 80이나 443은 <b>목적지 쪽</b>에 적어요. PC는 아무 번호로나 출발해서 서버의 80번 문으로 가니까요. 다 쓴 뒤 "이 PC에서 저 서버의 443번으로 가는 TCP를 막아라"처럼 문장으로 읽어 보세요.
 R: Standard = 출발지만 봄 → <b>목적지 가까이</b>. Extended = 자세히 봄 → <b>출발지 가까이</b>.
 @@natterm
 W: <b>NAT(Network Address Translation)</b>는 <b>IP 주소를 바꿔 주는 기능</b>이에요. 회사 안에서만 쓰는 주소를 인터넷에서 쓰는 주소로 바꿔요. 라우터가 해요.
@@ -65,6 +70,7 @@ T: Public address(공인) | 인터넷에서 쓰는 주소
 T: Inside / Outside | 우리 쪽 장비 / 바깥 장비
 T: Local / Global | 안에서 본 주소 / 밖에서 본 주소
 T: ISP | 인터넷 회사
+C: 네 이름을 따로 외우지 말고 두 가지만 물어요. ① <b>누구 장비?</b> 우리 것 = inside, 남의 것 = outside. ② <b>어디서 본 주소?</b> 안에서 = local, 밖에서 = global.
 R: Inside local = 우리 PC의 진짜(사설) 주소, Inside global = 밖에서 보이는 공인 주소.
 @@nattypes
 W: NAT로 주소를 바꾸는 방법이 <b>세 가지</b> 있다는 내용이에요. 차이는 <b>공인 주소를 어떻게 나눠 쓰느냐</b>예요.

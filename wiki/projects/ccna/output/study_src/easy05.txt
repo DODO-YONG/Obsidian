@@ -7,6 +7,7 @@ T: CNAME | 별명
 T: MX | 메일을 받는 서버
 T: nslookup | DNS에 직접 물어보는 명령
 T: Cache | 한 번 물어본 답을 잠시 기억해 두는 것
+U: 사이트의 IP를 바꿨는데 한동안 옛 주소로 가는 일이 있어요. DNS 서버들이 예전 답을 cache에 기억하고 있어서예요.
 R: DNS = 이름 → IP. 포트는 <b>53</b>. IP로는 되는데 이름으로 안 되면 DNS 문제.
 @@arp
 W: <b>ARP(Address Resolution Protocol)</b>는 <b>IP 주소를 가지고 MAC 주소를 알아내는 방법</b>이에요. 실제로 옆 장비에게 전달하려면 MAC이 필요해요.
@@ -29,6 +30,7 @@ X: 방 불이 안 켜져요. 전구부터 볼까요, 두꺼비집부터 볼까�
 T: Hypothesis | "이게 원인인 것 같다"는 추측
 T: Gather / Eliminate | 정보 모으기 / 아닌 원인 지우기
 T: Document | 무엇을 어떻게 고쳤는지 기록하기
+U: "인터넷이 안 돼요"라면 이 순서로 좁혀요. ① 내 IP가 정상인가 → ② gateway에 ping → ③ 바깥 IP(8.8.8.8)에 ping → ④ 사이트 이름으로 접속. <b>처음 실패한 곳</b>이 문제예요. ④만 안 되면 DNS를 의심해요.
 R: 문제 정의 → 정보 수집 → 추측 → 시험 → 해결·기록. <b>ping부터 해 보면 divide and conquer.</b>
 @@tools
 W: 연결이 되는지 확인하는 <b>명령 세 가지</b>예요. <b>ping</b>은 "거기까지 가?", <b>traceroute</b>는 "어디를 거쳐 가?", <b>telnet</b>은 "그 서비스 문이 열려 있어?"를 확인해요.

@@ -24,6 +24,7 @@ T: Area ID | 같은 구역에 있어야 이웃이 돼요
 T: MTU | 한 번에 보내는 최대 크기. 다르면 중간 단계에서 멈춰요.
 T: DBD | 내가 가진 지도의 목차
 T: Process ID | 내 라우터 안에서만 쓰는 번호. 서로 달라도 괜찮아요.
+U: OSPF로 길이 안 보이면 길보다 <b>이웃부터</b> 확인해요. <code>show ip ospf neighbor</code>에 아무도 없으면 area·시간·subnet이 다른지 보고, ExStart에서 멈춰 있으면 MTU를 봐요.
 R: 같아야 하는 것: <b>area, hello/dead 시간, subnet, 인증</b>. 달라야 하는 것: <b>router ID</b>.
 @@dr
 W: 한 네트워크에 라우터가 여러 대면 모두가 서로 이야기하느라 복잡해져요. 그래서 <b>대표(DR)</b>와 <b>부대표(BDR)</b>를 뽑아요. 나머지(DROTHER)는 대표하고만 정보를 나눠요.
@@ -33,6 +34,7 @@ T: DR | Designated Router. 대표 라우터
 T: BDR | Backup Designated Router. 부대표
 T: Priority | 뽑힐 가능성을 정하는 숫자. <b>높을수록</b> 유리해요. 0이면 후보에서 빠져요.
 T: Multi-access | 한 네트워크에 라우터가 여러 대 붙을 수 있는 연결. Ethernet이 그래요.
+C: DR은 OSPF 전체에 하나가 아니라 <b>네트워크(segment)마다 하나</b>예요. 라우터 두 대만 잇는 point-to-point 연결에서는 뽑지 않아요.
 R: <b>Priority 높은 쪽 → 같으면 Router ID 높은 쪽</b>이 DR. STP와 반대로 높은 쪽이 이겨요.
 @@cost
 W: <b>Cost</b>는 OSPF가 매기는 <b>길의 비용</b>이에요. 빠른 선일수록 비용이 낮아요. OSPF는 비용의 합이 가장 작은 길을 골라요.
@@ -51,6 +53,7 @@ T: ABR | 두 구역에 걸쳐 있는 라우터 (Area Border Router)
 T: ASBR | OSPF가 아닌 바깥 길을 OSPF에 알려 주는 라우터
 T: Redistribute(재분배) | 다른 방법으로 배운 길을 OSPF에 넣어 주는 것
 T: O / O IA / O E2 | 같은 구역 길 / 다른 구역 길 / 바깥에서 온 길
+U: 구역이 하나면 어느 한 곳의 선이 붙었다 끊겼다 할 때마다 <b>모든 라우터</b>가 지도를 다시 계산해요. 구역을 나누면 지도 전체를 다시 계산하는 일은 그 구역 안에서 끝나요.
 R: 모든 구역은 <b>area 0</b>에 붙어요. 구역 사이 = ABR, 바깥과의 사이 = ASBR.
 @@cfg
 W: 지금까지 배운 OSPF를 <b>실제로 켜는 명령</b>이에요. 큰 순서는 OSPF 켜기 → 이름표(router ID) 정하기 → <b>어느 포트에서 쓸지 정하기</b>예요.
@@ -59,4 +62,5 @@ T: router ospf 1 | OSPF를 켜는 명령. 1은 내 라우터 안에서만 쓰는
 T: Wildcard mask | subnet mask를 뒤집은 숫자. 255에서 빼면 돼요. 255.255.255.0 → 0.0.0.255
 T: passive-interface | 그 포트로는 인사(hello)를 안 보냄
 T: default-information originate | "인터넷으로 나가는 길은 나야"라고 모두에게 알리기
+U: 지점이 100곳이면 default route를 100번 넣어야 할까요? 본사 라우터에 <code>default-information originate</code>를 한 번 넣으면 OSPF가 모두에게 알려 줘요.
 R: <code>network 주소 wildcard area 0</code>. mask가 아니라 <b>wildcard</b>를 써요.

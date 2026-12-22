@@ -8,6 +8,7 @@ T: Broadcast | 네트워크 안의 모두에게 보내는 데이터
 T: Flood | 받은 포트만 빼고 모든 포트로 내보내는 것
 T: TTL | 데이터의 수명. 라우터를 지날 때마다 1씩 줄고 0이 되면 버려져요. 프레임에는 없어요.
 T: MAC address | 장비마다 붙은 고유 번호. 스위치는 이걸 보고 어느 포트로 보낼지 정해요.
+U: 책상 밑의 작은 스위치에 누가 랜선 하나의 <b>양쪽 끝을 모두</b> 꽂았어요. 이것만으로도 루프가 생겨 회사 네트워크가 멈출 수 있어요.
 R: 이중으로 연결하면 루프가 생기고, STP가 선 하나를 막아서 해결해요.
 @@root
 W: <b>Root bridge</b>는 STP가 뽑는 <b>반장 스위치</b>예요. 어느 선을 막을지 정하려면 기준점이 필요한데, 그 기준이 root bridge예요. bridge는 스위치의 옛 이름이에요.
@@ -57,6 +58,7 @@ T: Converge(수렴) | 선이 끊긴 뒤 새 길을 정하고 다시 안정되는
 T: Discarding | 데이터를 버리는 상태. STP의 Blocking과 비슷해요.
 T: Alternate port | 미리 정해 둔 예비 길
 T: MST | VLAN 여러 개를 한 그룹으로 묶어서 STP를 돌리는 표준 방식
+C: 왜 빠를까요? 옛 STP는 포트를 막아만 두고, 끊기면 처음부터 다시 기다려요. RSTP는 막아 둔 포트가 <b>예비 길이라는 걸 미리 기억</b>해서 바로 바꿔요. 소식이 끊겼다는 판단도 20초가 아니라 6초(hello 3번)면 해요.
 R: STP = 느림, RSTP = 빠름, Rapid PVST+ = 빠르고 VLAN마다 따로.
 @@tune
 W: <b>반장(root bridge)을 내가 직접 정하는 방법</b>이에요. 가만히 두면 MAC 주소가 낮은 스위치가 뽑히는데, 그게 오래되고 느린 스위치일 수도 있어요.
@@ -77,6 +79,7 @@ T: Guard | 지켜 주는 기능
 T: err-disabled | 문제가 생겨서 스위치가 스스로 꺼 버린 포트 상태
 T: Superior BPDU | "내가 더 좋은 반장이야"라고 주장하는 BPDU
 T: root-inconsistent | Root Guard가 포트를 잠시 막아 둔 상태. 그 BPDU가 멈추면 저절로 풀려요.
+U: err-disabled로 꺼진 포트는 <b>원인을 먼저 없애고</b>(꽂힌 스위치 빼기) <code>shutdown</code> → <code>no shutdown</code>을 치면 다시 켜져요.
 R: PortFast = 빨리 열기, BPDU Guard = 스위치가 꽂히면 끄기, Root Guard = 반장 자리 지키기.
 @@ec
 W: <b>EtherChannel</b>은 스위치 사이의 <b>선 여러 개를 묶어서 하나처럼 쓰는 기능</b>이에요. 묶인 선은 <b>Port-channel</b>이라는 이름의 포트 하나로 보여요.
@@ -88,6 +91,7 @@ T: Hash | 주소를 계산해서 어느 선으로 보낼지 정하는 방법
 T: Duplex | 동시에 주고받을 수 있는지(full) 번갈아 하는지(half)
 T: Trunk / Access | 여러 VLAN이 지나는 포트 / VLAN 하나만 쓰는 포트
 T: Standby | 대기 중. 다른 선이 죽으면 투입돼요.
+U: 묶었는데 한 선만 바쁠 때가 있어요. 출발지 MAC으로 나누는데 보내는 장비가 하나뿐이면 늘 같은 선으로 가거든요. 이럴 땐 나누는 기준(<code>port-channel load-balance</code>)을 바꿔요.
 R: 여러 선을 하나로 묶으면 STP가 막지 않아요. 묶을 포트들의 설정은 모두 같아야 해요.
 @@nego
 W: 앞에서 배운 EtherChannel을 <b>실제로 어떻게 묶는지</b>예요. 양쪽 스위치가 "우리 이 선들 묶을까?" 하고 서로 확인하는데, 이때 쓰는 약속이 <b>LACP</b>와 <b>PAgP</b>예요.

@@ -18,6 +18,7 @@ T: Type 1 / Type 2 | 하드웨어에 바로 설치 / Windows 같은 OS 위에 �
 T: OS | 운영체제. Windows, macOS, Linux
 T: Kernel | OS의 핵심 부분
 T: Virtual switch | VM끼리 이어 주는, 프로그램으로 된 스위치
+U: 서버 한 대에 VLAN 10의 VM과 VLAN 20의 VM이 같이 있으면, 그 서버로 가는 스위치 포트는 PC용 access가 아니라 <b>trunk</b>로 해요.
 R: VM = OS가 통째로 들어 있음(무거움), Container = OS를 같이 씀(가벼움).
 @@wlan
 W: <b>무선 LAN</b>은 우리가 아는 <b>Wi-Fi</b>예요. <b>802.11</b>은 Wi-Fi의 표준 번호이고, 뒤의 글자(a, b, g, n, ac, ax)는 버전이에요.
@@ -29,6 +30,7 @@ T: SSID | Wi-Fi 이름. 휴대폰에 보이는 그 이름
 T: BSS / ESS | AP 하나의 범위 / AP 여러 대가 같은 이름으로 만든 넓은 범위
 T: BSSID | AP를 구분하는 MAC 주소
 T: Roaming | 걸어 다녀도 끊기지 않고 다음 AP로 옮겨 가는 것
+C: AP를 많이 단다고 Wi-Fi가 빨라지지는 않아요. 옆 AP와 <b>채널이 같으면</b> 서로 차례를 기다려서 오히려 느려져요. 1, 6, 11을 번갈아 써요.
 R: 2.4 GHz에서 안 겹치는 채널은 <b>1, 6, 11</b>. 무선은 CSMA/<b>CA</b>.
 @@ap
 W: AP를 <b>어떻게 관리하느냐</b>에 대한 내용이에요. AP가 스스로 다 하면 <b>autonomous</b>, 본부가 조종하면 <b>lightweight</b>예요. 그 본부가 <b>WLC(Wireless LAN Controller)</b>예요.
@@ -61,6 +63,7 @@ T: Southbound API | 컨트롤러가 아래쪽의 장비와 이야기하는 통�
 T: Underlay / Overlay | 실제 선과 장비 / 그 위에 만든 가상의 네트워크
 T: Fabric | 둘을 합친 전체 네트워크
 T: Catalyst Center | Cisco의 컨트롤러 제품. 옛 이름은 DNA Center
+C: Cisco SDN 이름은 <b>쓰는 장소</b>로 구별해요. <b>SD-Access</b> = 건물 안, <b>SD-WAN</b> = 지점과 지점 사이, <b>ACI</b> = 데이터센터.
 R: Control = 결정, Data = 전달. <b>North = 앱 쪽, South = 장비 쪽.</b>
 @@rest
 W: <b>REST API</b>는 프로그램이 다른 프로그램에게 <b>웹 주소로 부탁하는 방법</b>이에요. 사람이 화면을 누르는 대신, 프로그램이 "장비 목록 줘"라고 요청해요.
@@ -71,6 +74,7 @@ T: CRUD | 만들기·읽기·고치기·지우기의 앞글자
 T: Stateless | 서버가 이전 요청을 기억하지 않는 것
 T: URI | 원하는 것이 있는 주소
 T: Token | 로그인했다는 증표. 요청할 때마다 보여 줘요.
+U: Token은 비밀번호처럼 다뤄요. 오류를 물어보려고 화면을 캡처해 보내다가 token까지 보이면, 받은 사람이 내 권한을 쓸 수 있어요.
 R: GET 읽기, POST 만들기, PUT·PATCH 고치기, DELETE 지우기. <b>2xx 성공, 4xx 내 잘못, 5xx 서버 잘못.</b>
 @@json
 W: <b>JSON, XML, YAML</b>은 데이터를 <b>글자로 적는 방식</b>이에요. 프로그램끼리 정보를 주고받을 때 같은 양식을 써야 서로 읽을 수 있어요.
