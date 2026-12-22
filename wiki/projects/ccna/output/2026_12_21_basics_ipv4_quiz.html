@@ -140,6 +140,18 @@ body.exam .cons{border-radius:0;border-color:#555}
 #modal .bd{padding:14px}
 @media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}}
 .opt span:not(.k){min-width:0;overflow-wrap:anywhere} .fb .exp{margin:8px 0 0;line-height:1.7;overflow-wrap:anywhere} .fb .exp ul{margin:6px 0 10px;padding-left:20px} .fb .exp li{margin:3px 0}
+.cmp{margin:10px 0 4px;display:grid;gap:8px}
+.ca{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 12px;border:1px solid var(--line);line-height:1.5}
+.ca>span{flex:none;font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px;background:var(--red);color:#fff}
+.ca>div{min-width:0;overflow-wrap:anywhere;flex:1} .ca.w{border-color:var(--red);background:#401a18} .ca.r{border-color:var(--teal);background:#103c43} .ca.r>span{background:var(--teal);color:#05282b}
+.ca pre,.cp{margin:6px 0 0;padding:8px 10px;border-radius:8px;background:var(--code);font:13.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.cap{margin-top:12px;font-weight:700}
+.fb .cl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.cl li{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;padding:8px 12px;line-height:1.55;overflow-wrap:anywhere} .cl li.n{border-left-color:var(--red)}
+.fb .cl.num{counter-reset:n} .cl.num li{counter-increment:n;position:relative;padding-left:40px} .cl.num li::before{content:counter(n);position:absolute;left:12px;top:8px;font-weight:700;color:var(--sub)}
+.cm{color:#ff9c8c} .cr{color:#6fdcd6;font-weight:600} .cf{margin-top:6px} .cf small{color:var(--sub)}
+.opt.ok::after,.opt.no::after{flex:none;margin-left:auto;align-self:center;font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px} .opt.ok::after{content:"정답";background:var(--teal);color:#05282b} .opt.no::after{content:"내 답";background:var(--red);color:#fff}
+.wl small{display:block;margin-top:4px;color:var(--sub);overflow-wrap:anywhere;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -996,6 +1008,54 @@ function simChecks(r){
    {t:'설정 저장 (copy running-config startup-config)',ok:!!r.saved&&r.saved===cfg}];
 }
 
+const SIMSOL=["interface GigabitEthernet0/0\n ip address 192.168.10.1 255.255.255.0", "interface GigabitEthernet0/1\n ip address 172.20.255.254 255.255.0.0", "interface GigabitEthernet0/0\n no shutdown\ninterface GigabitEthernet0/1\n no shutdown", "end\ncopy running-config startup-config"];
+/* ---------- 내 답과 정답 비교 ---------- */
+const LT='ABCDE';
+const optTxt=(q,o,k)=>`<b>${LT[k]}</b> ${q.code?`<pre>${esc(o[k])}</pre>`:esc(o[k])}`;
+const cRow=(cls,label,html)=>`<div class="ca ${cls}"><span>${label}</span><div>${html}</div></div>`;
+const cTwo=(mine,right,ok)=>`<div class="cmp">${ok?'':cRow('w','내 답',mine==null?'답하지 않았어요':mine)}${cRow('r','정답',right)}</div>`;
+const cItem=(ok,title,mine,right)=>`<li class="${ok?'y':'n'}"><div class="ct">${ok?'✔':'✘'} ${title}</div>${ok?'':`<div class="cm">내 답: ${mine}</div>`}<div class="cr">정답: ${right}</div></li>`;
+function blankSt(q,st){
+  if(!st||st.v!=null||q.type==='sim')return st;
+  const v={simlet:()=>q.subs.map(()=>-1),match:()=>q.items.map(()=>-1),order:()=>q.start?q.start.slice():q.items.map((_,k)=>k),trace:()=>q.a.map(r=>r.map(()=>-1))}[q.type];
+  return{...st,none:true,v:v?v():null};
+}
+const runCfg=r=>(typeof rShowRun==='function'?rShowRun:swShowRun)(r);
+function simMine(r){
+  const parse=t=>{const o=[];let h='';t.split('\n').forEach(l=>{const s=l.trimEnd();if(!s||s==='!'||/^(Building|Current|end$)/.test(s))return;if(!/^\s/.test(s))h=s;o.push([/^\s/.test(s)?h:'',s])});return o};
+  const b=parse(runCfg(newRouter())),m=parse(runCfg(r)),key=x=>x[0]+'|'+x[1].trim(),bs=new Set(b.map(key)),ms=new Set(m.map(key));
+  const heads=[...new Set(m.map(x=>x[0]||x[1]))],out=[];
+  heads.forEach(h=>{const add=m.filter(x=>x[0]===h&&!bs.has(key(x))).map(x=>x[1]);
+    if(b.some(x=>x[0]===h&&x[1].trim()==='shutdown')&&!ms.has(h+'|shutdown'))add.push(' no shutdown');
+    if(add.length)out.push(h,...add);else if(!bs.has('|'+h)&&ms.has('|'+h))out.push(h)});
+  return out.join('\n');
+}
+function ansBox(q,st){
+  const no=st.none||st.v==null,ok=st.pts>=maxPts(q);
+  if(q.type==='mc')return cTwo(no?null:optTxt(q,q.o,st.v),optTxt(q,q.o,q.a),ok);
+  if(q.type==='multi'){const f=a=>a.slice().sort().map(k=>`<div>${optTxt(q,q.o,k)}</div>`).join('');return cTwo(no?null:f(st.v),f(q.a),ok)}
+  if(q.type==='click')return cTwo(no?null:esc(q.lab[st.v]),esc(q.lab[q.a]),ok);
+  if(q.type==='cli')return cTwo(no?null:`<code>${esc(st.v)}</code>`,`<code>${esc(q.ans)}</code>`,ok);
+  if(q.type==='match')return `<ul class="cl">${q.items.map((it,k)=>cItem(st.v[k]===it[1],esc(it[0]),st.v[k]<0?'놓지 않았어요':esc(q.cats[st.v[k]]),esc(q.cats[it[1]]))).join('')}</ul>`;
+  if(q.type==='order')return `<div class="cap">정답 순서</div><ol class="cl num">${q.items.map((t,k)=>{const p=st.v.indexOf(k),y=p===k&&!st.none;return `<li class="${y?'y':'n'}"><div class="ct"><code>${esc(t)}</code></div>${y||st.none?'':`<div class="cm">나는 ${p+1}번째에 놓았어요</div>`}</li>`}).join('')}</ol>`;
+  if(q.type==='trace'){const co=q.colOpts||[q.tags,q.macs],cs=q.cols||['Segment','802.1Q tag','Destination MAC'];
+    return `<ul class="cl">${q.rows.map((r,k)=>`<li class="${q.a[k].every((x,j)=>x===st.v[k][j])?'y':'n'}"><div class="ct">${esc(r)}</div>${co.map((o,j)=>{const y=st.v[k][j]===q.a[k][j];return `<div class="cf"><small>${esc(cs[j+1])}</small>${y?'':`<div class="cm">✘ 내 답: ${st.v[k][j]<0?'고르지 않았어요':esc(o[st.v[k][j]])}</div>`}<div class="cr">${y?'✔ ':''}정답: ${esc(o[q.a[k][j]])}</div></div>`}).join('')}</li>`).join('')}</ul>`}
+  if(q.type==='sim')return `<div class="cap">내가 바꾼 설정</div><pre class="cp">${esc(st.mine||'바뀐 설정이 없어요.')}</pre><div class="cap">정답 명령 (<code>enable</code>, <code>configure terminal</code>을 먼저 넣어요)</div><ol class="cl num">${st.checks.map((c,k)=>`<li class="${c.ok?'y':'n'}"><div class="ct">${c.ok?'✔ 맞았어요':'✘ 빠졌거나 달라요'} · ${esc(c.t)}</div><pre class="cp">${esc(SIMSOL[k]||'')}</pre></li>`).join('')}</ol>`;
+  return '';
+}
+function ansShort(q,st0){
+  const st=blankSt(q,st0);if(!st)return '아직 안 풀었어요';
+  const no=st.none||st.v==null,m=x=>no?'답 안 함':x;
+  if(q.type==='mc')return `내 답 ${m(LT[st.v])} → 정답 ${LT[q.a]}`;
+  if(q.type==='multi')return `내 답 ${no?'답 안 함':st.v.slice().sort().map(k=>LT[k]).join(', ')} → 정답 ${q.a.slice().sort().map(k=>LT[k]).join(', ')}`;
+  if(q.type==='click')return `내 답 ${m(q.lab[st.v])} → 정답 ${q.lab[q.a]}`;
+  if(q.type==='cli')return `내 답 ${m(st.v)} → 정답 ${q.ans}`;
+  if(q.type==='simlet')return q.subs.map((s,j)=>`${j+1}번 ${st.v[j]<0?'답 안 함':LT[st.v[j]]} → ${LT[s.a]}`).join(' / ');
+  if(q.type==='sim')return `${st.checks.length}개 중 ${st.checks.filter(c=>c.ok).length}개 맞음 · 눌러서 정답 명령 보기`;
+  const n=q.type==='match'?[q.items.filter((it,k)=>st.v[k]===it[1]).length,q.items.length]:q.type==='order'?[no?0:st.v.filter((x,k)=>x===k).length,q.items.length]:[q.a.flat().filter((x,k)=>x===st.v.flat()[k]).length,q.a.flat().length];
+  return `${n[1]}개 중 ${n[0]}개 맞음 · 눌러서 정답 보기`;
+}
+
 /* ---------- state ---------- */
 const EXAM_MIN=27;
 let S={mode:null,i:0,A:{study:{},exam:{}},view:'home',deadline:0,finished:false};
@@ -1038,7 +1098,7 @@ function render(){
   header();save();
   if(S.view==='home'||!S.mode)return renderHome();
   if(S.view==='res')return renderRes();
-  const q=Q[S.i],A=ANS(),st=A[q.id],showFb=S.mode!=='exam';tmp={};
+  const q=Q[S.i],A=ANS(),st=S.mode==='exam'?A[q.id]:blankSt(q,A[q.id]),showFb=S.mode!=='exam';tmp={};
   const exhibitInModal=EXAM&&!['simlet','sim','click'].includes(q.type);
   let left=q.topo?topoSVG(q.topo,q,showFb?st:null):'';
   if(q.ex)left+=`<div class="ex"><h3>${EXAM?'':'<i></i>'}${esc(q.ex.t)}</h3><pre>${q.ex.c}</pre></div>`;
@@ -1066,7 +1126,7 @@ function render(){
     const devs=Object.keys(q.dev);
     body=`<div class="how">${EXAM?'Click a device to open its console. Type show commands and press Enter.':'장비를 고르고 show 명령을 직접 치세요. 줄임말(<code>sh int</code>, <code>sh cdp nei</code>, <code>sh ip int br</code>)과 <code>| include</code>, <code>| section</code>도 돼요. <code>?</code>는 명령 목록.'}</div>
     <div class="cons"><div class="bar"><span>Console</span>${devs.map((d,k)=>`<button class="dv ${k?'':'on'}" data-dv="${d}">${d}</button>`).join('')}</div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">${devs[0]}#</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Console input"></label></div>`+
-    q.subs.map((sq,j)=>{const sv=lock&&st.v?st.v[j]:null;return `<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':sv===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${sv===sq.a?'ok':'no'}" style="margin-top:6px"><div class="exp" style="margin:0">${sq.e}</div></div>`:''}</div>`}).join('')+
+    q.subs.map((sq,j)=>{const sv=lock&&st.v?st.v[j]:null;return `<div class="subq"><div class="qno">${EXAM?'Question':'질문'} ${j+1}</div><div class="stem">${esc(sq.s)}</div>${sq.o.map((t,k)=>{let c='';if(lock){c=k===sq.a?'ok':sv===k?'no':''}return `<button class="opt ${c}" data-sq="${j}" data-o="${k}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}${lock?`<div class="fb ${sv===sq.a?'ok':'no'}" style="margin-top:6px">${cTwo(st.v[j]<0||st.v[j]==null?null:optTxt(sq,sq.o,st.v[j]),optTxt(sq,sq.o,sq.a),st.v[j]===sq.a)}<div class="exp">${sq.e}</div></div>`:''}</div>`}).join('')+
     (lock||EXAM?'':'<div class="acts"><span></span><button class="btn p" id="chk">답 확인</button></div>');
   }else if(q.type==='sim'){
     body=`<div class="how">${q.how}</div><div class="cons"><div class="bar"><span>Console</span><button class="dv on">R1</button></div><pre id="out" aria-live="polite"></pre><label for="cin"><span id="pr">R1&gt;</span><input id="cin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="R1 console input" ${lock?'disabled':''}></label></div>${lock||EXAM?'':'<div class="acts"><button class="btn" id="simReset">처음부터</button><button class="btn p" id="chk">채점</button></div>'}`;
@@ -1075,11 +1135,9 @@ function render(){
   let fb='';
   if(lock){
     let extra='';
-    if(q.type==='cli')extra=`<p>정답 명령: <code>${esc(q.ans)}</code>${st.v?' · 내 입력: <code>'+esc(st.v)+'</code>':''}</p>`;
-    if(q.type==='order'&&st.pts<1)extra='<p>정답 순서: '+q.items.map(t=>`<code>${esc(t)}</code>`).join(' → ')+'</p>';
-    if(q.type==='sim')extra='<ul>'+st.checks.map(c=>`<li>${c.ok?'✔':'✘'} ${esc(c.t)}</li>`).join('')+'</ul>';
+    extra=ansBox(q,st);
     const cls=st.pts>=maxPts(q)?'ok':st.pts>0?'part':'no';
-    const head=st.v==null&&q.type!=='sim'?'답하지 않았어요':cls==='ok'?'정답이에요':cls==='part'?`부분 정답 (${Math.round(st.pts*10)/10}/${maxPts(q)})`:'틀렸어요';
+    const head=(st.none||st.v==null)&&q.type!=='sim'?'답하지 않았어요':cls==='ok'?'정답이에요':cls==='part'?`부분 정답 (${Math.round(st.pts*10)/10}/${maxPts(q)})`:'틀렸어요';
     fb=`<div class="fb ${cls}"><b class="r">${head}</b>${extra}${q.type==='simlet'?'':'<div class="exp">'+q.e+'</div>'}<div class="key">핵심 · ${esc(q.key)}</div></div>`;
   }
   const last=S.i===Q.length-1;
@@ -1109,7 +1167,7 @@ function gradeVal(q,v){
   if(q.type==='simlet')return{v,pts:q.subs.filter((s,j)=>v[j]===s.a).length};
   if(q.type==='sim'){const c=simChecks(v);return{v:null,checks:c,pts:Math.round(c.filter(x=>x.ok).length/c.length*3*10)/10}}
 }
-function record(q,v){const g=gradeVal(q,v);g.ok=g.pts>=maxPts(q);ANS()[q.id]=g}
+function record(q,v){const g=gradeVal(q,v);if(q.type==='sim'&&v)g.mine=simMine(v);g.ok=g.pts>=maxPts(q);ANS()[q.id]=g}
 function err(t){const e=document.getElementById('err');if(e)e.textContent=t}
 function studyGrade(q,v){record(q,v);render();const f=app.querySelector('.fb');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'})}
 
@@ -1230,7 +1288,7 @@ function renderRes(){
   <p style="color:var(--sub);margin:0">${review?(pass?'합격선(약 825)을 넘었어요.':'합격선(약 825)에 '+(825-scaled)+'점 모자라요.')+' 실제 시험의 환산 방식은 공개되지 않아서 이 점수는 참고용이에요.':Object.keys(A).length<Q.length?'아직 안 푼 문제가 '+(Q.length-Object.keys(A).length)+'개 있어요.':'틀린 문제를 다시 풀어 보세요.'}</p>
   ${review?`<div class="gauge"><i style="width:${(scaled-300)/7}%"></i><s style="left:${(825-300)/7}%"></s></div><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--sub)"><span>300</span><span>합격선 약 825</span><span>1000</span></div>`:''}
   <div class="bars">${topics.map(x=>`<div class="bar2"><span>${esc(x.t)}</span><span class="tr"><i style="width:${Math.round(x.g/x.n*100)}%"></i></span><span>${Math.round(x.g*10)/10}/${x.n}</span></div>`).join('')}</div>
-  ${wrong.length?`<h3 style="font:700 18px 'Red Hat Display';margin:0 0 10px">${review?'해설 보기 (틀리거나 못 푼 문제)':'다시 볼 문제'}</h3><div class="wl">${wrong.map(x=>`<button data-go="${x.k}"><b>${x.q.type==='sim'?'Sim':'Q'+(x.k+1)}</b> · ${esc(x.q.topic)} · ${esc(TN[x.q.type])}${A[x.q.id]&&A[x.q.id].v!=null||x.q.type==='sim'&&A[x.q.id]?'':' (답 안 함)'}</button>`).join('')}</div>`:''}
+  ${wrong.length?`<h3 style="font:700 18px 'Red Hat Display';margin:0 0 10px">${review?'해설 보기 (틀리거나 못 푼 문제)':'다시 볼 문제'}</h3><div class="wl">${wrong.map(x=>`<button data-go="${x.k}"><b>${x.q.type==='sim'?'Sim':'Q'+(x.k+1)}</b> · ${esc(x.q.topic)} · ${esc(TN[x.q.type])}${A[x.q.id]&&A[x.q.id].v!=null||x.q.type==='sim'&&A[x.q.id]?'':' (답 안 함)'}<small>${esc(ansShort(x.q,A[x.q.id]))}</small></button>`).join('')}</div>`:''}
   <div class="acts">${review?'<button class="btn" data-go="0">1번부터 해설 보기</button>':'<button class="btn" id="redo">틀린 문제만 다시 풀기</button>'}<button class="btn" data-home="1">모드 선택으로</button></div></div>`;
   const rd=document.getElementById('redo');if(rd)rd.onclick=()=>{wrong.forEach(x=>delete A[x.q.id]);S.view='q';S.i=wrong.length?wrong[0].k:0;render()};
 }
