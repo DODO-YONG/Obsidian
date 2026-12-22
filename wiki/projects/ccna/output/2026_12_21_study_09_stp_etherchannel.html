@@ -153,6 +153,36 @@ cap:'모든 링크 1Gbps(cost 4). root의 포트는 모두 DP.',
 eng:['Each non-root switch elects one <b>root port</b>, the port with the lowest cost path to the root bridge.','Each network segment has one <b>designated port</b>.','If root path costs are equal, the switch compares the <b>sender bridge ID</b> and then the <b>sender port ID</b>.','The default STP cost of a GigabitEthernet port is <b>4</b>.'],
 trap:['RP 동점일 때 비교하는 건 <b>상대(이웃) 스위치의</b> BID·port ID예요. 내 포트 번호가 아니에요.','root bridge에는 <b>root port가 없어요</b>.','Fa는 19, Gi는 4 (short 기준).']},
 
+{id:'rolesx',nav:'Port roles: example',t:'포트 역할 예제로 따라 하기',en:'Worked example: root and designated ports',
+why:`규칙은 짧은데 막상 그림을 보면 헷갈려요. 질문을 두 개로 나누면 돼요. <b>RP는 스위치마다 하나, DP는 링크마다 하나.</b>`,
+body:`<div class="tbl"><table><tr><th></th><th>Root port (RP)</th><th>Designated port (DP)</th></tr><tr><td>어디서 뽑나</td><td>root가 아닌 <b>스위치마다</b> 1개</td><td><b>링크마다</b> 1개</td></tr><tr><td>질문</td><td>"내가 root로 가는 가장 싼 포트는?"</td><td>"이 링크에서 root에 더 가까운 스위치는?"</td></tr><tr><td>동점이면</td><td>sender BID → sender port ID → 내 port ID</td><td>BID가 낮은 스위치</td></tr></table></div>
+<p><b>1단계 · RP (스위치마다)</b></p>
+<ul><li>SW2: 직접 <b>4</b>, SW3로 돌면 4 + 19 = 23 → <b>SW1 쪽 포트</b></li>
+<li>SW3: 직접 19, SW2로 돌면 4 + 4 = <b>8</b> → <b>SW2 쪽 포트</b></li></ul>
+<p>SW3는 root와 직접 연결돼 있는데도 그 포트를 고르지 않아요. 홉 수가 아니라 <b>cost 합</b>으로 정하니까요.</p>
+<p><b>2단계 · DP (링크마다)</b>: 양 끝 스위치의 root path cost를 비교해요. SW1 = 0, SW2 = 4, SW3 = 8.</p>
+<ul><li>SW1–SW2: 0 &lt; 4 → <b>SW1 쪽</b></li><li>SW1–SW3: 0 &lt; 8 → <b>SW1 쪽</b></li><li>SW2–SW3: 4 &lt; 8 → <b>SW2 쪽</b></li></ul>
+<p><b>3단계 · 남은 포트</b>: SW3의 SW1 쪽 포트는 RP도 DP도 아니라서 <b>막혀요</b>. 루프가 끊겼어요.</p>
+<p><b>링크 2개가 같은 스위치로 갈 때</b> (아래 그림): cost도 sender BID도 같아서 <b>상대 포트 번호</b>로 정해요. SW1의 Gi0/5가 Gi0/10보다 낮으니, 거기에 연결된 <b>SW2 Gi0/2</b>가 RP예요.</p>`,
+fig:`<svg viewBox="0 0 520 290" role="img" aria-label="Worked example: SW1 is root, SW1 to SW3 is a 100 Mbps link and is blocked at SW3"><g font-family="Red Hat Text" font-size="13" fill="#e9eefc" text-anchor="middle">
+<g stroke-width="3"><line x1="260" y1="52" x2="110" y2="212" stroke="#4fc1c6"/><line x1="260" y1="52" x2="410" y2="212" stroke="#ff8a76" stroke-dasharray="8 6"/><line x1="110" y1="212" x2="410" y2="212" stroke="#4fc1c6"/></g>
+<rect x="200" y="28" width="120" height="46" rx="6" fill="#7d4fd8"/><text x="260" y="48" font-weight="700">SW1 ROOT</text><text x="260" y="65" font-size="12">root cost 0</text>
+<rect x="50" y="190" width="120" height="46" rx="6" fill="#2c62c9"/><text x="110" y="210" font-weight="700">SW2</text><text x="110" y="227" font-size="12">root cost 4</text>
+<rect x="350" y="190" width="120" height="46" rx="6" fill="#2c62c9"/><text x="410" y="210" font-weight="700">SW3</text><text x="410" y="227" font-size="12">root cost 8</text>
+<g font-size="12.5" fill="#a3b2dc"><text x="118" y="126">1G · cost 4</text><text x="412" y="126">100M · cost 19</text><text x="260" y="238">1G · cost 4</text></g>
+<g font-weight="700"><text x="204" y="94" fill="#4fc1c6">DP</text><text x="316" y="94" fill="#4fc1c6">DP</text><text x="112" y="180" fill="#f7e463">RP</text><text x="412" y="180" fill="#ff8a76">BLK</text><text x="190" y="204" fill="#4fc1c6">DP</text><text x="330" y="204" fill="#f7e463">RP</text></g>
+<text x="260" y="274" fill="#f7e463">SW3 → SW2 → SW1 = 4 + 4 = 8 &lt; 19</text></g></svg>
+<svg viewBox="0 0 520 170" role="img" aria-label="Two parallel links: SW2 Gi0/2 is the root port because it connects to the lower sender port ID Gi0/5" style="border-top:1px solid #26366e;margin-top:10px"><g font-family="Red Hat Text" font-size="13" fill="#e9eefc" text-anchor="middle">
+<g stroke-width="3"><line x1="130" y1="58" x2="390" y2="58" stroke="#ff8a76" stroke-dasharray="8 6"/><line x1="130" y1="104" x2="390" y2="104" stroke="#4fc1c6"/></g>
+<rect x="20" y="36" width="110" height="90" rx="6" fill="#7d4fd8"/><text x="75" y="86" font-weight="700">SW1 ROOT</text>
+<rect x="390" y="36" width="110" height="90" rx="6" fill="#2c62c9"/><text x="445" y="86" font-weight="700">SW2</text>
+<g font-family="Red Hat Mono" font-size="12.5"><text x="164" y="50">Gi0/10</text><text x="160" y="96">Gi0/5</text><text x="360" y="50">Gi0/1</text><text x="360" y="96">Gi0/2</text></g>
+<g font-weight="700"><text x="306" y="50" fill="#ff8a76">BLK</text><text x="306" y="96" fill="#f7e463">RP</text></g>
+<text x="260" y="152" fill="#f7e463">Sender port ID: 128.5 &lt; 128.10</text></g></svg>`,
+cap:'위: SW1–SW3만 100 Mbps. 아래: 같은 스위치로 가는 1 Gbps 링크 2개.',
+eng:['SW3 selects the port toward SW2 as its root port because the <b>cumulative root path cost</b> of 8 is lower than the direct cost of 19.','On each segment, the switch with the <b>lowest root path cost</b> provides the designated port.','A port that is neither a root port nor a designated port is placed in the <b>blocking</b> state.','With two parallel links to the same switch, the port connected to the <b>lowest sender port ID</b> becomes the root port.'],
+trap:['root에 <b>직접 연결된 포트가 항상 RP인 건 아니에요</b>. cost를 꼭 더해 보세요.','링크가 2개일 때 내 Gi0/1이 번호가 낮다고 고르면 오답. <b>상대 포트</b>를 보세요.']},
+
 {id:'states',nav:'States & timers',t:'802.1D 포트 상태와 타이머',en:'802.1D port states and timers',
 why:`포트가 켜지자마자 forwarding하면 루프가 잠깐이라도 생길 수 있어요. 그래서 클래식 STP는 <b>천천히, 확인하면서</b> 포트를 열어요. 그 대가로 느려요.`,
 body:`<div class="tbl"><table><tr><th>State</th><th>BPDU 처리</th><th>MAC 학습</th><th>데이터 전달</th><th>시간</th></tr>
@@ -272,6 +302,7 @@ const QZ={
 loop:[["Why can a Layer 2 loop circulate frames indefinitely?",["Switches do not learn MAC addresses","Ethernet frames have no TTL field","Broadcasts are dropped by switches","STP is enabled by default"],1,"Ethernet 헤더에는 TTL이 없어서 루프를 돌아도 프레임이 사라지지 않아요."]],
 root:[["Which switch becomes the root bridge?",["The switch with the highest MAC address","The switch with the lowest bridge ID","The switch with the most ports","The first switch powered on"],1,"bridge ID(priority + MAC)가 가장 낮은 스위치가 root예요."],["A switch shows a bridge priority of 32778 for VLAN 10. What is the configured priority?",["32778","32768","4096","10"],1,"32768(기본) + extended system ID 10(VLAN) = 32778."]],
 roles:[["What is the default STP cost of a GigabitEthernet port (short method)?",["1","4","19","100"],1,"10M 100, 100M 19, 1G 4, 10G 2."]],
+rolesx:[["In the triangle above, the SW1–SW3 link is upgraded to 1 Gbps. Which port does SW3 select as its root port?",["The port toward SW2","The port toward SW1","Both ports","Neither port, because SW3 becomes the root"],1,"직접 가면 4, SW2로 돌면 8이라서 이제 SW1 쪽 포트가 RP예요."],["All three links in the triangle are now 1 Gbps, and SW3 has a lower bridge ID than SW2. Which port is blocked?",["SW3's port toward SW2","SW3's port toward SW1","SW2's port toward SW3","SW2's port toward SW1"],2,"SW2–SW3 링크는 cost가 4로 같아서 BID가 낮은 SW3 쪽이 DP예요. 그래서 SW2 쪽 포트가 막혀요."],["SW2 has two equal-cost links to the root bridge SW1. SW2 Gi0/1 connects to SW1 Gi0/8, and SW2 Gi0/2 connects to SW1 Gi0/3. Port priorities are default. Which port is the root port on SW2?",["Gi0/1, because its local port number is lower","Gi0/2, because the sender port ID is lower","Both, because the costs are equal","Gi0/1, because the sender port ID is higher"],1,"내 포트가 아니라 상대 포트를 봐요. Gi0/3이 Gi0/8보다 낮으니 거기에 연결된 Gi0/2가 RP예요."]],
 states:[["In which 802.1D state does a port begin learning MAC addresses but still not forward data?",["Blocking","Listening","Learning","Forwarding"],2,"Learning에서 MAC 학습을 시작하고, Forwarding이 돼야 데이터를 전달해요."]],
 rstp:[["Which RSTP port role provides an alternate path to the root bridge?",["Designated","Backup","Alternate","Edge"],2,"alternate port는 root로 가는 예비 경로라 RP가 죽으면 바로 이어받아요."]],
 tune:[["What priority does 'spanning-tree vlan 10 root secondary' typically set?",["24576","28672","32768","4096"],1,"root primary = 24576, secondary = 28672."]],
