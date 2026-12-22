@@ -122,12 +122,14 @@ eng:['In the <b>learning</b> state, a port populates the MAC address table but d
 trap:['MAC 학습은 <b>Learning</b>부터. Listening에서는 안 배워요.','Blocking 포트도 <b>BPDU는 받아요</b>.','<b>Disabled</b>는 shutdown된 포트예요. 신호등이 꺼진 상태로 보면 돼요.']},
 
 {id:'rstp',nav:'RSTP',t:'RSTP와 Rapid PVST+',en:'RSTP (802.1w) and Rapid PVST+',
-why:`30~50초는 너무 길어요. <b>RSTP</b>는 타이머를 기다리지 않고 이웃과 <b>직접 협상(proposal/agreement)</b>해서 보통 1~2초 안에 수렴해요.`,
-body:`<p><b>상태가 3개로 줄어요</b>: Disabled·Blocking·Listening이 모두 <b>Discarding</b>으로 합쳐지고 → <b>Learning</b> → <b>Forwarding</b>.</p>
-<p><b>역할이 늘어요</b>: Root, Designated, 그리고 막힌 포트를 둘로 나눠요.</p>
-<ul><li><b>Alternate port</b>: root로 가는 <b>예비 경로</b>(다른 스위치 쪽). RP가 죽으면 바로 RP가 돼요.</li>
-<li><b>Backup port</b>: 같은 segment에 대한 DP의 예비(hub로 같은 스위치에 두 포트가 붙은 경우, 드묾).</li></ul>
-<p><b>Link type</b>: full-duplex 스위치 간 = <b>point-to-point</b>(빠른 협상 가능), half-duplex = shared, PC 포트 = <b>edge</b>(PortFast와 같은 개념).</p>
+why:`30~50초는 너무 길어요. 그동안 전화도 인터넷도 끊겨요. RSTP는 이 시간을 <b>보통 몇 초 안</b>으로 줄여요.`,
+body:`<p><b>왜 빠른가요?</b> STP는 정해진 시간을 무조건 기다려요. RSTP는 옆 스위치에게 "이 길 열어도 돼?"(<b>proposal</b>) 하고 묻고, "돼!"(<b>agreement</b>)를 받으면 바로 열어요.</p>
+<p><b>포트 상태는 3개</b>예요. 데이터를 안 보내는 상태(Disabled, Blocking, Listening)를 <b>Discarding</b> 하나로 합쳤어요. 순서는 <b>Discarding → Learning → Forwarding</b>.</p>
+<p><b>막힌 포트에도 이름이 생겼어요.</b></p>
+<ul><li><b>Alternate port</b>: root로 가는 <b>예비 길</b>. 쓰던 root port가 죽으면 바로 이어받아요. 시험에 자주 나와요.</li>
+<li><b>Backup port</b>: 같은 스위치의 두 포트가 한 hub에 꽂혔을 때 생기는 예비 포트. 요즘은 거의 없어요.</li></ul>
+<p><b>PC를 꽂는 포트</b>는 <b>edge port</b>라고 불러요. PortFast를 켠 포트와 같은 말이에요. 스위치끼리 1:1로 이은 링크는 <b>point-to-point</b>라고 하고, 여기서 빠른 협상이 돼요.</p>
+<p><b>STP 가족 정리</b>. 두 가지만 보면 돼요: 빠른가? VLAN마다 따로인가?</p>
 <div class="tbl"><table><tr><th>이름</th><th>표준</th><th>특징</th></tr>
 <tr><td>STP</td><td>802.1D</td><td>전체 VLAN에 tree 하나, 느림</td></tr>
 <tr><td>PVST+</td><td>Cisco</td><td>VLAN마다 tree (802.1D 기반)</td></tr>

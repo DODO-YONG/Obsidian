@@ -1,0 +1,67 @@
+@@access
+W: <b>IOS</b>는 Cisco 라우터와 스위치의 <b>운영체제</b>예요. PC의 Windows와 같아요. 다만 마우스가 아니라 <b>명령어를 글자로 입력</b>해요. 이런 화면을 <b>CLI</b>라고 해요.
+W: IOS에는 <b>모드(mode)</b>가 있어요. 모드마다 할 수 있는 일이 달라요. 화면 앞의 모양을 보면 지금 어느 모드인지 알 수 있어요.
+X: 건물로 치면 로비(<code>R1&gt;</code>)에서는 구경만 하고, 사무실(<code>R1#</code>)에서는 모든 정보를 볼 수 있고, 공사실(<code>R1(config)#</code>)에서는 구조를 바꿀 수 있어요.
+T: Console | 장비에 선을 직접 꽂아 접속하는 포트
+T: SSH / Telnet | 멀리서 접속하기 (안전함 / 안전하지 않음)
+T: EXEC | 명령을 실행하는 모드. 보고 확인하는 곳
+T: Configuration | 설정을 바꾸는 모드
+T: Prompt | 명령을 입력하는 줄의 맨 앞 모양
+R: <code>&gt;</code> 구경 → <code>enable</code> → <code>#</code> 전부 보기 → <code>configure terminal</code> → <code>(config)#</code> 바꾸기.
+@@devices
+W: 네트워크의 대표 장비 세 가지예요. <b>Hub</b>는 받은 걸 모두에게 뿌리고, <b>Switch</b>는 받을 장비에게만 주고, <b>Router</b>는 다른 네트워크로 보내요.
+X: 편지가 왔어요. Hub는 복사해서 모든 집에 뿌려요. Switch는 받는 집에만 넣어요. Router는 다른 동네로 보내는 우체국이에요.
+T: Collision(충돌) | 두 장비가 동시에 보내서 데이터가 깨지는 것
+T: Collision domain | 동시에 보내면 부딪히는 범위
+T: Broadcast domain | 모두에게 보내는 방송이 들리는 범위
+T: Half / Full duplex | 번갈아 말하기 / 동시에 주고받기
+T: CSMA/CD | 부딪히면 잠깐 쉬었다 다시 보내는 규칙. hub 시절에 썼어요.
+R: <b>스위치는 collision domain을 나누고, 라우터는 broadcast domain을 나눠요.</b>
+@@mac
+W: 스위치는 "이 장비는 몇 번 포트에 있다"는 <b>명단</b>을 스스로 만들어요. 이 명단이 <b>MAC address table</b>이에요.
+W: 데이터가 들어올 때마다 <b>보낸 사람</b>을 명단에 적고, <b>받는 사람</b>을 명단에서 찾아 보내요.
+X: 새로 온 경비원이 있어요. 처음에는 누가 몇 호에 사는지 몰라서 모든 집에 물어봐요(<b>flood</b>). 누가 나올 때마다 "아, 3호에 사시는구나" 하고 적어요(<b>learn</b>). 다음부터는 그 집에만 가요(<b>forward</b>).
+T: Source MAC | 보낸 장비의 주소. 이걸 보고 <b>배워요</b>.
+T: Destination MAC | 받을 장비의 주소. 이걸 보고 <b>보내요</b>.
+T: Flood | 들어온 포트만 빼고 모든 포트로 보내기
+T: Aging 300초 | 5분 동안 소식이 없으면 명단에서 지움
+T: Unknown unicast | 받는 장비가 명단에 없는 데이터
+R: <b>보낸 사람으로 배우고, 받는 사람으로 보내요.</b> 모르면 전부에게 뿌려요.
+@@basic
+W: 새 장비를 샀을 때 <b>제일 먼저 하는 설정</b>이에요. 이름을 붙이고, IP를 넣고, 포트를 켜고, 저장해요.
+X: 새 휴대폰을 사면 이름을 정하고 Wi-Fi를 연결하죠. 라우터도 똑같아요. 다만 라우터의 포트는 <b>처음에 꺼져 있어서</b> 직접 켜야 해요.
+T: hostname | 장비 이름 정하기
+T: interface | 장비의 포트. g0/0은 GigabitEthernet 0/0
+T: no shutdown | "꺼짐을 취소" = 켜기
+T: SVI (interface vlan 1) | 스위치에 IP를 넣는 가상 포트. 원격 접속에 써요.
+T: running-config / startup-config | 지금 쓰는 설정 / 저장된 설정
+R: 라우터 포트는 <code>no shutdown</code>으로 켜고, 끝나면 <code>copy running-config startup-config</code>로 저장.
+@@status
+W: 포트가 <b>정상인지 확인하는 방법</b>이에요. 상태가 두 칸으로 나와요. 앞 칸은 <b>선이 연결됐는지(L1)</b>, 뒤 칸은 <b>서로 말이 통하는지(L2)</b>예요.
+X: 전화로 치면 앞 칸은 전화선이 꽂혀 있는지, 뒤 칸은 상대와 같은 언어를 쓰는지예요. 둘 다 up이어야 통화가 돼요.
+T: up / down | 살아 있음 / 죽어 있음
+T: administratively down | 사람이 일부러 꺼 둔 상태
+T: err-disabled | 문제가 생겨서 장비가 스스로 끈 상태
+T: Duplex mismatch | 한쪽은 동시에 말하고, 다른 쪽은 번갈아 말해서 꼬이는 것
+T: CRC error | 데이터가 오다가 깨진 횟수. 케이블을 의심해요.
+T: Late collision | 늦게 일어난 충돌. duplex가 안 맞을 때 half 쪽에서 보여요.
+R: down/down = <b>선 문제</b>, up/down = <b>설정 문제</b>, administratively down = <b>no shutdown</b>을 쳐요.
+@@cdp
+W: <b>CDP</b>와 <b>LLDP</b>는 장비가 <b>옆 장비에게 자기소개를 하는 기능</b>이에요. 그래서 어느 포트에 무엇이 꽂혀 있는지 명령 하나로 알 수 있어요.
+X: 새 교실에서 옆자리 친구와 "나는 R1이야" "나는 SW1이야" 하고 인사하는 거예요. 인사는 <b>바로 옆 사람</b>과만 해요.
+T: CDP | Cisco Discovery Protocol. Cisco 장비끼리만
+T: LLDP | Link Layer Discovery Protocol. 모든 회사 공통
+T: Neighbor | 바로 연결된 옆 장비
+T: Holdtime | 소식이 끊긴 뒤 이웃 정보를 지우기까지의 시간
+T: Platform / Capability | 장비 모델 / 장비 종류(R = 라우터, S = 스위치)
+R: <b>CDP = Cisco 전용, LLDP = 표준.</b> 바로 옆 장비만 보여요.
+@@boot
+W: 장비가 <b>켜질 때 무슨 일이 일어나는지</b>, 설정이 어디에 저장되는지 배워요. 비밀번호를 잊었을 때 푸는 방법도 여기서 나와요.
+X: <b>RAM</b>은 책상 위예요. 퇴근하면(전원을 끄면) 싹 치워져요. <b>NVRAM</b>은 서랍이에요. 넣어 두면 내일도 있어요. 그래서 책상 위의 설정을 서랍에 저장해야 해요.
+X: 비밀번호를 잊으면 "서랍을 열지 말고 켜라"라고 시켜요. 그러면 비밀번호 없이 켜져서 새로 정할 수 있어요.
+T: Flash | 운영체제(IOS)가 들어 있는 곳
+T: NVRAM | 저장한 설정(startup-config)이 있는 곳
+T: RAM | 지금 쓰는 설정(running-config)이 있는 곳
+T: ROMMON | IOS를 못 찾았을 때 나오는 응급 모드
+T: Config register | 켜질 때 어떻게 할지 정하는 숫자
+R: 저장 안 하면 재부팅 때 사라져요. <b>0x2102 = 정상, 0x2142 = 저장된 설정 무시</b>(비밀번호 복구).

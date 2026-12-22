@@ -1,0 +1,41 @@
+@@dns
+W: <b>DNS(Domain Name System)</b>는 <b>사이트 이름을 IP 주소로 바꿔 주는 서비스</b>예요. 우리는 이름을 외우고, 컴퓨터는 숫자 주소를 쓰니까요.
+X: 휴대폰 연락처와 같아요. "엄마"를 누르면 휴대폰이 전화번호를 찾아서 걸어 줘요. <code>www.cisco.com</code>을 치면 DNS가 IP를 찾아 줘요.
+T: Query | DNS에게 물어보는 것
+T: A / AAAA record | 이름의 IPv4 주소 / IPv6 주소
+T: CNAME | 별명
+T: MX | 메일을 받는 서버
+T: nslookup | DNS에 직접 물어보는 명령
+T: Cache | 한 번 물어본 답을 잠시 기억해 두는 것
+R: DNS = 이름 → IP. 포트는 <b>53</b>. IP로는 되는데 이름으로 안 되면 DNS 문제.
+@@arp
+W: <b>ARP(Address Resolution Protocol)</b>는 <b>IP 주소를 가지고 MAC 주소를 알아내는 방법</b>이에요. 실제로 옆 장비에게 전달하려면 MAC이 필요해요.
+X: 교실에서 "15번 학생 누구예요?" 하고 크게 물어요(모두에게 = broadcast). 15번만 "저요!" 하고 대답해요(한 명에게 = unicast).
+X: 찾는 사람이 다른 교실에 있으면 직접 부를 수 없어요. 그래서 문(<b>gateway</b>)의 MAC을 물어보고 문 앞에 맡겨요.
+T: Request / Reply | 묻기 / 대답하기
+T: ARP cache | 알아낸 MAC을 적어 두는 메모
+T: Default gateway | 다른 네트워크로 나가는 문
+R: 같은 네트워크면 <b>상대의 MAC</b>, 다른 네트워크면 <b>gateway의 MAC</b>을 물어요.
+@@life
+W: PC에서 보낸 데이터가 스위치와 라우터를 지나 <b>서버까지 가는 전체 과정</b>을 따라가 봐요. 지금까지 배운 DNS, ARP, 스위치, 라우터가 모두 나와요.
+X: 부산으로 보내는 택배를 생각해 보세요. 상자의 <b>받는 주소</b>(IP)는 끝까지 그대로예요. 하지만 <b>지금 싣고 가는 트럭</b>(MAC)은 터미널마다 바뀌어요.
+T: src / dst | 보낸 쪽 / 받는 쪽
+T: Next hop | 바로 다음에 넘겨줄 라우터
+T: TTL −1 | 라우터를 지날 때마다 수명이 1 줄어듦
+R: 라우터를 지날 때마다 <b>MAC은 바뀌고 IP는 그대로</b>예요(NAT가 없을 때).
+@@method
+W: <b>트러블슈팅</b>은 고장의 <b>원인을 찾아 고치는 일</b>이에요. 이 섹션은 어디부터 볼지 정하는 방법들이에요.
+X: 방 불이 안 켜져요. 전구부터 볼까요, 두꺼비집부터 볼까요? 아래(전기)부터 올라가면 <b>bottom-up</b>, 위(스위치 버튼)부터 내려가면 <b>top-down</b>, 중간부터 확인하면 <b>divide and conquer</b>예요.
+T: Hypothesis | "이게 원인인 것 같다"는 추측
+T: Gather / Eliminate | 정보 모으기 / 아닌 원인 지우기
+T: Document | 무엇을 어떻게 고쳤는지 기록하기
+R: 문제 정의 → 정보 수집 → 추측 → 시험 → 해결·기록. <b>ping부터 해 보면 divide and conquer.</b>
+@@tools
+W: 연결이 되는지 확인하는 <b>명령 세 가지</b>예요. <b>ping</b>은 "거기까지 가?", <b>traceroute</b>는 "어디를 거쳐 가?", <b>telnet</b>은 "그 서비스 문이 열려 있어?"를 확인해요.
+X: ping은 산에서 "야호!" 하고 메아리를 기다리는 거예요. 돌아오면 연결된 거예요. traceroute는 지나는 휴게소마다 전화해서 어디까지 갔는지 확인하는 거예요.
+T: ICMP | ping이 쓰는 확인용 메시지
+T: Hop | 거쳐 가는 라우터 하나
+T: Timeout | 기다려도 대답이 안 옴
+T: Unreachable | "거기로는 못 가요"라고 라우터가 알려 준 것
+T: Extended ping | 출발 주소 같은 조건을 정해서 하는 ping
+R: <code>!</code> = 성공, <code>.</code> = 대답 없음, <code>U</code> = 갈 수 없음.
