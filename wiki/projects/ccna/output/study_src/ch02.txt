@@ -17,32 +17,32 @@ https://claude.ai/artifact/LP5T4nj6W25U1Dm2Avb5ee
 ###SEC
 [
 {id:'l3',nav:'Layer 3 & IP header',t:'Network 계층과 IP 헤더',en:'Layer 3 and the IPv4 header',
-why:`MAC 주소는 제조사가 정한 평평한 주소라 위치를 알려 주지 않아요. "어느 네트워크의 몇 번 장비"처럼 <b>계층이 있는 논리 주소</b>가 있어야 라우터가 길을 찾을 수 있어요.`,
-body:`<p>IP는 <b>connectionless, best effort</b>예요(확인·재전송은 TCP 몫). IP 주소로 네트워크를 작은 <b>subnet</b>들로 나누면 broadcast가 줄고(성능), 부서별로 막을 수 있고(보안), 문제 범위를 좁히기 쉬워요.</p>
+why:`MAC 주소는 공장에서 붙인 번호라서 그 장비가 어디에 있는지 알려 주지 않아요. "어느 네트워크의 몇 번 장비"처럼 <b>위치를 담은 주소</b>가 있어야 라우터가 길을 찾을 수 있어요. 그게 IP 주소예요.`,
+body:`<p>IP는 상대와 미리 연결을 맺지 않고(<b>connectionless</b>), 도착을 보장하지도 않아요(<b>best effort</b>). 받았는지 확인하고 다시 보내는 일은 TCP가 해요.</p><p>큰 네트워크를 작은 <b>subnet</b>으로 나누면 세 가지가 좋아요. 모두에게 가는 방송(broadcast)이 줄어서 덜 느려지고, 부서끼리 접근을 막을 수 있고, 고장이 났을 때 어느 구역인지 빨리 찾아요.</p>
 <div class="tbl"><table><tr><th>헤더 필드</th><th>뜻</th></tr>
-<tr><td>Version</td><td>4</td></tr><tr><td>IHL</td><td>헤더 길이(기본 20바이트)</td></tr><tr><td><b>DSCP</b> / ECN</td><td>QoS 표시(12장)</td></tr><tr><td>Total length</td><td>패킷 전체 길이</td></tr>
-<tr><td>Identification, Flags, Fragment offset</td><td>조각내기(fragmentation)</td></tr>
-<tr><td><b>TTL</b></td><td>라우터를 지날 때마다 1 감소, <b>0이면 폐기</b> → 루프 방지. traceroute가 이용</td></tr>
-<tr><td><b>Protocol</b></td><td>안에 든 것: <b>1 ICMP, 6 TCP, 17 UDP</b>, 89 OSPF</td></tr><tr><td>Header checksum</td><td>헤더 오류 검사</td></tr>
-<tr><td><b>Source / Destination address</b></td><td>32bit씩</td></tr></table></div>
-<p>L3 프로토콜 예: IPv4, IPv6, <b>ICMP</b>(ping·traceroute·unreachable), IPsec.</p>`,
+<tr><td>Version</td><td>IP 버전. IPv4면 4예요</td></tr><tr><td>IHL</td><td>헤더의 길이. 보통 20바이트예요</td></tr><tr><td><b>DSCP</b> / ECN</td><td>얼마나 급한 데이터인지 적는 칸. 12장 QoS에서 써요</td></tr><tr><td>Total length</td><td>헤더와 데이터를 합친 패킷 전체 길이</td></tr>
+<tr><td>Identification, Flags, Fragment offset</td><td>패킷이 너무 커서 여러 조각으로 나눴을 때, 받는 PC가 다시 순서대로 합치는 데 써요</td></tr>
+<tr><td><b>TTL</b></td><td>라우터를 지날 때마다 1씩 줄고, <b>0이 되면 라우터가 버려요</b>. 길이 잘못돼 같은 곳을 돌더라도 영원히 돌지 않게 해 줘요. traceroute도 이걸 이용해요</td></tr>
+<tr><td><b>Protocol</b></td><td>패킷 안에 무엇이 들었는지 나타내는 번호. <b>1은 ICMP, 6은 TCP, 17은 UDP</b>, 89는 OSPF예요</td></tr><tr><td>Header checksum</td><td>헤더가 오는 길에 깨졌는지 확인하는 값</td></tr>
+<tr><td><b>Source / Destination address</b></td><td>보낸 장비와 받을 장비의 IP 주소. 각각 32비트예요</td></tr></table></div>
+<p>Layer 3에서 쓰는 다른 프로토콜로는 IPv6, <b>ICMP</b>, IPsec이 있어요. ICMP는 "도착했어요", "거기로는 못 가요" 같은 소식을 알려 주고, ping과 traceroute가 이걸 써요.</p>`,
 eng:['IPv4 is a <b>connectionless</b> protocol that provides best-effort delivery.','The <b>TTL</b> field is decremented by each router, and the packet is discarded when it reaches zero.','The IPv4 Protocol field value <b>6</b> indicates TCP and <b>17</b> indicates UDP.']},
 
 {id:'cast',nav:'Unicast·broadcast·multicast',t:'트래픽 종류',en:'Unicast, broadcast and multicast',
-why:`같은 내용을 100명에게 보낼 때 100번 보낼지(unicast), 모두에게 뿌릴지(broadcast), 원하는 사람에게만 한 번(multicast) 보낼지가 효율을 크게 바꿔요.`,
+why:`같은 영상을 100명에게 보낸다고 해 봐요. Unicast면 똑같은 걸 100번 보내요. Broadcast면 한 번만 보내도 되지만 안 볼 사람까지 모두 받아요. Multicast면 한 번 보내고, 신청한 사람만 받아요.`,
 body:`<div class="tbl"><table><tr><th>종류</th><th>받는 쪽</th><th>예</th></tr>
-<tr><td><b>Unicast</b></td><td>한 장비</td><td>웹 접속</td></tr>
-<tr><td><b>Broadcast</b></td><td><b>같은 subnet의 모두</b>(라우터를 넘지 않음)</td><td>ARP request, DHCP Discover. 255.255.255.255(limited), 192.168.10.255(directed)</td></tr>
-<tr><td><b>Multicast</b></td><td>가입한(관심 있는) 장비들</td><td>224.0.0.0–239.255.255.255. OSPF 224.0.0.5, 영상 스트리밍</td></tr></table></div>
-<p>라우터는 broadcast를 다른 네트워크로 넘기지 않아요. 그래서 <b>라우터 인터페이스마다 broadcast domain이 나뉘어요</b>.</p>`,
+<tr><td><b>Unicast</b></td><td>장비 하나</td><td>내 PC가 웹 서버 하나에 접속할 때</td></tr>
+<tr><td><b>Broadcast</b></td><td><b>같은 subnet에 있는 모두</b>. 라우터를 넘어가지 않아요</td><td>ARP request, DHCP Discover. 주소는 내 네트워크 모두를 뜻하는 255.255.255.255(limited)나, 특정 네트워크의 모두를 뜻하는 192.168.10.255(directed)를 써요</td></tr>
+<tr><td><b>Multicast</b></td><td>그 그룹에 가입한 장비들</td><td>영상 방송, OSPF 라우터끼리의 인사(224.0.0.5). 주소는 224.0.0.0~239.255.255.255를 써요</td></tr></table></div>
+<p>라우터는 broadcast를 다른 네트워크로 넘기지 않아요. 그래서 라우터의 포트마다 방송이 들리는 범위(<b>broadcast domain</b>)가 하나씩 따로 생겨요.</p>`,
 eng:['Broadcast traffic is delivered to all hosts on the local subnet and is <b>not forwarded by routers</b>.','Multicast traffic is delivered only to hosts that have joined the multicast group.']},
 
 {id:'bin',nav:'Binary',t:'2진수 변환',en:'Converting decimal and binary',
-why:`subnet mask가 어디서 network와 host를 자르는지는 <b>2진수로 봐야</b> 보여요. 시험장에선 계산기가 없으니 빨라야 해요.`,
-body:`<p>옥텟(8bit) 자리값: <code>128 64 32 16 8 4 2 1</code> (합 255)</p>
-<p><b>10진 → 2진</b>: 왼쪽부터 "뺄 수 있으면 1, 아니면 0". 168: 168−128=40 → 1, 64는 안 됨 → 0, 40−32=8 → 1, 16 안 됨 → 0, 8−8=0 → 1, 나머지 0 → <b>10101000</b>.</p>
-<p><b>2진 → 10진</b>: 1인 자리값을 더하기. 11000000 = 128+64 = 192.</p>
-<p><b>무조건 외울 마스크 값</b>(왼쪽부터 1이 연속): <code>128, 192, 224, 240, 248, 252, 254, 255</code> — 1이 1~8개.</p>
+why:`subnet mask가 IP 주소를 어디서 network와 host로 자르는지는 <b>2진수로 바꿔 봐야</b> 보여요. 시험장에는 계산기가 없어서 손으로 빨리 바꿀 수 있어야 해요.`,
+body:`<p>IP 주소의 한 칸(octet)은 8비트예요. 왼쪽부터 자리마다 값이 정해져 있어요: <code>128 64 32 16 8 4 2 1</code>. 모두 더하면 255예요.</p>
+<p><b>10진 → 2진</b>: 왼쪽 자리값부터 하나씩 빼 봐요. 뺄 수 있으면 1, 없으면 0을 적어요. 168로 해 볼게요.</p><ol><li>168에서 128을 뺄 수 있어요 → <b>1</b>, 40이 남아요.</li><li>40에서 64는 못 빼요 → <b>0</b></li><li>40에서 32를 뺄 수 있어요 → <b>1</b>, 8이 남아요.</li><li>8에서 16은 못 빼요 → <b>0</b></li><li>8에서 8을 뺄 수 있어요 → <b>1</b>, 0이 남아요.</li><li>남은 자리 세 개는 모두 0 → 답은 <b>10101000</b></li></ol>
+<p><b>2진 → 10진</b>: 1이 있는 자리의 값만 더해요. 11000000은 128 + 64 = 192예요.</p>
+<p><b>꼭 외울 mask 값</b>: <code>128, 192, 224, 240, 248, 252, 254, 255</code>. 왼쪽부터 1을 1개, 2개, 3개… 8개 채웠을 때 나오는 값이에요. mask는 1이 왼쪽부터 이어져야 해서 이 숫자들과 0만 나와요.</p>
 <div class="tbl"><table><tr><th>10진</th><th>2진</th></tr><tr><td>192</td><td>11000000</td></tr><tr><td>172</td><td>10101100</td></tr><tr><td>10</td><td>00001010</td></tr><tr><td>224</td><td>11100000</td></tr><tr><td>240</td><td>11110000</td></tr></table></div>`,
 fig:`<svg viewBox="0 0 520 150" role="img" aria-label="Binary place values"><g font-family="Red Hat Mono" font-size="14" fill="#e9eefc" text-anchor="middle">
 <g fill="#16234f" stroke="#a9c6ff">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${30+i*58}" y="30" width="54" height="34"/>`).join('')}</g>
@@ -53,14 +53,14 @@ eng:['Each octet of an IPv4 address contains <b>8 bits</b> and ranges from 0 to 
 
 {id:'mask',nav:'Subnet mask',t:'Subnet mask와 network/host',en:'Subnet masks, network and broadcast addresses',
 why:`PC가 패킷을 보낼 때 "같은 네트워크면 직접(스위치로), 아니면 gateway로" 결정해야 해요. 그 판단 기준이 subnet mask예요.`,
-body:`<p>IPv4 주소 32bit = <b>network 부분 + host 부분</b>. 경계를 정하는 게 <b>subnet mask</b>: 1 = network, 0 = host. 1은 <b>왼쪽부터 연속</b>이어야 해요(255.255.0.255 같은 건 무효).</p>
-<p><b>Prefix length</b>(slash notation) = 1의 개수: 255.255.255.0 = <b>/24</b>.</p>
+body:`<p>IPv4 주소 32비트는 앞쪽의 <b>network 부분</b>과 뒤쪽의 <b>host 부분</b>으로 나뉘어요. 어디서 나뉘는지는 <b>subnet mask</b>가 정해요. mask를 2진수로 썼을 때 1인 자리는 network, 0인 자리는 host예요. 1은 <b>왼쪽부터 끊기지 않고</b> 이어져야 해서 255.255.0.255 같은 mask는 없어요.</p>
+<p><b>Prefix length</b>는 mask에 1이 몇 개인지 슬래시로 쓴 거예요. 255.255.255.0에는 1이 24개라서 <b>/24</b>라고 써요.</p>
 <p>예: <code>192.168.10.15/24</code></p>
-<ul><li><b>Network address</b>(host 비트 전부 0): 192.168.10.<b>0</b> — host에 못 줌</li>
-<li><b>Broadcast address</b>(host 비트 전부 1): 192.168.10.<b>255</b> — host에 못 줌</li>
-<li>사용 가능 host: .1 ~ .254 → <b>2⁸ − 2 = 254</b>개</li></ul>
+<ul><li><b>Network address</b>: 192.168.10.<b>0</b>. host 비트가 모두 0인 주소예요. 네트워크 자체를 가리키는 이름이라 PC에 줄 수 없어요.</li>
+<li><b>Broadcast address</b>: 192.168.10.<b>255</b>. host 비트가 모두 1인 주소예요. 모두에게 방송할 때 쓰는 주소라 PC에 줄 수 없어요.</li>
+<li><b>PC에 줄 수 있는 주소</b>: .1부터 .254까지예요. host 비트가 8개라 주소는 256개인데, 위의 두 개를 빼서 <b>2⁸ − 2 = 254</b>개예요.</li></ul>
 <p><b>공식: 사용 가능 host 수 = 2ʰ − 2</b> (h = host 비트 수). /24 → 254, /25 → 126, /26 → 62, /30 → 2.</p>
-<p>PC 판단: 목적지와 내 주소를 같은 mask로 잘라서 network 부분이 같으면 <b>직접(ARP로 상대 MAC)</b>, 다르면 <b>default gateway로</b>(gateway의 MAC으로).</p>`,
+<p><b>PC는 보낼 때마다 이렇게 정해요.</b> 내 mask로 내 주소와 목적지 주소의 network 부분을 비교해요. 같으면 같은 네트워크에 있으니 <b>상대의 MAC 주소를 물어서 직접</b> 보내요. 다르면 밖으로 나가야 하니 <b>default gateway</b>(라우터)에게 보내요.</p>`,
 fig:`<svg viewBox="0 0 520 190" role="img" aria-label="Network and host portion"><g font-family="Red Hat Mono" font-size="13" fill="#e9eefc" text-anchor="middle">
 <text x="40" y="40" text-anchor="start" fill="#a3b2dc" font-family="Red Hat Text">IP</text><text x="40" y="80" text-anchor="start" fill="#a3b2dc" font-family="Red Hat Text">Mask</text>
 <g><rect x="90" y="22" width="300" height="28" fill="#2c62c9"/><rect x="390" y="22" width="100" height="28" fill="#0f6e56"/><text x="240" y="41">192 . 168 . 10</text><text x="440" y="41">. 15</text></g>
@@ -69,44 +69,44 @@ fig:`<svg viewBox="0 0 520 190" role="img" aria-label="Network and host portion"
 <text x="260" y="146" font-family="Red Hat Text">Network 192.168.10.0 · Hosts .1–.254 · Broadcast .255</text>
 <text x="260" y="172" fill="#f7e463" font-family="Red Hat Text">2⁸ − 2 = 254 hosts</text></g></svg>`,
 eng:['A subnet mask uses contiguous binary 1s to identify the <b>network portion</b> of an address.','The address with all host bits set to 0 is the <b>network address</b>, and all host bits set to 1 is the <b>broadcast address</b>.','The number of usable hosts in a subnet is <b>2ʰ − 2</b>, where h is the number of host bits.'],
-trap:['network·broadcast 주소를 "호스트에 줄 수 있는 주소" 보기에 섞어 내요.','host 수에서 −2를 잊지 말기.']},
+trap:['"PC에 줄 수 있는 주소는?"이라는 문제의 보기에 network address나 broadcast address를 섞어 놓아요. 먼저 그 두 개를 지우고 고르세요.','쓸 수 있는 주소 수를 구할 때 <b>2를 빼는 걸</b> 잊기 쉬워요.']},
 
 {id:'class',nav:'Classes',t:'주소 클래스',en:'Classful IPv4 addressing',
-why:`예전에는 첫 옥텟만 보고 네트워크 크기를 고정했어요(classful). 지금은 CIDR로 자유롭게 나누지만, <b>기본 mask와 범위</b>는 여전히 시험에 나와요.`,
+why:`예전에는 IP 주소의 첫 숫자만 보고 네트워크 크기가 정해졌어요. 이 방식을 classful이라고 해요. 지금은 크기를 자유롭게 정하지만, <b>등급별 첫 숫자의 범위와 기본 mask</b>는 여전히 시험에 나와요.`,
 body:`<div class="tbl"><table><tr><th>Class</th><th>첫 옥텟</th><th>앞 비트</th><th>기본 mask</th><th>네트워크당 host</th></tr>
 <tr><td><b>A</b></td><td>1–126</td><td>0</td><td>/8</td><td>16,777,214</td></tr>
 <tr><td><b>B</b></td><td>128–191</td><td>10</td><td>/16</td><td>65,534</td></tr>
 <tr><td><b>C</b></td><td>192–223</td><td>110</td><td>/24</td><td>254</td></tr>
 <tr><td><b>D</b></td><td>224–239</td><td>1110</td><td>없음</td><td><b>Multicast</b></td></tr>
 <tr><td><b>E</b></td><td>240–255</td><td>1111</td><td>없음</td><td>실험용</td></tr></table></div>
-<p><b>127</b>은 어디에도 안 들어가요: <b>127.0.0.0/8 = loopback</b>(127.0.0.1, 내 TCP/IP 스택 시험). 0.0.0.0/8 = "이 네트워크". 그래서 Class A 유효 범위가 1–126이에요.</p>`,
+<p><b>왜 A는 126까지고 B는 128부터일까요?</b> 127로 시작하는 주소는 <b>loopback</b>으로 따로 빼 뒀기 때문이에요. <code>127.0.0.1</code>에 ping을 하면 내 PC가 자기 자신에게 보내요. 내 PC의 네트워크 프로그램이 정상인지 확인할 때 써요. 0으로 시작하는 주소도 "이 네트워크"라는 특별한 뜻이라, Class A는 1~126이에요.</p>`,
 eng:['Class B addresses have a first octet from <b>128 to 191</b> and a default mask of /16.','Class D addresses, from 224 to 239, are reserved for <b>multicast</b>.','The <b>127.0.0.0/8</b> range is reserved for loopback testing.'],
-trap:['127.x.x.x는 Class A가 아니라 loopback.','경계: 126 | 128, 191 | 192, 223 | 224, 239 | 240.']},
+trap:['127로 시작하는 주소는 Class A가 아니라 <b>loopback</b>이에요. 다른 장비에 줄 수 없어요.','등급이 바뀌는 숫자를 외워 두세요. 128부터 B, 192부터 C, 224부터 D, 240부터 E예요.']},
 
 {id:'private',nav:'Private & special',t:'사설 주소와 특수 주소',en:'Private and special IPv4 addresses',
-why:`공인 IPv4가 모자라서, 회사 안에서는 <b>아무나 겹쳐 써도 되는 사설 주소</b>를 쓰고 인터넷에 나갈 때만 NAT(10장)로 바꿔요.`,
+why:`인터넷에서 쓰는 공인 IPv4 주소는 수가 모자라요. 그래서 집과 회사 안에서는 <b>다른 곳과 겹쳐도 되는 사설 주소</b>를 쓰고, 인터넷에 나갈 때만 라우터가 공인 주소로 바꿔 줘요. 이 기능이 NAT(10장)예요.`,
 body:`<div class="tbl"><table><tr><th>RFC 1918 사설</th><th>Prefix</th></tr>
 <tr><td>10.0.0.0 – 10.255.255.255</td><td><b>10.0.0.0/8</b></td></tr>
 <tr><td>172.16.0.0 – 172.31.255.255</td><td><b>172.16.0.0/12</b></td></tr>
 <tr><td>192.168.0.0 – 192.168.255.255</td><td><b>192.168.0.0/16</b></td></tr></table></div>
 <div class="tbl"><table><tr><th>특수 주소</th><th>뜻</th></tr>
-<tr><td>127.0.0.0/8</td><td>Loopback</td></tr>
-<tr><td><b>169.254.0.0/16</b></td><td><b>APIPA / link-local</b>: DHCP 서버를 못 찾은 PC가 스스로 붙임 → "DHCP 문제"의 신호</td></tr>
-<tr><td>255.255.255.255</td><td>Limited broadcast</td></tr>
-<tr><td>0.0.0.0</td><td>"주소 없음"(DHCP Discover 출발지), 0.0.0.0/0 = default route</td></tr>
-<tr><td>100.64.0.0/10</td><td>Carrier-grade NAT(통신사용)</td></tr></table></div>
-<p>주소 지정 방식: 서버·프린터·네트워크 장비 = <b>static</b>, 사용자 PC = <b>DHCP</b>.</p>`,
+<tr><td>127.0.0.0/8</td><td>Loopback. 내 장비가 자기 자신에게 보내는 주소</td></tr>
+<tr><td><b>169.254.0.0/16</b></td><td><b>APIPA / link-local</b>. PC가 DHCP 서버에서 주소를 못 받으면 스스로 임시로 붙여요. PC에 이 주소가 보이면 DHCP 쪽을 확인하세요</td></tr>
+<tr><td>255.255.255.255</td><td>Limited broadcast. 내가 있는 네트워크의 모두에게 보내요</td></tr>
+<tr><td>0.0.0.0</td><td>"아직 주소가 없어요"라는 뜻. PC가 DHCP로 주소를 요청할 때 보낸 사람 칸에 써요. 라우터에서 0.0.0.0/0이라고 쓰면 "모든 곳"이라는 뜻이에요</td></tr>
+<tr><td>100.64.0.0/10</td><td>통신사가 여러 고객을 공인 주소 하나로 묶을 때 쓰는 주소(carrier-grade NAT)</td></tr></table></div>
+<p>서버, 프린터, 라우터는 주소가 바뀌면 다른 사람이 찾을 수 없으니 IP를 <b>직접 넣어요(static)</b>. 직원 PC는 수가 많고 자주 옮겨 다니니 <b>DHCP로 자동으로</b> 받아요.</p>`,
 eng:['RFC 1918 private ranges are <b>10.0.0.0/8</b>, <b>172.16.0.0/12</b> and <b>192.168.0.0/16</b>.','A host that assigns itself an address in <b>169.254.0.0/16</b> failed to reach a DHCP server.','Private addresses are not routed on the public internet.'],
-trap:['172.32.x.x는 사설이 아니에요(16–31만).','169.254.x.x는 RFC 1918 사설 주소가 아니라 APIPA.']}
+trap:['172로 시작한다고 모두 사설 주소는 아니에요. <b>172.16~172.31</b>만 사설이라 172.32.x.x는 공인 주소예요.','169.254.x.x는 회사에서 골라 쓰는 사설 주소(RFC 1918)가 아니에요. DHCP에 실패했을 때 PC가 스스로 붙인 주소예요.']}
 ]
 ###SUM
-['IP = connectionless. TTL은 홉마다 −1, 0이면 폐기. Protocol 1 ICMP·6 TCP·17 UDP.','Broadcast는 라우터를 넘지 않음 → 라우터 인터페이스마다 broadcast domain.','자리값 128 64 32 16 8 4 2 1, 마스크 값 128·192·224·240·248·252·254·255.','host 비트 전부 0 = network, 전부 1 = broadcast. 사용 가능 host = 2ʰ − 2.','A 1–126 /8, B 128–191 /16, C 192–223 /24, D 224–239 multicast, E 240+. 127 = loopback.','사설: 10/8, 172.16/12(16–31), 192.168/16. 169.254 = APIPA(DHCP 실패).']
+['IP는 미리 연결을 맺지 않고 보내요. TTL은 라우터를 지날 때마다 1씩 줄고, 0이 되면 패킷이 버려져요. Protocol 번호는 ICMP가 1, TCP가 6, UDP가 17이에요.','라우터는 broadcast를 넘기지 않아요. 그래서 라우터 포트마다 broadcast domain이 나뉘어요.','2진수 자리값은 128, 64, 32, 16, 8, 4, 2, 1이에요. mask에 나오는 숫자는 128, 192, 224, 240, 248, 252, 254, 255뿐이에요.','host 비트가 전부 0이면 network 주소, 전부 1이면 broadcast 주소예요. 이 둘을 빼니까 쓸 수 있는 host 수는 2ʰ − 2예요.','첫 숫자가 1~126이면 Class A(/8), 128~191이면 B(/16), 192~223이면 C(/24), 224~239면 multicast예요. 127은 자기 자신이에요.','사설 주소는 10.0.0.0/8, 172.16.0.0~172.31.255.255, 192.168.0.0/16이에요. 169.254로 시작하면 DHCP 서버를 못 찾은 거예요.']
 ###QZ
 {
-l3:[["What happens when the TTL of an IPv4 packet reaches zero?",["The router resets it to 255","The packet is discarded","The packet is sent to the default gateway","The packet is fragmented"],1,"TTL은 홉마다 1씩 줄고 0이 되면 라우터가 버려요(ICMP Time Exceeded를 돌려보냄). 루프 방지 장치예요."]],
-cast:[["Which statement about broadcast traffic is true?",["Routers forward broadcasts by default","Broadcasts are delivered to all hosts on the local subnet","Broadcasts use the 224.0.0.0/4 range","Only switches can send broadcasts"],1,"broadcast는 같은 subnet의 모두에게 가고 라우터는 넘기지 않아요. 224.0.0.0/4는 multicast."]],
-bin:[["What is the binary value of 172?",["10101100","10110100","11001010","10101010"],0,"128+32+8+4 = 172 → 10101100."]],
-mask:[["Which address can be assigned to a host in 10.5.5.0/24?",["10.5.5.0","10.5.5.255","10.5.5.254","10.5.6.1"],2,".0은 network, .255는 broadcast, 10.5.6.1은 다른 subnet이에요."],["How many usable hosts does a /25 subnet provide?",["126","128","254","62"],0,"host 비트 7 → 2⁷ − 2 = 126."]],
-class:[["What is the default subnet mask of 150.20.4.9?",["255.0.0.0","255.255.0.0","255.255.255.0","No default mask"],1,"첫 옥텟 150은 128–191 → Class B → /16."]],
-private:[["Which address is an RFC 1918 private address?",["172.32.1.1","192.169.1.1","172.20.5.5","169.254.1.1"],2,"사설 범위는 10/8, 172.16–172.31, 192.168/16이에요. 169.254는 APIPA."],["A PC shows the address 169.254.33.7. What is the most likely cause?",["The PC has a static address","The PC could not reach a DHCP server","The PC is using NAT","The PC is a loopback interface"],1,"169.254.x.x는 DHCP 서버를 못 찾아 스스로 붙인 APIPA 주소예요."]]
+l3:[["What happens when the TTL of an IPv4 packet reaches zero?",["The router resets it to 255","The packet is discarded","The packet is sent to the default gateway","The packet is fragmented"],1,"TTL은 라우터를 하나 지날 때마다 1씩 줄어요. 0이 되면 라우터가 패킷을 버리고, 보낸 장비에게 ICMP Time Exceeded로 알려 줘요. 길이 잘못돼 같은 곳을 도는 패킷이 영원히 남지 않게 해 줘요."]],
+cast:[["Which statement about broadcast traffic is true?",["Routers forward broadcasts by default","Broadcasts are delivered to all hosts on the local subnet","Broadcasts use the 224.0.0.0/4 range","Only switches can send broadcasts"],1,"broadcast는 같은 subnet의 모두에게 가고 라우터는 넘기지 않아요. 224.0.0.0/4는 그룹에게만 보내는 multicast 주소예요."]],
+bin:[["What is the binary value of 172?",["10101100","10110100","11001010","10101010"],0,"172는 128 + 32 + 8 + 4예요. 이 네 자리에 1을, 나머지 자리에 0을 적으면 10101100이에요."]],
+mask:[["Which address can be assigned to a host in 10.5.5.0/24?",["10.5.5.0","10.5.5.255","10.5.5.254","10.5.6.1"],2,"10.5.5.0은 네트워크 자체의 주소이고 10.5.5.255는 broadcast 주소라 장비에 줄 수 없어요. 10.5.6.1은 다른 subnet의 주소예요."],["How many usable hosts does a /25 subnet provide?",["126","128","254","62"],0,"/25면 host 비트가 32 − 25 = 7개 남아요. 2⁷은 128이고, network 주소와 broadcast 주소 두 개를 빼면 126개예요."]],
+class:[["What is the default subnet mask of 150.20.4.9?",["255.0.0.0","255.255.0.0","255.255.255.0","No default mask"],1,"첫 숫자 150은 128~191 사이라 Class B예요. Class B의 기본 mask는 /16, 곧 255.255.0.0이에요."]],
+private:[["Which address is an RFC 1918 private address?",["172.32.1.1","192.169.1.1","172.20.5.5","169.254.1.1"],2,"사설 주소는 10으로 시작하거나, 172.16~172.31로 시작하거나, 192.168로 시작해요. 172.20은 이 안에 들어가요. 169.254로 시작하면 DHCP 서버를 못 찾았을 때 붙는 APIPA예요."],["A PC shows the address 169.254.33.7. What is the most likely cause?",["The PC has a static address","The PC could not reach a DHCP server","The PC is using NAT","The PC is a loopback interface"],1,"169.254.x.x는 DHCP 서버를 못 찾아 스스로 붙인 APIPA 주소예요."]]
 }

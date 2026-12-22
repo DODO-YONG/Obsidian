@@ -18,11 +18,11 @@ https://claude.ai/artifact/SbPfCDLaQmHoW6jzvoeViv
 [
 {id:'dns',nav:'DNS',t:'DNS: 이름을 IP로',en:'DNS name resolution',
 why:`사람은 <code>www.cisco.com</code>을 기억하지만 패킷에는 IP 주소가 들어가야 해요. 그 번역을 DNS가 해요.`,
-body:`<ul><li>PC가 <b>DNS server</b>(보통 회사 내부 DNS)에 "www.cisco.com의 IP?"를 물어요. 내부 DNS가 모르면 인터넷의 다른 DNS에 물어 대신 답해요(recursive).</li>
-<li><b>UDP 53</b>(응답이 크거나 zone transfer는 TCP 53).</li>
-<li>레코드: <b>A</b>(이름→IPv4), <b>AAAA</b>(→IPv6), <b>CNAME</b>(별칭), <b>MX</b>(메일 서버), <b>PTR</b>(IP→이름), NS.</li>
-<li>PC에서 확인: <code>nslookup www.cisco.com</code>, 캐시 비우기 <code>ipconfig /flushdns</code>.</li></ul>
-<p><b>라우터의 DNS</b>: <code>ip name-server</code>(물어볼 서버), <code>ip domain-lookup</code>(기본 켜짐 — 오타 명령을 이름으로 보고 조회하느라 멈추는 게 귀찮아서 <code>no ip domain-lookup</code>을 많이 써요), <code>ip host</code>(라우터 안의 고정 이름표), <code>ip domain-name</code>.</p>`,
+body:`<ul><li>PC가 <b>DNS server</b>에게 "www.cisco.com의 IP 주소가 뭐예요?" 하고 물어요. 회사에서는 보통 회사 안의 DNS 서버에 물어요. 그 서버도 모르면 인터넷의 다른 DNS 서버들에게 대신 물어보고 답을 가져다줘요(<b>recursive</b>).</li>
+<li>보통 <b>UDP 53</b>을 써요. 대답이 너무 크거나, DNS 서버끼리 목록 전체를 복사할 때(zone transfer)는 <b>TCP 53</b>을 써요.</li>
+<li>DNS 서버에 적힌 정보 한 줄을 <b>record</b>라고 해요. <b>A</b>는 이름의 IPv4 주소, <b>AAAA</b>는 IPv6 주소, <b>CNAME</b>은 다른 이름(별명), <b>MX</b>는 메일을 받는 서버, <b>PTR</b>은 거꾸로 IP에서 이름을 찾을 때, <b>NS</b>는 그 도메인을 맡은 DNS 서버예요.</li>
+<li>PC에서 <code>nslookup www.cisco.com</code>을 치면 DNS가 알려 주는 IP를 볼 수 있어요. PC가 기억하던 옛날 답을 지우려면 <code>ipconfig /flushdns</code>를 쳐요.</li></ul>
+<p><b>라우터에서 쓰는 DNS 명령</b></p><ul><li><code>ip name-server</code>: 라우터가 이름을 물어볼 DNS 서버를 정해요.</li><li><code>no ip domain-lookup</code>: 명령을 잘못 치면 라우터는 그걸 사이트 이름으로 알고 DNS에 물어보느라 한참 멈춰요. 이 명령으로 끄면 멈추지 않아요.</li><li><code>ip host</code>: 이름과 IP를 라우터 안에 직접 적어 둬요. DNS 서버가 없어도 이름을 쓸 수 있어요.</li><li><code>ip domain-name</code>: 이 라우터가 속한 도메인 이름을 정해요. SSH를 켤 때도 필요해요.</li></ul>`,
 eng:['DNS resolves a <b>fully qualified domain name</b> to an IP address, typically over UDP port 53.','An <b>A record</b> maps a name to an IPv4 address, and an <b>AAAA record</b> maps it to an IPv6 address.','The <b>ip name-server</b> command specifies the DNS server that the router queries.'],
 cfg:`R1(config)# ip name-server 10.10.100.10
 R1(config)# ip domain-name corp.local
@@ -33,30 +33,30 @@ PC> nslookup www.cisco.com`},
 
 {id:'arp',nav:'ARP',t:'ARP: IP를 MAC으로',en:'ARP for local and remote destinations',
 why:`IP를 알아도 Ethernet frame을 만들려면 <b>다음에 받을 장비의 MAC</b>이 필요해요. 그걸 묻는 게 ARP예요.`,
-body:`<ul><li><b>ARP request</b> = <b>broadcast</b>(FFFF.FFFF.FFFF): "10.10.10.1 가진 분 MAC 알려 주세요"</li>
-<li><b>ARP reply</b> = <b>unicast</b>: "그게 나, 내 MAC은 …"</li>
-<li>답은 <b>ARP cache</b>에 저장(Cisco 기본 4시간, Windows는 몇 분).</li></ul>
-<p><b>핵심 규칙</b> — PC는 mask로 목적지가 같은 subnet인지 먼저 판단해요.</p>
-<ul><li><b>같은 subnet</b> → 목적지 PC의 MAC을 ARP</li>
-<li><b>다른 subnet</b> → <b>default gateway의 MAC</b>을 ARP (목적지 PC의 MAC이 아님!)</li></ul>
-<p>gateway가 틀리게 설정되면 같은 subnet은 되는데 다른 subnet만 안 되는 증상이 나와요.</p>`,
+body:`<ul><li><b>ARP request</b>: 누가 그 IP를 쓰는지 모르니까 <b>모두에게(broadcast)</b> 물어요. "10.10.10.1 쓰는 분, MAC 주소 알려 주세요."</li>
+<li><b>ARP reply</b>: 그 IP를 쓰는 장비가 <b>물어본 장비에게만(unicast)</b> 대답해요. "저예요. 제 MAC은 이거예요."</li>
+<li>매번 묻지 않으려고 대답을 <b>ARP cache</b>에 적어 둬요. Cisco 장비는 보통 4시간, Windows PC는 몇 분 동안 기억해요.</li></ul>
+<p><b>누구의 MAC을 물어볼까요?</b> PC는 먼저 subnet mask로 목적지가 나와 같은 네트워크에 있는지 확인해요.</p>
+<ul><li><b>같은 네트워크면</b> 상대에게 직접 보낼 수 있으니 <b>상대 PC의 MAC</b>을 물어요.</li>
+<li><b>다른 네트워크면</b> 라우터에게 맡겨야 하니 <b>default gateway의 MAC</b>을 물어요. ARP 질문은 라우터를 넘어가지 못해서, 멀리 있는 상대의 MAC은 물어볼 수도 없고 알 필요도 없어요.</li></ul>
+<p>PC에 gateway 주소를 잘못 넣으면, 옆 PC와는 통신이 되는데 인터넷이나 다른 네트워크에는 못 가요.</p>`,
 eng:['An ARP request is sent as a <b>broadcast</b>, and the ARP reply is sent as a <b>unicast</b>.','When the destination is on a different subnet, the host sends an ARP request for its <b>default gateway</b>.'],
 ver:`R1# show ip arp
 Protocol  Address      Age (min)  Hardware Addr   Type  Interface
 Internet  10.10.10.10        3    1111.2222.3333  ARPA  Gi0/0
 R1# clear arp-cache
 PC> arp -a`,
-trap:['다른 subnet으로 보낼 때 ARP 대상 = <b>gateway</b>. 보기에 "목적지 호스트의 MAC"이 함정.']},
+trap:['PC가 다른 네트워크의 서버로 보낼 때 ARP로 묻는 건 서버의 MAC이 아니라 <b>gateway의 MAC</b>이에요. 보기에 "destination host의 MAC"이 꼭 섞여 나와요.']},
 
 {id:'life',nav:'Life of a packet',t:'패킷의 일생',en:'Following a packet end to end',
-why:`이 흐름 하나를 이해하면 L2·L3의 역할 분담이 한 번에 정리돼요. 시험의 "이 구간에서 목적지 MAC은?" 문제가 바로 이거예요.`,
-body:`<p>PC-A(10.10.10.10, GW .1)가 다른 네트워크의 Web 서버(10.10.12.10)에 접속:</p>
-<ol><li>이름을 몰라 DNS 질의부터(DNS도 다른 subnet이면 gateway ARP 후 전송).</li>
-<li>답을 받아 HTTP 패킷 작성: <b>dst IP = 서버</b>, <b>dst MAC = R1(gateway)</b>.</li>
-<li>스위치는 MAC table을 보고 R1 포트로만 전달(처음엔 flood하면서 학습).</li>
-<li><b>R1</b>: frame을 벗기고 IP를 봄 → routing table에서 10.10.12.0/24의 next hop = R2 → R2 MAC을 ARP → <b>새 frame</b>(src MAC = R1 출구, dst MAC = R2)으로 감싸고 <b>TTL −1</b>.</li>
-<li><b>R2</b>: 목적지 네트워크가 직접 연결 → 서버 MAC을 ARP → 서버로.</li>
-<li>응답은 반대로. 이제 ARP·MAC table이 채워져서 이후 패킷은 바로 흘러요.</li></ol>
+why:`이 흐름을 이해하면 MAC 주소와 IP 주소가 왜 둘 다 필요한지 알 수 있어요. 시험에는 "R1과 R2 사이를 지날 때 destination MAC은 누구 것이냐"처럼 나와요.`,
+body:`<p>PC-A(10.10.10.10, gateway는 10.10.10.1)가 다른 네트워크에 있는 웹 서버(10.10.12.10)에 접속하는 과정이에요.</p>
+<ol><li>PC는 사이트 이름만 알고 IP는 몰라요. 그래서 DNS 서버에 먼저 물어요. DNS 서버도 다른 네트워크에 있으면, gateway의 MAC을 ARP로 알아낸 뒤 gateway를 통해 물어요.</li>
+<li>서버의 IP를 알아냈으니 데이터를 만들어요. <b>받는 IP에는 서버</b>를, <b>받는 MAC에는 R1(gateway)</b>을 적어요. 최종 목적지는 서버지만, 바로 다음에 받을 장비는 R1이니까요.</li>
+<li>스위치는 받는 MAC을 보고 R1이 연결된 포트로 보내요.</li>
+<li><b>R1</b>은 겉의 frame을 벗기고 안에 적힌 받는 IP를 봐요. routing table을 찾아보니 다음에 R2에게 줘야 해요. 그래서 <b>새 frame</b>으로 다시 싸면서 보내는 MAC에는 자기(R1)를, 받는 MAC에는 R2를 적어요. 이때 <b>TTL도 1 줄여요</b>.</li>
+<li><b>R2</b>는 서버가 있는 네트워크에 바로 연결돼 있어요. 서버의 MAC을 ARP로 물어서 받는 MAC에 적고 서버로 보내요.</li>
+<li>서버의 대답은 거꾸로 돌아와요. 이제 장비들이 서로의 MAC을 알고 있어서, 다음 데이터부터는 다시 묻지 않고 바로 보내요.</li></ol>
 <p><b>핵심 원리</b>: 라우터를 지날 때마다 <b>MAC(L2)은 새로 써지고</b>, <b>IP(L3)는 처음부터 끝까지 그대로</b>예요(NAT가 없을 때). MAC은 "다음 한 칸", IP는 "최종 목적지".</p>`,
 fig:`<svg viewBox="0 0 520 250" role="img" aria-label="Hop by hop"><g font-family="Red Hat Text" font-size="12" fill="#e9eefc" text-anchor="middle">
 <g><rect x="10" y="20" width="80" height="34" rx="6" fill="#1b2a55" stroke="#a9c6ff"/><text x="50" y="41">PC-A</text><rect x="160" y="20" width="80" height="34" rx="16" fill="#2c62c9"/><text x="200" y="41">R1</text><rect x="300" y="20" width="80" height="34" rx="16" fill="#2c62c9"/><text x="340" y="41">R2</text><rect x="430" y="20" width="80" height="34" rx="6" fill="#1b2a55" stroke="#a9c6ff"/><text x="470" y="41">Server</text></g>
@@ -66,29 +66,29 @@ fig:`<svg viewBox="0 0 520 250" role="img" aria-label="Hop by hop"><g font-famil
 <rect x="365" y="80" width="140" height="60" rx="6" fill="#0f2a33" stroke="#4fc1c6"/><text x="435" y="100" fill="#4fc1c6">MAC R2 → Server</text><text x="435" y="122" fill="#f7e463">IP A → Server</text></g>
 <text x="260" y="178" fill="#4fc1c6">MAC: 구간마다 바뀜 (다음 한 칸)</text><text x="260" y="202" fill="#f7e463">IP: 끝까지 그대로 (최종 목적지)</text><text x="260" y="228" fill="#a3b2dc">라우터마다 TTL −1</text></g></svg>`,
 eng:['As a packet is routed, the <b>source and destination MAC addresses change at each hop</b>, while the source and destination IP addresses remain the same.','A router decrements the <b>TTL</b> and rebuilds the Layer 2 header before forwarding the packet.'],
-trap:['"R1→R2 구간의 destination MAC" = <b>R2 인터페이스 MAC</b>.','NAT가 없으면 IP는 절대 안 바뀌어요.']},
+trap:['R1에서 R2로 가는 동안의 destination MAC은 서버가 아니라 <b>R2의 MAC</b>이에요. MAC은 항상 바로 다음에 받을 장비를 가리켜요.','중간에 NAT를 하는 장비가 없으면 보내는 IP와 받는 IP는 처음부터 끝까지 <b>바뀌지 않아요</b>.']},
 
 {id:'method',nav:'Methodology',t:'트러블슈팅 방법론',en:'The Cisco troubleshooting methodology',
-why:`아무 데나 만져 보면 시간도 오래 걸리고 새 문제를 만들어요. 순서 있게 범위를 좁혀야 해요.`,
-body:`<ol><li><b>Define</b> the problem — 증상을 정확히</li><li><b>Gather</b> information — show 명령, 로그, 사용자 인터뷰</li><li><b>Analyze</b> information</li><li><b>Eliminate</b> potential causes</li><li><b>Propose</b> a hypothesis</li><li><b>Test</b> the hypothesis — 틀리면 4~5로</li><li><b>Solve</b> and <b>document</b> the solution</li></ol>
+why:`원인도 모르고 설정을 이것저것 바꾸면 시간도 오래 걸리고 멀쩡하던 것까지 고장 낼 수 있어요. 정해진 순서로 범위를 좁혀 가야 해요.`,
+body:`<ol><li><b>Define</b> the problem: 누가, 언제부터, 무엇이 안 되는지 정확히 확인해요.</li><li><b>Gather</b> information: 사용자에게 묻고, 로그와 show 명령의 결과를 모아요.</li><li><b>Analyze</b> information: 모은 정보를 정상일 때와 비교해요.</li><li><b>Eliminate</b> potential causes: 원인이 아닌 것을 하나씩 지워요.</li><li><b>Propose</b> a hypothesis: "이게 원인인 것 같다"를 하나 정해요.</li><li><b>Test</b> the hypothesis: 정말 그런지 시험해요. 틀렸으면 4번으로 돌아가요.</li><li><b>Solve</b> and <b>document</b>: 고치고, 무엇을 어떻게 고쳤는지 적어 둬요.</li></ol>
 <div class="tbl"><table><tr><th>접근법</th><th>방법</th><th>언제</th></tr>
-<tr><td><b>Top-down</b></td><td>L7부터 아래로</td><td>앱 문제 의심</td></tr>
-<tr><td><b>Bottom-up</b></td><td>L1(케이블)부터 위로</td><td>물리 문제 의심, 가장 꼼꼼(느림)</td></tr>
-<tr><td><b>Divide and conquer</b></td><td>중간(보통 <b>L3 ping</b>)부터 결과에 따라 위/아래</td><td>가장 흔하고 빠름</td></tr>
-<tr><td><b>Follow the traffic path</b></td><td>출발지→목적지 경로를 따라 장비마다</td><td>여러 장비를 거칠 때</td></tr>
-<tr><td><b>Compare configurations</b></td><td>잘 되는 장비와 비교</td><td>비슷한 장비가 있을 때</td></tr>
-<tr><td><b>Swap components</b></td><td>부품·케이블 교체</td><td>하드웨어 의심</td></tr></table></div>`,
+<tr><td><b>Top-down</b></td><td>앱(L7)부터 확인하고 아래 계층으로 내려가요</td><td>다른 건 다 되는데 앱 하나만 안 될 때</td></tr>
+<tr><td><b>Bottom-up</b></td><td>케이블(L1)부터 확인하고 위로 올라가요</td><td>케이블이나 장비 고장이 의심될 때. 하나씩 다 보니까 꼼꼼하지만 느려요</td></tr>
+<tr><td><b>Divide and conquer</b></td><td>가운데인 L3부터 봐요. 보통 <b>ping</b>을 해 보고, 되면 위 계층을, 안 되면 아래 계층을 확인해요</td><td>어디가 문제인지 전혀 모를 때. 절반을 한 번에 지울 수 있어서 빨라요</td></tr>
+<tr><td><b>Follow the traffic path</b></td><td>데이터가 지나가는 순서대로 장비를 하나씩 확인해요</td><td>라우터와 스위치를 여러 대 거쳐 갈 때</td></tr>
+<tr><td><b>Compare configurations</b></td><td>정상인 장비의 설정과 고장 난 장비의 설정을 비교해요</td><td>같은 역할을 하는 정상 장비가 있을 때</td></tr>
+<tr><td><b>Swap components</b></td><td>케이블이나 부품을 정상인 것으로 바꿔 껴 봐요</td><td>부품이 고장 난 것 같을 때</td></tr></table></div>`,
 eng:['The <b>divide-and-conquer</b> approach usually starts at the network layer with a ping test.','The <b>bottom-up</b> approach starts with the physical layer.']},
 
 {id:'tools',nav:'ping·traceroute',t:'ping·traceroute·telnet',en:'Connectivity tools',
 why:`"어디까지는 가고 어디서 끊기나"를 찾는 도구예요. 출력 기호를 읽을 줄 알아야 해요.`,
-body:`<p><b>ping</b> = ICMP Echo Request / Echo Reply. L3 도달성 확인.</p>
-<div class="tbl"><table><tr><th>기호 (Cisco)</th><th>뜻</th></tr><tr><td><code>!</code></td><td>응답 받음</td></tr><tr><td><code>.</code></td><td>시간 초과(응답 없음)</td></tr><tr><td><code>U</code></td><td><b>Destination unreachable</b>: 어느 라우터가 "갈 길 없음/ACL로 막힘"이라고 알려 옴</td></tr><tr><td><code>Q</code> / <code>M</code></td><td>혼잡 / fragmentation 필요</td></tr></table></div>
-<p>첫 ping이 <code>.!!!!</code>(80%)인 건 정상: 첫 패킷이 <b>ARP를 기다리다</b> timeout.</p>
-<p><b>Extended ping</b>: 라우터가 보내는 ping의 출발지는 <b>나가는 인터페이스 IP</b>예요. 그래서 라우터에서는 되는데 뒤의 PC는 안 되는 경우가 있어요(상대에게 PC 네트워크로 돌아오는 길이 없음). <code>ping 10.1.2.10 source 10.0.1.1</code>로 PC 입장을 흉내 내요.</p>
-<p><b>traceroute</b>: TTL을 1, 2, 3…으로 늘려 보내 각 라우터가 돌려주는 <b>ICMP Time Exceeded</b>로 경로를 보여 줘요. <code>* * *</code> = 응답 없는 홉. <b>마지막으로 응답한 홉 다음</b>부터 조사. (Windows는 <code>tracert</code>)</p>
-<p><b>telnet IP port</b>: 그 TCP 포트가 열려 있는지(예: 80, 443). ping은 되는데 웹이 안 되면 L4 이상(서비스·ACL) 문제.</p>
-<p>빠른 판정: IP로 ping 됨 + 이름으로 안 됨 = <b>DNS</b>. 같은 subnet 됨 + 다른 subnet 안 됨 = <b>gateway·routing</b>.</p>`,
+body:`<p><b>ping</b>은 상대에게 "들려요?"(ICMP Echo Request)를 보내고 "들려요!"(Echo Reply)가 돌아오는지 봐요. 돌아오면 IP로 서로 오갈 수 있다는 뜻이에요.</p>
+<div class="tbl"><table><tr><th>기호 (Cisco)</th><th>뜻</th></tr><tr><td><code>!</code></td><td>대답이 왔어요</td></tr><tr><td><code>.</code></td><td>2초를 기다려도 대답이 없어요(timeout). 이유는 알 수 없어요</td></tr><tr><td><code>U</code></td><td><b>Destination unreachable</b>. 중간의 라우터가 "거기로 가는 길이 없어요"나 "여기서 막혔어요"라고 알려 줬어요</td></tr><tr><td><code>Q</code> / <code>M</code></td><td>Q는 상대나 중간 장비가 너무 바쁘다는 뜻, M은 패킷이 너무 커서 나눠야 하는데 나눌 수 없다는 뜻이에요</td></tr></table></div>
+<p>처음 ping을 했을 때 <code>.!!!!</code>처럼 첫 번째만 실패하는 건 고장이 아니에요. 상대의 MAC을 <b>ARP로 알아내는 동안</b> 첫 패킷이 시간을 넘긴 거예요.</p>
+<p><b>Extended ping</b>은 출발지 주소를 정해서 하는 ping이에요. 라우터에서 그냥 ping을 하면 출발지가 <b>라우터가 데이터를 내보내는 포트의 IP</b>가 돼요. 그래서 라우터에서는 ping이 되는데, 라우터 뒤의 PC에서는 안 될 때가 있어요. 상대가 라우터에게 대답하는 길은 알지만, PC가 있는 네트워크로 돌아오는 길은 모르는 거예요. <code>ping 10.1.2.10 source 10.0.1.1</code>처럼 PC 쪽 포트의 주소를 출발지로 쓰면 PC에서 보낸 것과 같은 조건으로 시험할 수 있어요.</p>
+<p><b>traceroute</b>는 지나가는 라우터를 순서대로 보여 줘요. 먼저 TTL을 1로 보내면 첫 번째 라우터에서 0이 돼 버려지고, 그 라우터가 "여기서 버렸어요"(<b>ICMP Time Exceeded</b>)라고 알려 줘요. TTL을 2, 3으로 늘리면 두 번째, 세 번째 라우터가 차례로 대답해요.</p><p><code>* * *</code>는 그 자리에서 대답이 없다는 뜻이에요. 그 뒤로도 계속 *만 나오면 <b>마지막으로 대답한 라우터와 그다음 장비 사이</b>부터 확인해요. Windows에서는 <code>tracert</code>라고 쳐요.</p>
+<p><b>telnet IP port</b>는 그 서버의 특정 TCP 포트가 열려 있는지 확인해요. 예를 들어 <code>telnet 10.1.2.10 443</code>이 연결되면 웹 서비스가 켜져 있는 거예요. ping은 되는데 웹만 안 되면 길은 정상이니, 서버 프로그램이 꺼졌거나 ACL이 그 포트를 막았는지 봐요.</p>
+<p><b>증상으로 빨리 찾기</b>: IP로는 ping이 되는데 이름으로 안 되면 <b>DNS</b>를 확인해요. 옆 PC와는 되는데 다른 네트워크만 안 되면 <b>gateway 설정이나 라우터의 길</b>을 확인해요.</p>`,
 eng:['The <b>U</b> character in ping output indicates that a destination unreachable message was received.','An <b>extended ping</b> lets you specify the source address to test the return path.','<b>traceroute</b> uses increasing TTL values to identify each hop along the path.'],
 ver:`R1# ping 10.1.2.10 source 10.0.1.1
 Sending 5, 100-byte ICMP Echos to 10.1.2.10, timeout is 2 seconds:
@@ -98,15 +98,15 @@ R1# traceroute 10.1.2.10
   1 10.0.0.2 4 msec
   2 10.1.0.1 8 msec
   3  *  *  *`,
-trap:['<code>.</code>(timeout)과 <code>U</code>(unreachable 통지) 구별.','라우터 ping 성공 ≠ PC 통신 성공 → source 지정.']}
+trap:['<code>.</code>은 아무 대답도 없는 것이고, <code>U</code>는 중간의 라우터가 "못 가요"라고 <b>대답해 준</b> 거예요.','라우터에서 ping이 된다고 그 뒤의 PC도 된다는 뜻은 아니에요. PC 쪽 주소를 <code>source</code>로 지정해서 다시 확인하세요.']}
 ]
 ###SUM
-['DNS: 이름→IP, UDP 53(TCP도). A=IPv4, AAAA=IPv6. 라우터: ip name-server, no ip domain-lookup.','ARP request = broadcast, reply = unicast. 다른 subnet이면 gateway MAC을 ARP.','라우터마다 MAC은 새로, IP는 그대로, TTL −1.','방법론: define → gather → analyze → eliminate → propose → test → solve·document. divide and conquer = L3부터.','ping ! 성공 · . timeout · U unreachable. extended ping으로 source 지정. traceroute = TTL 증가.']
+['DNS는 사이트 이름을 IP 주소로 바꿔 줘요. 보통 UDP 53번을 쓰고 TCP 53번도 써요. A record는 IPv4, AAAA record는 IPv6 주소예요.','ARP 질문은 모두에게(broadcast), 대답은 물어본 장비에게만(unicast) 가요. 상대가 다른 네트워크에 있으면 gateway의 MAC을 물어요.','라우터를 지날 때마다 MAC 주소는 새로 바뀌고 TTL은 1 줄어요. IP 주소는 그대로예요.','고장은 정해진 순서로 찾아요. 문제를 정확히 확인하고, 정보를 모아 분석하고, 원인이 아닌 것을 지우고, 추측하고, 시험하고, 고친 뒤 기록해요.','ping에서 느낌표는 성공, 점은 대답 없음, U는 라우터가 못 간다고 알려 준 거예요. traceroute는 TTL을 1씩 늘려 지나가는 라우터를 보여 줘요.']
 ###QZ
 {
-dns:[["Users can ping a server by IP address but not by its name. What is the most likely problem?",["A missing default route","DNS resolution","A duplex mismatch","An ACL blocking ICMP"],1,"IP로는 되는데 이름으로 안 되면 이름 해석(DNS) 문제예요."]],
-arp:[["Host A (10.1.1.10/24, gateway 10.1.1.1) sends a packet to 10.2.2.20. For which IP address does Host A send an ARP request?",["10.2.2.20","10.1.1.1","10.1.1.255","255.255.255.255"],1,"목적지가 다른 subnet이므로 gateway(10.1.1.1)의 MAC을 ARP해요."],["How is an ARP reply sent?",["As a broadcast","As a unicast","As a multicast","It is not sent"],1,"ARP request는 broadcast, reply는 요청한 장비에게 unicast예요."]],
-life:[["As a packet crosses a router, which addresses change?",["The source and destination IP addresses","The source and destination MAC addresses","Only the destination IP address","No addresses change"],1,"라우터는 L2 헤더를 새로 만들어 MAC이 바뀌어요. IP는 NAT가 없으면 그대로."]],
-method:[["Which troubleshooting approach starts by testing Layer 3 connectivity with ping and then moves up or down?",["Top-down","Bottom-up","Divide and conquer","Swap components"],2,"divide and conquer는 보통 L3(ping)에서 시작해 결과에 따라 위아래로 좁혀요."]],
-tools:[["What does the U character in Cisco ping output mean?",["The ping succeeded","The request timed out","A destination unreachable message was received","The interface is down"],2,"U = ICMP unreachable 수신. 시간 초과는 '.', 성공은 '!'."],["A ping from R1 to a remote PC succeeds, but hosts on R1's LAN cannot reach it. Which test best reproduces the hosts' view?",["traceroute from R1","ping with a LAN source address","show ip arp","ping with repeat 100"],1,"라우터 ping의 출발지는 나가는 인터페이스 IP라서, LAN 주소를 source로 지정해야 돌아오는 경로까지 시험돼요."]]
+dns:[["Users can ping a server by IP address but not by its name. What is the most likely problem?",["A missing default route","DNS resolution","A duplex mismatch","An ACL blocking ICMP"],1,"IP로 ping이 되니까 서버까지 가는 길은 정상이에요. 이름을 IP로 바꿔 주는 DNS에 문제가 있어요."]],
+arp:[["Host A (10.1.1.10/24, gateway 10.1.1.1) sends a packet to 10.2.2.20. For which IP address does Host A send an ARP request?",["10.2.2.20","10.1.1.1","10.1.1.255","255.255.255.255"],1,"10.2.2.20은 다른 네트워크에 있어서 라우터에게 맡겨야 해요. 그래서 gateway인 10.1.1.1의 MAC을 ARP로 물어요."],["How is an ARP reply sent?",["As a broadcast","As a unicast","As a multicast","It is not sent"],1,"질문(request)은 누가 그 IP를 쓰는지 몰라서 모두에게 보내요(broadcast). 대답(reply)은 물어본 장비에게만 보내면 되니까 unicast예요."]],
+life:[["As a packet crosses a router, which addresses change?",["The source and destination IP addresses","The source and destination MAC addresses","Only the destination IP address","No addresses change"],1,"라우터는 frame을 새로 싸면서 보내는 MAC과 받는 MAC을 모두 바꿔요. IP 주소는 NAT를 하지 않으면 끝까지 그대로예요."]],
+method:[["Which troubleshooting approach starts by testing Layer 3 connectivity with ping and then moves up or down?",["Top-down","Bottom-up","Divide and conquer","Swap components"],2,"가운데인 Layer 3부터 ping으로 확인하고, 되면 위 계층을, 안 되면 아래 계층을 보는 방법이 divide and conquer예요."]],
+tools:[["What does the U character in Cisco ping output mean?",["The ping succeeded","The request timed out","A destination unreachable message was received","The interface is down"],2,"U는 중간의 라우터가 '거기로는 못 가요'(destination unreachable)라고 알려 준 거예요. 아무 대답 없이 시간이 지나면 점(.), 성공하면 느낌표(!)가 나와요."],["A ping from R1 to a remote PC succeeds, but hosts on R1's LAN cannot reach it. Which test best reproduces the hosts' view?",["traceroute from R1","ping with a LAN source address","show ip arp","ping with repeat 100"],1,"라우터에서 그냥 ping을 하면 데이터가 나가는 포트의 IP가 출발지가 돼요. 출발지를 LAN 쪽 주소로 정해야, 상대가 PC들이 있는 네트워크로 돌아오는 길을 아는지 시험할 수 있어요."]]
 }

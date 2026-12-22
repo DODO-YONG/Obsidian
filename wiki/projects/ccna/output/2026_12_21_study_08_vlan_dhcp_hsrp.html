@@ -53,6 +53,9 @@ figure{margin:0;background:radial-gradient(circle at 50% 25%,#16235e,#0c1638 75%
 figure svg{width:100%;height:auto;display:block}
 figcaption{font-size:14px;color:var(--sub);margin-top:8px}
 .tbl{overflow-x:auto;margin:6px 0 12px}
+.qz,.ez,.trap{overflow-wrap:anywhere}
+.tbl code{overflow-wrap:break-word}
+.tbl td,.tbl th{min-width:74px;word-break:keep-all;overflow-wrap:break-word}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 th{color:var(--sub);font-weight:600;font-size:14px}
@@ -102,13 +105,13 @@ body.eo .en{border-color:var(--teal)}
 const KEY='st08';
 const SEC=[
 {id:'campus',nav:'Campus design',t:'캠퍼스 네트워크 설계',en:'Campus LAN design',
-why:`회사 건물 안 스위치 수백 대를 아무렇게나 연결하면, 고장 하나가 전체로 번지고 어디가 병목인지 알 수 없어요. 그래서 <b>역할별 계층(layer)</b>으로 나눠 설계해요.`,
+why:`회사 건물 안 스위치 수백 대를 아무렇게나 연결하면, 고장 하나가 전체로 번지고, 느려져도 어디가 막히는지 찾기 어려워요. 그래서 <b>역할별 계층(layer)</b>으로 나눠 설계해요.`,
 body:`<p><b>Three-tier (3계층) 구조</b></p>
-<ul><li><b>Access layer</b>: PC·IP phone·AP 같은 <b>end device가 꽂히는 곳</b>. PoE, port security, VLAN 할당이 여기서 일어나요.</li>
-<li><b>Distribution layer</b>: access 스위치들을 <b>모으는(aggregate)</b> 곳. VLAN 사이 라우팅(L3 경계), ACL 같은 정책, HSRP 같은 gateway 이중화가 여기에 있어요.</li>
-<li><b>Core layer</b>: distribution끼리 잇는 <b>고속 backbone</b>. 정책 없이 "빨리, 안 죽게" 전달만 해요.</li></ul>
-<p><b>Collapsed core (2-tier)</b>: 중소 규모에서는 distribution과 core를 한 층으로 합쳐요. 장비 수와 비용이 줄어요.</p>
-<p><b>Spine-leaf</b>: 데이터센터용이에요. 모든 <b>leaf가 모든 spine에 연결</b>되고 leaf끼리·spine끼리는 직접 연결하지 않아요. 그래서 어느 서버끼리든 <b>항상 같은 홉 수</b>(leaf → spine → leaf)로 가서 지연이 예측 가능해요. 서버 간(east-west) 트래픽이 많은 환경에 맞아요.</p>`,
+<ul><li><b>Access layer</b>: PC·IP phone·AP 같은 <b>사용자 장비를 연결하는 스위치</b>예요. 포트마다 VLAN을 정하고, 허락된 장비만 쓰게 하고(port security), 전화기나 AP에 전기를 보내는(PoE) 일을 여기서 해요.</li>
+<li><b>Distribution layer</b>: 층마다 있는 access 스위치들을 <b>모아 주는 스위치</b>예요. VLAN과 VLAN 사이를 이어 주고, 누가 어디에 갈 수 있는지 ACL로 정하고, gateway가 고장 나도 버티게(HSRP) 해요.</li>
+<li><b>Core layer</b>: 건물마다 있는 distribution 스위치들을 <b>빠른 선으로 이어 주는 스위치</b>예요. ACL 같은 검사를 하면 느려지니까, 여기서는 빨리 전달하는 일만 해요.</li></ul>
+<p><b>Collapsed core (2-tier)</b>: 건물이 하나뿐인 작은 회사라면 distribution과 core를 따로 둘 필요가 없어서 한 층으로 합쳐요. 장비가 줄어서 돈도 덜 들어요.</p>
+<p><b>Spine-leaf</b>: 서버가 아주 많은 데이터센터에서 써요. 서버는 leaf 스위치에 연결하고, <b>모든 leaf를 모든 spine에</b> 연결해요. leaf끼리, spine끼리는 직접 연결하지 않아요. 그러면 다른 leaf에 있는 서버로 갈 때 <b>항상 leaf → spine → leaf</b>로 똑같이 거쳐 가서 걸리는 시간이 고르게 나와요. 서버끼리 주고받는 데이터(east-west traffic)가 많을 때 알맞아요.</p>`,
 fig:`<svg viewBox="0 0 520 300" role="img" aria-label="Three tier campus"><g font-family="Red Hat Text" font-size="13" fill="#e9eefc">
 <g stroke="#4a5fb0" stroke-width="2"><line x1="190" y1="50" x2="150" y2="140"/><line x1="190" y1="50" x2="370" y2="140"/><line x1="330" y1="50" x2="150" y2="140"/><line x1="330" y1="50" x2="370" y2="140"/><line x1="190" y1="50" x2="330" y2="50"/>
 <line x1="150" y1="140" x2="70" y2="230"/><line x1="150" y1="140" x2="210" y2="230"/><line x1="150" y1="140" x2="310" y2="230"/><line x1="150" y1="140" x2="450" y2="230"/><line x1="370" y1="140" x2="70" y2="230"/><line x1="370" y1="140" x2="210" y2="230"/><line x1="370" y1="140" x2="310" y2="230"/><line x1="370" y1="140" x2="450" y2="230"/></g>
@@ -119,15 +122,15 @@ fig:`<svg viewBox="0 0 520 300" role="img" aria-label="Three tier campus"><g fon
 <g fill="#a3b2dc" font-size="12"><text x="20" y="20">Core: 빠른 전달</text><text x="20" y="110">Distribution: 집선·정책·L3·FHRP</text><text x="20" y="285">Access: end device·PoE·port security</text></g></g></svg>`,
 cap:'3계층 캠퍼스: 위로 갈수록 빠르고 단순하게, 아래로 갈수록 사용자 가까이.',
 eng:['The <b>access layer</b> provides connectivity for end devices.','The <b>distribution layer</b> aggregates access switches and is the boundary between Layer 2 and Layer 3.','A <b>collapsed core</b> design combines the core and distribution layers.','In a <b>spine-leaf</b> architecture, every leaf switch connects to every spine switch.'],
-trap:['spine-leaf에서 <b>leaf끼리 직접 연결하지 않아요</b>. "leaf switches connect to each other"는 오답.','정책(ACL)·VLAN 간 라우팅은 core가 아니라 <b>distribution</b>.']},
+trap:['spine-leaf에서 leaf는 spine에만 연결해요. 보기에 "leaf switches connect to each other"가 나오면 <b>틀린 말</b>이에요.','ACL로 막거나 VLAN 사이를 이어 주는 일은 core가 아니라 <b>distribution</b>에서 해요.']},
 
 {id:'vlan',nav:'VLAN',t:'VLAN이 뭐고 왜 쓰나',en:'VLANs: one switch, many broadcast domains',
-why:`스위치는 <b>broadcast를 모든 포트로 flood</b>해요. 300명이 한 broadcast domain에 있으면 ARP·DHCP broadcast가 모두에게 가서 느려지고, 인사팀 PC와 손님 PC가 같은 네트워크에 섞여 보안도 나빠요.`,
-body:`<p><b>VLAN(Virtual LAN)</b> = 스위치 안에서 포트를 묶어 <b>논리적으로 나눈 broadcast domain</b>이에요. 물리적으로는 스위치 한 대지만, VLAN 10 포트끼리와 VLAN 20 포트끼리는 서로 다른 스위치에 있는 것처럼 동작해요.</p>
-<ul><li><b>1 VLAN = 1 broadcast domain = 1 IP subnet</b>. 이 짝을 꼭 기억해요.</li>
-<li>VLAN이 다르면 같은 스위치에 있어도 <b>L3 장비(router 또는 L3 switch)</b>를 거쳐야 통신해요.</li>
-<li>이점: broadcast 감소(성능), 부서별 분리(보안), 물리 위치와 상관없이 그룹 구성(유연성).</li></ul>
-<div class="tbl"><table><tr><th>범위</th><th>뜻</th></tr><tr><td>VLAN 1</td><td>기본 VLAN. 모든 포트가 처음엔 여기. 지울 수 없어요</td></tr><tr><td>2–1001</td><td>Normal range</td></tr><tr><td>1002–1005</td><td>예전 FDDI·Token Ring용 예약(지울 수 없음)</td></tr><tr><td>1006–4094</td><td>Extended range</td></tr></table></div>`,
+why:`스위치는 <b>모두에게 보내는 데이터(broadcast)를 모든 포트로</b> 보내요. 직원 300명이 한 네트워크에 있으면, 한 명이 보낸 방송을 299명이 다 받아야 해서 느려져요. 인사팀 PC와 손님 PC가 같은 네트워크에 있으면 보안도 나빠요.`,
+body:`<p><b>VLAN(Virtual LAN)</b> 은 스위치의 포트를 그룹으로 나누는 설정이에요. 스위치는 한 대지만, VLAN 10에 넣은 포트들과 VLAN 20에 넣은 포트들은 서로 다른 스위치에 연결된 것처럼 동작해요. 방송도 같은 VLAN 안에서만 들려요.</p>
+<ul><li>VLAN 하나가 방송이 들리는 범위(broadcast domain) 하나이고, 보통 IP subnet도 하나씩 줘요. <b>1 VLAN = 1 broadcast domain = 1 subnet</b>으로 기억하세요.</li>
+<li>두 PC가 같은 스위치에 연결돼 있어도 VLAN이 다르면 바로 통신하지 못해요. <b>라우터나 Layer 3 switch</b>를 거쳐야 해요.</li>
+<li><b>좋은 점</b>: 방송이 줄어 빨라지고, 부서끼리 나뉘어 안전하고, 3층 직원과 5층 직원도 자리와 상관없이 같은 그룹으로 묶을 수 있어요.</li></ul>
+<div class="tbl"><table><tr><th>VLAN 번호</th><th>뜻</th></tr><tr><td>1</td><td>기본 VLAN. 새 스위치의 모든 포트가 처음에 여기 들어 있어요. 지울 수 없어요</td></tr><tr><td>2–1001</td><td>우리가 보통 만들어 쓰는 번호(normal range)</td></tr><tr><td>1002–1005</td><td>옛날 네트워크 방식(FDDI, Token Ring)용으로 잡아 둔 번호. 쓸 수도, 지울 수도 없어요</td></tr><tr><td>1006–4094</td><td>번호가 더 필요할 때 쓰는 추가 번호(extended range)</td></tr></table></div>`,
 fig:`<svg viewBox="0 0 520 260" role="img" aria-label="VLAN broadcast"><g font-family="Red Hat Text" font-size="13" fill="#e9eefc">
 <rect x="150" y="40" width="220" height="56" rx="8" fill="#16234f" stroke="#7d97ff"/><text x="260" y="30" text-anchor="middle" fill="#a3b2dc">SW1 (한 대)</text>
 <g><rect x="165" y="56" width="90" height="26" rx="5" fill="#2b3fb0"/><text x="210" y="74" text-anchor="middle">VLAN 10</text><rect x="265" y="56" width="90" height="26" rx="5" fill="#0f6e56"/><text x="310" y="74" text-anchor="middle">VLAN 20</text></g>
@@ -144,18 +147,18 @@ SW1(config-if)# switchport mode access
 SW1(config-if)# switchport access vlan 10   <span class="c">! 없는 VLAN이면 자동 생성</span>`,
 ver:`SW1# show vlan brief          <span class="c">! VLAN별 access 포트</span>
 SW1# show interfaces fa0/1 switchport`,
-trap:['<code>show vlan brief</code>에는 <b>trunk 포트가 안 나와요</b>. trunk는 <code>show interfaces trunk</code>로 봐요.','access 포트는 <b>VLAN 하나만</b> 실어요(voice VLAN 예외는 아래).']},
+trap:['<code>show vlan brief</code>에 어떤 포트가 안 보이면, 고장이 아니라 <b>trunk로 동작하는 포트</b>일 수 있어요. trunk는 <code>show interfaces trunk</code>로 봐요.','access 포트에는 <b>VLAN 하나의 데이터만</b> 지나가요. 전화기를 연결할 때 쓰는 voice VLAN만 예외예요. 아래에서 배워요.']},
 
 {id:'trunk',nav:'802.1Q trunk',t:'Trunk와 802.1Q 태그',en:'Trunking with 802.1Q',
 why:`스위치 두 대에 VLAN 10, 20, 30이 있으면 VLAN마다 케이블을 한 줄씩 깔아야 할까요? 아니에요. <b>링크 하나에 여러 VLAN을 실어</b> 보내고, 받는 쪽이 어느 VLAN 프레임인지 알 수 있게 <b>표(tag)</b>를 붙이면 돼요.`,
-body:`<p><b>Trunk port</b>는 여러 VLAN의 프레임을 한 링크로 나르는 포트예요. 표준은 <b>IEEE 802.1Q</b>(예전 Cisco ISL은 지금 시험·장비에서 거의 안 써요).</p>
-<p>802.1Q는 Ethernet 헤더의 <b>Source MAC과 Type 사이에 4바이트 태그</b>를 끼워 넣어요.</p>
-<ul><li><b>TPID</b> 16bit = <code>0x8100</code> ("이건 태그된 프레임이야")</li>
-<li><b>PCP</b> 3bit = 우선순위(<b>CoS</b>, QoS에서 다시 나와요)</li>
-<li><b>DEI</b> 1bit</li>
-<li><b>VID</b> 12bit = VLAN ID → 2¹² = 4096개 중 0과 4095 빼고 <b>1–4094</b></li></ul>
-<p><b>Native VLAN</b>: trunk에서 <b>태그 없이(untagged)</b> 다니는 VLAN이에요. 기본은 VLAN 1. 태그 없는 프레임을 받으면 native VLAN으로 간주해요. 그래서 <b>양쪽 native VLAN이 다르면</b> VLAN이 섞이고(CDP가 <code>NATIVE_VLAN_MISMATCH</code> 경고), 보안을 위해 안 쓰는 VLAN(예: 999)으로 바꾸는 게 권장이에요.</p>
-<p><b>Allowed VLAN list</b>: trunk로 보낼 VLAN을 제한할 수 있어요. 기본은 전부(1–4094).</p>`,
+body:`<p><b>Trunk port</b>는 선 하나로 여러 VLAN의 데이터를 나르는 포트예요. 이름표(tag)를 붙이는 표준 방식이 <b>IEEE 802.1Q</b>예요. 옛날에는 Cisco만의 ISL이라는 방식도 있었지만 지금은 거의 안 써요.</p>
+<p>스위치는 frame을 trunk로 내보낼 때 <b>Source MAC 바로 뒤에 4바이트짜리 이름표</b>를 끼워 넣어요. 이름표 안에는 이런 정보가 있어요.</p>
+<ul><li><b>TPID</b>(16비트): 항상 <code>0x8100</code>이에요. "여기 이름표가 있어요"라고 알려 주는 표시예요.</li>
+<li><b>PCP</b>(3비트): 얼마나 급한 데이터인지 0~7로 적어요. <b>CoS</b>라고도 하고, 12장 QoS에서 다시 나와요.</li>
+<li><b>DEI</b>(1비트): 길이 막히면 먼저 버려도 되는 데이터인지 표시해요.</li>
+<li><b>VID</b>(12비트): VLAN 번호예요. 12비트로 4096개를 만들 수 있는데 0과 4095는 따로 쓰는 데가 있어서 <b>1~4094</b>를 쓸 수 있어요.</li></ul>
+<p><b>Native VLAN</b>: trunk를 지나갈 때 <b>이름표를 붙이지 않는</b> VLAN이에요. 처음에는 VLAN 1이에요. 스위치는 trunk로 이름표 없는 데이터가 들어오면 "native VLAN 것이구나" 하고 그 VLAN으로 보내요.</p><p>그래서 <b>양쪽 스위치의 native VLAN 번호가 같아야 해요</b>. 한쪽이 1, 다른 쪽이 99면 VLAN 1에서 보낸 데이터가 반대쪽에서는 VLAN 99로 들어가요. 이럴 때 Cisco 장비는 <code>NATIVE_VLAN_MISMATCH</code>라는 경고를 보여 줘요. 이름표가 없는 점을 노린 공격도 있어서, 보통 아무도 안 쓰는 번호(예: 999)로 바꿔 둬요.</p>
+<p><b>Allowed VLAN list</b>: 이 trunk를 지나가도 되는 VLAN의 목록이에요. 처음에는 모든 VLAN이 지나갈 수 있고, 필요한 번호만 적어서 줄일 수 있어요.</p>`,
 fig:`<svg viewBox="0 0 520 230" role="img" aria-label="802.1Q frame"><g font-family="Red Hat Mono" font-size="12" fill="#e9eefc" text-anchor="middle">
 <g stroke="#a9c6ff" stroke-width="1"><rect x="10" y="40" width="80" height="40" fill="#16234f"/><rect x="90" y="40" width="80" height="40" fill="#16234f"/><rect x="170" y="40" width="90" height="40" fill="#8a6d00"/><rect x="260" y="40" width="60" height="40" fill="#16234f"/><rect x="320" y="40" width="130" height="40" fill="#16234f"/><rect x="450" y="40" width="60" height="40" fill="#16234f"/></g>
 <text x="50" y="64">Dst MAC</text><text x="130" y="64">Src MAC</text><text x="215" y="58" font-weight="700">802.1Q</text><text x="215" y="73" font-size="11">4 bytes</text><text x="290" y="64">Type</text><text x="385" y="64">Data</text><text x="480" y="64">FCS</text>
@@ -177,39 +180,39 @@ Port   Mode  Encapsulation  Status    Native vlan
 Gi0/1  on    802.1q         trunking  999
 Port   Vlans allowed on trunk
 Gi0/1  10,20,40`,
-trap:['<code>allowed vlan 40</code>은 목록을 <b>40 하나로 덮어써요</b>. 추가는 <code>add</code>.','"trunk에서 태그가 안 붙는 VLAN은?" → <b>native VLAN</b>.','VID는 12bit라 최대 <b>4094</b>개(0·4095 예약).']},
+trap:['10, 20, 30이 허용된 trunk에 <code>switchport trunk allowed vlan 40</code>을 치면 40이 추가되는 게 아니라 <b>40만 남아요</b>. 추가하려면 <code>allowed vlan add 40</code>이라고 쳐야 해요.','trunk를 지나가면서도 이름표가 안 붙는 VLAN은 <b>native VLAN</b>이에요.','VLAN 번호 칸은 12비트라서 쓸 수 있는 번호는 <b>1~4094</b>예요.']},
 
 {id:'dtp',nav:'DTP',t:'DTP: trunk 자동 협상',en:'Dynamic Trunking Protocol (DTP)',
-why:`스위치끼리 연결될 때 trunk로 할지 access로 할지 <b>자동으로 정해 주는</b> Cisco 전용 프로토콜이에요. 편하지만, 공격자가 DTP로 trunk를 맺어 모든 VLAN을 엿볼 수 있어서(<b>VLAN hopping</b>) 실무에선 끄는 게 원칙이에요.`,
+why:`스위치 두 대를 연결할 때 그 포트를 trunk로 할지 access로 할지 <b>자동으로 정하는</b> Cisco 전용 기능이에요. 편하지만 위험해요. 공격자가 자기 PC를 연결하고 스위치인 척 "trunk 하자"고 하면, 스위치가 받아들여서 공격자가 모든 VLAN에 들어갈 수 있어요(<b>VLAN hopping</b>). 그래서 실제 회사에서는 꺼 둬요.`,
 body:`<div class="tbl"><table><tr><th>Mode</th><th>동작</th></tr>
-<tr><td><code>switchport mode access</code></td><td>항상 access</td></tr>
-<tr><td><code>switchport mode trunk</code></td><td>항상 trunk (DTP는 계속 보냄)</td></tr>
-<tr><td><code>dynamic desirable</code></td><td><b>먼저 trunk 하자고 요청</b>(적극적)</td></tr>
-<tr><td><code>dynamic auto</code></td><td>요청이 오면 응함(수동적). 요즘 스위치 기본값</td></tr></table></div>
-<p><b>결과 표</b> (행 = SW1, 열 = SW2)</p>
+<tr><td><code>switchport mode access</code></td><td>항상 access로 동작해요. trunk가 되지 않아요</td></tr>
+<tr><td><code>switchport mode trunk</code></td><td>항상 trunk로 동작해요. 상대에게도 "trunk 하자"는 DTP 메시지를 계속 보내요</td></tr>
+<tr><td><code>dynamic desirable</code></td><td>상대에게 <b>먼저 trunk로 하자고 요청해요</b></td></tr>
+<tr><td><code>dynamic auto</code></td><td>먼저 요청하지 않아요. 상대가 trunk로 하자고 하면 받아들여요. 요즘 스위치는 처음에 이 상태예요</td></tr></table></div>
+<p><b>두 스위치를 연결하면 어떻게 될까요?</b> 왼쪽이 SW1의 설정, 위쪽이 SW2의 설정이에요.</p>
 <div class="tbl"><table><tr><th></th><th>auto</th><th>desirable</th><th>trunk</th><th>access</th></tr>
 <tr><th>auto</th><td><b>access</b></td><td>trunk</td><td>trunk</td><td>access</td></tr>
 <tr><th>desirable</th><td>trunk</td><td>trunk</td><td>trunk</td><td>access</td></tr>
-<tr><th>trunk</th><td>trunk</td><td>trunk</td><td>trunk</td><td>불일치</td></tr>
-<tr><th>access</th><td>access</td><td>access</td><td>불일치</td><td>access</td></tr></table></div>
-<p>외우는 법: <b>auto + auto = access</b> (둘 다 기다리기만 하니까). 한쪽이라도 desirable이나 trunk면 trunk.</p>
-<p>권장: trunk는 <code>switchport mode trunk</code> + <code>switchport nonegotiate</code>(DTP 끔), 사용자 포트는 <code>switchport mode access</code>.</p>`,
+<tr><th>trunk</th><td>trunk</td><td>trunk</td><td>trunk</td><td>통신 안 됨</td></tr>
+<tr><th>access</th><td>access</td><td>access</td><td>통신 안 됨</td><td>access</td></tr></table></div>
+<p><b>외우는 법</b>: 둘 다 auto면 서로 상대가 먼저 말하기를 기다리다가 <b>access</b>가 돼요. 한쪽이 auto여도 상대가 desirable이나 trunk면 요청을 받으니까 trunk가 돼요. 한쪽은 trunk, 한쪽은 access로 고정하면 서로 맞지 않아 통신이 제대로 안 돼요.</p>
+<p><b>안전하게 쓰려면</b> 자동에 맡기지 말고 직접 정해요. 스위치끼리 잇는 포트에는 <code>switchport mode trunk</code>와 <code>switchport nonegotiate</code>(DTP 메시지를 보내지 않음)를 넣고, PC를 연결하는 포트에는 <code>switchport mode access</code>를 넣어요.</p>`,
 eng:['Two switch ports in <b>dynamic auto</b> mode form an <b>access</b> link.','<b>dynamic desirable</b> actively attempts to convert the link to a trunk.','The <b>switchport nonegotiate</b> command disables DTP frames.'],
 ver:`SW1# show interfaces gi0/1 switchport
 Administrative Mode: dynamic auto
 Operational Mode: static access
 Negotiation of Trunking: On`,
-trap:['auto–auto → <b>access</b>(trunk 아님). 가장 자주 나와요.','DTP는 <b>Cisco 전용</b>. 다른 회사 장비와는 수동 trunk.']},
+trap:['양쪽이 모두 dynamic auto면 trunk가 아니라 <b>access</b>가 돼요. 이 문제가 가장 자주 나와요.','DTP는 <b>Cisco 장비끼리만</b> 통해요. 다른 회사 스위치와 이을 때는 양쪽에 직접 trunk를 설정해야 해요.']},
 
 {id:'vtp',nav:'VTP',t:'VTP: VLAN 목록 동기화',en:'VLAN Trunking Protocol (VTP)',
-why:`스위치 50대에 VLAN을 하나씩 손으로 만들기 귀찮죠. VTP는 한 스위치에서 만든 <b>VLAN 목록을 trunk로 다른 스위치에 퍼뜨려요</b>. 단, 포트를 VLAN에 넣는 건 각 스위치에서 해야 해요.`,
-body:`<div class="tbl"><table><tr><th>Mode</th><th>VLAN 만들기·지우기</th><th>광고</th></tr>
-<tr><td><b>Server</b> (기본)</td><td>가능</td><td>보내고 받아서 동기화</td></tr>
-<tr><td><b>Client</b></td><td>불가</td><td>받아서 동기화</td></tr>
-<tr><td><b>Transparent</b></td><td>로컬만 가능</td><td>자기는 동기화 안 하고 <b>넘겨주기만</b></td></tr>
-<tr><td>Off (v3)</td><td>로컬만</td><td>넘기지도 않음</td></tr></table></div>
-<p>동기화 기준은 <b>configuration revision number</b>예요. 같은 <b>domain 이름</b>에서 revision이 <b>더 높은</b> 광고가 오면 그걸로 덮어써요.</p>
-<p><b>사고 사례</b>: 실험실에서 쓰던 스위치(revision 높음, VLAN 몇 개 없음)를 같은 domain 이름으로 꽂으면, 회사 전체 VLAN이 그 스위치 목록으로 <b>덮어써져 사라질 수 있어요</b>. 그래서 새 스위치는 transparent로 넣거나 revision을 0으로 만든 뒤(domain 이름 바꾸기) 연결해요.</p>`,
+why:`스위치가 50대면 VLAN 10을 만들 때마다 50번 똑같이 쳐야 해요. VTP를 쓰면 한 스위치에서 만든 <b>VLAN 목록이 trunk를 타고 다른 스위치에도 복사돼요</b>. 단, "이 포트는 VLAN 10이야"라고 정하는 건 스위치마다 직접 해야 해요.`,
+body:`<div class="tbl"><table><tr><th>Mode</th><th>이 스위치에서 VLAN을 만들거나 지울 수 있나요?</th><th>VLAN 목록을 받으면 어떻게 하나요?</th></tr>
+<tr><td><b>Server</b> (기본)</td><td>네</td><td>자기 목록을 다른 스위치에 알려 주고, 더 최신 목록이 오면 자기 것도 바꿔요</td></tr>
+<tr><td><b>Client</b></td><td>아니요</td><td>받은 목록과 똑같이 바꿔요</td></tr>
+<tr><td><b>Transparent</b></td><td>네. 하지만 이 스위치에만 생겨요</td><td>자기 목록은 그대로 두고, 받은 소식을 옆 스위치에 <b>전해 주기만 해요</b></td></tr>
+<tr><td>Off (v3)</td><td>네. 이 스위치에만 생겨요</td><td>받아들이지도, 전해 주지도 않아요</td></tr></table></div>
+<p><b>누구의 목록이 최신인지 어떻게 알까요?</b> VLAN 목록을 고칠 때마다 1씩 커지는 <b>revision number</b>가 있어요. 스위치는 <b>domain 이름</b>이 같은 스위치에서 자기보다 번호가 <b>더 높은</b> 목록이 오면, 그게 최신이라고 믿고 자기 목록을 통째로 바꿔요.</p>
+<p><b>그래서 이런 사고가 나요.</b> 실험실에서 VLAN을 여러 번 만들고 지운 스위치는 revision 번호가 아주 높아요. 엔지니어가 이 스위치를 domain 이름이 같은 회사 네트워크에 연결하면, 회사 스위치들이 그 목록을 최신이라고 믿어요. 실험실 스위치에 없는 회사 VLAN은 <b>모두 지워지고</b>, 그 VLAN을 쓰던 직원들은 통신이 끊겨요.</p><p>막으려면 연결하기 전에 새 스위치를 transparent로 바꿔서 revision을 0으로 만들어요.</p>`,
 eng:['A VTP <b>client</b> cannot create, modify or delete VLANs.','A VTP <b>transparent</b> switch forwards VTP advertisements but does not synchronize its VLAN database.','VTP uses the <b>configuration revision number</b> to decide which database is newer.'],
 cfg:`SW1(config)# vtp domain CORP
 SW1(config)# vtp mode transparent
@@ -217,21 +220,21 @@ SW1(config)# vtp version 2`,
 ver:`SW1# show vtp status
 VTP Operating Mode   : Transparent
 Configuration Revision : 0`,
-trap:['VTP는 VLAN <b>목록</b>만 동기화. 포트의 VLAN 할당은 안 해요.','Transparent는 <b>revision이 항상 0</b>이라 남을 덮어쓰지 않아요.']},
+trap:['VTP가 복사하는 건 "VLAN 10, 20이 있다"는 <b>목록</b>뿐이에요. 어느 포트가 VLAN 10인지는 스위치마다 직접 정해야 해요.','Transparent 스위치는 <b>revision이 항상 0</b>이라서 다른 스위치의 목록을 지울 일이 없어요.']},
 
 {id:'voice',nav:'Voice VLAN',t:'Voice VLAN',en:'Voice VLANs',
 why:`사무실 책상에는 케이블이 하나뿐인데 IP phone과 PC를 둘 다 쓰고 싶어요. 그래서 <b>스위치 → 전화기 → PC</b>로 연결하고(전화기 안에 작은 스위치가 있어요), 음성과 데이터를 다른 VLAN으로 나눠요.`,
-body:`<ul><li>PC 데이터 → <b>access VLAN</b>, 태그 없음</li>
-<li>전화기 음성 → <b>voice VLAN</b>, 전화기가 <b>802.1Q 태그</b>를 붙이고 CoS 5로 우선순위 표시</li>
-<li>전화기는 <b>CDP</b>(또는 LLDP-MED)로 스위치에게 "voice VLAN이 몇 번인지" 배워요.</li></ul>
-<p>그래서 포트 모드는 access인데도 VLAN이 2개처럼 보여요. 이것이 "access 포트는 VLAN 하나"의 유일한 예외예요.</p>`,
+body:`<ul><li>PC가 보낸 데이터는 전화기를 그대로 지나 스위치로 가요. 이름표(tag)가 없고, 스위치는 이걸 <b>access VLAN</b>에 넣어요.</li>
+<li>전화기가 보내는 음성에는 전화기가 직접 <b>voice VLAN 번호가 적힌 이름표</b>를 붙여요. "급한 데이터"라는 표시(CoS 5)도 같이 적어요.</li>
+<li>전화기는 voice VLAN이 몇 번인지 처음엔 몰라요. 연결되면 스위치가 <b>CDP</b>(또는 LLDP-MED)로 알려 줘요.</li></ul>
+<p>그래서 access로 설정한 포트인데도 VLAN 두 개의 데이터가 지나가요. "access 포트에는 VLAN 하나만 지나간다"는 규칙의 예외예요.</p>`,
 fig:`<svg viewBox="0 0 520 170" role="img" aria-label="Voice VLAN"><g font-family="Red Hat Text" font-size="13" fill="#e9eefc" text-anchor="middle">
 <rect x="20" y="60" width="110" height="44" rx="6" fill="#2c62c9"/><text x="75" y="87">SW1 Fa0/5</text>
 <rect x="220" y="55" width="90" height="54" rx="8" fill="#16234f" stroke="#a9c6ff"/><text x="265" y="80">IP phone</text><text x="265" y="97" font-size="11" fill="#a3b2dc">내장 스위치</text>
 <rect x="400" y="60" width="90" height="44" rx="6" fill="#1b2a55" stroke="#a9c6ff"/><text x="445" y="87">PC</text>
 <line x1="130" y1="74" x2="220" y2="74" stroke="#f7e463" stroke-width="3"/><line x1="130" y1="92" x2="220" y2="92" stroke="#7d97ff" stroke-width="3"/><line x1="310" y1="82" x2="400" y2="82" stroke="#7d97ff" stroke-width="3"/>
 <text x="175" y="50" fill="#f7e463" font-size="12">voice VLAN 50 (tagged)</text><text x="175" y="124" fill="#7d97ff" font-size="12">data VLAN 10 (untagged)</text><text x="355" y="124" fill="#7d97ff" font-size="12">untagged</text></g></svg>`,
-cap:'케이블 한 줄로 음성(태그)과 데이터(태그 없음)를 함께.',
+cap:'랜선 하나로 이름표가 붙은 음성과 이름표가 없는 PC 데이터가 함께 지나가요.',
 eng:['The IP phone tags voice traffic with the <b>voice VLAN</b> ID and forwards PC traffic untagged in the access VLAN.','Cisco IP phones learn the voice VLAN through <b>CDP</b>.'],
 cfg:`SW1(config)# interface fa0/5
 SW1(config-if)# switchport mode access
@@ -243,13 +246,13 @@ Access Mode VLAN: 10 (DATA)
 Voice VLAN: 50 (VOICE)`},
 
 {id:'intervlan',nav:'Inter-VLAN',t:'VLAN끼리 통신시키기',en:'Inter-VLAN routing',
-why:`VLAN을 나누면 서로 못 통신해요(그게 목적이었죠). 그래도 인사팀이 파일 서버에 접속하려면 VLAN 사이를 <b>라우팅</b>해야 해요. 방법은 세 가지예요.`,
-body:`<div class="tbl"><table><tr><th>방법</th><th>구성</th><th>장점 / 단점</th></tr>
-<tr><td><b>Separate interfaces</b></td><td>VLAN마다 라우터 포트 1개 ↔ 스위치 access 포트</td><td>단순 / VLAN 수만큼 포트 필요</td></tr>
-<tr><td><b>Router on a stick</b></td><td>라우터 포트 1개를 <b>subinterface</b>로 나누고 스위치와 <b>trunk</b></td><td>포트 절약 / 트래픽이 링크 하나를 왕복(병목)</td></tr>
-<tr><td><b>Layer 3 switch (SVI)</b></td><td><code>ip routing</code> + VLAN마다 <b>SVI</b>(interface vlan X)</td><td>하드웨어로 빠름 / 실무 표준</td></tr></table></div>
-<p>핵심 원리: 각 VLAN의 PC는 자기 VLAN의 gateway(subinterface IP 또는 SVI IP)로 보내고, L3 장비가 routing table을 보고 다른 VLAN으로 내보내요. 이때 <b>MAC과 VLAN 태그는 바뀌고 IP는 그대로</b>예요.</p>
-<p>SVI가 up/up이 되는 조건: VLAN이 존재 + 그 VLAN에 up 포트가 하나 이상 + <code>no shutdown</code>.</p>`,
+why:`VLAN을 나누면 서로 통신할 수 없어요. 그런데 인사팀(VLAN 10) PC가 서버(VLAN 20)의 파일을 써야 할 때도 있죠. 그러려면 라우터 역할을 하는 장비가 두 VLAN 사이에서 데이터를 넘겨 줘야 해요. 방법은 세 가지예요.`,
+body:`<div class="tbl"><table><tr><th>방법</th><th>어떻게 연결하나요?</th><th>좋은 점과 나쁜 점</th></tr>
+<tr><td><b>Separate interfaces</b></td><td>VLAN마다 라우터 포트를 하나씩 쓰고, 각각 스위치의 access 포트에 선으로 이어요</td><td>단순해요. 하지만 VLAN이 10개면 라우터 포트도 10개가 필요해요</td></tr>
+<tr><td><b>Router on a stick</b></td><td>라우터와 스위치를 <b>trunk</b> 선 하나로 이어요. 라우터 포트 하나를 VLAN마다 하나씩 가상 포트(<b>subinterface</b>)로 나눠요</td><td>포트가 하나면 돼요. 하지만 모든 데이터가 선 하나로 라우터까지 갔다가 돌아오니 막힐 수 있어요</td></tr>
+<tr><td><b>Layer 3 switch (SVI)</b></td><td>라우팅을 할 수 있는 스위치를 써요. <code>ip routing</code>을 켜고, VLAN마다 가상 포트(<b>SVI</b>, <code>interface vlan 10</code>)를 만들어 IP를 넣어요</td><td>데이터가 스위치 밖으로 나갈 필요가 없어서 빨라요. 회사에서 가장 많이 써요</td></tr></table></div>
+<p><b>VLAN 10의 PC가 VLAN 20의 서버로 보낼 때</b></p><ol><li>PC는 상대가 다른 네트워크에 있으니 자기 VLAN의 gateway로 보내요. gateway는 라우터의 subinterface나 스위치의 SVI에 넣은 IP예요.</li><li>라우터(또는 Layer 3 switch)가 받는 IP를 보고 "VLAN 20 쪽이네" 하고 정해요.</li><li>VLAN 20의 이름표와 새 MAC 주소를 붙여 서버로 보내요. <b>MAC과 VLAN 이름표는 바뀌지만 IP는 그대로</b>예요.</li></ol>
+<p><b>SVI가 켜지지 않으면</b>(up/up이 아니면) 세 가지를 확인해요. 그 VLAN을 스위치에 만들었는지, 그 VLAN을 쓰는 포트 중 켜진 것이 하나라도 있는지, SVI에 <code>no shutdown</code>을 쳤는지예요.</p>`,
 eng:['With router on a stick, the router uses <b>subinterfaces</b> with <b>encapsulation dot1Q</b> on a single physical interface.','A Layer 3 switch requires the <b>ip routing</b> command to route between SVIs.','An SVI is up/up only if the VLAN exists and at least one port in that VLAN is up.'],
 cfg:`<span class="c">! Router on a stick</span>
 R1(config)# interface g0/0.10
@@ -262,18 +265,18 @@ DSW1(config-if)# ip address 10.1.10.1 255.255.255.0`,
 ver:`R1# show vlans                 <span class="c">! subinterface ↔ VLAN</span>
 DSW1# show ip interface brief  <span class="c">! SVI up/up?</span>
 DSW1# show ip route`,
-trap:['subinterface <b>번호</b>(.10)는 이름표일 뿐, VLAN은 <code>encapsulation dot1Q</code> 숫자가 정해요.','L3 스위치에서 <code>ip routing</code> 빠뜨리기. 더 자세한 연습은 Inter-VLAN 실전 문제 페이지에서.']},
+trap:['<code>g0/0.10</code>의 10은 사람이 알아보려고 붙인 번호예요. 실제 VLAN 번호는 그 안에 적는 <code>encapsulation dot1Q 10</code>이 정해요. 둘이 달라도 동작해요.','Layer 3 switch에 SVI를 다 만들어도 <code>ip routing</code>을 안 치면 VLAN 사이에 데이터를 넘겨 주지 않아요.']},
 
 {id:'dhcp',nav:'DHCP',t:'DHCP: 주소 자동 할당',en:'DHCP operation and configuration',
-why:`PC 500대에 IP·마스크·gateway·DNS를 손으로 넣으면 실수도 많고 노트북은 옮길 때마다 바꿔야 해요. <b>DHCP</b>가 주소를 <b>빌려주고(lease)</b> 돌려받아요.`,
-body:`<p><b>DORA</b> 네 단계 (서버 <b>UDP 67</b>, 클라이언트 <b>UDP 68</b>)</p>
-<ol><li><b>Discover</b>: 클라이언트가 "DHCP 서버 있어요?" — 주소가 없으니 <b>src 0.0.0.0 → dst 255.255.255.255</b> broadcast</li>
-<li><b>Offer</b>: 서버가 "이 주소 어때요?" 제안</li>
-<li><b>Request</b>: 클라이언트가 "그거 쓸게요" — 다시 <b>broadcast</b>(서버가 여러 대일 때 모두에게 결정을 알림)</li>
-<li><b>Ack</b>: 서버가 확정. 이제 IP를 써요</li></ol>
-<p><b>Lease</b>: 기간이 있어요. 절반(T1, 50%)이 지나면 같은 서버에 unicast로 연장을 요청하고, 87.5%(T2)까지 안 되면 아무 서버에나 broadcast로 요청해요. 주소를 못 받은 Windows PC는 <b>169.254.x.x(APIPA)</b>를 스스로 붙여요.</p>
-<p><b>DHCP relay</b>: 라우터는 broadcast를 넘기지 않아요. 서버가 다른 subnet에 있으면 <b>클라이언트 쪽 인터페이스</b>에 <code>ip helper-address 서버IP</code>를 넣어 broadcast를 서버로 가는 unicast로 바꿔 줘요. (relay는 어느 subnet에서 왔는지 giaddr에 적어서 서버가 맞는 pool을 고르게 해요.)</p>
-<p>라우터가 직접 서버도 될 수 있고(pool), 인터페이스가 클라이언트도 될 수 있어요(<code>ip address dhcp</code>, ISP 연결에서 흔함). 연습 문제: <a href="https://claude.ai/artifact/39n5RvzNTsyrcB2ho8CccR">DHCP·HSRP 실전 문제</a></p>`,
+why:`PC 500대에 IP, mask, gateway, DNS를 하나하나 넣으면 실수하기 쉽고, 노트북은 자리를 옮길 때마다 다시 넣어야 해요. <b>DHCP</b> 서버를 두면 PC가 연결될 때 필요한 주소를 자동으로 <b>빌려줘요(lease)</b>.`,
+body:`<p>PC가 주소를 받는 네 단계를 앞글자를 따서 <b>DORA</b>라고 해요. 서버는 <b>UDP 67</b>, PC는 <b>UDP 68</b>을 써요.</p>
+<ol><li><b>Discover</b>: PC가 "DHCP 서버 있어요?" 하고 모두에게 물어요. 아직 내 주소가 없어서 <b>보낸 주소는 0.0.0.0</b>, 서버가 어디 있는지 몰라서 <b>받는 주소는 255.255.255.255</b>(모두)예요.</li>
+<li><b>Offer</b>: 서버가 "192.168.10.11 어때요?" 하고 주소를 제안해요.</li>
+<li><b>Request</b>: PC가 "그 주소 쓸게요" 하고 답해요. 이것도 <b>모두에게</b> 보내요. 서버 두 대가 각각 제안했을 수도 있어서, 선택받지 못한 서버도 알아야 자기 주소를 다른 PC에게 줄 수 있으니까요.</li>
+<li><b>Ack</b>: 서버가 "네, 쓰세요" 하고 확정해요. 이제 PC가 그 주소를 써요.</li></ol>
+<p><b>주소는 빌리는 거라 기간(lease)이 있어요.</b> 기간의 절반이 지나면 PC가 주소를 준 서버에게 "더 쓸게요" 하고 연장을 부탁해요. 그 서버가 계속 대답하지 않으면, 87.5%가 지났을 때 모든 서버에게 부탁해요.</p><p>주소를 끝내 못 받은 Windows PC는 <b>169.254.x.x(APIPA)</b>를 스스로 붙여요. PC에 이 주소가 보이면 DHCP 서버까지 가지 못한 거예요.</p>
+<p><b>DHCP 서버가 다른 네트워크에 있으면(DHCP relay)</b> PC의 Discover가 서버까지 못 가요. 라우터가 broadcast를 넘기지 않으니까요. 그래서 라우터에서 <b>PC들이 연결된 쪽 포트</b>에 <code>ip helper-address 서버IP</code>를 넣어요. 그러면 라우터가 PC의 요청을 받아 서버에게 직접 전해 줘요. 이때 어느 네트워크에서 온 요청인지도 적어 주기 때문에(giaddr), 서버가 그 네트워크에 맞는 주소를 골라 줄 수 있어요.</p>
+<p>라우터가 직접 DHCP 서버가 되어 주소를 나눠 줄 수도 있어요. 반대로 라우터의 포트가 주소를 받을 수도 있어요. 인터넷 회사에서 주소를 자동으로 받을 때 그 포트에 <code>ip address dhcp</code>를 넣어요. 연습 문제: <a href="https://claude.ai/artifact/39n5RvzNTsyrcB2ho8CccR">DHCP·HSRP 실전 문제</a></p>`,
 fig:`<svg viewBox="0 0 520 290" role="img" aria-label="DHCP DORA"><g font-family="Red Hat Text" font-size="13" fill="#e9eefc">
 <rect x="30" y="16" width="120" height="36" rx="6" fill="#1b2a55" stroke="#a9c6ff"/><text x="90" y="39" text-anchor="middle">Client</text>
 <rect x="370" y="16" width="120" height="36" rx="6" fill="#2c62c9"/><text x="430" y="39" text-anchor="middle">DHCP server</text>
@@ -281,7 +284,7 @@ fig:`<svg viewBox="0 0 520 290" role="img" aria-label="DHCP DORA"><g font-family
 <g stroke-width="2.5" fill="none"><path d="M90 85 H425" stroke="#f7e463"/><path d="M430 135 H95" stroke="#4fc1c6"/><path d="M90 185 H425" stroke="#f7e463"/><path d="M430 235 H95" stroke="#4fc1c6"/></g>
 <g font-weight="700"><text x="260" y="78" text-anchor="middle" fill="#f7e463">1 DISCOVER (broadcast)</text><text x="260" y="128" text-anchor="middle" fill="#4fc1c6">2 OFFER</text><text x="260" y="178" text-anchor="middle" fill="#f7e463">3 REQUEST (broadcast)</text><text x="260" y="228" text-anchor="middle" fill="#4fc1c6">4 ACK</text></g>
 <g font-size="11.5" fill="#a3b2dc" text-anchor="middle"><text x="260" y="101">0.0.0.0:68 → 255.255.255.255:67</text><text x="260" y="151">"192.168.10.11 어때요?"</text><text x="260" y="201">"그 주소 쓸게요" 모두에게 알림</text><text x="260" y="251">확정 + lease 시간</text></g></g></svg>`,
-cap:'DORA: 클라이언트의 두 메시지(Discover·Request)는 broadcast.',
+cap:'PC가 보내는 Discover와 Request는 모두에게 가요(broadcast).',
 eng:['A DHCP client sends a <b>DHCPDISCOVER</b> to the broadcast address with source IP <b>0.0.0.0</b>.','DHCP servers listen on <b>UDP port 67</b> and clients on <b>UDP port 68</b>.','The <b>ip helper-address</b> command is configured on the interface that receives the client broadcasts.','<b>ip dhcp excluded-address</b> prevents the server from assigning specific addresses.'],
 cfg:`R1(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.10
 R1(config)# ip dhcp pool LAN
@@ -297,25 +300,25 @@ ver:`R1# show ip dhcp pool
 R1# show ip dhcp binding     <span class="c">! 누가 어떤 주소를 받았나</span>
 R1# show ip dhcp conflict    <span class="c">! 이미 쓰이던 주소</span>
 PC> ipconfig /all`,
-trap:['<code>excluded-address</code>는 pool 안이 아니라 <b>전역 설정</b>.','helper-address는 <b>클라이언트 쪽</b> 인터페이스에(서버 쪽 아님).','pool에 <code>default-router</code>가 없으면 IP는 받아도 다른 네트워크로 못 나가요.']},
+trap:['PC에 나눠 주면 안 되는 주소를 정하는 <code>ip dhcp excluded-address</code>는 pool 안에 들어가서 치는 게 아니라 <b><code>R1(config)#</code>에서</b> 쳐요.','<code>ip helper-address</code>는 DHCP 서버와 이어진 포트가 아니라 <b>PC들이 연결된 쪽 포트</b>에 넣어요. PC의 방송이 그 포트로 들어오니까요.','pool에 <code>default-router</code>를 안 넣으면 PC가 IP는 받지만 gateway를 몰라서 다른 네트워크로 못 나가요.']},
 
 {id:'fhrp',nav:'FHRP·HSRP',t:'Gateway 이중화: HSRP·VRRP·GLBP',en:'First hop redundancy protocols',
 why:`PC에는 default gateway가 <b>하나만</b> 적혀 있어요. 그 라우터가 죽으면 다른 라우터가 살아 있어도 PC는 밖으로 못 나가요. 그래서 라우터 두 대가 <b>가상 IP(virtual IP)</b> 하나를 함께 맡고, 평소엔 한 대가 대답하다가 죽으면 다른 한 대가 이어받아요.`,
 body:`<p><b>HSRP 동작</b></p>
 <ul><li>R1·R2가 같은 <b>group</b>으로 묶이고 <b>virtual IP</b>(예: 10.10.10.1)와 <b>virtual MAC</b>을 공유해요. PC의 gateway는 이 virtual IP예요.</li>
-<li>평소에는 <b>Active</b> 라우터가 virtual IP의 ARP에 <b>virtual MAC으로</b> 대답하고 트래픽을 처리해요. <b>Standby</b>는 대기.</li>
-<li>Active 선출: <b>priority 높은 쪽</b>(기본 100, 0–255) → 같으면 <b>IP 높은 쪽</b>.</li>
-<li>Hello <b>3초</b>마다, <b>10초(hold)</b> 동안 안 들리면 Standby가 Active로.</li>
-<li><b>Preempt는 기본 꺼짐</b>: priority 높은 라우터가 나중에 살아나도 Active를 되찾지 않아요. 되찾게 하려면 <code>standby 1 preempt</code>.</li>
-<li>PC 입장에선 MAC이 그대로라 <b>ARP를 다시 할 필요가 없어요</b>. 그래서 전환이 빨라요.</li></ul>
+<li>PC가 "10.10.10.1의 MAC이 뭐예요?" 하고 물으면, 평소에는 <b>Active</b> 라우터가 <b>virtual MAC</b>을 알려 주고 데이터도 처리해요. <b>Standby</b> 라우터는 기다리고 있어요.</li>
+<li><b>누가 Active가 되나요?</b> priority가 높은 라우터예요. 0~255 중에 정하고 기본은 100이에요. 같으면 그 포트의 IP가 높은 라우터가 돼요.</li>
+<li>Active는 <b>3초</b>마다 "저 살아 있어요"(hello)를 보내요. Standby가 <b>10초</b> 동안 이 소식을 못 들으면 Active가 고장 났다고 보고 자기가 Active가 돼요.</li>
+<li><b>고장 난 라우터가 돌아오면?</b> priority가 더 높아도 자리를 되찾지 않고 Standby로 있어요. 자리를 되찾게 하려면 <code>standby 1 preempt</code>를 미리 넣어 둬야 해요. HSRP에서는 이 기능이 처음에 꺼져 있어요.</li>
+<li>Active가 바뀌어도 virtual IP와 virtual MAC은 그대로예요. PC는 gateway가 바뀐 줄도 모르고, <b>ARP를 다시 묻지 않고</b> 계속 써요.</li></ul>
 <div class="tbl"><table><tr><th></th><th>HSRP</th><th>VRRP</th><th>GLBP</th></tr>
-<tr><td>표준</td><td>Cisco</td><td><b>Open (IETF)</b></td><td>Cisco</td></tr>
-<tr><td>역할</td><td>Active / Standby</td><td>Master / Backup</td><td>AVG + AVF(최대 4)</td></tr>
-<tr><td>Load balancing (한 group)</td><td>없음</td><td>없음</td><td><b>있음</b></td></tr>
+<tr><td>누가 만들었나</td><td>Cisco</td><td><b>표준</b>. 여러 회사 장비에서 써요</td><td>Cisco</td></tr>
+<tr><td>역할</td><td>Active / Standby</td><td>Master / Backup</td><td>AVG 한 대가 일을 나눠 주고, AVF(최대 4대)가 함께 데이터를 처리해요</td></tr>
+<tr><td>한 group에서 여러 라우터가 동시에 일하나</td><td>아니요. 한 대만</td><td>아니요. 한 대만</td><td><b>네</b>(load balancing)</td></tr>
 <tr><td>Virtual MAC</td><td>v1 <code>0000.0c07.acXX</code><br>v2 <code>0000.0c9f.fXXX</code></td><td><code>0000.5e00.01XX</code></td><td><code>0007.b400.XXYY</code></td></tr>
-<tr><td>Multicast</td><td>v1 224.0.0.2 / v2 224.0.0.102</td><td>224.0.0.18</td><td>224.0.0.102</td></tr>
-<tr><td>Preempt 기본</td><td><b>off</b></td><td><b>on</b></td><td>off (AVG)</td></tr></table></div>
-<p>HSRP v1 group은 0–255, v2는 0–4095. XX는 group 번호를 16진수로: group 10 → v1 <code>0000.0c07.ac0a</code>, v2 <code>0000.0c9f.f00a</code>.</p>`,
+<tr><td>hello를 보내는 주소</td><td>v1 224.0.0.2 / v2 224.0.0.102</td><td>224.0.0.18</td><td>224.0.0.102</td></tr>
+<tr><td>돌아온 라우터가 자리를 되찾나(preempt)</td><td>처음엔 <b>꺼져 있음</b></td><td>처음부터 <b>켜져 있음</b></td><td>AVG는 처음엔 꺼져 있음</td></tr></table></div>
+<p><b>virtual MAC 읽기</b>: 끝의 X 자리에는 group 번호를 16진수로 적어요. group 10은 16진수로 0a라서 v1은 <code>0000.0c07.ac0a</code>, v2는 <code>0000.0c9f.f00a</code>예요. group 번호는 v1이 0~255, v2가 0~4095까지 쓸 수 있어요.</p>`,
 fig:`<svg viewBox="0 0 520 280" role="img" aria-label="HSRP"><g font-family="Red Hat Text" font-size="13" fill="#e9eefc" text-anchor="middle">
 <rect x="60" y="30" width="130" height="54" rx="8" fill="#2c62c9"/><text x="125" y="54" font-weight="700">R1 Active</text><text x="125" y="72" font-size="11.5">.2 · priority 110</text>
 <rect x="330" y="30" width="130" height="54" rx="8" fill="#16234f" stroke="#a9c6ff"/><text x="395" y="54" font-weight="700">R2 Standby</text><text x="395" y="72" font-size="11.5">.3 · priority 100</text>
@@ -338,21 +341,21 @@ ver:`R1# show standby brief
 Interface Grp Pri P State  Active  Standby    Virtual IP
 Gi0/1     1   110 P Active local   10.10.10.3 10.10.10.1
 R1# show standby`,
-trap:['priority만 높이고 <b>preempt를 안 넣으면</b> 장애 복구 뒤 Active를 못 되찾아요.','PC의 gateway는 R1 실제 IP(.2)가 아니라 <b>virtual IP(.1)</b>.','"open standard FHRP" = <b>VRRP</b>, "한 group 안 load balancing" = <b>GLBP</b>.']}
+trap:['R1의 priority가 더 높아도 <b>preempt가 없으면</b>, R1이 고장 났다가 돌아왔을 때 Active를 되찾지 못해요.','PC의 gateway에는 R1의 실제 IP(10.10.10.2)가 아니라 <b>virtual IP(10.10.10.1)</b>를 넣어요. 실제 IP를 넣으면 R1이 고장 났을 때 같이 끊겨요.','문제에 open standard가 나오면 <b>VRRP</b>, 한 group에서 load balancing을 한다고 하면 <b>GLBP</b>예요.']}
 ];
-const SUM=['1 VLAN = 1 broadcast domain = 1 subnet. 다른 VLAN끼리는 L3 장비 필요.','802.1Q 태그 4바이트, VID 12bit(1–4094). native VLAN은 태그 없음, 양쪽 같아야 함.','<code>allowed vlan X</code>는 덮어쓰기, 추가는 <code>add</code>.','DTP: auto+auto = access. 보안상 <code>nonegotiate</code>.','VTP: client는 VLAN 못 만듦, transparent는 넘기기만, revision 높은 쪽이 덮어씀.','Voice VLAN: 음성은 tagged(CoS 5), PC는 untagged access VLAN.','ROAS = subinterface + encapsulation dot1Q, L3 switch = ip routing + SVI.','DHCP DORA, 서버 67/클라이언트 68, Discover·Request는 broadcast, helper-address는 클라이언트 쪽.','HSRP: priority 100, hello 3/hold 10, preempt off, v1 MAC 0000.0c07.acXX. VRRP = 표준, GLBP = load balancing.'];
+const SUM=['VLAN 하나가 broadcast domain 하나이고 subnet 하나예요. 다른 VLAN과 통신하려면 라우터나 Layer 3 switch가 필요해요.','trunk는 데이터에 VLAN 번호가 적힌 이름표(802.1Q tag)를 붙여요. native VLAN에는 이름표를 안 붙이고, 번호가 양쪽에서 같아야 해요.','trunk에 VLAN을 추가할 때는 꼭 add를 붙여요. 안 붙이면 원래 있던 VLAN이 목록에서 빠져요.','DTP에서 양쪽이 모두 dynamic auto면 trunk가 되지 않고 access가 돼요. 안전하게 하려면 직접 정하고 nonegotiate로 꺼요.','VTP client는 VLAN을 못 만들고, transparent는 받은 소식을 전해 주기만 해요. revision 번호가 높은 스위치의 목록이 다른 스위치의 목록을 덮어써요.','전화기를 연결한 포트에서 음성은 이름표가 붙어 voice VLAN으로, PC 데이터는 이름표 없이 access VLAN으로 가요.','Router-on-a-stick은 라우터 포트 하나를 VLAN마다 subinterface로 나눠요. Layer 3 switch는 ip routing을 켜고 VLAN마다 SVI를 만들어요.','DHCP는 Discover, Offer, Request, Ack 순서예요. 서버는 UDP 67, PC는 68을 써요. 서버가 다른 네트워크에 있으면 PC 쪽 포트에 ip helper-address를 넣어요.','HSRP는 priority(기본 100)가 높은 라우터가 Active예요. 3초마다 hello를 보내고 10초 동안 안 들리면 Standby가 이어받아요. 자리를 되찾으려면 preempt가 필요해요. VRRP는 표준, GLBP는 여러 라우터가 함께 일해요.'];
 const QZ={
-campus:[["Which campus layer is typically the boundary between Layer 2 and Layer 3 and hosts the FHRP?",["Access","Distribution","Core","Spine"],1,"VLAN 간 라우팅·정책·HSRP는 distribution layer에 두는 게 일반적이에요."]],
-vlan:[["What is required for hosts in VLAN 10 and VLAN 20 to communicate?",["A trunk link","A Layer 3 device","The same native VLAN","VTP server mode"],1,"VLAN이 다르면 다른 subnet이라 라우터나 L3 스위치가 필요해요."]],
-trunk:[["Which command adds VLAN 40 to a trunk without removing the existing allowed VLANs?",["switchport trunk allowed vlan 40","switchport trunk allowed vlan add 40","switchport trunk native vlan 40","switchport access vlan 40"],1,"add 없이 쓰면 allowed 목록이 40 하나로 덮어써져요."],["How many bits are used for the VLAN ID in an 802.1Q tag?",["8","10","12","16"],2,"VID는 12bit라 1–4094 VLAN을 쓸 수 있어요."]],
-dtp:[["Two switch ports are both configured as dynamic auto. What is the result?",["Trunk","Access","Err-disabled","Mismatch"],1,"둘 다 기다리기만 해서 trunk가 안 맺어지고 access로 동작해요."]],
-vtp:[["Which VTP mode can create VLANs but does not synchronize with VTP advertisements?",["Server","Client","Transparent","Primary"],2,"transparent는 로컬에서 VLAN을 만들 수 있고 광고는 넘기기만 해요."]],
-voice:[["How does an IP phone send voice traffic to the switch when a voice VLAN is configured?",["Untagged in the access VLAN","Tagged with the voice VLAN ID","Tagged with the native VLAN","Over a separate cable"],1,"전화기는 음성을 voice VLAN 태그(CoS 5)로, PC 데이터는 태그 없이 access VLAN으로 보내요."]],
-intervlan:[["Which command must be configured under a router subinterface before an IP address can be assigned?",["switchport mode trunk","encapsulation dot1Q","ip routing","no shutdown"],1,"subinterface는 encapsulation dot1Q <VLAN>이 먼저 있어야 IP를 받을 수 있어요."]],
-dhcp:[["On which interface should ip helper-address be configured?",["The interface facing the DHCP server","The interface that receives the client broadcasts","Every interface on the router","The loopback interface"],1,"클라이언트의 broadcast가 들어오는 인터페이스(클라이언트 쪽 gateway)에 넣어요."],["Which DHCP messages are sent by the client?",["Offer and Ack","Discover and Request","Discover and Offer","Request and Ack"],1,"클라이언트: Discover·Request(+Release), 서버: Offer·Ack(+NAK)."]],
-fhrp:[["Which FHRP is an open standard?",["HSRP","GLBP","VRRP","CARP"],2,"VRRP가 IETF 표준이에요. HSRP와 GLBP는 Cisco 전용."],["A router with a higher HSRP priority comes back online but remains Standby. What is missing?",["standby preempt","standby track","standby version 2","ip routing"],0,"HSRP는 preempt가 기본으로 꺼져 있어서 priority가 높아도 Active를 되찾지 않아요."]]
+campus:[["Which campus layer is typically the boundary between Layer 2 and Layer 3 and hosts the FHRP?",["Access","Distribution","Core","Spine"],1,"VLAN 사이를 이어 주는 일(Layer 3)과 gateway 고장에 대비하는 HSRP 같은 FHRP는 보통 distribution 스위치에서 해요."]],
+vlan:[["What is required for hosts in VLAN 10 and VLAN 20 to communicate?",["A trunk link","A Layer 3 device","The same native VLAN","VTP server mode"],1,"VLAN 10과 VLAN 20은 서로 다른 네트워크예요. 같은 스위치에 있어도 라우터나 Layer 3 switch가 데이터를 넘겨 줘야 통신할 수 있어요."]],
+trunk:[["Which command adds VLAN 40 to a trunk without removing the existing allowed VLANs?",["switchport trunk allowed vlan 40","switchport trunk allowed vlan add 40","switchport trunk native vlan 40","switchport access vlan 40"],1,"add를 붙여야 원래 목록에 40이 더해져요. add 없이 치면 원래 있던 VLAN이 모두 빠지고 40만 남아요."],["How many bits are used for the VLAN ID in an 802.1Q tag?",["8","10","12","16"],2,"이름표에서 VLAN 번호를 적는 칸(VID)이 12비트예요. 그래서 VLAN 번호를 1부터 4094까지 쓸 수 있어요."]],
+dtp:[["Two switch ports are both configured as dynamic auto. What is the result?",["Trunk","Access","Err-disabled","Mismatch"],1,"dynamic auto는 상대가 먼저 trunk로 하자고 말하기를 기다려요. 둘 다 기다리기만 하니까 trunk가 되지 못하고 access로 동작해요."]],
+vtp:[["Which VTP mode can create VLANs but does not synchronize with VTP advertisements?",["Server","Client","Transparent","Primary"],2,"transparent 스위치는 자기 VLAN을 스스로 만들 수 있어요. 다른 스위치의 VLAN 목록이 오면 자기 것은 그대로 두고 옆 스위치에 전해 주기만 해요."]],
+voice:[["How does an IP phone send voice traffic to the switch when a voice VLAN is configured?",["Untagged in the access VLAN","Tagged with the voice VLAN ID","Tagged with the native VLAN","Over a separate cable"],1,"전화기는 음성에 voice VLAN 번호가 적힌 이름표(tag)를 붙여서 보내요. 전화기에 연결된 PC의 데이터에는 이름표가 없어서 access VLAN으로 들어가요."]],
+intervlan:[["Which command must be configured under a router subinterface before an IP address can be assigned?",["switchport mode trunk","encapsulation dot1Q","ip routing","no shutdown"],1,"subinterface가 어느 VLAN을 맡는지 encapsulation dot1Q 명령으로 먼저 정해야 해요. 그 전에 IP를 넣으려고 하면 오류가 나요."]],
+dhcp:[["On which interface should ip helper-address be configured?",["The interface facing the DHCP server","The interface that receives the client broadcasts","Every interface on the router","The loopback interface"],1,"주소를 달라는 PC의 방송(broadcast)을 라우터가 받아야 서버로 전해 줄 수 있어요. 그래서 PC들이 연결된 쪽 포트에 넣어요."],["Which DHCP messages are sent by the client?",["Offer and Ack","Discover and Request","Discover and Offer","Request and Ack"],1,"PC는 '서버 있어요?'(Discover)와 '그 주소 쓸게요'(Request)를 보내요. '이 주소 어때요?'(Offer)와 '네, 쓰세요'(Ack)는 서버가 보내요."]],
+fhrp:[["Which FHRP is an open standard?",["HSRP","GLBP","VRRP","CARP"],2,"VRRP는 여러 회사 장비에서 쓸 수 있는 표준이에요. HSRP와 GLBP는 Cisco 장비에서만 써요."],["A router with a higher HSRP priority comes back online but remains Standby. What is missing?",["standby preempt","standby track","standby version 2","ip routing"],0,"HSRP에서는 priority가 더 높은 라우터가 돌아와도 저절로 Active 자리를 되찾지 않아요. 되찾게 하려면 standby preempt를 미리 넣어 둬야 해요."]]
 };
-const EZ={"campus": {"W": ["회사 건물의 스위치들을 <b>어떤 모양으로 연결하면 좋은지<\/b>에 대한 내용이에요. 역할에 따라 층(layer)을 나눠요. campus는 학교가 아니라 \"한 회사의 건물들\"이라는 뜻이에요."], "X": ["도로와 같아요. 집 앞 골목이 <b>access<\/b>, 골목을 모으는 큰길이 <b>distribution<\/b>, 도시를 가로지르는 고속도로가 <b>core<\/b>예요.", "작은 회사는 큰길과 고속도로를 하나로 합쳐도 돼요. 이게 <b>collapsed core<\/b>예요."], "T": [["End device", "PC, 전화기, 프린터처럼 사람이 쓰는 장비"], ["Aggregate", "여러 개를 한데 모으는 것"], ["Backbone", "중심이 되는 큰 길"], ["Spine-leaf", "데이터센터에서 쓰는 모양. leaf(잎)가 모든 spine(등뼈)에 연결돼요."], ["East-west traffic", "서버와 서버 사이를 오가는 데이터"]], "U": [], "C": [], "R": ["<b>Access = PC가 꽂히는 곳, Distribution = 모으는 곳, Core = 빠르게 나르는 곳.<\/b>"]}, "vlan": {"W": ["<b>VLAN(Virtual LAN)<\/b>은 스위치 한 대를 <b>여러 대인 것처럼 나누는 기능<\/b>이에요. 포트마다 \"너는 10번 그룹, 너는 20번 그룹\" 하고 정해요. 그룹이 다르면 서로 바로 통신할 수 없어요."], "X": ["큰 사무실 한 칸에 벽을 세워 영업팀 방과 인사팀 방으로 나눈 거예요. 같은 건물(스위치)에 있지만, 한 방에서 크게 말해도 옆방에는 안 들려요. 이 \"들리는 범위\"가 <b>broadcast domain<\/b>이에요."], "T": [["Broadcast", "모두에게 보내는 데이터"], ["Broadcast domain", "그 방송이 들리는 범위"], ["Access port", "VLAN 하나에만 속한 포트. PC를 꽂아요."], ["VLAN 1", "처음에 모든 포트가 들어 있는 기본 VLAN"], ["Subnet", "IP 주소로 나눈 작은 네트워크. 보통 VLAN 하나에 subnet 하나를 써요."]], "U": ["카페에서 손님 Wi-Fi와 계산대가 같은 네트워크면 위험하죠. 손님은 VLAN 20, 계산대는 VLAN 10으로 나누면 스위치 한 대로도 분리돼요."], "C": ["VLAN을 만들기만 하면 <b>빈 방<\/b>이에요. <code>switchport access vlan 10<\/code>으로 포트를 넣어야 사람이 들어가요."], "R": ["<b>VLAN 1개 = 방송 범위 1개 = subnet 1개.<\/b> 다른 VLAN과 통신하려면 라우터가 필요해요."]}, "trunk": {"W": ["<b>Trunk<\/b>는 <b>여러 VLAN의 데이터가 함께 지나는 연결<\/b>이에요. 보통 스위치와 스위치 사이에 써요.", "섞여 지나가니까 어느 VLAN 것인지 표시가 필요하죠. 그 표시를 <b>tag<\/b>라고 하고, 붙이는 규칙의 표준 번호가 <b>802.1Q<\/b>예요."], "X": ["10반, 20반, 30반 학생이 버스 한 대를 같이 타요. 내릴 때 섞이지 않게 가슴에 반 이름표를 붙여요. 버스 = trunk, 이름표 = tag예요.", "이름표가 없는 학생은 미리 정한 반으로 보내요. 그 반이 <b>native VLAN<\/b>이에요. 그래서 양쪽 스위치가 같은 반으로 정해 둬야 해요."], "T": [["Tagged / Untagged", "이름표를 붙인 데이터 / 안 붙인 데이터"], ["Native VLAN", "이름표 없이 다니는 VLAN. 기본은 1"], ["Allowed VLAN", "이 trunk를 지나가도 되는 VLAN 목록"], ["VID", "tag 안에 적힌 VLAN 번호"]], "U": [], "C": ["한쪽은 native VLAN 1, 다른 쪽은 99라면? 이름표 없는 데이터를 한쪽은 1번, 다른 쪽은 99번으로 받아들여요. <b>나눠 둔 두 VLAN이 섞여 버려요.<\/b>"], "R": ["<b>Access = VLAN 하나, Trunk = VLAN 여러 개.<\/b> native VLAN은 양쪽이 같아야 해요."]}, "dtp": {"W": ["<b>DTP(Dynamic Trunking Protocol)<\/b>는 스위치 두 대가 \"우리 trunk로 할까?\" 하고 <b>자동으로 정하는 기능<\/b>이에요. Cisco 장비끼리만 돼요."], "X": ["악수를 떠올려 보세요. <b>desirable<\/b>은 먼저 손을 내미는 사람, <b>auto<\/b>는 상대가 내밀면 잡는 사람이에요. 둘 다 auto면 아무도 손을 안 내밀어서 악수(trunk)가 안 돼요."], "T": [["Negotiate(협상)", "서로 물어보고 정하는 것"], ["Access / Trunk", "VLAN 하나만 / 여러 VLAN"], ["nonegotiate", "물어보지 말라는 설정. DTP를 끄는 거예요."], ["VLAN hopping", "공격자가 다른 VLAN으로 몰래 넘어가는 공격"]], "U": [], "C": [], "R": ["<b>auto + auto = access.<\/b> 실무에서는 자동으로 두지 않고 직접 정해요."]}, "vtp": {"W": ["<b>VTP(VLAN Trunking Protocol)<\/b>는 한 스위치에서 만든 <b>VLAN 목록을 다른 스위치에도 똑같이 복사해 주는 기능<\/b>이에요. 이름에 trunk가 있지만 trunk를 만드는 기능은 아니에요."], "X": ["단체 채팅방의 공지사항과 같아요. 관리자(<b>server<\/b>)가 공지를 고치면 모두(<b>client<\/b>)의 공지가 바뀌어요. <b>transparent<\/b>는 자기 공지는 그대로 두고 옆 사람에게 전해 주기만 해요."], "T": [["Domain", "같은 VTP 그룹의 이름. 이름이 같아야 복사돼요."], ["Revision number", "몇 번 고쳤는지 나타내는 번호. <b>높은 쪽이 최신<\/b>으로 여겨져요."], ["Synchronize(동기화)", "내용을 서로 똑같이 맞추는 것"]], "U": ["VTP는 만들기뿐 아니라 <b>지우기도 복사<\/b>해요. server에서 VLAN을 잘못 지우면 모든 스위치에서 사라져요. 그래서 실무에서는 transparent를 많이 써요."], "C": [], "R": ["Server = 만들고 퍼뜨림, Client = 받기만, Transparent = 전달만. <b>revision이 높은 쪽이 덮어써요.<\/b>"]}, "voice": {"W": ["<b>Voice VLAN<\/b>은 <b>인터넷 전화기(IP phone)만을 위한 VLAN<\/b>이에요. 전화 소리가 끊기지 않게 PC 데이터와 나눠요."], "X": ["책상에 랜선이 하나뿐이라 스위치 → 전화기 → PC 순서로 꽂아요. 한 선으로 전화와 PC 데이터가 같이 다니지만, 전화 데이터에는 \"나 전화야\" 하는 이름표(tag)가 붙어서 구별돼요."], "T": [["IP phone", "전화선 대신 랜선을 쓰는 전화기"], ["CoS 5", "\"급한 데이터\"라는 표시. 음성에 붙여요."], ["CDP", "스위치가 전화기에게 voice VLAN 번호를 알려 줄 때 쓰는 기능"]], "U": [], "C": [], "R": ["포트 하나에 VLAN 두 개: <b>PC = access VLAN(이름표 없음), 전화 = voice VLAN(이름표 있음)<\/b>."]}, "intervlan": {"W": ["<b>Inter-VLAN routing<\/b>은 <b>서로 다른 VLAN끼리 통신하게 해 주는 것<\/b>이에요. VLAN을 나누면 서로 못 만나니까, 라우터나 Layer 3 switch가 중간에서 이어 줘요."], "X": ["벽으로 나눈 방 사이에 문을 다는 거예요. <b>Separate interfaces<\/b>는 방마다 문을 따로 달기, <b>Router on a stick<\/b>은 문 하나를 같이 쓰기, <b>Layer 3 switch<\/b>는 건물 안에 아예 복도를 만들기예요."], "T": [["Router on a stick", "라우터 포트 하나로 여러 VLAN을 처리하는 방법. 그림이 막대기에 꽂힌 모양이에요."], ["Subinterface (g0/0.10)", "포트 하나를 여러 개로 나눈 가상 포트"], ["Layer 3 switch", "라우터 일도 할 수 있는 스위치"], ["SVI (interface vlan 10)", "스위치 안에 만든 가상 포트. 그 VLAN의 gateway가 돼요."], ["Gateway", "다른 네트워크로 나가는 문"]], "U": ["router on a stick에서 라우터 설정이 다 맞는데도 안 되면 <b>스위치 쪽 포트가 trunk인지<\/b> 보세요. access로 남아 있으면 tag 붙은 데이터가 라우터까지 못 가요."], "C": [], "R": ["라우터 한 포트 = <b>router on a stick(subinterface + trunk)<\/b>, 스위치 안에서 = <b>SVI + ip routing<\/b>."]}, "dhcp": {"W": ["<b>DHCP<\/b>는 PC에 <b>IP 주소를 자동으로 나눠 주는 서비스<\/b>예요. 집에서 Wi-Fi만 연결하면 바로 인터넷이 되는 게 DHCP 덕분이에요."], "X": ["호텔 체크인과 같아요. \"방 있어요?\"(<b>Discover<\/b>) → \"305호 어떠세요?\"(<b>Offer<\/b>) → \"그 방 주세요\"(<b>Request<\/b>) → \"여기 열쇠요\"(<b>Ack<\/b>). 정해진 날짜까지 빌리는 것도 같아요(<b>lease<\/b>)."], "T": [["DORA", "네 단계의 앞글자"], ["Lease", "주소를 빌려 쓰는 기간"], ["Pool", "나눠 줄 주소 모음"], ["Excluded address", "나눠 주지 않고 빼 둔 주소. 라우터나 서버용이에요."], ["Relay / helper-address", "서버가 다른 네트워크에 있을 때 라우터가 대신 전해 주는 기능"], ["Client", "주소를 받는 쪽. 우리 PC"]], "U": [], "C": ["DHCP 서버가 둘이면 PC는 보통 <b>먼저 온 Offer<\/b>를 받아요. 가짜 서버가 더 빠르면 가짜 주소를 받게 돼요. 이걸 막는 게 10장의 DHCP snooping이에요."], "R": ["<b>D-O-R-A<\/b>. 서버가 다른 네트워크에 있으면 <code>ip helper-address<\/code>가 필요해요."]}, "fhrp": {"W": ["<b>FHRP<\/b>는 <b>gateway(밖으로 나가는 문)를 두 개 두고 하나처럼 쓰는 방법<\/b>을 모두 묶어 부르는 이름이에요. 문 하나가 고장 나도 다른 문으로 나가요. 종류가 <b>HSRP, VRRP, GLBP<\/b>예요."], "X": ["가게 대표 번호로 전화하면 평소에는 직원 A가 받아요(<b>Active<\/b>). A가 아프면 직원 B가 같은 번호로 받아요(<b>Standby<\/b>). 손님은 번호를 바꿀 필요가 없어요. 이 대표 번호가 <b>virtual IP<\/b>예요."], "T": [["First hop", "PC가 처음 만나는 라우터 = gateway"], ["Virtual IP / MAC", "두 라우터가 함께 쓰는 가상의 주소"], ["Active / Standby", "지금 일하는 쪽 / 기다리는 쪽"], ["Priority", "누가 Active가 될지 정하는 숫자. 높은 쪽이 이겨요."], ["Preempt", "고쳐서 돌아왔을 때 자리를 되찾는 기능. HSRP는 기본으로 꺼져 있어요."]], "U": [], "C": ["라우터를 두 대 놓기만 하면 될까요? 아니에요. PC는 <b>gateway를 하나만<\/b> 알아서, 그 라우터가 죽어도 옆 라우터를 찾아가지 않아요. 그래서 둘이 같이 쓰는 주소가 필요해요."], "R": ["PC의 gateway는 <b>virtual IP<\/b>. HSRP = Cisco·Active/Standby, VRRP = 표준·Master/Backup, GLBP = 나눠서 일함."]}};
+const EZ={"campus": {"W": ["회사 건물의 스위치들을 <b>어떤 모양으로 연결하면 좋은지<\/b>에 대한 내용이에요. 역할에 따라 층(layer)을 나눠요. campus는 학교가 아니라 \"한 회사의 건물들\"이라는 뜻이에요."], "X": ["도로와 같아요. 집 앞 골목이 <b>access<\/b>, 골목을 모으는 큰길이 <b>distribution<\/b>, 도시를 가로지르는 고속도로가 <b>core<\/b>예요.", "작은 회사는 큰길과 고속도로를 하나로 합쳐도 돼요. 이게 <b>collapsed core<\/b>예요."], "T": [["End device", "PC, 전화기, 프린터처럼 사람이 쓰는 장비"], ["Aggregate", "여러 개를 한데 모으는 것"], ["Backbone", "중심이 되는 큰 길"], ["Spine-leaf", "데이터센터에서 쓰는 모양. leaf(잎)가 모든 spine(등뼈)에 연결돼요."], ["East-west traffic", "서버와 서버 사이를 오가는 데이터"]], "U": [], "C": [], "R": ["PC는 <b>access<\/b> 스위치에 연결해요. <b>distribution<\/b> 스위치가 access 스위치들을 모아 주고, <b>core<\/b> 스위치가 건물 사이를 빠르게 이어 줘요."]}, "vlan": {"W": ["<b>VLAN(Virtual LAN)<\/b>은 스위치 한 대를 <b>여러 대인 것처럼 나누는 기능<\/b>이에요. 포트마다 \"너는 10번 그룹, 너는 20번 그룹\" 하고 정해요. 그룹이 다르면 서로 바로 통신할 수 없어요."], "X": ["큰 사무실 한 칸에 벽을 세워 영업팀 방과 인사팀 방으로 나눈 거예요. 같은 건물(스위치)에 있지만, 한 방에서 크게 말해도 옆방에는 안 들려요. 이 \"들리는 범위\"가 <b>broadcast domain<\/b>이에요."], "T": [["Broadcast", "모두에게 보내는 데이터"], ["Broadcast domain", "그 방송이 들리는 범위"], ["Access port", "VLAN 하나에만 속한 포트. PC를 꽂아요."], ["VLAN 1", "처음에 모든 포트가 들어 있는 기본 VLAN"], ["Subnet", "IP 주소로 나눈 작은 네트워크. 보통 VLAN 하나에 subnet 하나를 써요."]], "U": ["카페에서 손님 Wi-Fi와 계산대가 같은 네트워크면 위험하죠. 손님은 VLAN 20, 계산대는 VLAN 10으로 나누면 스위치 한 대로도 분리돼요."], "C": ["VLAN을 만들기만 하면 <b>빈 방<\/b>이에요. <code>switchport access vlan 10<\/code>으로 포트를 넣어야 사람이 들어가요."], "R": ["VLAN 하나가 방송이 들리는 범위 하나이고 subnet도 하나예요. <b>다른 VLAN과 통신하려면 라우터<\/b>나 라우팅을 하는 스위치를 거쳐야 해요."]}, "trunk": {"W": ["<b>Trunk<\/b>는 <b>여러 VLAN의 데이터가 함께 지나는 연결<\/b>이에요. 보통 스위치와 스위치 사이에 써요.", "섞여 지나가니까 어느 VLAN 것인지 표시가 필요하죠. 그 표시를 <b>tag<\/b>라고 하고, 붙이는 규칙의 표준 번호가 <b>802.1Q<\/b>예요."], "X": ["10반, 20반, 30반 학생이 버스 한 대를 같이 타요. 내릴 때 섞이지 않게 가슴에 반 이름표를 붙여요. 버스 = trunk, 이름표 = tag예요.", "이름표가 없는 학생은 미리 정한 반으로 보내요. 그 반이 <b>native VLAN<\/b>이에요. 그래서 양쪽 스위치가 같은 반으로 정해 둬야 해요."], "T": [["Tagged / Untagged", "이름표를 붙인 데이터 / 안 붙인 데이터"], ["Native VLAN", "이름표 없이 다니는 VLAN. 기본은 1"], ["Allowed VLAN", "이 trunk를 지나가도 되는 VLAN 목록"], ["VID", "tag 안에 적힌 VLAN 번호"]], "U": [], "C": ["한쪽은 native VLAN 1, 다른 쪽은 99라면? 이름표 없는 데이터를 한쪽은 1번, 다른 쪽은 99번으로 받아들여요. <b>나눠 둔 두 VLAN이 섞여 버려요.<\/b>"], "R": ["<b>Access 포트<\/b>에는 VLAN 하나, <b>trunk 포트<\/b>에는 VLAN 여러 개의 데이터가 지나가요. trunk의 native VLAN 번호는 양쪽 스위치에서 같아야 해요."]}, "dtp": {"W": ["<b>DTP(Dynamic Trunking Protocol)<\/b>는 스위치 두 대가 \"우리 trunk로 할까?\" 하고 <b>자동으로 정하는 기능<\/b>이에요. Cisco 장비끼리만 돼요."], "X": ["악수를 떠올려 보세요. <b>desirable<\/b>은 먼저 손을 내미는 사람, <b>auto<\/b>는 상대가 내밀면 잡는 사람이에요. 둘 다 auto면 아무도 손을 안 내밀어서 악수(trunk)가 안 돼요."], "T": [["Negotiate(협상)", "서로 물어보고 정하는 것"], ["Access / Trunk", "VLAN 하나만 / 여러 VLAN"], ["nonegotiate", "물어보지 말라는 설정. DTP를 끄는 거예요."], ["VLAN hopping", "공격자가 다른 VLAN으로 몰래 넘어가는 공격"]], "U": [], "C": [], "R": ["양쪽이 모두 auto면 서로 기다리기만 해서 <b>trunk가 안 되고 access가 돼요<\/b>. 실제 회사에서는 자동에 맡기지 않고 직접 정해요."]}, "vtp": {"W": ["<b>VTP(VLAN Trunking Protocol)<\/b>는 한 스위치에서 만든 <b>VLAN 목록을 다른 스위치에도 똑같이 복사해 주는 기능<\/b>이에요. 이름에 trunk가 있지만 trunk를 만드는 기능은 아니에요."], "X": ["단체 채팅방의 공지사항과 같아요. 관리자(<b>server<\/b>)가 공지를 고치면 모두(<b>client<\/b>)의 공지가 바뀌어요. <b>transparent<\/b>는 자기 공지는 그대로 두고 옆 사람에게 전해 주기만 해요."], "T": [["Domain", "같은 VTP 그룹의 이름. 이름이 같아야 복사돼요."], ["Revision number", "몇 번 고쳤는지 나타내는 번호. <b>높은 쪽이 최신<\/b>으로 여겨져요."], ["Synchronize(동기화)", "내용을 서로 똑같이 맞추는 것"]], "U": ["VTP는 만들기뿐 아니라 <b>지우기도 복사<\/b>해요. server에서 VLAN을 잘못 지우면 모든 스위치에서 사라져요. 그래서 실무에서는 transparent를 많이 써요."], "C": [], "R": ["<b>Server<\/b>는 VLAN을 만들어 퍼뜨리고, <b>client<\/b>는 받기만 하고, <b>transparent<\/b>는 옆으로 전해 주기만 해요. revision 번호가 높은 목록이 낮은 목록을 덮어써요."]}, "voice": {"W": ["<b>Voice VLAN<\/b>은 <b>인터넷 전화기(IP phone)만을 위한 VLAN<\/b>이에요. 전화 소리가 끊기지 않게 PC 데이터와 나눠요."], "X": ["책상에 랜선이 하나뿐이라 스위치 → 전화기 → PC 순서로 꽂아요. 한 선으로 전화와 PC 데이터가 같이 다니지만, 전화 데이터에는 \"나 전화야\" 하는 이름표(tag)가 붙어서 구별돼요."], "T": [["IP phone", "전화선 대신 랜선을 쓰는 전화기"], ["CoS 5", "\"급한 데이터\"라는 표시. 음성에 붙여요."], ["CDP", "스위치가 전화기에게 voice VLAN 번호를 알려 줄 때 쓰는 기능"]], "U": [], "C": [], "R": ["포트 하나에 VLAN 두 개가 지나가요. PC 데이터는 이름표 없이 <b>access VLAN<\/b>으로, 전화 음성은 이름표를 달고 <b>voice VLAN<\/b>으로 가요."]}, "intervlan": {"W": ["<b>Inter-VLAN routing<\/b>은 <b>서로 다른 VLAN끼리 통신하게 해 주는 것<\/b>이에요. VLAN을 나누면 서로 못 만나니까, 라우터나 Layer 3 switch가 중간에서 이어 줘요."], "X": ["벽으로 나눈 방 사이에 문을 다는 거예요. <b>Separate interfaces<\/b>는 방마다 문을 따로 달기, <b>Router on a stick<\/b>은 문 하나를 같이 쓰기, <b>Layer 3 switch<\/b>는 건물 안에 아예 복도를 만들기예요."], "T": [["Router on a stick", "라우터 포트 하나로 여러 VLAN을 처리하는 방법. 그림이 막대기에 꽂힌 모양이에요."], ["Subinterface (g0/0.10)", "포트 하나를 여러 개로 나눈 가상 포트"], ["Layer 3 switch", "라우터 일도 할 수 있는 스위치"], ["SVI (interface vlan 10)", "스위치 안에 만든 가상 포트. 그 VLAN의 gateway가 돼요."], ["Gateway", "다른 네트워크로 나가는 문"]], "U": ["router on a stick에서 라우터 설정이 다 맞는데도 안 되면 <b>스위치 쪽 포트가 trunk인지<\/b> 보세요. access로 남아 있으면 tag 붙은 데이터가 라우터까지 못 가요."], "C": [], "R": ["라우터 포트 하나를 VLAN마다 나눠 쓰면 <b>router on a stick<\/b>이에요. 스위치 안에서 바로 이어 주려면 VLAN마다 <b>SVI<\/b>를 만들고 <b>ip routing<\/b>을 켜요."]}, "dhcp": {"W": ["<b>DHCP<\/b>는 PC에 <b>IP 주소를 자동으로 나눠 주는 서비스<\/b>예요. 집에서 Wi-Fi만 연결하면 바로 인터넷이 되는 게 DHCP 덕분이에요."], "X": ["호텔 체크인과 같아요. \"방 있어요?\"(<b>Discover<\/b>) → \"305호 어떠세요?\"(<b>Offer<\/b>) → \"그 방 주세요\"(<b>Request<\/b>) → \"여기 열쇠요\"(<b>Ack<\/b>). 정해진 날짜까지 빌리는 것도 같아요(<b>lease<\/b>)."], "T": [["DORA", "네 단계의 앞글자"], ["Lease", "주소를 빌려 쓰는 기간"], ["Pool", "나눠 줄 주소 모음"], ["Excluded address", "나눠 주지 않고 빼 둔 주소. 라우터나 서버용이에요."], ["Relay / helper-address", "서버가 다른 네트워크에 있을 때 라우터가 대신 전해 주는 기능"], ["Client", "주소를 받는 쪽. 우리 PC"]], "U": [], "C": ["DHCP 서버가 둘이면 PC는 보통 <b>먼저 온 Offer<\/b>를 받아요. 가짜 서버가 더 빠르면 가짜 주소를 받게 돼요. 이걸 막는 게 10장의 DHCP snooping이에요."], "R": ["<b>D-O-R-A<\/b>. 서버가 다른 네트워크에 있으면 <code>ip helper-address<\/code>가 필요해요."]}, "fhrp": {"W": ["<b>FHRP<\/b>는 <b>gateway(밖으로 나가는 문)를 두 개 두고 하나처럼 쓰는 방법<\/b>을 모두 묶어 부르는 이름이에요. 문 하나가 고장 나도 다른 문으로 나가요. 종류가 <b>HSRP, VRRP, GLBP<\/b>예요."], "X": ["가게 대표 번호로 전화하면 평소에는 직원 A가 받아요(<b>Active<\/b>). A가 아프면 직원 B가 같은 번호로 받아요(<b>Standby<\/b>). 손님은 번호를 바꿀 필요가 없어요. 이 대표 번호가 <b>virtual IP<\/b>예요."], "T": [["First hop", "PC가 처음 만나는 라우터 = gateway"], ["Virtual IP / MAC", "두 라우터가 함께 쓰는 가상의 주소"], ["Active / Standby", "지금 일하는 쪽 / 기다리는 쪽"], ["Priority", "누가 Active가 될지 정하는 숫자. 높은 쪽이 이겨요."], ["Preempt", "고쳐서 돌아왔을 때 자리를 되찾는 기능. HSRP는 기본으로 꺼져 있어요."]], "U": [], "C": ["라우터를 두 대 놓기만 하면 될까요? 아니에요. PC는 <b>gateway를 하나만<\/b> 알아서, 그 라우터가 죽어도 옆 라우터를 찾아가지 않아요. 그래서 둘이 같이 쓰는 주소가 필요해요."], "R": ["PC의 gateway에는 <b>virtual IP<\/b>를 넣어요. <b>HSRP<\/b>는 Cisco 전용이고, <b>VRRP<\/b>는 여러 회사가 쓰는 표준이에요. <b>GLBP<\/b>는 라우터 여러 대가 일을 나눠서 해요."]}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const main=document.getElementById('main');

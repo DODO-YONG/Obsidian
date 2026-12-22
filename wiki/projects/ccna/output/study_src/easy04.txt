@@ -8,7 +8,7 @@ T: EXEC | 명령을 실행하는 모드. 보고 확인하는 곳
 T: Configuration | 설정을 바꾸는 모드
 T: Prompt | 명령을 입력하는 줄의 맨 앞 모양
 U: 맞는 명령인데 오류가 나면 <b>지금 어느 모드인지</b>부터 보세요. 인터페이스 설정은 <code>(config-if)#</code>처럼 알맞은 방에 들어가야 할 수 있어요.
-R: <code>&gt;</code> 구경 → <code>enable</code> → <code>#</code> 전부 보기 → <code>configure terminal</code> → <code>(config)#</code> 바꾸기.
+R: <b>&gt;</b>에서는 구경만 해요. <b>enable</b>을 치면 #이 되고 모든 정보를 볼 수 있어요. 거기서 <b>configure terminal</b>을 치면 (config)#이 되고 설정을 바꿀 수 있어요.
 @@devices
 W: 네트워크의 대표 장비 세 가지예요. <b>Hub</b>는 받은 걸 모두에게 뿌리고, <b>Switch</b>는 받을 장비에게만 주고, <b>Router</b>는 다른 네트워크로 보내요.
 X: 편지가 왔어요. Hub는 복사해서 모든 집에 뿌려요. Switch는 받는 집에만 넣어요. Router는 다른 동네로 보내는 우체국이에요.
@@ -27,7 +27,7 @@ T: Destination MAC | 받을 장비의 주소. 이걸 보고 <b>보내요</b>.
 T: Flood | 들어온 포트만 빼고 모든 포트로 보내기
 T: Aging 300초 | 5분 동안 소식이 없으면 명단에서 지움
 T: Unknown unicast | 받는 장비가 명단에 없는 데이터
-C: L2 스위치는 데이터를 넘길 때 <b>IP를 보지 않아요</b>. MAC만 봐요.
+C: L2 스위치는 데이터를 어느 포트로 보낼지 정할 때 <b>IP 주소를 보지 않아요</b>. MAC 주소만 봐요. IP를 보고 길을 정하는 건 라우터예요.
 U: "이 PC가 어느 포트에 꽂혀 있지?" 할 때 <code>show mac address-table</code>에서 그 PC의 MAC을 찾으면 포트가 나와요. 그 포트가 다른 스위치로 가는 선이면, 그 스위치에서 또 찾아요.
 R: <b>보낸 사람으로 배우고, 받는 사람으로 보내요.</b> 모르면 전부에게 뿌려요.
 @@basic
@@ -50,7 +50,7 @@ T: Duplex mismatch | 한쪽은 동시에 말하고, 다른 쪽은 번갈아 말�
 T: CRC error | 데이터가 오다가 깨진 횟수. 케이블을 의심해요.
 T: Late collision | 늦게 일어난 충돌. duplex가 안 맞을 때 half 쪽에서 보여요.
 U: "인터넷이 느려요"라는 말을 들으면 <code>show interfaces</code>를 봐요. <b>CRC</b>(오다가 깨진 데이터 수)가 계속 늘면 <b>케이블</b>이 상했는지 봐요. <b>Late collision</b>(늦게 일어난 충돌)이 늘면 <b>양쪽 duplex 설정</b>이 다른지 봐요.
-R: down/down = <b>선 문제</b>, up/down = <b>설정 문제</b>, administratively down = <b>no shutdown</b>을 쳐요.
+R: down/down이면 <b>케이블</b>을, up/down이면 <b>양쪽 설정</b>을 확인해요. administratively down이면 꺼 둔 포트니까 <b>no shutdown</b>으로 켜요.
 @@cdp
 W: <b>CDP</b>와 <b>LLDP</b>는 장비가 <b>옆 장비에게 자기소개를 하는 기능</b>이에요. 그래서 어느 포트에 무엇이 꽂혀 있는지 명령 하나로 알 수 있어요.
 X: 새 교실에서 옆자리 친구와 "나는 R1이야" "나는 SW1이야" 하고 인사하는 거예요. 인사는 <b>바로 옆 사람</b>과만 해요.
@@ -61,7 +61,7 @@ T: Holdtime | 소식이 끊긴 뒤 이웃 정보를 지우기까지의 시간
 T: Platform / Capability | 장비 모델 / 장비 종류(R = 라우터, S = 스위치)
 U: 구조도가 없는 회사에 갔다면, 한 장비에서 옆 장비를 확인하고 그 장비로 옮겨 가서 또 확인해요. 이렇게 한 칸씩 지도를 그려요.
 C: Cisco 장비에서 CDP는 보통 처음부터 켜져 있고, LLDP는 <code>lldp run</code>으로 켜야 하는 경우가 많아요.
-R: <b>CDP = Cisco 전용, LLDP = 표준.</b> 바로 옆 장비만 보여요.
+R: <b>CDP</b>는 Cisco 장비끼리만, <b>LLDP</b>는 여러 회사 장비에서 써요. 둘 다 선으로 바로 이어진 옆 장비만 보여요.
 @@boot
 W: 장비가 <b>켜질 때 무슨 일이 일어나는지</b>, 설정이 어디에 저장되는지 배워요. 비밀번호를 잊었을 때 푸는 방법도 여기서 나와요.
 X: <b>RAM</b>은 책상 위예요. 퇴근하면(전원을 끄면) 싹 치워져요. <b>NVRAM</b>은 서랍이에요. 넣어 두면 내일도 있어요. 그래서 책상 위의 설정을 서랍에 저장해야 해요.

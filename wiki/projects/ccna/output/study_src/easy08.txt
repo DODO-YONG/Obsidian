@@ -7,7 +7,7 @@ T: Aggregate | 여러 개를 한데 모으는 것
 T: Backbone | 중심이 되는 큰 길
 T: Spine-leaf | 데이터센터에서 쓰는 모양. leaf(잎)가 모든 spine(등뼈)에 연결돼요.
 T: East-west traffic | 서버와 서버 사이를 오가는 데이터
-R: <b>Access = PC가 꽂히는 곳, Distribution = 모으는 곳, Core = 빠르게 나르는 곳.</b>
+R: PC는 <b>access</b> 스위치에 연결해요. <b>distribution</b> 스위치가 access 스위치들을 모아 주고, <b>core</b> 스위치가 건물 사이를 빠르게 이어 줘요.
 @@vlan
 W: <b>VLAN(Virtual LAN)</b>은 스위치 한 대를 <b>여러 대인 것처럼 나누는 기능</b>이에요. 포트마다 "너는 10번 그룹, 너는 20번 그룹" 하고 정해요. 그룹이 다르면 서로 바로 통신할 수 없어요.
 X: 큰 사무실 한 칸에 벽을 세워 영업팀 방과 인사팀 방으로 나눈 거예요. 같은 건물(스위치)에 있지만, 한 방에서 크게 말해도 옆방에는 안 들려요. 이 "들리는 범위"가 <b>broadcast domain</b>이에요.
@@ -18,7 +18,7 @@ T: VLAN 1 | 처음에 모든 포트가 들어 있는 기본 VLAN
 T: Subnet | IP 주소로 나눈 작은 네트워크. 보통 VLAN 하나에 subnet 하나를 써요.
 U: 카페에서 손님 Wi-Fi와 계산대가 같은 네트워크면 위험하죠. 손님은 VLAN 20, 계산대는 VLAN 10으로 나누면 스위치 한 대로도 분리돼요.
 C: VLAN을 만들기만 하면 <b>빈 방</b>이에요. <code>switchport access vlan 10</code>으로 포트를 넣어야 사람이 들어가요.
-R: <b>VLAN 1개 = 방송 범위 1개 = subnet 1개.</b> 다른 VLAN과 통신하려면 라우터가 필요해요.
+R: VLAN 하나가 방송이 들리는 범위 하나이고 subnet도 하나예요. <b>다른 VLAN과 통신하려면 라우터</b>나 라우팅을 하는 스위치를 거쳐야 해요.
 @@trunk
 W: <b>Trunk</b>는 <b>여러 VLAN의 데이터가 함께 지나는 연결</b>이에요. 보통 스위치와 스위치 사이에 써요.
 W: 섞여 지나가니까 어느 VLAN 것인지 표시가 필요하죠. 그 표시를 <b>tag</b>라고 하고, 붙이는 규칙의 표준 번호가 <b>802.1Q</b>예요.
@@ -29,7 +29,7 @@ T: Native VLAN | 이름표 없이 다니는 VLAN. 기본은 1
 T: Allowed VLAN | 이 trunk를 지나가도 되는 VLAN 목록
 T: VID | tag 안에 적힌 VLAN 번호
 C: 한쪽은 native VLAN 1, 다른 쪽은 99라면? 이름표 없는 데이터를 한쪽은 1번, 다른 쪽은 99번으로 받아들여요. <b>나눠 둔 두 VLAN이 섞여 버려요.</b>
-R: <b>Access = VLAN 하나, Trunk = VLAN 여러 개.</b> native VLAN은 양쪽이 같아야 해요.
+R: <b>Access 포트</b>에는 VLAN 하나, <b>trunk 포트</b>에는 VLAN 여러 개의 데이터가 지나가요. trunk의 native VLAN 번호는 양쪽 스위치에서 같아야 해요.
 @@dtp
 W: <b>DTP(Dynamic Trunking Protocol)</b>는 스위치 두 대가 "우리 trunk로 할까?" 하고 <b>자동으로 정하는 기능</b>이에요. Cisco 장비끼리만 돼요.
 X: 악수를 떠올려 보세요. <b>desirable</b>은 먼저 손을 내미는 사람, <b>auto</b>는 상대가 내밀면 잡는 사람이에요. 둘 다 auto면 아무도 손을 안 내밀어서 악수(trunk)가 안 돼요.
@@ -37,7 +37,7 @@ T: Negotiate(협상) | 서로 물어보고 정하는 것
 T: Access / Trunk | VLAN 하나만 / 여러 VLAN
 T: nonegotiate | 물어보지 말라는 설정. DTP를 끄는 거예요.
 T: VLAN hopping | 공격자가 다른 VLAN으로 몰래 넘어가는 공격
-R: <b>auto + auto = access.</b> 실무에서는 자동으로 두지 않고 직접 정해요.
+R: 양쪽이 모두 auto면 서로 기다리기만 해서 <b>trunk가 안 되고 access가 돼요</b>. 실제 회사에서는 자동에 맡기지 않고 직접 정해요.
 @@vtp
 W: <b>VTP(VLAN Trunking Protocol)</b>는 한 스위치에서 만든 <b>VLAN 목록을 다른 스위치에도 똑같이 복사해 주는 기능</b>이에요. 이름에 trunk가 있지만 trunk를 만드는 기능은 아니에요.
 X: 단체 채팅방의 공지사항과 같아요. 관리자(<b>server</b>)가 공지를 고치면 모두(<b>client</b>)의 공지가 바뀌어요. <b>transparent</b>는 자기 공지는 그대로 두고 옆 사람에게 전해 주기만 해요.
@@ -45,14 +45,14 @@ T: Domain | 같은 VTP 그룹의 이름. 이름이 같아야 복사돼요.
 T: Revision number | 몇 번 고쳤는지 나타내는 번호. <b>높은 쪽이 최신</b>으로 여겨져요.
 T: Synchronize(동기화) | 내용을 서로 똑같이 맞추는 것
 U: VTP는 만들기뿐 아니라 <b>지우기도 복사</b>해요. server에서 VLAN을 잘못 지우면 모든 스위치에서 사라져요. 그래서 실무에서는 transparent를 많이 써요.
-R: Server = 만들고 퍼뜨림, Client = 받기만, Transparent = 전달만. <b>revision이 높은 쪽이 덮어써요.</b>
+R: <b>Server</b>는 VLAN을 만들어 퍼뜨리고, <b>client</b>는 받기만 하고, <b>transparent</b>는 옆으로 전해 주기만 해요. revision 번호가 높은 목록이 낮은 목록을 덮어써요.
 @@voice
 W: <b>Voice VLAN</b>은 <b>인터넷 전화기(IP phone)만을 위한 VLAN</b>이에요. 전화 소리가 끊기지 않게 PC 데이터와 나눠요.
 X: 책상에 랜선이 하나뿐이라 스위치 → 전화기 → PC 순서로 꽂아요. 한 선으로 전화와 PC 데이터가 같이 다니지만, 전화 데이터에는 "나 전화야" 하는 이름표(tag)가 붙어서 구별돼요.
 T: IP phone | 전화선 대신 랜선을 쓰는 전화기
 T: CoS 5 | "급한 데이터"라는 표시. 음성에 붙여요.
 T: CDP | 스위치가 전화기에게 voice VLAN 번호를 알려 줄 때 쓰는 기능
-R: 포트 하나에 VLAN 두 개: <b>PC = access VLAN(이름표 없음), 전화 = voice VLAN(이름표 있음)</b>.
+R: 포트 하나에 VLAN 두 개가 지나가요. PC 데이터는 이름표 없이 <b>access VLAN</b>으로, 전화 음성은 이름표를 달고 <b>voice VLAN</b>으로 가요.
 @@intervlan
 W: <b>Inter-VLAN routing</b>은 <b>서로 다른 VLAN끼리 통신하게 해 주는 것</b>이에요. VLAN을 나누면 서로 못 만나니까, 라우터나 Layer 3 switch가 중간에서 이어 줘요.
 X: 벽으로 나눈 방 사이에 문을 다는 거예요. <b>Separate interfaces</b>는 방마다 문을 따로 달기, <b>Router on a stick</b>은 문 하나를 같이 쓰기, <b>Layer 3 switch</b>는 건물 안에 아예 복도를 만들기예요.
@@ -62,7 +62,7 @@ T: Layer 3 switch | 라우터 일도 할 수 있는 스위치
 T: SVI (interface vlan 10) | 스위치 안에 만든 가상 포트. 그 VLAN의 gateway가 돼요.
 T: Gateway | 다른 네트워크로 나가는 문
 U: router on a stick에서 라우터 설정이 다 맞는데도 안 되면 <b>스위치 쪽 포트가 trunk인지</b> 보세요. access로 남아 있으면 tag 붙은 데이터가 라우터까지 못 가요.
-R: 라우터 한 포트 = <b>router on a stick(subinterface + trunk)</b>, 스위치 안에서 = <b>SVI + ip routing</b>.
+R: 라우터 포트 하나를 VLAN마다 나눠 쓰면 <b>router on a stick</b>이에요. 스위치 안에서 바로 이어 주려면 VLAN마다 <b>SVI</b>를 만들고 <b>ip routing</b>을 켜요.
 @@dhcp
 W: <b>DHCP</b>는 PC에 <b>IP 주소를 자동으로 나눠 주는 서비스</b>예요. 집에서 Wi-Fi만 연결하면 바로 인터넷이 되는 게 DHCP 덕분이에요.
 X: 호텔 체크인과 같아요. "방 있어요?"(<b>Discover</b>) → "305호 어떠세요?"(<b>Offer</b>) → "그 방 주세요"(<b>Request</b>) → "여기 열쇠요"(<b>Ack</b>). 정해진 날짜까지 빌리는 것도 같아요(<b>lease</b>).
@@ -83,4 +83,4 @@ T: Active / Standby | 지금 일하는 쪽 / 기다리는 쪽
 T: Priority | 누가 Active가 될지 정하는 숫자. 높은 쪽이 이겨요.
 T: Preempt | 고쳐서 돌아왔을 때 자리를 되찾는 기능. HSRP는 기본으로 꺼져 있어요.
 C: 라우터를 두 대 놓기만 하면 될까요? 아니에요. PC는 <b>gateway를 하나만</b> 알아서, 그 라우터가 죽어도 옆 라우터를 찾아가지 않아요. 그래서 둘이 같이 쓰는 주소가 필요해요.
-R: PC의 gateway는 <b>virtual IP</b>. HSRP = Cisco·Active/Standby, VRRP = 표준·Master/Backup, GLBP = 나눠서 일함.
+R: PC의 gateway에는 <b>virtual IP</b>를 넣어요. <b>HSRP</b>는 Cisco 전용이고, <b>VRRP</b>는 여러 회사가 쓰는 표준이에요. <b>GLBP</b>는 라우터 여러 대가 일을 나눠서 해요.

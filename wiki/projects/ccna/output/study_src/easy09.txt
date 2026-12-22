@@ -47,7 +47,7 @@ T: BPDU | 스위치끼리 주고받는 STP 쪽지
 T: Hello | BPDU를 보내는 간격. 2초
 T: Forward delay | Listening과 Learning에서 각각 기다리는 시간. 15초
 T: Max age | BPDU가 안 올 때 참고 기다리는 시간. 20초
-R: 듣고 → 배우고 → 보낸다. 보통 30초, 멀리서 끊기면 최대 50초.
+R: 포트는 <b>듣고(Listening), 배우고(Learning), 그다음에 보내요(Forwarding)</b>. PC를 연결하면 보통 30초, 먼 곳의 선이 끊기면 최대 50초가 걸려요.
 @@rstp
 W: <b>RSTP</b>는 <b>Rapid Spanning Tree Protocol</b>, 말 그대로 "빠른 STP"예요. 하는 일은 STP와 똑같이 루프를 막는 거예요. 다른 점은 속도예요.
 W: <b>802.1w</b>는 RSTP의 표준 번호예요. 옛날 STP는 802.1D, 빠른 RSTP는 802.1w예요.
@@ -59,7 +59,7 @@ T: Discarding | 데이터를 버리는 상태. STP의 Blocking과 비슷해요.
 T: Alternate port | 미리 정해 둔 예비 길
 T: MST | VLAN 여러 개를 한 그룹으로 묶어서 STP를 돌리는 표준 방식
 C: 왜 빠를까요? 옛 STP는 포트를 막아만 두고, 끊기면 처음부터 다시 기다려요. RSTP는 막아 둔 포트가 <b>예비 길이라는 걸 미리 기억</b>해서 바로 바꿔요. 소식이 끊겼다는 판단도 20초가 아니라 6초(hello 3번)면 해요.
-R: STP = 느림, RSTP = 빠름, Rapid PVST+ = 빠르고 VLAN마다 따로.
+R: STP는 선이 끊기면 30~50초가 걸리고, RSTP는 보통 몇 초 안에 새 길로 바꿔요. Rapid PVST+는 그 빠른 RSTP를 VLAN마다 따로 돌리는 거예요.
 @@tune
 W: <b>반장(root bridge)을 내가 직접 정하는 방법</b>이에요. 가만히 두면 MAC 주소가 낮은 스위치가 뽑히는데, 그게 오래되고 느린 스위치일 수도 있어요.
 W: 방법은 간단해요. 반장으로 만들 스위치의 <b>priority를 낮추면</b> 돼요. 낮은 번호가 이기니까요.
@@ -70,7 +70,7 @@ T: Distribution 스위치 | access 스위치들을 모아 주는 위쪽 스위�
 T: Uplink | 위쪽 스위치로 올라가는 선
 T: HSRP Active | 게이트웨이 두 대 중 지금 일하는 쪽 (08장)
 T: 매크로 | 명령 하나가 알맞은 값을 계산해서 대신 넣어 주는 것
-R: priority가 낮을수록 root. primary = 24576, secondary = 28672.
+R: priority가 가장 <b>낮은</b> 스위치가 root예요. <code>root primary</code>는 보통 24576, <code>root secondary</code>는 28672를 넣어 줘요.
 @@protect
 W: 사무실 벽에는 랜선을 꽂는 구멍이 있고, 그 구멍은 스위치의 포트와 이어져 있어요. 원래 <b>직원이 PC를 꽂으라고</b> 만든 자리예요. 이 섹션은 이런 <b>PC용 포트</b>를 편하고 안전하게 쓰는 기능들이에요.
 W: <b>PortFast</b>는 PC를 꽂자마자 바로 쓰게 해 줘요. 원래 스위치는 포트에 뭔가 연결되면 루프가 생기는지 30초쯤 확인한 뒤에 열어요. PC 한 대는 루프를 만들지 않으니 이 확인을 건너뛰는 거예요.
@@ -85,7 +85,7 @@ T: Superior BPDU | 지금 반장보다 더 낮은 번호가 적힌 BPDU. "내가
 T: root-inconsistent | Root Guard가 포트를 잠시 막아 둔 상태. 그 BPDU가 더 안 오면 저절로 풀려요.
 C: 둘 다 BPDU를 보고 움직이지만 기준이 달라요. BPDU Guard는 <b>BPDU가 오기만 하면</b> 꺼요. Root Guard는 <b>지금 반장보다 번호가 낮은 BPDU</b>가 올 때만 막아요. 그래서 BPDU Guard는 PC용 포트에, Root Guard는 다른 스위치가 연결된 포트에 써요.
 U: BPDU Guard 때문에 꺼진 포트는 <b>먼저 연결된 스위치를 빼고</b>, <code>shutdown</code> → <code>no shutdown</code>을 치면 다시 켜져요.
-R: PortFast = PC용 포트를 바로 열기. BPDU Guard = PC용 포트에 스위치가 연결되면 그 포트를 끄기. Root Guard = 다른 스위치가 새 반장이 되지 못하게 막기.
+R: <b>PortFast</b>는 PC를 연결한 포트가 기다리지 않고 바로 데이터를 보내게 해요. <b>BPDU Guard</b>는 PC용 포트에 누가 스위치를 연결하면 그 포트를 꺼요. <b>Root Guard</b>는 새로 연결된 스위치가 root 자리를 빼앗으려고 하면 그 포트를 막아요.
 @@ec
 W: <b>EtherChannel</b>은 스위치 사이의 <b>선 여러 개를 묶어서 하나처럼 쓰는 기능</b>이에요. 묶인 선은 <b>Port-channel</b>이라는 이름의 포트 하나로 보여요.
 X: 1차선 도로 4개를 합쳐 4차선 도로로 만드는 것과 같아요. 한 차선이 막혀도 나머지로 계속 가요.

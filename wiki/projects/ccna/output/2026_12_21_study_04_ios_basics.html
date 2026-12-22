@@ -53,6 +53,9 @@ figure{margin:0;background:radial-gradient(circle at 50% 25%,#16235e,#0c1638 75%
 figure svg{width:100%;height:auto;display:block}
 figcaption{font-size:14px;color:var(--sub);margin-top:8px}
 .tbl{overflow-x:auto;margin:6px 0 12px}
+.qz,.ez,.trap{overflow-wrap:anywhere}
+.tbl code{overflow-wrap:break-word}
+.tbl td,.tbl th{min-width:74px;word-break:keep-all;overflow-wrap:break-word}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 th{color:var(--sub);font-weight:600;font-size:14px}
@@ -103,31 +106,31 @@ const KEY='st04';
 const SEC=[
 {id:'access',nav:'Access & modes',t:'장비 접속과 IOS 모드',en:'Accessing a device and IOS modes',
 why:`새 라우터는 IP 주소가 없어서 네트워크로 들어갈 수 없어요. 처음엔 <b>console 케이블</b>로 직접 연결하고, IP를 설정한 뒤부터는 <b>SSH</b>로 원격 관리해요.`,
-body:`<ul><li><b>Console</b>: RJ-45 롤오버 케이블(또는 USB mini-B), 기본 9600 baud. 첫 설정, 네트워크가 죽었을 때, 부팅 과정 보기.</li>
-<li><b>SSH</b>(권장) / Telnet(평문, 비권장): 관리 IP로 원격.</li>
-<li><b>Out-of-band management</b>: 운영 트래픽과 분리된 관리 전용 망(장애 때도 접속).</li></ul>
+body:`<ul><li><b>Console</b>: 노트북과 장비를 console 케이블(rollover 케이블이나 USB)로 직접 이어요. 새 장비를 처음 설정할 때, 네트워크가 끊겨 원격 접속이 안 될 때, 켜지는 과정을 볼 때 써요. 접속 프로그램의 속도는 보통 9600으로 맞춰요.</li>
+<li><b>SSH</b>: 내 자리에서 장비의 IP로 원격 접속해요. 내용이 암호화돼요. <b>Telnet</b>도 원격 접속이지만 비밀번호까지 그대로 보여서 쓰지 않는 게 좋아요.</li>
+<li><b>Out-of-band management</b>: 직원들이 쓰는 네트워크와 별도로, 장비 관리에만 쓰는 네트워크를 따로 만들어 두는 거예요. 회사 네트워크가 멈춰도 장비에 접속할 수 있어요.</li></ul>
 <div class="tbl"><table><tr><th>Prompt</th><th>Mode</th><th>들어가기</th></tr>
-<tr><td><code>R1&gt;</code></td><td><b>User EXEC</b> (보기 일부만)</td><td>로그인</td></tr>
-<tr><td><code>R1#</code></td><td><b>Privileged EXEC</b> (모든 show, debug, 저장)</td><td><code>enable</code></td></tr>
-<tr><td><code>R1(config)#</code></td><td><b>Global configuration</b></td><td><code>configure terminal</code></td></tr>
-<tr><td><code>R1(config-if)#</code></td><td>Interface configuration</td><td><code>interface g0/0</code></td></tr>
-<tr><td><code>R1(config-line)#</code></td><td>Line configuration</td><td><code>line vty 0 15</code></td></tr>
-<tr><td><code>R1(config-router)#</code></td><td>Routing protocol</td><td><code>router ospf 1</code></td></tr></table></div>
-<p><code>exit</code> = 한 단계 위, <code>end</code>/Ctrl-Z = Privileged EXEC로. config 모드에서 show 하려면 앞에 <code>do</code>.</p>
-<p>CLI 요령: 줄임말(<code>conf t</code>, <code>sh ip int br</code>), Tab 자동 완성, <code>?</code> 도움말, ↑ 이전 명령, Ctrl-A/E 줄 처음/끝, Ctrl-C로 출력 중단. 필터: <code>| include</code> <code>| exclude</code> <code>| begin</code> <code>| section</code>.</p>
-<p>오류 메시지: <code>% Invalid input detected at '^' marker</code>(틀린 곳 표시), <code>% Incomplete command</code>(뒤가 모자람), <code>% Ambiguous command</code>(줄임말이 여러 개와 맞음).</p>`,
+<tr><td><code>R1&gt;</code></td><td><b>User EXEC</b>. 몇 가지 정보만 볼 수 있어요</td><td>접속하면 처음 나와요</td></tr>
+<tr><td><code>R1#</code></td><td><b>Privileged EXEC</b>. 모든 정보를 보고, 설정을 저장할 수 있어요</td><td><code>enable</code></td></tr>
+<tr><td><code>R1(config)#</code></td><td><b>Global configuration</b>. 장비 전체의 설정을 바꿔요</td><td><code>configure terminal</code></td></tr>
+<tr><td><code>R1(config-if)#</code></td><td>Interface configuration. 포트 하나의 설정을 바꿔요</td><td><code>interface g0/0</code></td></tr>
+<tr><td><code>R1(config-line)#</code></td><td>Line configuration. console이나 원격 접속 설정을 바꿔요</td><td><code>line vty 0 15</code></td></tr>
+<tr><td><code>R1(config-router)#</code></td><td>Router configuration. OSPF 같은 라우팅 설정을 바꿔요</td><td><code>router ospf 1</code></td></tr></table></div>
+<p><code>exit</code>는 한 단계 위로 나가고, <code>end</code>나 Ctrl-Z는 한 번에 <code>R1#</code>까지 나가요. 설정 모드 안에서 <code>show</code>를 쓰려면 앞에 <code>do</code>를 붙여요. 예: <code>do show ip interface brief</code></p>
+<p><b>빨리 입력하는 요령</b></p><ul><li>명령은 줄여 써도 돼요. <code>configure terminal</code>은 <code>conf t</code>로 충분해요.</li><li>Tab을 누르면 나머지 글자를 채워 주고, <code>?</code>를 치면 쓸 수 있는 명령을 보여 줘요.</li><li>↑는 방금 친 명령을 다시 불러와요. Ctrl-A는 줄 맨 앞, Ctrl-E는 줄 맨 뒤로 가요.</li><li>출력이 길면 명령 뒤에 필터를 붙여요. <code>| include</code>는 그 단어가 있는 줄만, <code>| exclude</code>는 그 단어가 없는 줄만, <code>| begin</code>은 그 단어가 나오는 줄부터, <code>| section</code>은 그 단어로 시작하는 묶음만 보여 줘요.</li></ul>
+<p><b>오류 메시지 읽기</b></p><ul><li><code>% Invalid input detected at '^' marker</code>: ^ 표시가 있는 곳부터 잘못 쳤어요.</li><li><code>% Incomplete command</code>: 명령을 끝까지 안 썼어요. 뒤에 더 써야 해요.</li><li><code>% Ambiguous command</code>: 너무 짧게 줄여서 어떤 명령인지 알 수 없어요.</li></ul>`,
 eng:['The <b>enable</b> command moves from user EXEC mode to privileged EXEC mode.','The <b>end</b> command returns to privileged EXEC mode from any configuration mode.','The console port is used for initial configuration when the device has no IP address.'],
-trap:['<code>R1&gt;</code>에서는 설정 불가. <code>#</code>가 privileged.','config 모드에서 show = <code>do show …</code>.']},
+trap:['<code>R1&gt;</code>에서는 설정을 바꿀 수 없어요. 먼저 <code>enable</code>을 쳐서 <code>R1#</code>로 가야 해요.','<code>(config)#</code>에서 <code>show</code>만 치면 오류가 나요. <code>do show</code>로 쳐야 해요.']},
 
 {id:'devices',nav:'Hub·switch·router',t:'Hub·Switch·Router 차이',en:'Hubs, switches and routers',
-why:`"collision domain·broadcast domain이 몇 개?" 문제를 풀려면 각 장비가 무엇을 나누는지 알아야 해요.`,
+why:`시험에 "이 그림에 collision domain과 broadcast domain이 몇 개냐"는 문제가 나와요. 장비마다 무엇을 나눠 주는지 알면 셀 수 있어요.`,
 body:`<div class="tbl"><table><tr><th></th><th>Hub</th><th>Switch</th><th>Router</th></tr>
-<tr><td>계층</td><td>L1</td><td>L2</td><td>L3</td></tr><tr><td>판단 기준</td><td>없음(신호 복사)</td><td><b>MAC table</b></td><td><b>Routing table</b></td></tr>
-<tr><td>Duplex</td><td>Half (CSMA/CD)</td><td>Full</td><td>Full</td></tr>
+<tr><td>계층</td><td>L1</td><td>L2</td><td>L3</td></tr><tr><td>판단 기준</td><td>아무것도 안 봐요. 신호를 그대로 복사해요</td><td><b>MAC table</b></td><td><b>Routing table</b></td></tr>
+<tr><td>Duplex</td><td>Half. 한 번에 한 장비만 말해요</td><td>Full. 동시에 주고받아요</td><td>Full. 동시에 주고받아요</td></tr>
 <tr><td>Collision domain</td><td><b>전체가 하나</b></td><td><b>포트마다 하나</b></td><td>포트마다 하나</td></tr>
 <tr><td>Broadcast domain</td><td>하나</td><td>하나(VLAN마다)</td><td><b>인터페이스마다 하나</b></td></tr></table></div>
-<p><b>계산법</b>: collision domain 수 = 스위치·라우터 포트에 연결된 링크 수(hub에 달린 장비들은 묶어서 1). broadcast domain 수 = 라우터 인터페이스(+VLAN) 수.</p>
-<p><b>Layer 3 switch</b>: 포트 많고 Ethernet 전용이지만 VLAN 간 라우팅도 함. 기타: firewall(ASA·Firepower), IPS, WLC·AP, IP phone, 서버(UCS).</p>`,
+<p><b>collision domain 세는 법</b>: 스위치나 라우터의 포트에 연결된 선을 하나씩 세요. hub에 연결된 장비들은 서로 부딪히니까 모두 묶어서 1개로 세요.</p><p><b>broadcast domain 세는 법</b>: 라우터에서 사용 중인 포트 수를 세요. 스위치에 VLAN이 여러 개 있으면 VLAN마다 1개씩이에요.</p>
+<p><b>Layer 3 switch</b>는 라우터처럼 IP를 보고 길을 정할 수 있는 스위치예요. 포트가 많아서 한 건물 안에서 VLAN과 VLAN 사이를 이어 줄 때 많이 써요.</p>`,
 fig:`<svg viewBox="0 0 520 220" role="img" aria-label="Domains"><g font-family="Red Hat Text" font-size="12.5" fill="#e9eefc" text-anchor="middle">
 <rect x="215" y="20" width="90" height="34" rx="16" fill="#2c62c9"/><text x="260" y="42">Router</text>
 <rect x="85" y="100" width="90" height="32" rx="5" fill="#2c62c9"/><text x="130" y="121">Switch</text>
@@ -137,28 +140,28 @@ fig:`<svg viewBox="0 0 520 220" role="img" aria-label="Domains"><g font-family="
 <rect x="296" y="94" width="188" height="118" rx="10" fill="none" stroke="#ff8a76" stroke-dasharray="5 4"/><text x="452" y="88" fill="#ff8a76" font-size="11.5">collision 1개</text>
 <text x="70" y="88" fill="#4fc1c6" font-size="11.5">포트마다 1개</text>
 <text x="260" y="16" fill="#f7e463" font-size="11.5">broadcast domain = router 인터페이스 2개 → 2</text></g></svg>`,
-cap:'이 그림: collision domain = 라우터–스위치 1 + 라우터–hub 1 + 스위치 PC 링크 3 + hub 묶음(위 링크와 같은 도메인) → 5개. broadcast domain 2개.',
+cap:'collision domain은 5개예요. 라우터와 스위치 사이 1개, 스위치와 PC 사이 3개, hub 쪽 전체(라우터와 이은 선 포함) 1개. broadcast domain은 라우터 포트가 2개라서 2개예요.',
 eng:['Each switch port is a separate <b>collision domain</b>.','Routers separate <b>broadcast domains</b> because they do not forward broadcasts.','A hub operates at Layer 1 and forwards bits out all ports except the incoming port.']},
 
 {id:'mac',nav:'MAC learning',t:'스위치가 MAC을 배우는 법',en:'How a switch learns and forwards',
-why:`스위치가 똑똑한 이유는 "이 MAC은 몇 번 포트에 있다"는 표를 스스로 만들기 때문이에요. 이 동작 세 가지가 시험 단골이에요.`,
-body:`<ol><li><b>Learn</b>: 들어온 frame의 <b>source MAC</b>을 들어온 포트와 함께 MAC address table에 기록(기본 <b>aging 300초</b>).</li>
-<li><b>Forward / Filter</b>: <b>destination MAC</b>이 표에 있으면 그 포트로만(받은 포트와 같으면 버림=filter).</li>
-<li><b>Flood</b>: destination이 <b>broadcast</b>이거나 <b>표에 없는 unicast(unknown unicast)</b>면 받은 포트를 뺀 <b>모든 포트</b>로.</li></ol>
-<p>그래서 PC가 처음 통신할 때 첫 frame은 flood되고, 상대가 대답하면 그때 상대 위치도 배워요. 이후로는 정확히 그 포트로만 가요.</p>`,
+why:`스위치는 "이 MAC은 몇 번 포트에 있다"는 표를 스스로 만들어서, 받을 장비가 있는 포트로만 보내요. 배우기, 보내기, 뿌리기 세 동작이 시험에 자주 나와요.`,
+body:`<ol><li><b>Learn(배우기)</b>: frame이 들어오면 <b>보낸 장비의 MAC(source)</b>과 들어온 포트 번호를 표에 적어요. 그 장비가 <b>300초</b> 동안 아무것도 안 보내면 표에서 지워요.</li>
+<li><b>Forward(보내기)</b>: <b>받을 장비의 MAC(destination)</b>이 표에 있으면 그 포트로만 보내요. 받을 장비가 frame이 들어온 바로 그 포트 쪽에 있으면 보낼 필요가 없어서 버려요(<b>filter</b>).</li>
+<li><b>Flood(뿌리기)</b>: 모두에게 가는 broadcast이거나, 받을 장비가 <b>아직 표에 없으면(unknown unicast)</b> 들어온 포트만 빼고 <b>모든 포트로</b> 보내요.</li></ol>
+<p>그래서 상대가 어디 있는지 모르는 첫 frame은 모든 포트로 가요. 상대가 대답하면 스위치가 그 대답을 보고 상대의 포트도 표에 적어요. 그다음부터는 그 포트로만 보내요.</p>`,
 eng:['A switch learns MAC addresses by examining the <b>source MAC address</b> of incoming frames.','Frames with an <b>unknown unicast</b> or broadcast destination are flooded out all ports except the receiving port.','The default MAC address table aging time is <b>300 seconds</b>.'],
 ver:`SW1# show mac address-table
 Vlan  Mac Address     Type     Ports
   10  0011.2233.4455  DYNAMIC  Fa0/1
 SW1# show mac address-table count
 SW1# clear mac address-table dynamic`,
-trap:['학습은 <b>source</b>, 전달 판단은 <b>destination</b>.','스위치는 모르는 MAC을 찾으려고 ARP를 보내지 않아요(그냥 flood).']},
+trap:['표에 적을 때는 <b>보낸 장비의 MAC(source)</b>을 보고, 어느 포트로 보낼지 정할 때는 <b>받을 장비의 MAC(destination)</b>을 봐요. 둘을 바꾼 보기가 나와요.','받을 장비가 표에 없을 때 스위치가 ARP로 물어보는 게 아니에요. 그냥 <b>모든 포트로 보내요(flood)</b>.']},
 
 {id:'basic',nav:'Basic config',t:'기본 설정',en:'Basic router and switch configuration',
-why:`라우터는 인터페이스마다 IP가 있어야 그 네트워크의 gateway가 되고, L2 스위치는 라우팅은 안 하지만 <b>원격 관리용 IP 하나</b>가 필요해요.`,
-body:`<ul><li>라우터 인터페이스는 <b>기본 shutdown</b> → <code>no shutdown</code>. (스위치 포트는 기본 up)</li>
-<li>L2 스위치 관리 IP는 <b>SVI</b>(<code>interface vlan 1</code> 등)에, 다른 subnet에서 접속하려면 <b><code>ip default-gateway</code></b>.</li>
-<li><code>description</code>으로 연결 대상 적기(트러블슈팅에 큰 도움).</li></ul>`,
+why:`라우터는 포트마다 IP를 넣어야 그 네트워크의 gateway가 될 수 있어요. 스위치는 IP가 없어도 데이터를 전달하지만, 우리가 <b>멀리서 접속해 관리하려면</b> IP가 하나 필요해요.`,
+body:`<ul><li>라우터의 포트는 <b>처음에 꺼져 있어요</b>. <code>no shutdown</code>을 쳐서 켜야 해요. 스위치의 포트는 처음부터 켜져 있어요.</li>
+<li>스위치의 관리용 IP는 <code>interface vlan 1</code> 같은 <b>가상 포트(SVI)</b>에 넣어요. 다른 네트워크에 있는 내 PC로 대답을 보내려면 스위치도 나가는 문을 알아야 하니까 <b><code>ip default-gateway</code></b>로 라우터 주소를 알려 줘요.</li>
+<li><code>description</code>으로 그 포트에 무엇이 연결됐는지 적어 둬요. 나중에 고장을 찾을 때 도움이 돼요.</li></ul>`,
 cfg:`R1(config)# hostname R1
 R1(config)# interface g0/0
 R1(config-if)# description Link to SW1
@@ -173,19 +176,19 @@ ver:`R1# show ip interface brief
 R1# show running-config | section interface
 R1# show version`,
 eng:['A Layer 2 switch is managed through an IP address configured on an <b>SVI</b>.','The <b>ip default-gateway</b> command lets a Layer 2 switch reach management stations on other subnets.','Router interfaces are administratively down by default.'],
-trap:['L2 스위치 게이트웨이 = <code>ip default-gateway</code>(라우터처럼 <code>ip route</code> 아님).']},
+trap:['스위치에 gateway를 알려 줄 때는 <code>ip default-gateway</code>를 써요. <code>ip route 0.0.0.0 0.0.0.0</code>은 라우팅을 하는 장비에서 쓰는 명령이에요.']},
 
 {id:'status',nav:'Interface status',t:'인터페이스 상태 읽기',en:'Reading interface status and errors',
-why:`"안 돼요"라는 신고를 받으면 제일 먼저 보는 게 <code>show ip interface brief</code>예요. Status와 Protocol 두 칸으로 L1 문제인지 L2 문제인지 갈라요.`,
+why:`"안 돼요"라는 신고를 받으면 제일 먼저 보는 게 <code>show ip interface brief</code>예요. 앞의 Status 칸과 뒤의 Protocol 칸을 보면 선이 문제인지(L1) 설정이 문제인지(L2) 나눌 수 있어요.`,
 body:`<div class="tbl"><table><tr><th>Status / Protocol</th><th>뜻</th><th>조치</th></tr>
-<tr><td>up / up</td><td>정상</td><td>-</td></tr>
-<tr><td><b>administratively down</b> / down</td><td><code>shutdown</code> 상태</td><td><code>no shutdown</code></td></tr>
-<tr><td><b>down / down</b></td><td><b>L1</b>: 케이블 빠짐·끊김, 상대 꺼짐</td><td>케이블·상대 확인</td></tr>
-<tr><td><b>up / down</b></td><td><b>L2</b>: encapsulation 불일치, keepalive 문제</td><td>양쪽 설정 비교</td></tr>
-<tr><td>down / down (err-disabled)</td><td>보안 기능이 포트를 내림</td><td>원인 제거 후 shut/no shut</td></tr></table></div>
-<p><b>Speed/Duplex</b>: 기본 auto. 한쪽만 수동이면 auto 쪽이 duplex를 잘못 정할 수 있어요(10/100에서 half로).</p>
-<ul><li><b>Duplex mismatch</b>: 링크는 up/up인데 느림. <b>half 쪽에 late collisions</b>, full 쪽에 runts·CRC·input errors.</li>
-<li>CRC 많음 = 케이블 불량·전기 간섭(EMI) 의심.</li></ul>`,
+<tr><td>up / up</td><td>정상이에요</td><td>할 일 없음</td></tr>
+<tr><td><b>administratively down</b> / down</td><td>누군가 <code>shutdown</code> 명령으로 꺼 뒀거나, 라우터 포트를 아직 안 켰어요</td><td><code>no shutdown</code>으로 켜요</td></tr>
+<tr><td><b>down / down</b></td><td><b>L1 문제</b>. 케이블이 빠졌거나 끊어졌거나, 반대쪽 장비가 꺼져 있어요</td><td>케이블과 반대쪽 장비를 확인해요</td></tr>
+<tr><td><b>up / down</b></td><td><b>L2 문제</b>. 선은 이어졌는데 양쪽이 데이터를 싸는 방식(encapsulation)이 서로 다른 경우가 많아요</td><td>양쪽 장비의 설정을 비교해요</td></tr>
+<tr><td>down / down (err-disabled)</td><td>Port security나 BPDU Guard 같은 보호 기능이 문제를 발견하고 포트를 껐어요</td><td>원인을 없앤 뒤 <code>shutdown</code>, <code>no shutdown</code>을 차례로 쳐요</td></tr></table></div>
+<p><b>Speed와 duplex</b>는 보통 양쪽 장비가 서로 물어보고 자동(auto)으로 맞춰요. 그런데 한쪽을 사람이 직접 정해 두면 그쪽은 대답을 안 해요. 그러면 auto인 쪽은 상대의 duplex를 알 수 없어서, 10/100 Mbps에서는 half로 정해 버려요. 한쪽은 full, 한쪽은 half가 되는 거예요.</p>
+<ul><li>이게 <b>duplex mismatch</b>예요. full 쪽은 상대가 말하는 중에도 보내니까 자꾸 부딪혀요. 상태는 up/up인데 아주 느려요. <b>half 쪽에서는 late collision</b>이, full 쪽에서는 깨진 데이터(CRC, runts)가 늘어요.</li>
+<li>late collision 없이 CRC만 늘면 케이블이 상했거나 주변의 전기 간섭(EMI)을 의심해요.</li></ul>`,
 ver:`R1# show interfaces g0/1
 GigabitEthernet0/1 is up, line protocol is up
   Hardware is CN Gigabit Ethernet, address is 0050.56c0.0001 (bia 0050.56c0.0001)
@@ -194,16 +197,16 @@ GigabitEthernet0/1 is up, line protocol is up
      0 output errors, 15 collisions, 0 interface resets
      8 late collision, 0 deferred`,
 eng:['An interface in the <b>down/down</b> state usually indicates a Layer 1 problem.','<b>Late collisions</b> on a half-duplex interface are a common symptom of a duplex mismatch.','An <b>administratively down</b> status means the interface has been shut down.'],
-trap:['down/down = L1, up/down = L2, administratively down = shutdown.','duplex mismatch 증상 키워드 = <b>late collisions</b>.']},
+trap:['세 가지를 구별하세요. <b>down/down</b>은 케이블 쪽 문제, <b>up/down</b>은 설정 쪽 문제, <b>administratively down</b>은 사람이 꺼 둔 거예요.','문제에 <b>late collisions</b>가 나오면 양쪽의 duplex 설정이 다른지(duplex mismatch) 떠올리세요.']},
 
 {id:'cdp',nav:'CDP·LLDP',t:'CDP와 LLDP',en:'CDP and LLDP',
-why:`케이블이 어디로 꽂혀 있는지 문서가 없을 때, 이웃 장비가 스스로 "나는 SW2, 네 Gi0/1에 내 Gi0/24가 연결됐어"라고 알려 주면 지도를 그릴 수 있어요.`,
+why:`어느 케이블이 어디로 가는지 적어 둔 문서가 없을 때가 많아요. 이때 옆 장비가 스스로 "나는 SW2, 네 Gi0/1에 내 Gi0/24가 연결됐어"라고 알려 주면 지도를 그릴 수 있어요.`,
 body:`<div class="tbl"><table><tr><th></th><th>CDP</th><th>LLDP</th></tr>
 <tr><td>표준</td><td><b>Cisco 전용</b></td><td><b>IEEE 802.1AB</b></td></tr>
-<tr><td>기본값</td><td>대부분 <b>켜짐</b></td><td>장비에 따라 <b>꺼짐</b></td></tr>
-<tr><td>타이머</td><td>60초 / holdtime 180초</td><td>30초 / holdtime 120초</td></tr>
-<tr><td>계층</td><td colspan="2">L2 (IP 없어도 동작), 직접 연결된 이웃만</td></tr></table></div>
-<p>알 수 있는 것: 장비 이름, 플랫폼, 연결 포트(내 쪽·상대 쪽), 기능(R/S), detail로 IP·IOS 버전·native VLAN. 보안상 외부(인터넷·고객) 쪽 포트에서는 꺼요.</p>`,
+<tr><td>기본값</td><td>대부분 처음부터 <b>켜져 있어요</b></td><td>장비에 따라 <b>꺼져 있어서</b> 켜야 해요</td></tr>
+<tr><td>타이머</td><td>60초마다 소개를 보내고, 180초 동안 소식이 없으면 이웃 목록에서 지워요</td><td>30초마다 보내고, 120초 동안 소식이 없으면 지워요</td></tr>
+<tr><td>공통점</td><td colspan="2">L2에서 동작해서 IP를 넣지 않아도 돼요. 선으로 바로 연결된 옆 장비만 보여요</td></tr></table></div>
+<p><b>무엇을 알 수 있나요?</b> 옆 장비의 이름과 모델, 라우터인지 스위치인지, 내 포트와 상대 포트 번호가 나와요. 명령 끝에 <code>detail</code>을 붙이면 상대의 IP 주소와 IOS 버전까지 나와요.</p><p>이런 정보는 공격자에게도 도움이 돼요. 그래서 인터넷 회사나 다른 회사와 연결된 포트에서는 꺼 둬요.</p>`,
 cfg:`SW1(config)# no cdp run            <span class="c">! 전체 끄기</span>
 SW1(config-if)# no cdp enable      <span class="c">! 이 포트만</span>
 SW1(config)# lldp run
@@ -215,31 +218,31 @@ R1         Gig 0/1        151      R B         ISR4331   Gig 0/0
 SW1# show cdp neighbors detail
 SW1# show lldp neighbors`,
 eng:['CDP is a <b>Cisco proprietary</b> Layer 2 protocol that is enabled by default.','LLDP is defined by <b>IEEE 802.1AB</b> and can discover non-Cisco devices.','<b>show cdp neighbors detail</b> displays the IP address and IOS version of neighbors.'],
-trap:['Port ID 칸 = <b>상대 쪽</b> 포트, Local Intrfce = 내 포트.']},
+trap:['<code>show cdp neighbors</code>에서 <b>Local Intrfce</b>는 내 장비의 포트, <b>Port ID</b>는 <b>상대 장비</b>의 포트예요. 둘을 바꿔 읽기 쉬워요.']},
 
 {id:'boot',nav:'Boot & recovery',t:'메모리·부팅·비밀번호 복구',en:'Memory, boot process and password recovery',
-why:`"재부팅하니 설정이 사라졌다", "비밀번호를 잊었다" — 장비가 무엇을 어디에 저장하고 어떤 순서로 켜지는지 알면 풀려요.`,
+why:`장비를 다시 켰더니 설정이 사라졌거나 비밀번호를 잊어버릴 때가 있어요. 장비가 무엇을 어디에 저장하고 어떤 순서로 켜지는지 알면 해결할 수 있어요.`,
 body:`<div class="tbl"><table><tr><th>Memory</th><th>내용</th><th>전원 끄면</th></tr>
-<tr><td>ROM</td><td>POST, bootstrap, ROMMON</td><td>유지</td></tr><tr><td><b>Flash</b></td><td><b>IOS image</b></td><td>유지</td></tr><tr><td><b>NVRAM</b></td><td><b>startup-config</b></td><td>유지</td></tr><tr><td><b>RAM</b></td><td><b>running-config</b>, 각종 table</td><td><b>사라짐</b></td></tr></table></div>
-<p><b>부팅 순서</b>: ROM(POST → bootstrap) → Flash에서 IOS 찾기(없으면 ROMMON) → NVRAM에서 startup-config 읽기(없으면 setup wizard) → RAM에서 running-config로 동작.</p>
-<p>명령은 즉시 running-config에 반영 → 재부팅해도 남기려면 <code>copy running-config startup-config</code>. 초기화: <code>erase startup-config</code> → <code>reload</code>.</p>
-<p><b>Config register</b>: <b>0x2102</b> 정상, <b>0x2142</b> NVRAM(startup-config) 무시, 0x2120 ROMMON으로.</p>
-<p><b>비밀번호 복구</b>: Break로 ROMMON → <code>confreg 0x2142</code> → <code>reset</code> → 빈 설정으로 부팅 → <code>enable</code> → <b><code>copy startup-config running-config</code></b> → 새 <code>enable secret</code> → 인터페이스 <code>no shutdown</code> 확인 → <code>config-register 0x2102</code> → <code>copy run start</code>.</p>
-<p>백업: <code>copy running-config tftp</code>, <code>copy flash tftp</code>. 설정 파일을 running-config로 복사하면 <b>병합(merge)</b>돼요.</p>`,
+<tr><td>ROM</td><td>켜질 때 부품을 점검하는 프로그램(POST), IOS를 찾아 주는 프로그램(bootstrap), 응급 모드(ROMMON)</td><td>남아 있어요</td></tr><tr><td><b>Flash</b></td><td><b>IOS 파일</b></td><td>남아 있어요</td></tr><tr><td><b>NVRAM</b></td><td>저장해 둔 설정(<b>startup-config</b>)</td><td>남아 있어요</td></tr><tr><td><b>RAM</b></td><td>지금 쓰는 설정(<b>running-config</b>), routing table 같은 표</td><td><b>사라져요</b></td></tr></table></div>
+<p><b>켜지는 순서</b></p><ol><li>ROM의 프로그램이 부품을 점검해요.</li><li>Flash에서 IOS를 찾아 실행해요. IOS가 없으면 응급 모드인 ROMMON으로 가요.</li><li>NVRAM에서 저장해 둔 설정(startup-config)을 찾아요. 없으면 "처음 설정을 시작할까요?"라고 물어요.</li><li>찾은 설정을 RAM에 올려서 running-config로 써요.</li></ol>
+<p>명령을 치면 RAM의 running-config에 바로 적용돼요. 하지만 RAM은 전원을 끄면 지워지니까, <code>copy running-config startup-config</code>로 NVRAM에 저장해야 다시 켜도 남아요. 장비를 처음 상태로 되돌리려면 <code>erase startup-config</code>로 저장된 설정을 지우고 <code>reload</code>로 다시 켜요.</p>
+<p><b>Config register</b>는 장비가 어떻게 켜질지 정하는 숫자예요. <b>0x2102</b>면 평소처럼 켜지고, <b>0x2142</b>면 저장된 설정을 읽지 않고 켜지고, 0x2120이면 ROMMON으로 가요.</p>
+<p><b>비밀번호 복구 순서</b>. 비밀번호는 저장된 설정 안에 있으니, 그 설정을 안 읽고 켜는 게 핵심이에요.</p><ol><li>장비가 켜지는 중에 Break 키를 눌러 ROMMON으로 들어가요.</li><li><code>confreg 0x2142</code>를 치고 <code>reset</code>으로 다시 켜요. 저장된 설정을 안 읽으니 비밀번호를 묻지 않아요.</li><li><code>enable</code>로 들어가서 <b><code>copy startup-config running-config</code></b>를 쳐요. 원래 쓰던 설정을 불러오는 거예요.</li><li><code>enable secret</code>으로 새 비밀번호를 정해요.</li><li>포트가 꺼져 있으면 <code>no shutdown</code>으로 켜요.</li><li><code>config-register 0x2102</code>로 되돌리고 <code>copy running-config startup-config</code>로 저장해요.</li></ol>
+<p><b>백업</b>: 설정은 <code>copy running-config tftp</code>, IOS 파일은 <code>copy flash tftp</code>로 다른 서버에 복사해 둬요. 거꾸로 설정 파일을 running-config로 복사하면 지금 설정이 지워지지 않고 <b>파일의 내용이 더해져요(merge)</b>.</p>`,
 eng:['The startup configuration is stored in <b>NVRAM</b>, and the running configuration is in <b>RAM</b>.','Configuration register <b>0x2142</b> causes the router to ignore the startup configuration.','The IOS image is stored in <b>flash</b> memory.'],
-trap:['복구 중 <code>copy startup-config running-config</code>를 빼먹으면 사실상 초기화.','복구 후 0x2102로 안 돌리면 매번 빈 설정으로 부팅.']}
+trap:['비밀번호를 복구할 때 <code>copy startup-config running-config</code>를 빼먹고 저장하면, 빈 설정이 원래 설정을 덮어써서 <b>모두 사라져요</b>.','복구가 끝난 뒤 0x2102로 되돌리지 않으면, 켤 때마다 저장된 설정을 안 읽어서 <b>매번 빈 장비로</b> 켜져요.']}
 ];
-const SUM=['> user, # privileged(enable), (config)# global(conf t). end = 바로 #로.','Hub = collision 1개, switch = 포트마다 collision, router = 인터페이스마다 broadcast domain.','스위치: source MAC으로 학습, destination으로 전달, unknown unicast·broadcast는 flood. aging 300초.','L2 스위치 관리 = SVI + ip default-gateway. 라우터 인터페이스 기본 shutdown.','down/down L1, up/down L2, administratively down = shutdown. duplex mismatch = late collisions.','CDP = Cisco·기본 켜짐·60/180, LLDP = 802.1AB·30/120.','Flash = IOS, NVRAM = startup, RAM = running. 0x2102 정상, 0x2142 startup 무시.'];
+const SUM=['R1&gt;에서 enable을 치면 R1#, 거기서 conf t를 치면 R1(config)#로 가요. end를 치면 한 번에 R1#로 돌아와요.','hub는 전체가 collision domain 하나예요. 스위치는 포트마다 collision domain을 나누고, 라우터는 포트마다 broadcast domain까지 나눠요.','스위치는 보낸 장비의 MAC을 보고 표를 만들고, 받을 장비의 MAC을 보고 보내요. 표에 없거나 broadcast면 들어온 포트만 빼고 모두 보내요. 표는 300초 동안 기억해요.','스위치를 원격으로 관리하려면 interface vlan에 IP를 넣고 ip default-gateway를 정해요. 라우터 포트는 처음에 꺼져 있어서 no shutdown을 쳐야 해요.','down/down은 케이블 쪽(L1), up/down은 설정 쪽(L2) 문제이고, administratively down은 사람이 꺼 둔 거예요. late collision이 늘면 duplex mismatch를 의심해요.','CDP는 Cisco 전용이고 대부분 켜져 있어요. 60초마다 보내고 180초 동안 기억해요. LLDP는 표준(802.1AB)이고 30초마다 보내고 120초 동안 기억해요.','IOS는 Flash, 저장한 설정은 NVRAM, 지금 쓰는 설정은 RAM에 있어요. Config register가 0x2102면 평소처럼, 0x2142면 저장한 설정을 안 읽고 켜져요.'];
 const QZ={
-access:[["Which command moves from user EXEC mode to privileged EXEC mode?",["configure terminal","enable","login","end"],1,"> 에서 enable을 치면 # (privileged)이 돼요. configure terminal은 # 에서 global config로."]],
-devices:[["How many broadcast domains exist on a router with three active interfaces, each connected to a separate switch?",["1","3","6","Depends on the number of hosts"],1,"라우터는 broadcast를 넘기지 않아서 인터페이스마다 broadcast domain이 하나씩 → 3."]],
-mac:[["A switch receives a frame with a destination MAC address that is not in its MAC address table. What does it do?",["Drops the frame","Sends an ARP request","Floods the frame out all ports except the incoming port","Sends the frame to the default gateway"],2,"unknown unicast는 받은 포트를 뺀 모든 포트로 flood해요. 스위치는 ARP를 보내지 않아요."]],
-basic:[["Which command allows a Layer 2 switch to be managed from a remote subnet?",["ip routing","ip default-gateway 192.168.0.1","ip route 0.0.0.0 0.0.0.0 192.168.0.1 under the SVI","no switchport"],1,"L2 스위치는 SVI 관리 IP + ip default-gateway로 다른 subnet과 통신해요."]],
-status:[["An interface shows 'down/down' in show ip interface brief. What is the most likely cause?",["The interface is shut down","A Layer 1 problem such as a disconnected cable","An encapsulation mismatch","A duplicate IP address"],1,"down/down = L1 문제. shutdown이면 administratively down, encapsulation 불일치는 up/down."],["Which symptom indicates a duplex mismatch?",["Late collisions on the half-duplex side","Giants on both sides","The interface is err-disabled","The interface shows administratively down"],0,"duplex mismatch의 대표 증상은 half 쪽의 late collisions예요."]],
-cdp:[["Which statement about LLDP is true?",["It is Cisco proprietary","It is defined by IEEE 802.1AB","It requires an IP address on the interface","It is always enabled by default"],1,"LLDP는 IEEE 802.1AB 표준이고 L2라 IP가 필요 없어요. 장비에 따라 기본 꺼짐."]],
-boot:[["Which configuration register value makes the router ignore the startup configuration?",["0x2102","0x2120","0x2142","0x2100"],2,"0x2142 = NVRAM 무시(비밀번호 복구용). 0x2102는 정상 부팅."],["Where is the running configuration stored?",["NVRAM","Flash","RAM","ROM"],2,"running-config는 RAM(재부팅하면 사라짐), startup-config는 NVRAM, IOS는 Flash."]]
+access:[["Which command moves from user EXEC mode to privileged EXEC mode?",["configure terminal","enable","login","end"],1,"R1> 에서 enable을 치면 R1# (privileged EXEC)으로 가요. configure terminal은 그다음에 R1# 에서 설정 모드로 들어갈 때 써요."]],
+devices:[["How many broadcast domains exist on a router with three active interfaces, each connected to a separate switch?",["1","3","6","Depends on the number of hosts"],1,"라우터는 broadcast를 다른 포트로 넘기지 않아요. 그래서 포트마다 broadcast domain이 하나씩이고, 포트가 3개니까 3개예요."]],
+mac:[["A switch receives a frame with a destination MAC address that is not in its MAC address table. What does it do?",["Drops the frame","Sends an ARP request","Floods the frame out all ports except the incoming port","Sends the frame to the default gateway"],2,"받을 장비가 어디 있는지 모르니까, 들어온 포트만 빼고 모든 포트로 보내요(flood). 스위치가 ARP로 물어보지는 않아요."]],
+basic:[["Which command allows a Layer 2 switch to be managed from a remote subnet?",["ip routing","ip default-gateway 192.168.0.1","ip route 0.0.0.0 0.0.0.0 192.168.0.1 under the SVI","no switchport"],1,"스위치가 다른 네트워크에 있는 관리자 PC에게 대답하려면 나가는 문을 알아야 해요. ip default-gateway로 라우터의 주소를 알려 줘요."]],
+status:[["An interface shows 'down/down' in show ip interface brief. What is the most likely cause?",["The interface is shut down","A Layer 1 problem such as a disconnected cable","An encapsulation mismatch","A duplicate IP address"],1,"down/down은 케이블이 빠졌거나 반대쪽 장비가 꺼진 것 같은 Layer 1 문제예요. shutdown으로 꺼 뒀으면 administratively down, encapsulation이 서로 다르면 up/down으로 나와요."],["Which symptom indicates a duplex mismatch?",["Late collisions on the half-duplex side","Giants on both sides","The interface is err-disabled","The interface shows administratively down"],0,"한쪽은 full, 한쪽은 half면 full 쪽이 아무 때나 보내서 부딪혀요. 그래서 half 쪽에서 late collision이 늘어나요."]],
+cdp:[["Which statement about LLDP is true?",["It is Cisco proprietary","It is defined by IEEE 802.1AB","It requires an IP address on the interface","It is always enabled by default"],1,"LLDP는 IEEE 802.1AB라는 표준이라 여러 회사 장비에서 써요. Cisco 전용은 CDP예요. LLDP는 Layer 2에서 동작해서 IP를 넣지 않아도 돼요."]],
+boot:[["Which configuration register value makes the router ignore the startup configuration?",["0x2102","0x2120","0x2142","0x2100"],2,"0x2142로 바꾸면 NVRAM에 저장된 설정을 읽지 않고 켜져요. 비밀번호를 잊었을 때 써요. 평소 값은 0x2102예요."],["Where is the running configuration stored?",["NVRAM","Flash","RAM","ROM"],2,"지금 쓰고 있는 running-config는 RAM에 있어서 전원을 끄면 사라져요. 저장해 둔 startup-config는 NVRAM에, IOS 파일은 Flash에 있어요."]]
 };
-const EZ={"access": {"W": ["<b>IOS<\/b>는 Cisco 라우터와 스위치의 <b>운영체제<\/b>예요. PC의 Windows와 같아요. 다만 마우스가 아니라 <b>명령어를 글자로 입력<\/b>해요. 이런 화면을 <b>CLI<\/b>라고 해요.", "IOS에는 <b>모드(mode)<\/b>가 있어요. 모드마다 할 수 있는 일이 달라요. 화면 앞의 모양을 보면 지금 어느 모드인지 알 수 있어요."], "X": ["건물로 치면 로비(<code>R1&gt;<\/code>)에서는 구경만 하고, 사무실(<code>R1#<\/code>)에서는 모든 정보를 볼 수 있고, 공사실(<code>R1(config)#<\/code>)에서는 구조를 바꿀 수 있어요."], "T": [["Console", "장비에 선을 직접 꽂아 접속하는 포트"], ["SSH / Telnet", "멀리서 접속하기 (안전함 / 안전하지 않음)"], ["EXEC", "명령을 실행하는 모드. 보고 확인하는 곳"], ["Configuration", "설정을 바꾸는 모드"], ["Prompt", "명령을 입력하는 줄의 맨 앞 모양"]], "U": ["맞는 명령인데 오류가 나면 <b>지금 어느 모드인지<\/b>부터 보세요. 인터페이스 설정은 <code>(config-if)#<\/code>처럼 알맞은 방에 들어가야 할 수 있어요."], "C": [], "R": ["<code>&gt;<\/code> 구경 → <code>enable<\/code> → <code>#<\/code> 전부 보기 → <code>configure terminal<\/code> → <code>(config)#<\/code> 바꾸기."]}, "devices": {"W": ["네트워크의 대표 장비 세 가지예요. <b>Hub<\/b>는 받은 걸 모두에게 뿌리고, <b>Switch<\/b>는 받을 장비에게만 주고, <b>Router<\/b>는 다른 네트워크로 보내요."], "X": ["편지가 왔어요. Hub는 복사해서 모든 집에 뿌려요. Switch는 받는 집에만 넣어요. Router는 다른 동네로 보내는 우체국이에요."], "T": [["Collision(충돌)", "두 장비가 동시에 보내서 데이터가 깨지는 것"], ["Collision domain", "동시에 보내면 부딪히는 범위"], ["Broadcast domain", "모두에게 보내는 방송이 들리는 범위"], ["Half / Full duplex", "번갈아 말하기 / 동시에 주고받기"], ["CSMA/CD", "부딪히면 잠깐 쉬었다 다시 보내는 규칙. hub 시절에 썼어요."]], "U": [], "C": [], "R": ["<b>스위치는 collision domain을 나누고, 라우터는 broadcast domain을 나눠요.<\/b>"]}, "mac": {"W": ["스위치는 \"이 장비는 몇 번 포트에 있다\"는 <b>명단<\/b>을 스스로 만들어요. 이 명단이 <b>MAC address table<\/b>이에요.", "데이터가 들어올 때마다 <b>보낸 사람<\/b>을 명단에 적고, <b>받는 사람<\/b>을 명단에서 찾아 보내요."], "X": ["새로 온 경비원이 있어요. 처음에는 누가 몇 호에 사는지 몰라서 모든 집에 물어봐요(<b>flood<\/b>). 누가 나올 때마다 \"아, 3호에 사시는구나\" 하고 적어요(<b>learn<\/b>). 다음부터는 그 집에만 가요(<b>forward<\/b>)."], "T": [["Source MAC", "보낸 장비의 주소. 이걸 보고 <b>배워요<\/b>."], ["Destination MAC", "받을 장비의 주소. 이걸 보고 <b>보내요<\/b>."], ["Flood", "들어온 포트만 빼고 모든 포트로 보내기"], ["Aging 300초", "5분 동안 소식이 없으면 명단에서 지움"], ["Unknown unicast", "받는 장비가 명단에 없는 데이터"]], "U": ["\"이 PC가 어느 포트에 꽂혀 있지?\" 할 때 <code>show mac address-table<\/code>에서 그 PC의 MAC을 찾으면 포트가 나와요. 그 포트가 다른 스위치로 가는 선이면, 그 스위치에서 또 찾아요."], "C": ["L2 스위치는 데이터를 넘길 때 <b>IP를 보지 않아요<\/b>. MAC만 봐요."], "R": ["<b>보낸 사람으로 배우고, 받는 사람으로 보내요.<\/b> 모르면 전부에게 뿌려요."]}, "basic": {"W": ["새 장비를 샀을 때 <b>제일 먼저 하는 설정<\/b>이에요. 이름을 붙이고, IP를 넣고, 포트를 켜고, 저장해요."], "X": ["새 휴대폰을 사면 이름을 정하고 Wi-Fi를 연결하죠. 라우터도 똑같아요. 다만 라우터의 포트는 <b>처음에 꺼져 있어서<\/b> 직접 켜야 해요."], "T": [["hostname", "장비 이름 정하기"], ["interface", "장비의 포트. g0/0은 GigabitEthernet 0/0"], ["no shutdown", "\"꺼짐을 취소\" = 켜기"], ["SVI (interface vlan 1)", "스위치에 IP를 넣는 가상 포트. 원격 접속에 써요."], ["running-config / startup-config", "지금 쓰는 설정 / 저장된 설정"]], "U": ["포트에 <code>description<\/code>으로 \"카운터 AP\" 같은 메모를 남겨 두세요. 몇 달 뒤 고장이 났을 때 무엇이 꽂힌 포트인지 바로 알 수 있어요."], "C": [], "R": ["라우터 포트는 <code>no shutdown<\/code>으로 켜고, 끝나면 <code>copy running-config startup-config<\/code>로 저장."]}, "status": {"W": ["포트가 <b>정상인지 확인하는 방법<\/b>이에요. 상태가 두 칸으로 나와요. 앞 칸은 <b>선이 연결됐는지(L1)<\/b>, 뒤 칸은 <b>서로 말이 통하는지(L2)<\/b>예요."], "X": ["전화로 치면 앞 칸은 전화선이 꽂혀 있는지, 뒤 칸은 상대와 같은 언어를 쓰는지예요. 둘 다 up이어야 통화가 돼요."], "T": [["up / down", "살아 있음 / 죽어 있음"], ["administratively down", "사람이 일부러 꺼 둔 상태"], ["err-disabled", "문제가 생겨서 장비가 스스로 끈 상태"], ["Duplex mismatch", "한쪽은 동시에 말하고, 다른 쪽은 번갈아 말해서 꼬이는 것"], ["CRC error", "데이터가 오다가 깨진 횟수. 케이블을 의심해요."], ["Late collision", "늦게 일어난 충돌. duplex가 안 맞을 때 half 쪽에서 보여요."]], "U": ["\"인터넷이 느려요\"라는 말을 들으면 <code>show interfaces<\/code>를 봐요. <b>CRC<\/b>(오다가 깨진 데이터 수)가 계속 늘면 <b>케이블<\/b>이 상했는지 봐요. <b>Late collision<\/b>(늦게 일어난 충돌)이 늘면 <b>양쪽 duplex 설정<\/b>이 다른지 봐요."], "C": [], "R": ["down/down = <b>선 문제<\/b>, up/down = <b>설정 문제<\/b>, administratively down = <b>no shutdown<\/b>을 쳐요."]}, "cdp": {"W": ["<b>CDP<\/b>와 <b>LLDP<\/b>는 장비가 <b>옆 장비에게 자기소개를 하는 기능<\/b>이에요. 그래서 어느 포트에 무엇이 꽂혀 있는지 명령 하나로 알 수 있어요."], "X": ["새 교실에서 옆자리 친구와 \"나는 R1이야\" \"나는 SW1이야\" 하고 인사하는 거예요. 인사는 <b>바로 옆 사람<\/b>과만 해요."], "T": [["CDP", "Cisco Discovery Protocol. Cisco 장비끼리만"], ["LLDP", "Link Layer Discovery Protocol. 모든 회사 공통"], ["Neighbor", "바로 연결된 옆 장비"], ["Holdtime", "소식이 끊긴 뒤 이웃 정보를 지우기까지의 시간"], ["Platform / Capability", "장비 모델 / 장비 종류(R = 라우터, S = 스위치)"]], "U": ["구조도가 없는 회사에 갔다면, 한 장비에서 옆 장비를 확인하고 그 장비로 옮겨 가서 또 확인해요. 이렇게 한 칸씩 지도를 그려요."], "C": ["Cisco 장비에서 CDP는 보통 처음부터 켜져 있고, LLDP는 <code>lldp run<\/code>으로 켜야 하는 경우가 많아요."], "R": ["<b>CDP = Cisco 전용, LLDP = 표준.<\/b> 바로 옆 장비만 보여요."]}, "boot": {"W": ["장비가 <b>켜질 때 무슨 일이 일어나는지<\/b>, 설정이 어디에 저장되는지 배워요. 비밀번호를 잊었을 때 푸는 방법도 여기서 나와요."], "X": ["<b>RAM<\/b>은 책상 위예요. 퇴근하면(전원을 끄면) 싹 치워져요. <b>NVRAM<\/b>은 서랍이에요. 넣어 두면 내일도 있어요. 그래서 책상 위의 설정을 서랍에 저장해야 해요.", "비밀번호를 잊으면 \"서랍을 열지 말고 켜라\"라고 시켜요. 그러면 비밀번호 없이 켜져서 새로 정할 수 있어요."], "T": [["Flash", "운영체제(IOS)가 들어 있는 곳"], ["NVRAM", "저장한 설정(startup-config)이 있는 곳"], ["RAM", "지금 쓰는 설정(running-config)이 있는 곳"], ["ROMMON", "IOS를 못 찾았을 때 나오는 응급 모드"], ["Config register", "켜질 때 어떻게 할지 정하는 숫자"]], "U": [], "C": ["저장된 설정(startup-config)을 지워도 <b>지금 설정은 그대로<\/b>예요. 다시 켜야 비로소 초기화돼요."], "R": ["저장 안 하면 재부팅 때 사라져요. <b>0x2102 = 정상, 0x2142 = 저장된 설정 무시<\/b>(비밀번호 복구)."]}};
+const EZ={"access": {"W": ["<b>IOS<\/b>는 Cisco 라우터와 스위치의 <b>운영체제<\/b>예요. PC의 Windows와 같아요. 다만 마우스가 아니라 <b>명령어를 글자로 입력<\/b>해요. 이런 화면을 <b>CLI<\/b>라고 해요.", "IOS에는 <b>모드(mode)<\/b>가 있어요. 모드마다 할 수 있는 일이 달라요. 화면 앞의 모양을 보면 지금 어느 모드인지 알 수 있어요."], "X": ["건물로 치면 로비(<code>R1&gt;<\/code>)에서는 구경만 하고, 사무실(<code>R1#<\/code>)에서는 모든 정보를 볼 수 있고, 공사실(<code>R1(config)#<\/code>)에서는 구조를 바꿀 수 있어요."], "T": [["Console", "장비에 선을 직접 꽂아 접속하는 포트"], ["SSH / Telnet", "멀리서 접속하기 (안전함 / 안전하지 않음)"], ["EXEC", "명령을 실행하는 모드. 보고 확인하는 곳"], ["Configuration", "설정을 바꾸는 모드"], ["Prompt", "명령을 입력하는 줄의 맨 앞 모양"]], "U": ["맞는 명령인데 오류가 나면 <b>지금 어느 모드인지<\/b>부터 보세요. 인터페이스 설정은 <code>(config-if)#<\/code>처럼 알맞은 방에 들어가야 할 수 있어요."], "C": [], "R": ["<b>&gt;<\/b>에서는 구경만 해요. <b>enable<\/b>을 치면 #이 되고 모든 정보를 볼 수 있어요. 거기서 <b>configure terminal<\/b>을 치면 (config)#이 되고 설정을 바꿀 수 있어요."]}, "devices": {"W": ["네트워크의 대표 장비 세 가지예요. <b>Hub<\/b>는 받은 걸 모두에게 뿌리고, <b>Switch<\/b>는 받을 장비에게만 주고, <b>Router<\/b>는 다른 네트워크로 보내요."], "X": ["편지가 왔어요. Hub는 복사해서 모든 집에 뿌려요. Switch는 받는 집에만 넣어요. Router는 다른 동네로 보내는 우체국이에요."], "T": [["Collision(충돌)", "두 장비가 동시에 보내서 데이터가 깨지는 것"], ["Collision domain", "동시에 보내면 부딪히는 범위"], ["Broadcast domain", "모두에게 보내는 방송이 들리는 범위"], ["Half / Full duplex", "번갈아 말하기 / 동시에 주고받기"], ["CSMA/CD", "부딪히면 잠깐 쉬었다 다시 보내는 규칙. hub 시절에 썼어요."]], "U": [], "C": [], "R": ["<b>스위치는 collision domain을 나누고, 라우터는 broadcast domain을 나눠요.<\/b>"]}, "mac": {"W": ["스위치는 \"이 장비는 몇 번 포트에 있다\"는 <b>명단<\/b>을 스스로 만들어요. 이 명단이 <b>MAC address table<\/b>이에요.", "데이터가 들어올 때마다 <b>보낸 사람<\/b>을 명단에 적고, <b>받는 사람<\/b>을 명단에서 찾아 보내요."], "X": ["새로 온 경비원이 있어요. 처음에는 누가 몇 호에 사는지 몰라서 모든 집에 물어봐요(<b>flood<\/b>). 누가 나올 때마다 \"아, 3호에 사시는구나\" 하고 적어요(<b>learn<\/b>). 다음부터는 그 집에만 가요(<b>forward<\/b>)."], "T": [["Source MAC", "보낸 장비의 주소. 이걸 보고 <b>배워요<\/b>."], ["Destination MAC", "받을 장비의 주소. 이걸 보고 <b>보내요<\/b>."], ["Flood", "들어온 포트만 빼고 모든 포트로 보내기"], ["Aging 300초", "5분 동안 소식이 없으면 명단에서 지움"], ["Unknown unicast", "받는 장비가 명단에 없는 데이터"]], "U": ["\"이 PC가 어느 포트에 꽂혀 있지?\" 할 때 <code>show mac address-table<\/code>에서 그 PC의 MAC을 찾으면 포트가 나와요. 그 포트가 다른 스위치로 가는 선이면, 그 스위치에서 또 찾아요."], "C": ["L2 스위치는 데이터를 어느 포트로 보낼지 정할 때 <b>IP 주소를 보지 않아요<\/b>. MAC 주소만 봐요. IP를 보고 길을 정하는 건 라우터예요."], "R": ["<b>보낸 사람으로 배우고, 받는 사람으로 보내요.<\/b> 모르면 전부에게 뿌려요."]}, "basic": {"W": ["새 장비를 샀을 때 <b>제일 먼저 하는 설정<\/b>이에요. 이름을 붙이고, IP를 넣고, 포트를 켜고, 저장해요."], "X": ["새 휴대폰을 사면 이름을 정하고 Wi-Fi를 연결하죠. 라우터도 똑같아요. 다만 라우터의 포트는 <b>처음에 꺼져 있어서<\/b> 직접 켜야 해요."], "T": [["hostname", "장비 이름 정하기"], ["interface", "장비의 포트. g0/0은 GigabitEthernet 0/0"], ["no shutdown", "\"꺼짐을 취소\" = 켜기"], ["SVI (interface vlan 1)", "스위치에 IP를 넣는 가상 포트. 원격 접속에 써요."], ["running-config / startup-config", "지금 쓰는 설정 / 저장된 설정"]], "U": ["포트에 <code>description<\/code>으로 \"카운터 AP\" 같은 메모를 남겨 두세요. 몇 달 뒤 고장이 났을 때 무엇이 꽂힌 포트인지 바로 알 수 있어요."], "C": [], "R": ["라우터 포트는 <code>no shutdown<\/code>으로 켜고, 끝나면 <code>copy running-config startup-config<\/code>로 저장."]}, "status": {"W": ["포트가 <b>정상인지 확인하는 방법<\/b>이에요. 상태가 두 칸으로 나와요. 앞 칸은 <b>선이 연결됐는지(L1)<\/b>, 뒤 칸은 <b>서로 말이 통하는지(L2)<\/b>예요."], "X": ["전화로 치면 앞 칸은 전화선이 꽂혀 있는지, 뒤 칸은 상대와 같은 언어를 쓰는지예요. 둘 다 up이어야 통화가 돼요."], "T": [["up / down", "살아 있음 / 죽어 있음"], ["administratively down", "사람이 일부러 꺼 둔 상태"], ["err-disabled", "문제가 생겨서 장비가 스스로 끈 상태"], ["Duplex mismatch", "한쪽은 동시에 말하고, 다른 쪽은 번갈아 말해서 꼬이는 것"], ["CRC error", "데이터가 오다가 깨진 횟수. 케이블을 의심해요."], ["Late collision", "늦게 일어난 충돌. duplex가 안 맞을 때 half 쪽에서 보여요."]], "U": ["\"인터넷이 느려요\"라는 말을 들으면 <code>show interfaces<\/code>를 봐요. <b>CRC<\/b>(오다가 깨진 데이터 수)가 계속 늘면 <b>케이블<\/b>이 상했는지 봐요. <b>Late collision<\/b>(늦게 일어난 충돌)이 늘면 <b>양쪽 duplex 설정<\/b>이 다른지 봐요."], "C": [], "R": ["down/down이면 <b>케이블<\/b>을, up/down이면 <b>양쪽 설정<\/b>을 확인해요. administratively down이면 꺼 둔 포트니까 <b>no shutdown<\/b>으로 켜요."]}, "cdp": {"W": ["<b>CDP<\/b>와 <b>LLDP<\/b>는 장비가 <b>옆 장비에게 자기소개를 하는 기능<\/b>이에요. 그래서 어느 포트에 무엇이 꽂혀 있는지 명령 하나로 알 수 있어요."], "X": ["새 교실에서 옆자리 친구와 \"나는 R1이야\" \"나는 SW1이야\" 하고 인사하는 거예요. 인사는 <b>바로 옆 사람<\/b>과만 해요."], "T": [["CDP", "Cisco Discovery Protocol. Cisco 장비끼리만"], ["LLDP", "Link Layer Discovery Protocol. 모든 회사 공통"], ["Neighbor", "바로 연결된 옆 장비"], ["Holdtime", "소식이 끊긴 뒤 이웃 정보를 지우기까지의 시간"], ["Platform / Capability", "장비 모델 / 장비 종류(R = 라우터, S = 스위치)"]], "U": ["구조도가 없는 회사에 갔다면, 한 장비에서 옆 장비를 확인하고 그 장비로 옮겨 가서 또 확인해요. 이렇게 한 칸씩 지도를 그려요."], "C": ["Cisco 장비에서 CDP는 보통 처음부터 켜져 있고, LLDP는 <code>lldp run<\/code>으로 켜야 하는 경우가 많아요."], "R": ["<b>CDP<\/b>는 Cisco 장비끼리만, <b>LLDP<\/b>는 여러 회사 장비에서 써요. 둘 다 선으로 바로 이어진 옆 장비만 보여요."]}, "boot": {"W": ["장비가 <b>켜질 때 무슨 일이 일어나는지<\/b>, 설정이 어디에 저장되는지 배워요. 비밀번호를 잊었을 때 푸는 방법도 여기서 나와요."], "X": ["<b>RAM<\/b>은 책상 위예요. 퇴근하면(전원을 끄면) 싹 치워져요. <b>NVRAM<\/b>은 서랍이에요. 넣어 두면 내일도 있어요. 그래서 책상 위의 설정을 서랍에 저장해야 해요.", "비밀번호를 잊으면 \"서랍을 열지 말고 켜라\"라고 시켜요. 그러면 비밀번호 없이 켜져서 새로 정할 수 있어요."], "T": [["Flash", "운영체제(IOS)가 들어 있는 곳"], ["NVRAM", "저장한 설정(startup-config)이 있는 곳"], ["RAM", "지금 쓰는 설정(running-config)이 있는 곳"], ["ROMMON", "IOS를 못 찾았을 때 나오는 응급 모드"], ["Config register", "켜질 때 어떻게 할지 정하는 숫자"]], "U": [], "C": ["저장된 설정(startup-config)을 지워도 <b>지금 설정은 그대로<\/b>예요. 다시 켜야 비로소 초기화돼요."], "R": ["저장 안 하면 재부팅 때 사라져요. <b>0x2102 = 정상, 0x2142 = 저장된 설정 무시<\/b>(비밀번호 복구)."]}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const main=document.getElementById('main');

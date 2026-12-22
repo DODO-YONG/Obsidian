@@ -8,7 +8,7 @@ T: Sticky | "들러붙는"이라는 뜻. 지금 꽂힌 장비의 MAC을 자동�
 T: err-disabled | 문제가 생겨서 스위치가 포트를 꺼 버린 상태
 T: MAC table | 어느 MAC이 어느 포트에 있는지 적어 둔 스위치의 표
 U: 전화기 뒤에 PC를 꽂은 자리는 정상인데도 MAC이 <b>2개</b> 보여요. 기본 허용은 1개라서 <code>maximum</code>을 늘려 줘야 해요.
-R: 위반하면 shutdown = 포트 끄기(기본), restrict = 막고 기록, protect = 조용히 막기.
+R: 허락하지 않은 장비가 데이터를 보내면, <b>shutdown</b>(기본)은 포트를 끄고, <b>restrict</b>는 그 데이터를 버리고 기록을 남기고, <b>protect</b>는 기록 없이 버리기만 해요.
 @@snoop
 W: <b>DHCP</b>는 PC가 켜질 때 IP 주소를 자동으로 나눠 주는 서비스예요. <b>DHCP snooping</b>은 <b>가짜 DHCP 서버를 막는</b> 스위치 기능이에요. snoop은 "살펴보다"라는 뜻이에요.
 W: 방법은 간단해요. 진짜 서버가 있는 포트만 <b>믿는 포트(trusted)</b>로 정하고, 나머지 포트에서 오는 "주소 나눠 줄게"라는 말은 버려요.
@@ -31,7 +31,7 @@ T: Man-in-the-middle | 둘 사이에 몰래 끼어들어 엿보거나 바꾸는 
 T: Gratuitous ARP | 아무도 안 물었는데 스스로 "내 주소는 이거야" 하고 알리는 ARP
 T: ARP ACL | 고정 IP 장비처럼 표에 없는 장비를 직접 허락하는 목록
 U: 프린터나 서버처럼 <b>IP를 직접 넣은 장비</b>는 DHCP 표에 없어요. DAI를 켜면 이 장비들이 막히니 ARP ACL로 미리 허락해 둬요.
-R: DAI = 가짜 ARP 막기. DHCP snooping의 표를 보고 판단하니 snooping을 먼저 켜요.
+R: <b>DAI</b>는 거짓 ARP를 버려요. DHCP snooping이 적어 둔 표를 보고 판단하니까 <b>DHCP snooping을 먼저</b> 켜야 해요.
 @@dot1x
 W: <b>802.1X</b>는 포트에 꽂은 사람에게 <b>로그인을 시키는 방식</b>이에요. 로그인에 성공해야 포트가 열려요. 802.1X는 이 방식의 표준 번호예요.
 X: 클럽 입구를 떠올려 보세요. 들어가려는 <b>손님</b>(PC), 문을 지키는 <b>문지기</b>(스위치), 손님 명단을 가진 <b>매니저</b>(서버)가 있어요. 문지기는 직접 판단하지 않고 매니저에게 물어본 뒤 문을 열어 줘요.
@@ -40,7 +40,7 @@ T: Authenticator | 문지기. 스위치
 T: Authentication server | 매니저. 계정을 확인하는 서버
 T: RADIUS | 스위치와 서버가 계정 확인에 쓰는 약속
 T: EAP | 로그인 정보를 주고받는 형식. EAPoL은 그걸 랜선 위로 보내는 것
-R: PC = supplicant, 스위치 = authenticator, 판단은 RADIUS 서버.
+R: 접속하려는 PC가 <b>supplicant</b>, 중간에서 전해 주는 스위치가 <b>authenticator</b>예요. 허락할지는 <b>RADIUS 서버</b>가 정해요.
 @@acl
 W: <b>ACL(Access Control List)</b>은 라우터에 적어 두는 <b>통과 규칙 목록</b>이에요. "이건 통과(permit), 저건 차단(deny)"을 한 줄씩 적어요.
 X: 문 앞의 경비원이 규칙표를 <b>위에서부터 한 줄씩</b> 읽어요. 맞는 줄이 나오면 그대로 하고 더 안 읽어요. 끝까지 맞는 줄이 없으면 못 들어가요.
@@ -61,7 +61,7 @@ T: eq 443 | equal, "포트 번호가 443과 같으면"
 T: Named ACL | 번호 대신 이름을 붙인 ACL
 T: VTY | 원격으로 접속할 때 쓰는 가상의 문
 C: 웹 접속을 막을 때 80이나 443은 <b>목적지 쪽</b>에 적어요. PC는 아무 번호로나 출발해서 서버의 80번 문으로 가니까요. 다 쓴 뒤 "이 PC에서 저 서버의 443번으로 가는 TCP를 막아라"처럼 문장으로 읽어 보세요.
-R: Standard = 출발지만 봄 → <b>목적지 가까이</b>. Extended = 자세히 봄 → <b>출발지 가까이</b>.
+R: <b>Standard ACL</b>은 누가 보냈는지만 봐서 목적지 가까이에 걸어요. <b>Extended ACL</b>은 어디로 가는지까지 봐서 출발지 가까이에 걸어요.
 @@natterm
 W: <b>NAT(Network Address Translation)</b>는 <b>IP 주소를 바꿔 주는 기능</b>이에요. 회사 안에서만 쓰는 주소를 인터넷에서 쓰는 주소로 바꿔요. 라우터가 해요.
 X: 회사 내선 번호 105번으로는 밖에서 전화할 수 없어요. 밖으로 걸 때는 회사 대표 번호로 표시돼요. 내선 번호 = <b>inside local</b>, 대표 번호 = <b>inside global</b>이에요.
@@ -71,7 +71,7 @@ T: Inside / Outside | 우리 쪽 장비 / 바깥 장비
 T: Local / Global | 안에서 본 주소 / 밖에서 본 주소
 T: ISP | 인터넷 회사
 C: 네 이름을 따로 외우지 말고 두 가지만 물어요. ① <b>누구 장비?</b> 우리 것 = inside, 남의 것 = outside. ② <b>어디서 본 주소?</b> 안에서 = local, 밖에서 = global.
-R: Inside local = 우리 PC의 진짜(사설) 주소, Inside global = 밖에서 보이는 공인 주소.
+R: <b>Inside local</b>은 우리 PC에 실제로 넣은 사설 주소이고, <b>inside global</b>은 그 PC가 인터넷에서 보이는 공인 주소예요.
 @@nattypes
 W: NAT로 주소를 바꾸는 방법이 <b>세 가지</b> 있다는 내용이에요. 차이는 <b>공인 주소를 어떻게 나눠 쓰느냐</b>예요.
 X: <b>Static NAT</b>은 내 전용 번호예요. 항상 같은 번호라 밖에서 찾아올 수 있어요. 서버에 써요.
@@ -80,4 +80,4 @@ X: <b>PAT</b>는 대표 번호 하나를 다 같이 쓰고, 뒤에 내선 번호
 T: Pool | 빌려 쓰려고 모아 둔 공인 주소들
 T: Overload | 주소 하나에 여러 명을 태운다는 뜻. 이 단어가 붙으면 PAT예요.
 T: Port number | 여기서는 내선 번호 역할. 같은 주소를 쓰는 사람들을 구분해요.
-R: 서버 = static, 여러 PC가 주소 하나로 = <b>PAT(overload)</b>.
+R: 밖에서 찾아와야 하는 서버에는 <b>static NAT</b>를, PC 여러 대가 공인 주소 하나를 같이 쓸 때는 <b>PAT(overload)</b>를 써요.

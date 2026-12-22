@@ -19,7 +19,7 @@ T: OS | 운영체제. Windows, macOS, Linux
 T: Kernel | OS의 핵심 부분
 T: Virtual switch | VM끼리 이어 주는, 프로그램으로 된 스위치
 U: 서버 한 대에 VLAN 10의 VM과 VLAN 20의 VM이 같이 있으면, 서버로 가는 선 하나에 <b>두 VLAN의 데이터가 함께</b> 지나가요. access 포트는 보통 VLAN 하나만 지나가니까, 이 포트는 <b>trunk</b>로 해요.
-R: VM = OS가 통째로 들어 있음(무거움), Container = OS를 같이 씀(가벼움).
+R: <b>VM</b>은 저마다 OS가 따로 있어서 무겁고, <b>container</b>는 서버의 OS를 같이 써서 가벼워요.
 @@wlan
 W: <b>무선 LAN</b>은 우리가 아는 <b>Wi-Fi</b>예요. <b>802.11</b>은 Wi-Fi의 표준 번호이고, 뒤의 글자(a, b, g, n, ac, ax)는 버전이에요.
 W: Wi-Fi는 전파를 쓰는데, 전파의 종류가 <b>2.4 GHz</b>(느리지만 멀리)와 <b>5 GHz</b>(빠르지만 가까이)로 나뉘어요.
@@ -42,7 +42,7 @@ T: Access port / Trunk port | VLAN 하나만 지나는 포트 / 여러 VLAN이 �
 T: LAG | 선 여러 개를 하나로 묶은 것 (EtherChannel과 같은 개념)
 T: FlexConnect | 본부와 연결이 끊겨도 지사 AP가 계속 일하는 모드
 T: Rogue AP | 허락 없이 설치된 가짜 AP
-R: Lightweight AP 포트 = <b>access</b>, WLC 포트 = <b>trunk</b>. CAPWAP control 5246, data 5247.
+R: <b>Lightweight AP</b>를 연결하는 스위치 포트는 access, <b>WLC</b>를 연결하는 포트는 trunk예요. 둘 사이의 CAPWAP 통로에서 관리 명령은 UDP 5246, 데이터는 5247로 가요.
 @@wsec
 W: Wi-Fi에 <b>아무나 못 들어오게, 엿듣지 못하게</b> 하는 방법이에요. WEP → WPA → WPA2 → WPA3 순서로 점점 안전해졌어요.
 X: 카페 Wi-Fi는 모두 같은 비밀번호를 써요. 이게 <b>Personal</b>이에요. 회사 Wi-Fi는 사람마다 자기 아이디로 로그인해요. 이게 <b>Enterprise</b>예요. 퇴사한 사람의 계정만 지우면 되니까 편해요.
@@ -52,7 +52,7 @@ T: AES | 지금 쓰는 튼튼한 암호화 방법
 T: TKIP | WPA에서 쓰던 옛날 방법. 지금은 안전하지 않아요.
 T: SAE | WPA3가 비밀번호를 더 안전하게 확인하는 방법
 T: 802.1X / RADIUS | 사람마다 로그인시키는 방식 / 그걸 확인하는 서버 (10장)
-R: Personal = 같은 비밀번호, Enterprise = 사람마다 로그인. WPA2 = AES, WPA3 = SAE.
+R: <b>Personal</b>은 모두 같은 비밀번호를 쓰고, <b>Enterprise</b>는 사람마다 자기 아이디로 로그인해요. WPA2는 AES로 암호화하고, WPA3-Personal은 SAE로 비밀번호를 더 안전하게 확인해요.
 @@sdn
 W: <b>SDN(Software-Defined Networking)</b>은 장비를 하나씩 설정하지 않고 <b>본부 프로그램 하나로 전체를 관리하는 방식</b>이에요. 그 본부가 <b>컨트롤러</b>예요.
 W: 장비가 하는 일은 셋으로 나뉘어요. <b>생각하기</b>(control plane), <b>실제로 나르기</b>(data plane), <b>관리받기</b>(management plane). SDN은 "생각하기"를 본부로 모아요.
@@ -64,7 +64,7 @@ T: Underlay / Overlay | 실제 선과 장비 / 그 위에 만든 가상의 네�
 T: Fabric | 둘을 합친 전체 네트워크
 T: Catalyst Center | Cisco의 컨트롤러 제품. 옛 이름은 DNA Center
 C: Cisco SDN 이름은 <b>쓰는 장소</b>로 구별해요. <b>SD-Access</b> = 건물 안, <b>SD-WAN</b> = 지점과 지점 사이, <b>ACI</b> = 데이터센터.
-R: Control = 결정, Data = 전달. <b>North = 앱 쪽, South = 장비 쪽.</b>
+R: 어디로 보낼지 정하는 일이 <b>control plane</b>, 실제로 보내는 일이 <b>data plane</b>이에요. 컨트롤러와 앱 사이는 <b>northbound</b>, 컨트롤러와 장비 사이는 <b>southbound</b>예요.
 @@rest
 W: <b>REST API</b>는 프로그램이 다른 프로그램에게 <b>웹 주소로 부탁하는 방법</b>이에요. 사람이 화면을 누르는 대신, 프로그램이 "장비 목록 줘"라고 요청해요.
 X: 식당에서 주문하는 것과 같아요. 메뉴 보여 주세요(<b>GET</b>), 새로 주문할게요(<b>POST</b>), 주문 바꿀게요(<b>PUT</b>), 취소할게요(<b>DELETE</b>).
@@ -86,7 +86,7 @@ T: Object { } | 이름과 값의 짝을 모아 둔 것
 T: Array [ ] | 값을 순서대로 늘어놓은 목록
 T: String | 글자. 큰따옴표로 감싸요.
 T: Boolean | true 또는 false
-R: <code>{ }</code> = 짝 모음, <code>[ ]</code> = 목록. key에는 항상 큰따옴표.
+R: <b>{ }</b>는 이름과 값을 묶은 것(object)이고, <b>[ ]</b>는 목록(array)이에요. 이름(key)은 항상 큰따옴표로 싸요.
 @@cm
 W: <b>구성 관리 도구</b>는 장비 수백 대를 <b>한꺼번에 똑같이 설정해 주는 프로그램</b>이에요. 설정을 파일에 적어 두면 도구가 대신 넣어 줘요. 이름이 Ansible, Puppet, Chef, Terraform이에요.
 X: <b>Push</b>는 선생님이 학생들에게 숙제를 나눠 주는 것, <b>Pull</b>은 학생들이 와서 숙제를 받아 가는 거예요. Ansible은 push, Puppet과 Chef는 pull이에요.
@@ -97,7 +97,7 @@ T: Configuration drift | 시간이 지나며 장비 설정이 원래와 조금�
 T: Idempotent | 여러 번 실행해도 결과가 같은 것
 T: Declarative / Procedural | "이런 상태로 만들어 줘" / "이 순서대로 해 줘"
 T: Provisioning | 서버나 네트워크를 새로 만들어 준비하는 것
-R: <b>Ansible = agentless, push, YAML playbook.</b> Puppet·Chef = agent, pull. Terraform = 클라우드 만들기.
+R: <b>Ansible</b>은 장비에 아무것도 설치하지 않고 YAML 파일의 설정을 보내요. <b>Puppet</b>과 <b>Chef</b>는 장비에 agent를 설치하고 장비가 설정을 가져가요. <b>Terraform</b>은 클라우드에 서버와 네트워크를 만들 때 써요.
 @@ai
 W: <b>AI</b>는 컴퓨터가 사람처럼 판단하게 하는 기술 전체, <b>머신러닝(ML)</b>은 그중에서 <b>데이터를 보고 스스로 규칙을 배우는 방법</b>이에요. 여기서는 네트워크 관리에 어떻게 쓰는지를 배워요.
 X: <b>Supervised</b>는 답이 적힌 문제집으로 공부하기, <b>Unsupervised</b>는 답 없이 비슷한 것끼리 묶어 보기, <b>Reinforcement</b>는 잘하면 상을 받으며 배우기예요.
@@ -107,4 +107,4 @@ T: Anomaly detection | 평소와 다른 이상한 점 찾기
 T: LLM | 글을 읽고 쓰는 큰 AI 모델. ChatGPT 같은 것
 T: Hallucination | AI가 그럴듯하게 틀린 말을 하는 것
 T: RAG | 관련 자료를 먼저 찾아서 AI에게 같이 주는 방법
-R: <b>Predictive = 예측, Generative = 새로 만들기.</b> 정답이 있으면 supervised.
+R: 앞으로 일어날 일을 맞히면 <b>predictive</b> AI, 새 글이나 설정을 만들면 <b>generative</b> AI예요. 정답이 표시된 데이터로 배우면 <b>supervised</b> learning이에요.

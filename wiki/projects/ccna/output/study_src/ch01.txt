@@ -17,25 +17,25 @@ https://claude.ai/artifact/LP5T4nj6W25U1Dm2Avb5ee
 ###SEC
 [
 {id:'net',nav:'What is a network',t:'네트워크와 평가 기준',en:'What a network is and how we judge it',
-why:`설계·장비 선택 문제는 결국 "이 네트워크가 무엇을 잘해야 하나"를 묻는 거예요. 그 기준 단어들을 먼저 알아 둬요.`,
-body:`<ul><li><b>LAN</b>: 건물·사무실 안. Ethernet과 Wi-Fi.</li><li><b>WAN</b>: 도시·나라 사이. 통신사 망을 빌려 씀.</li><li><b>Internet</b>: 전 세계 네트워크들의 네트워크.</li></ul>
+why:`시험에는 "이 회사에는 어떤 네트워크가 알맞은가"를 묻는 문제가 나와요. 빠른 것이 중요한지, 고장이 안 나는 것이 중요한지 같은 기준을 나타내는 단어를 먼저 배워요.`,
+body:`<ul><li><b>LAN</b>: 집이나 사무실처럼 한 건물 안의 네트워크예요. 랜선(Ethernet)과 Wi-Fi로 연결해요.</li><li><b>WAN</b>: 도시와 도시, 나라와 나라처럼 먼 곳을 이어요. 회사가 직접 선을 깔 수 없어서 통신사의 선을 빌려 써요.</li><li><b>Internet</b>: 전 세계의 네트워크를 서로 이은 가장 큰 네트워크예요.</li></ul>
 <div class="tbl"><table><tr><th>기준</th><th>뜻</th></tr>
-<tr><td><b>Topology</b></td><td>물리적 연결 모양(star, mesh 등)과 논리적 흐름</td></tr><tr><td><b>Speed</b></td><td>얼마나 빨리 보내나(bps)</td></tr><tr><td><b>Cost</b></td><td>장비·회선·운영 비용</td></tr><tr><td><b>Security</b></td><td>허가 없는 접근·변조 방지</td></tr><tr><td><b>Availability</b></td><td>쓸 수 있는 시간 비율(예: 99.999%)</td></tr><tr><td><b>Scalability</b></td><td>사용자·장비가 늘어도 버티는가</td></tr><tr><td><b>Reliability</b></td><td>장애 없이 동작하는 정도(이중화)</td></tr></table></div>
-<p>토폴로지: <b>star</b>(스위치 하나에 모두, LAN의 기본), <b>full mesh</b>(모두가 서로 연결, 비싸지만 튼튼), <b>partial mesh</b>, <b>hybrid</b>.</p>`,
+<tr><td><b>Topology</b></td><td>장비들을 어떤 모양으로 이었는지. 실제 선 모양(physical)과 데이터가 흐르는 모양(logical)을 따로 말하기도 해요</td></tr><tr><td><b>Speed</b></td><td>1초에 데이터를 얼마나 보낼 수 있는지. 단위는 bps예요</td></tr><tr><td><b>Cost</b></td><td>장비를 사고, 선을 빌리고, 관리하는 데 드는 돈</td></tr><tr><td><b>Security</b></td><td>허락받지 않은 사람이 들어오거나 데이터를 몰래 바꾸지 못하게 막는 것</td></tr><tr><td><b>Availability</b></td><td>전체 시간 중 네트워크를 실제로 쓸 수 있는 시간의 비율. 99.999%면 1년에 약 5분만 멈춰요</td></tr><tr><td><b>Scalability</b></td><td>직원이 100명에서 1,000명으로 늘어도 크게 뜯어고치지 않고 키울 수 있는지</td></tr><tr><td><b>Reliability</b></td><td>고장 없이 꾸준히 동작하는지. 장비나 선을 두 개씩 두면 하나가 고장 나도 버텨요</td></tr></table></div>
+<p><b>연결 모양 네 가지</b></p><ul><li><b>Star</b>: 가운데 스위치 하나에 모든 PC를 연결해요. 사무실은 대부분 이 모양이에요.</li><li><b>Full mesh</b>: 모든 장비를 서로 직접 연결해요. 선 하나가 끊겨도 다른 길이 있어서 튼튼하지만 선이 많이 들어 비싸요.</li><li><b>Partial mesh</b>: 중요한 장비끼리만 서로 직접 연결해요.</li><li><b>Hybrid</b>: 위의 모양을 섞어 써요.</li></ul>`,
 eng:['A <b>LAN</b> covers a small geographic area such as a building, while a <b>WAN</b> connects distant sites.','A <b>full mesh</b> topology connects every device to every other device and provides the highest redundancy.']},
 
 {id:'osi',nav:'OSI model',t:'OSI 7계층',en:'The OSI reference model',
-why:`통신 과정을 7단계로 나누면 각 회사가 자기 계층만 표준대로 만들면 서로 호환되고, 고장도 <b>"몇 계층 문제냐"</b>로 좁혀 갈 수 있어요. 엔지니어끼리 "L2 문제야", "L3 장비야"라고 말하는 이유예요.`,
+why:`통신 과정을 7단계로 나눠 두면, 회사마다 맡은 단계를 표준대로 만들기만 해도 서로 다른 회사의 장비끼리 통신돼요. 고장이 나도 <b>"몇 계층 문제냐"</b>로 좁혀 갈 수 있어요. 엔지니어끼리 "L2 문제야", "L3 장비야"라고 말하는 이유예요.`,
 body:`<div class="tbl"><table><tr><th>#</th><th>Layer</th><th>하는 일</th><th>주소·예</th><th>장비</th><th>PDU</th></tr>
-<tr><td>7</td><td><b>Application</b></td><td>사용자 앱에 네트워크 기능 제공</td><td>HTTP, DNS, SMTP</td><td>-</td><td>Data</td></tr>
-<tr><td>6</td><td><b>Presentation</b></td><td>형식 변환, 암호화, 압축</td><td>JPEG, TLS</td><td>-</td><td>Data</td></tr>
-<tr><td>5</td><td><b>Session</b></td><td>세션 시작·유지·종료</td><td>-</td><td>-</td><td>Data</td></tr>
-<tr><td>4</td><td><b>Transport</b></td><td>종단 간 전달, 나누기·재조립, 신뢰성</td><td><b>Port</b>, TCP/UDP</td><td>-</td><td><b>Segment</b></td></tr>
-<tr><td>3</td><td><b>Network</b></td><td>논리 주소, <b>경로 선택</b></td><td><b>IP address</b></td><td><b>Router</b></td><td><b>Packet</b></td></tr>
-<tr><td>2</td><td><b>Data Link</b></td><td>같은 링크 안 전달, frame 형식, 오류 검출</td><td><b>MAC address</b></td><td><b>Switch</b></td><td><b>Frame</b></td></tr>
-<tr><td>1</td><td><b>Physical</b></td><td>비트를 전기·빛·전파로</td><td>케이블, 커넥터</td><td>Hub, 케이블</td><td><b>Bit</b></td></tr></table></div>
-<p>외우기(아래부터): <b>P</b>lease <b>D</b>o <b>N</b>ot <b>T</b>hrow <b>S</b>ausage <b>P</b>izza <b>A</b>way. 네트워크 엔지니어의 주 무대는 <b>L1~L4</b>.</p>
-<p><b>Encapsulation</b>: 보낼 때 L7→L1로 내려가며 계층마다 <b>헤더를 붙여요</b>(L2는 trailer=FCS도). 받을 때는 L1→L7로 올라가며 벗겨요(<b>de-encapsulation</b>). 같은 계층끼리 대화하는 것처럼 보여서 <b>peer-to-peer communication</b>이라고 해요.</p>`,
+<tr><td>7</td><td><b>Application</b></td><td>웹 브라우저나 메일 같은 앱이 네트워크를 쓰게 해 줘요</td><td>HTTP, DNS, SMTP</td><td>-</td><td>Data</td></tr>
+<tr><td>6</td><td><b>Presentation</b></td><td>보내기 전에 데이터를 상대가 읽을 수 있는 형식으로 바꾸고, 암호화하거나 압축해요</td><td>JPEG, TLS</td><td>-</td><td>Data</td></tr>
+<tr><td>5</td><td><b>Session</b></td><td>두 앱 사이의 대화(session)를 시작하고, 이어 가고, 끝내요</td><td>-</td><td>-</td><td>Data</td></tr>
+<tr><td>4</td><td><b>Transport</b></td><td>데이터를 작은 조각으로 나눠 보내고 받는 PC에서 다시 합쳐요. TCP는 빠진 조각도 다시 보내요</td><td><b>Port</b>, TCP/UDP</td><td>-</td><td><b>Segment</b></td></tr>
+<tr><td>3</td><td><b>Network</b></td><td>IP 주소를 보고 다른 네트워크까지 가는 <b>길을 골라요</b></td><td><b>IP address</b></td><td><b>Router</b></td><td><b>Packet</b></td></tr>
+<tr><td>2</td><td><b>Data Link</b></td><td>MAC 주소를 보고 바로 다음 장비까지 전달해요. 오는 길에 데이터가 깨졌는지도 확인해요</td><td><b>MAC address</b></td><td><b>Switch</b></td><td><b>Frame</b></td></tr>
+<tr><td>1</td><td><b>Physical</b></td><td>0과 1을 전기, 빛, 전파 신호로 바꿔서 보내요</td><td>케이블, 커넥터</td><td>Hub, 케이블</td><td><b>Bit</b></td></tr></table></div>
+<p>외우기(아래부터): <b>P</b>lease <b>D</b>o <b>N</b>ot <b>T</b>hrow <b>S</b>ausage <b>P</b>izza <b>A</b>way. 네트워크 엔지니어는 주로 <b>L1~L4</b>를 다뤄요.</p>
+<p><b>Encapsulation</b>: 보내는 PC는 L7에서 L1로 내려가면서 계층마다 필요한 정보(<b>header</b>)를 데이터 앞에 붙여요. L2는 뒤에도 오류 확인용 꼬리(FCS)를 붙여요. 받는 PC는 L1에서 L7로 올라가면서 하나씩 벗겨요. 이걸 <b>de-encapsulation</b>이라고 해요.</p><p>보낸 PC의 L4가 붙인 정보는 받는 PC의 L4가 읽어요. 이렇게 같은 계층끼리 대화하는 것처럼 보여서 <b>peer-to-peer communication</b>이라고 불러요.</p>`,
 fig:`<svg viewBox="0 0 520 280" role="img" aria-label="Encapsulation"><g font-family="Red Hat Text" font-size="12.5" fill="#e9eefc" text-anchor="middle">
 <g><rect x="200" y="20" width="160" height="32" fill="#16234f" stroke="#a9c6ff"/><text x="280" y="41">Data</text><text x="70" y="41" fill="#a3b2dc">L5–7 Data</text></g>
 <g><rect x="150" y="80" width="50" height="32" fill="#7d4fd8"/><rect x="200" y="80" width="160" height="32" fill="#16234f" stroke="#a9c6ff"/><text x="175" y="101" font-size="11">TCP</text><text x="280" y="101">Data</text><text x="70" y="101" fill="#a3b2dc">L4 Segment</text></g>
@@ -44,10 +44,10 @@ fig:`<svg viewBox="0 0 520 280" role="img" aria-label="Encapsulation"><g font-fa
 <text x="260" y="266" fill="#f7e463">→ L1: 0과 1 비트로 전송</text></g></svg>`,
 cap:'내려갈수록 헤더가 하나씩 붙어요. L2만 꼬리(FCS)도 붙어요.',
 eng:['Routers operate at <b>Layer 3</b> and switches at <b>Layer 2</b> of the OSI model.','The Transport layer PDU is a <b>segment</b>, the Network layer PDU is a <b>packet</b> and the Data Link layer PDU is a <b>frame</b>.','<b>Encapsulation</b> adds a header at each layer as data moves down the stack.'],
-trap:['PDU 짝: L4 segment · L3 packet · L2 frame · L1 bit. 섞어 낸 보기 단골.','암호화·형식 변환 = <b>Presentation(L6)</b>.']},
+trap:['같은 데이터라도 계층마다 부르는 이름이 달라요. L4는 segment, L3는 packet, L2는 frame, L1은 bit예요. 시험에서는 이 짝을 바꿔 놓은 보기가 자주 나와요.','데이터를 암호화하거나 형식을 바꾸는 일은 Application이 아니라 <b>Presentation(L6)</b>이 해요.']},
 
 {id:'tcpip',nav:'TCP/IP',t:'TCP/IP 모델',en:'The TCP/IP model',
-why:`OSI는 설명용 <b>개념 모델</b>이고, 실제 인터넷은 <b>TCP/IP</b> 프로토콜 묶음으로 움직여요. 시험은 둘의 대응을 물어요.`,
+why:`OSI는 이해를 돕는 <b>설명용 그림</b>이고, 실제 인터넷은 <b>TCP/IP</b>로 움직여요. 시험은 "TCP/IP의 이 계층이 OSI의 몇 계층이냐"를 물어요.`,
 body:`<div class="tbl"><table><tr><th>TCP/IP</th><th>OSI</th><th>예</th></tr>
 <tr><td><b>Application</b></td><td>5, 6, 7</td><td>HTTP, DNS, DHCP, SSH</td></tr>
 <tr><td><b>Transport</b></td><td>4</td><td>TCP, UDP</td></tr>
@@ -59,14 +59,14 @@ eng:['The TCP/IP <b>Application</b> layer corresponds to OSI Layers 5, 6 and 7.'
 {id:'tcp',nav:'TCP vs UDP',t:'TCP와 UDP',en:'TCP versus UDP',
 why:`파일은 한 바이트도 빠지면 안 되지만, 영상 통화는 조금 빠져도 <b>늦게 오는 것</b>이 더 나빠요. 그래서 Transport 계층에 성격이 다른 두 프로토콜이 있어요.`,
 body:`<div class="tbl"><table><tr><th></th><th><b>TCP</b></th><th><b>UDP</b></th></tr>
-<tr><td>연결</td><td><b>Connection-oriented</b> (3-way handshake)</td><td>Connectionless</td></tr>
-<tr><td>신뢰성</td><td><b>ACK</b>, 잃으면 <b>재전송</b></td><td>Best effort, 재전송 없음</td></tr>
-<tr><td>순서</td><td><b>Sequence number</b>로 맞춤</td><td>없음</td></tr>
-<tr><td>흐름 제어</td><td><b>Windowing</b>(받는 쪽이 감당할 양만)</td><td>없음</td></tr>
+<tr><td>연결</td><td>데이터를 보내기 전에 상대와 먼저 연결을 맺어요(<b>connection-oriented</b>)</td><td>연결을 맺지 않고 바로 보내요(connectionless)</td></tr>
+<tr><td>신뢰성</td><td>받는 쪽이 "받았어요"(<b>ACK</b>)라고 답해요. 답이 안 오면 <b>다시 보내요</b></td><td>받았는지 확인하지 않고, 잃어버려도 다시 보내지 않아요(best effort)</td></tr>
+<tr><td>순서</td><td>조각마다 번호(<b>sequence number</b>)가 있어서 뒤섞여 와도 순서대로 맞춰요</td><td>순서를 맞춰 주지 않아요</td></tr>
+<tr><td>흐름 제어</td><td>받는 쪽이 감당할 수 있는 만큼만 보내요(<b>windowing</b>)</td><td>상대가 바빠도 그냥 보내요</td></tr>
 <tr><td>헤더</td><td>20바이트 이상</td><td>8바이트</td></tr>
 <tr><td>쓰임</td><td>웹, 메일, 파일, SSH</td><td><b>음성·영상(실시간)</b>, DNS 질의, DHCP, TFTP, SNMP, Syslog</td></tr></table></div>
-<p><b>3-way handshake</b>: <code>SYN</code> → <code>SYN-ACK</code> → <code>ACK</code>. 끝낼 때는 FIN·ACK를 주고받아요(4-way).</p>
-<p><b>Port 번호</b>: 한 PC가 웹·메일·메신저를 동시에 써도 섞이지 않는 이유(<b>session multiplexing</b>). 목적지 port = 서비스 종류, 출발지 port = 내가 임의로 고른 번호(49152 이상 등). 응답은 둘이 뒤바뀌어요. 0–1023 = <b>well-known</b>.</p>
+<p><b>3-way handshake</b>는 TCP가 연결을 맺는 인사예요. 내가 "연결할까요?"(<code>SYN</code>), 상대가 "좋아요, 저도 연결할게요"(<code>SYN-ACK</code>), 내가 "확인했어요"(<code>ACK</code>)라고 해요. 대화를 끝낼 때는 양쪽이 "저는 다 보냈어요"(FIN)와 "알겠어요"(ACK)를 한 번씩 주고받아서 4번이에요.</p>
+<p><b>Port 번호</b>가 있어서 한 PC에서 웹, 메일, 메신저를 동시에 써도 데이터가 섞이지 않아요. 이걸 <b>session multiplexing</b>이라고 해요.</p><ul><li><b>목적지 port</b>는 어떤 서비스에 접속하는지 나타내요. 예: 웹은 443.</li><li><b>출발지 port</b>는 내 PC가 접속할 때마다 아무 번호나 골라 써요. 보통 49152 이상이에요.</li><li>서버가 대답할 때는 두 번호가 서로 바뀌어요. 그래서 대답이 내가 쓰던 그 앱으로 정확히 돌아와요.</li><li>0~1023번은 유명한 서비스에 정해 둔 번호라서 <b>well-known port</b>라고 해요.</li></ul>
 <div class="tbl"><table><tr><th>Port</th><th>Protocol</th><th>L4</th></tr>
 <tr><td>20/21</td><td>FTP data/control</td><td>TCP</td></tr><tr><td>22</td><td>SSH</td><td>TCP</td></tr><tr><td>23</td><td>Telnet</td><td>TCP</td></tr><tr><td>25</td><td>SMTP</td><td>TCP</td></tr>
 <tr><td>53</td><td>DNS</td><td><b>UDP & TCP</b></td></tr><tr><td>67/68</td><td>DHCP server/client</td><td>UDP</td></tr><tr><td>69</td><td>TFTP</td><td>UDP</td></tr><tr><td>80</td><td>HTTP</td><td>TCP</td></tr>
@@ -78,41 +78,41 @@ fig:`<svg viewBox="0 0 520 200" role="img" aria-label="TCP handshake"><g font-fa
 <g font-weight="700"><text x="260" y="78" fill="#f7e463">1 SYN</text><text x="260" y="118" fill="#4fc1c6">2 SYN-ACK</text><text x="260" y="158" fill="#f7e463">3 ACK</text></g></g></svg>`,
 cap:'데이터를 보내기 전에 연결부터 맺어요.',
 eng:['TCP is <b>connection-oriented</b> and uses acknowledgments, sequencing and retransmission.','UDP provides <b>best-effort</b> delivery with lower overhead and is preferred for real-time voice and video.','DNS uses both <b>UDP and TCP port 53</b>.','TCP uses <b>windowing</b> for flow control.'],
-trap:['DNS = UDP <b>그리고</b> TCP 53. TFTP·SNMP·DHCP·Syslog·NTP = UDP.','"reliable, connection-oriented" = TCP. 실시간 = UDP.']},
+trap:['DNS는 UDP 53<b>과</b> TCP 53을 모두 써요. TFTP, SNMP, DHCP, Syslog, NTP는 UDP를 써요.','문제에 reliable이나 connection-oriented가 나오면 TCP, real-time voice나 video가 나오면 UDP를 떠올리세요.']},
 
 {id:'eth',nav:'Ethernet & MAC',t:'Ethernet과 MAC 주소',en:'Ethernet frames and MAC addresses',
 why:`같은 LAN 안에서 "누가 누구에게" 보내는지 정하는 L2 주소가 MAC이에요. 스위치는 이걸 보고 전달해요.`,
-body:`<p><b>Ethernet frame</b>: Preamble·SFD(동기화) | <b>Destination MAC</b> | <b>Source MAC</b> | Type(0x0800 = IPv4, 0x86DD = IPv6) | Data(46~1500바이트, <b>MTU 1500</b>) | <b>FCS</b>(CRC, 오류 검출). <b>목적지 MAC이 먼저</b> 와서 스위치가 빨리 판단해요.</p>
-<p><b>MAC address</b> = <b>48bit</b>, 16진수 12자리. 표기: <code>00:50:56:C0:00:08</code>, Cisco는 <code>0050.56c0.0008</code>.</p>
-<ul><li>앞 24bit = <b>OUI</b>(제조사, <b>IEEE</b>가 할당), 뒤 24bit = 제조사가 장비마다 부여.</li>
-<li>NIC에 박힌 주소 = <b>BIA</b>(burned-in address), 전 세계 유일.</li>
-<li>종류: <b>unicast</b>(장비 하나), <b>broadcast</b> <code>FFFF.FFFF.FFFF</code>(모두), <b>multicast</b>(그룹, IPv4 multicast는 <code>0100.5Exx.xxxx</code>).</li></ul>
-<p>FCS 오류가 많으면 케이블·전파 간섭 같은 L1 문제나 duplex 불일치를 의심해요(<code>show interfaces</code>의 <b>CRC</b> 카운터).</p>`,
+body:`<p><b>Ethernet frame</b>은 앞에서부터 이렇게 생겼어요.</p><div class="tbl"><table><tr><th>칸</th><th>하는 일</th></tr><tr><td>Preamble · SFD</td><td>"이제 데이터가 와요"라고 받는 장비에게 알려요</td></tr><tr><td><b>Destination MAC</b></td><td>받을 장비의 주소. 맨 앞쪽에 있어서 스위치가 어느 포트로 보낼지 빨리 정해요</td></tr><tr><td><b>Source MAC</b></td><td>보낸 장비의 주소</td></tr><tr><td>Type</td><td>안에 든 것이 무엇인지. 0x0800은 IPv4, 0x86DD는 IPv6예요</td></tr><tr><td>Data</td><td>실제 내용. 46~1500바이트까지 담아요. 최대 크기를 <b>MTU</b>라고 해요</td></tr><tr><td><b>FCS</b></td><td>오는 길에 데이터가 깨졌는지 확인하는 값</td></tr></table></div>
+<p><b>MAC address</b>는 <b>48비트</b>이고 16진수 12자리로 써요. 보통 <code>00:50:56:C0:00:08</code>처럼 쓰는데, Cisco 장비는 <code>0050.56c0.0008</code>처럼 네 자리씩 끊어 보여 줘요. 같은 주소예요.</p>
+<ul><li>앞 24비트는 <b>OUI</b>예요. <b>IEEE</b>라는 표준 기관이 회사마다 정해 준 번호라서, 앞부분만 봐도 어느 회사 제품인지 알 수 있어요. 뒤 24비트는 그 회사가 장비마다 다르게 붙여요.</li>
+<li>공장에서 랜카드(NIC)에 새겨 둔 MAC 주소를 <b>BIA</b>(burned-in address)라고 해요. 전 세계에서 겹치지 않게 만들어요.</li>
+<li>받는 쪽에 따라 세 종류예요. <b>Unicast</b>는 장비 하나, <b>broadcast</b>(<code>FFFF.FFFF.FFFF</code>)는 같은 네트워크의 모두, <b>multicast</b>는 신청한 장비들에게 가요. IPv4 multicast의 MAC은 <code>0100.5E</code>로 시작해요.</li></ul>
+<p>깨져서 도착한 frame은 <code>show interfaces</code>의 <b>CRC</b> 숫자로 세요. 이 숫자가 계속 늘면 케이블이 상했거나, 전기 간섭이 있거나, 양쪽 duplex 설정이 다른지 확인해요.</p>`,
 eng:['A MAC address is <b>48 bits</b> long, and the first 24 bits are the <b>OUI</b> assigned by the IEEE.','The Ethernet <b>FCS</b> field is used to detect errors in the frame.','The broadcast MAC address is <b>FFFF.FFFF.FFFF</b>.'],
-trap:['MAC 48bit vs IPv4 32bit vs IPv6 128bit.','FCS는 오류 <b>검출</b>만. 고치거나 재전송하지 않아요(재전송은 TCP).']},
+trap:['주소 길이를 섞어서 물어봐요. MAC은 48비트, IPv4는 32비트, IPv6는 128비트예요.','FCS는 데이터가 깨졌는지 <b>알아내기만</b> 해요. 깨진 frame은 버려지고, 다시 보내는 일은 TCP가 해요.']},
 
 {id:'cable',nav:'Cabling',t:'케이블과 물리 계층',en:'Physical media and cabling',
-why:`"건물 사이 2km, 10Gbps — 무슨 케이블?" 같은 문제가 나와요. 거리·속도·환경으로 고르면 돼요.`,
-body:`<p><b>UTP</b>(Unshielded Twisted Pair): 커넥터 <b>RJ-45</b>, 최대 <b>100 m</b>. 꼬아서 간섭(EMI)을 줄여요.</p>
+why:`"2 km 떨어진 두 건물을 10 Gbps로 이으려면 어떤 케이블을 써야 하나?" 같은 문제가 나와요. 얼마나 먼지, 얼마나 빨라야 하는지, 주변에 전기 간섭이 있는지를 보고 골라요.`,
+body:`<p><b>UTP</b>(Unshielded Twisted Pair)는 우리가 흔히 쓰는 랜선이에요. 끝에 <b>RJ-45</b> 머리가 달려 있고, <b>100 m</b>까지 쓸 수 있어요. 안의 구리선을 두 가닥씩 꼬아서 전기 간섭(EMI)을 줄여요.</p>
 <div class="tbl"><table><tr><th>Category</th><th>최대 속도</th></tr><tr><td>Cat 5</td><td>100 Mbps</td></tr><tr><td>Cat 5e</td><td>1 Gbps</td></tr><tr><td>Cat 6</td><td>10 Gbps(약 55 m까지)</td></tr><tr><td>Cat 6a / 7</td><td>10 Gbps (100 m)</td></tr><tr><td>Cat 8</td><td>25/40 Gbps(30 m, 데이터센터)</td></tr></table></div>
-<p>Ethernet 이름 읽기: <b>1000BASE-T</b> = 1000 Mbps, baseband, Twisted pair. <b>-SX/-LX</b> = 광(Short/Long wavelength).</p>
-<p><b>Straight-through vs Crossover</b>: PC·라우터는 1·2번 핀으로 보내고, 스위치는 1·2번으로 받아요. 그래서 <b>다른 종류(PC↔스위치, 라우터↔스위치)</b>는 straight-through, <b>같은 종류(스위치↔스위치, PC↔PC, 라우터↔라우터, PC↔라우터)</b>는 crossover. 요즘 장비는 <b>Auto MDI-X</b>가 알아서 맞춰요.</p>
+<p><b>이름 읽는 법</b>: <b>1000BASE-T</b>에서 1000은 속도(1000 Mbps), T는 구리선(Twisted pair)이에요. 끝이 <b>SX</b>나 <b>LX</b>면 광케이블이고, SX는 가까운 거리, LX는 먼 거리에 써요.</p>
+<p><b>Straight-through vs Crossover</b>: 랜선 안의 가는 선(핀) 중에는 보내는 선과 받는 선이 따로 있어요. PC와 라우터는 1·2번으로 보내고, 스위치는 1·2번으로 받아요.</p><ul><li><b>PC와 스위치</b>, <b>라우터와 스위치</b>: 한쪽이 보내는 번호로 상대가 받으니까 그대로 이은 선(<b>straight-through</b>)을 써요.</li><li><b>스위치끼리, PC끼리, 라우터끼리, PC와 라우터</b>: 둘 다 같은 번호로 보내서 부딪혀요. 그래서 보내는 선과 받는 선을 엇갈리게 만든 <b>crossover</b>를 써요.</li><li>요즘 장비는 <b>Auto MDI-X</b> 기능이 있어서 아무 선이나 꽂아도 알아서 맞춰요. 시험에서는 이 기능이 없다고 하면 직접 골라야 해요.</li></ul>
 <div class="tbl"><table><tr><th></th><th>Multimode (MMF)</th><th>Single-mode (SMF)</th></tr>
-<tr><td>코어</td><td>굵음(50/62.5 µm)</td><td>가늘음(약 9 µm)</td></tr><tr><td>광원</td><td>LED·VCSEL</td><td>레이저</td></tr><tr><td>거리</td><td>수백 m</td><td><b>수 km~수십 km</b></td></tr><tr><td>가격</td><td>저렴</td><td>비쌈</td></tr></table></div>
-<p>광 커넥터: LC(작음, 가장 흔함), SC, ST. 스위치 광 포트는 <b>SFP</b> 모듈을 꽂아 써요.</p>
-<p><b>PoE</b>: UTP로 전원까지(IP phone, AP, 카메라). 802.3af(15.4 W), at(PoE+, 30 W), bt(60~90 W). PoE 스위치가 없으면 power injector.</p>
-<p><b>무선</b>도 L1 매체예요(전파). 유선과 달리 half-duplex.</p>`,
+<tr><td>빛이 지나는 심(core)</td><td>굵어요(50/62.5 µm)</td><td>가늘어요(약 9 µm)</td></tr><tr><td>빛을 쏘는 부품</td><td>LED·VCSEL</td><td>레이저</td></tr><tr><td>거리</td><td>수백 m</td><td><b>수 km~수십 km</b></td></tr><tr><td>가격</td><td>저렴</td><td>비쌈</td></tr></table></div>
+<p>광케이블 끝의 모양은 LC, SC, ST가 있어요. 작은 LC를 가장 많이 써요. 스위치에 광케이블을 꽂으려면 먼저 <b>SFP</b>라는 작은 부품을 포트에 끼워야 해요.</p>
+<p><b>PoE</b>는 랜선으로 데이터와 전기를 함께 보내요. 그래서 IP phone, AP, 카메라는 콘센트가 없어도 켜져요. 보낼 수 있는 전력은 802.3af가 15.4 W, 802.3at(PoE+)가 30 W, 802.3bt가 60~90 W예요. 스위치에 PoE 기능이 없으면 중간에 <b>power injector</b>라는 장치를 넣어 전기를 보태요.</p>
+<p><b>무선</b>도 L1이에요. 선 대신 전파로 신호를 보내요. 같은 채널에서는 한 번에 한 장비만 말할 수 있어요(half-duplex).</p>`,
 eng:['UTP cabling supports a maximum segment length of <b>100 meters</b>.','<b>Single-mode fiber</b> supports longer distances than multimode fiber because it uses a narrow core and a laser light source.','A <b>crossover</b> cable is used between devices of the same type, although Auto MDI-X removes this requirement.','<b>PoE</b> delivers electrical power to devices such as IP phones over the Ethernet cable.'],
-trap:['장거리 = single-mode. "multimode가 더 멀리"는 오답.','PC↔라우터도 crossover(둘 다 같은 쪽 핀으로 보냄).']}
+trap:['더 멀리 가는 광케이블은 <b>single-mode</b>예요. multi라는 말 때문에 multimode가 더 멀리 간다고 고르기 쉬워요.','PC와 라우터는 종류가 달라 보여도 <b>crossover</b>를 써요. 둘 다 1·2번 핀으로 보내기 때문이에요.']}
 ]
 ###SUM
-['OSI: 7 App, 6 Presentation(암호화·형식), 5 Session, 4 Transport(port, segment), 3 Network(IP, router, packet), 2 Data Link(MAC, switch, frame), 1 Physical(bit).','TCP/IP: Application(5–7), Transport(4), Internet(3), Link(1–2).','TCP = 연결·ACK·순서·windowing, UDP = best effort·실시간. 3-way: SYN, SYN-ACK, ACK.','Port: SSH 22, Telnet 23, SMTP 25, DNS 53(UDP+TCP), DHCP 67/68, TFTP 69, HTTP 80, NTP 123, SNMP 161/162, HTTPS 443, Syslog 514.','MAC 48bit, OUI 앞 24bit(IEEE), broadcast FFFF.FFFF.FFFF, FCS = 오류 검출.','UTP 100 m, Cat5e 1G, Cat6a 10G. 다른 종류 = straight, 같은 종류 = crossover(Auto MDI-X).','SMF = 레이저·장거리, MMF = LED·단거리. PoE = 전원 공급.']
+['OSI는 7계층이에요. 아래부터 Physical(신호), Data Link(MAC 주소, 스위치), Network(IP 주소, 라우터), Transport(port 번호), Session(연결 관리), Presentation(암호화와 형식), Application(앱)이에요.','TCP/IP는 4계층이에요. Application은 OSI의 5~7, Transport는 4, Internet은 3, Link는 1~2에 해당해요.','TCP는 연결을 맺고, 받았는지 확인하고, 안 왔으면 다시 보내요. UDP는 확인 없이 바로 보내서 통화나 영상에 써요. TCP는 SYN, SYN-ACK, ACK 순서로 연결해요.','외울 port: SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67과 68, TFTP 69, HTTP 80, NTP 123, SNMP 161과 162, HTTPS 443, Syslog 514.','MAC 주소는 48비트이고 앞의 24비트는 제조사 번호(OUI)예요. FFFF.FFFF.FFFF는 모두에게 보내는 주소예요. FCS로 데이터가 깨졌는지 확인해요.','UTP 케이블은 100 m까지예요. Cat5e는 1 Gbps, Cat6a는 10 Gbps까지 써요. 다른 종류의 장비는 straight-through, 같은 종류는 crossover로 이어요.','Single-mode fiber는 레이저로 멀리, multimode fiber는 가까운 거리에 써요. PoE는 랜선으로 전기도 보내요.']
 ###QZ
 {
-net:[["Which topology connects every device directly to every other device and provides the highest redundancy?",["Star","Full mesh","Partial mesh","Bus"],1,"모든 장비가 서로 직접 연결된 것이 full mesh예요. 링크가 가장 많아 비싸지만 가장 튼튼해요. star는 중앙 장비 하나에 모두 연결."]],
-osi:[["At which OSI layer does a router make forwarding decisions?",["Layer 1","Layer 2","Layer 3","Layer 4"],2,"라우터는 IP 주소(L3)로 경로를 정해요. 스위치는 L2(MAC)."],["Which layer is responsible for data encryption and format conversion?",["Session","Presentation","Transport","Application"],1,"형식 변환·암호화·압축은 Presentation(L6)이에요."]],
-tcpip:[["Which TCP/IP layer corresponds to the OSI Network layer?",["Link","Transport","Internet","Application"],2,"TCP/IP의 Internet 계층 = OSI L3 Network. Link는 L1·L2, Application은 L5~7."]],
-tcp:[["Which pair of features does TCP provide that UDP does not?",["Port numbers and checksums","Acknowledgments and retransmission","Best-effort delivery","Multicast support"],1,"ACK와 재전송(+ 순서, windowing)이 TCP의 신뢰성이에요. port 번호와 checksum은 UDP에도 있어요."],["Which protocol uses UDP port 69?",["TFTP","SNMP","DNS","SSH"],0,"TFTP = UDP 69. SNMP는 161, DNS 53, SSH는 TCP 22."]],
-eth:[["How many bits of a MAC address identify the manufacturer?",["12","24","32","48"],1,"MAC 48bit 중 앞 24bit가 OUI(제조사, IEEE 할당)예요."]],
-cable:[["A 10-Gbps link must connect two buildings 3 km apart. Which medium should be used?",["Cat 6a UTP","Multimode fiber","Single-mode fiber","Cat 8 UTP"],2,"UTP는 100 m가 한계이고 multimode는 수백 m. km 단위 장거리는 single-mode fiber예요."],["Which cable type is traditionally required to connect two switches without Auto MDI-X?",["Straight-through","Crossover","Rollover","Coaxial"],1,"같은 종류 장비끼리는 crossover. rollover는 console 케이블이에요."]]
+net:[["Which topology connects every device directly to every other device and provides the highest redundancy?",["Star","Full mesh","Partial mesh","Bus"],1,"모든 장비가 서로 직접 연결된 것이 full mesh예요. 선이 가장 많이 들어 비싸지만, 선 하나가 끊겨도 다른 길이 많아요. star는 모든 장비를 가운데 장비 하나에 연결한 모양이에요."]],
+osi:[["At which OSI layer does a router make forwarding decisions?",["Layer 1","Layer 2","Layer 3","Layer 4"],2,"라우터는 IP 주소를 보고 어디로 보낼지 정해요. IP 주소는 Layer 3이에요. 스위치는 MAC 주소를 보니까 Layer 2예요."],["Which layer is responsible for data encryption and format conversion?",["Session","Presentation","Transport","Application"],1,"데이터의 모양을 바꾸고, 암호로 싸고, 압축하는 일은 Presentation 계층(Layer 6)이 맡아요."]],
+tcpip:[["Which TCP/IP layer corresponds to the OSI Network layer?",["Link","Transport","Internet","Application"],2,"OSI의 Network 계층(Layer 3)은 TCP/IP에서 Internet 계층이라고 불러요. 둘 다 IP 주소를 다뤄요. Link는 OSI의 Layer 1과 2, Application은 Layer 5, 6, 7에 해당해요."]],
+tcp:[["Which pair of features does TCP provide that UDP does not?",["Port numbers and checksums","Acknowledgments and retransmission","Best-effort delivery","Multicast support"],1,"TCP는 잘 받았다는 대답(acknowledgment)을 확인하고, 대답이 없으면 다시 보내요(retransmission). UDP는 보내고 끝이에요. port 번호와 checksum은 UDP에도 있어요."],["Which protocol uses UDP port 69?",["TFTP","SNMP","DNS","SSH"],0,"TFTP가 UDP 69번을 써요. SNMP는 UDP 161번, DNS는 53번, SSH는 TCP 22번이에요."]],
+eth:[["How many bits of a MAC address identify the manufacturer?",["12","24","32","48"],1,"MAC 주소는 48비트예요. 앞의 24비트는 IEEE가 제조사마다 나눠 준 번호(OUI)이고, 뒤의 24비트는 제조사가 장비마다 붙인 번호예요."]],
+cable:[["A 10-Gbps link must connect two buildings 3 km apart. Which medium should be used?",["Cat 6a UTP","Multimode fiber","Single-mode fiber","Cat 8 UTP"],2,"3 km는 구리선(UTP)의 한계인 100 m를 훌쩍 넘어요. multimode fiber도 10 Gbps에서는 수백 m까지만 가요. 그래서 몇 km를 갈 수 있는 single-mode fiber를 써요."],["Which cable type is traditionally required to connect two switches without Auto MDI-X?",["Straight-through","Crossover","Rollover","Coaxial"],1,"스위치와 스위치처럼 같은 종류의 장비를 이을 때는 crossover 케이블을 써요. 요즘 장비는 Auto MDI-X가 알아서 맞춰 줘요. rollover는 console에 접속할 때 쓰는 케이블이에요."]]
 }
