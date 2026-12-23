@@ -1105,7 +1105,8 @@ function header(){
   if(EXAM){
     document.getElementById('hTitle').textContent='Cisco 200-301 CCNA · Practice exam';
     document.getElementById('hSub').textContent='Routing fundamentals · 시험 모드';
-    st.innerHTML=`<div class="stat"><b>${S.i+1} of ${Q.length}</b><span>Item</span></div><div class="stat"><b id="clock">--:--</b><span>Time remaining</span></div>`;
+    st.innerHTML=`<div class="stat"><b>${S.i+1} of ${Q.length}</b><span>Item</span></div><div class="stat"><b id="clock">--:--</b><span>Time remaining</span></div><button class="btn" id="toStudy" style="min-height:36px;padding:4px 12px;font-size:14px;color:#15181e">바로 해설 보기</button>`;
+    document.getElementById('toStudy').onclick=toStudy;
     map.innerHTML='';tick();return;
   }
   document.getElementById('hTitle').textContent='라우팅 기초 실전 문제';
@@ -1114,6 +1115,13 @@ function header(){
   const A=ANS(),done=Object.keys(A).length,pts=Object.values(A).reduce((s,a)=>s+a.pts,0),mx=Q.reduce((s,q)=>s+maxPts(q),0);
   st.innerHTML=`<div class="stat"><b>${done}/${Q.length}</b><span>푼 문제</span></div><div class="stat"><b>${Math.round(pts*10)/10}/${mx}</b><span>점수</span></div><div class="stat"><b><button class="btn" data-home="1" style="min-height:36px;padding:4px 12px;font-size:14px">모드 선택</button></b></div>`;
   map.innerHTML=Q.map((q,k)=>{const a=A[q.id];const c=a?(a.pts>=maxPts(q)?'ok':a.pts>0?'part':'no'):'';return `<button data-go="${k}" class="${k===S.i&&S.view==='q'?'cur ':''}${c}" aria-label="문제 ${k+1}">${q.type==='simlet'?'S'+(k+1):q.type==='sim'?'Sim':k+1}</button>`}).join('')+`<button data-go="res" aria-label="결과">결과</button>`;
+}
+/* leave the timed exam and continue from the same question with instant explanations */
+let armS=0;
+function toStudy(e){
+  const b=e.currentTarget;
+  if(!armS){armS=1;b.textContent='한 번 더 누르면 시험이 끝나요';setTimeout(()=>{armS=0;if(b.isConnected)b.textContent='바로 해설 보기'},4000);return}
+  armS=0;clearInterval(timer);S.A.study={...S.A.study,...Object.fromEntries(Object.entries(S.A.exam).filter(x=>x[1].v!=null))};S.A.exam={};S.finished=false;S.mode='study';S.view='q';render();scrollTo(0,0);
 }
 let timer=null;
 function tick(){
@@ -1330,7 +1338,7 @@ function renderHome(){
   const ex=S.A.exam&&S.finished;
   app.innerHTML=`<div class="res" style="max-width:1100px"><h2 style="font-size:clamp(26px,3.4vw,38px)">어떻게 풀까요?</h2><p style="color:var(--sub);margin:0">같은 ${Q.length}문제(객관식·토폴로지 클릭·드래그 앤 드롭·순서·CLI 입력·Simlet 2개·Sim 1개)를 두 가지 방식으로 풀 수 있어요.</p>
   <div class="modes">
-   <div class="mode"><h3>공부 모드</h3><ul><li>답하면 바로 정답과 한국어 해설</li><li>문제 사이를 자유롭게 이동</li><li>문제가 되는 링크·장비를 빨간색으로 표시</li></ul><button class="btn p" id="goStudy">${Object.keys(S.A.study).length?'이어서 풀기':'공부 모드 시작'}</button></div>
+   <div class="mode"><h3>공부 모드 <small style="font:600 14px 'Red Hat Text';color:var(--yel)">답하면 바로 해설</small></h3><ul><li>답하면 바로 정답과 한국어 해설</li><li>문제 사이를 자유롭게 이동</li><li>문제가 되는 링크·장비를 빨간색으로 표시</li></ul><button class="btn p" id="goStudy">${Object.keys(S.A.study).length?'이어서 풀기':'공부 모드 시작'}</button></div>
    <div class="mode"><h3>시험 모드</h3><ul><li>${EXAM_MIN}분 제한, 시간이 끝나면 자동 종료</li><li>다음으로 넘기면 돌아갈 수 없음</li><li>끝날 때까지 정답을 보여 주지 않음</li><li>Pearson VUE처럼 흰 화면, 흑백 토폴로지, Exhibit 버튼</li><li>점수는 300~1000 환산(합격선 약 825)</li></ul>
      <div class="mock"><div><span>Cisco 200-301 CCNA</span><span>Time remaining 24:58</span></div><div>Refer to the exhibit. Which two actions are required? (Choose two.)</div></div>
      <button class="btn p" id="goExam">${S.mode==='exam'&&!S.finished?'시험 이어서':'시험 모드 시작'}</button>${ex?'<button class="btn" id="goReview">지난 시험 결과 보기</button>':''}</div>
