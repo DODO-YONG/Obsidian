@@ -132,12 +132,17 @@ body.exam .cons{border-radius:0;border-color:#555}
 .mock{border:1px solid var(--line);border-radius:10px;overflow:hidden;font:12px Arial,sans-serif;background:#fff;color:#15181e}
 .mock div:first-child{background:#1d3557;color:#fff;padding:6px 10px;display:flex;justify-content:space-between}
 .mock div:last-child{padding:10px;line-height:1.5}
-#modal{position:fixed;inset:0;background:rgba(10,15,25,.55);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:9}
-#modal.open{display:flex}
-#modal .box{background:#fff;color:#15181e;width:min(900px,100%);border:1px solid #888;box-shadow:0 10px 40px rgba(0,0,0,.3)}
-#modal .hd{display:flex;justify-content:space-between;align-items:center;background:#1d3557;color:#fff;padding:6px 6px 6px 12px;font:700 14px Arial}
+#modal{position:fixed;display:none;z-index:9;color:#15181e;background:#fff;border:1px solid #888;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#modal.open{display:block}
+#modal .box{height:100%;display:flex;flex-direction:column}
+#modal .hd{flex:none;display:flex;gap:6px;align-items:center;background:#1d3557;color:#fff;padding:6px 6px 6px 12px;font:700 14px Arial;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+#modal .hd span{flex:1} #modal .hd small{font:400 12px Arial;color:#c9d6ea;margin-left:8px}
 #modal .hd button{background:#fff;color:#1d3557;border:0;min-height:36px;padding:0 14px;border-radius:3px;font-weight:700}
-#modal .bd{padding:14px}
+#modal .hd:focus-visible{outline:3px solid #f2b705;outline-offset:-3px}
+#modal .bd{flex:1;min-height:0;padding:14px;overflow:auto}
+#mSize{position:absolute;right:0;bottom:0;width:32px;height:32px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#1d3557 50%)}
+body.exside main{margin-left:16px;margin-right:calc(var(--exw) + 32px);max-width:none}
+body.exdock{padding-bottom:var(--exh)}
 @media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}}
 .opt span:not(.k){min-width:0;overflow-wrap:anywhere} .fb .exp{margin:8px 0 0;line-height:1.7;overflow-wrap:anywhere} .fb .exp ul{margin:6px 0 10px;padding-left:20px} .fb .exp li{margin:3px 0}
 .cmp{margin:10px 0 4px;display:grid;gap:8px}
@@ -164,7 +169,7 @@ body.exam .cons{border-radius:0;border-color:#555}
 </header>
 <nav id="map" aria-label="문제 목록"></nav>
 <div id="app"></div>
-<div id="modal" role="dialog" aria-modal="true" aria-label="Exhibit"><div class="box"><div class="hd"><span>Exhibit</span><button id="mClose">Close</button></div><div class="bd" id="mBody"></div></div></div>
+<div id="modal" role="dialog" aria-label="Exhibit"><div class="box"><div class="hd" id="mHd" tabindex="0" aria-label="Exhibit window. Drag or use arrow keys to move"><span>Exhibit<small>Drag to move</small></span><button id="mReset" hidden>Reset</button><button id="mClose">Close</button></div><div class="bd" id="mBody"></div></div><div id="mSize" title="Resize"></div></div>
 
 <script>
 {
@@ -1275,6 +1280,7 @@ function tick(){
 
 function render(){
   header();save();
+  hideModal();
   if(S.view==='home'||!S.mode)return renderHome();
   if(S.view==='res')return renderRes();
   const q=Q[S.i],A=ANS(),st=S.mode==='exam'?A[q.id]:blankSt(q,A[q.id]),showFb=S.mode!=='exam';tmp={};
@@ -1328,10 +1334,42 @@ function render(){
   if(exhibitInModal&&left){document.getElementById('mBody').innerHTML=left;document.getElementById('exBtn').onclick=openModal}
   bind(q,st,lock);
 }
-function openModal(){const m=document.getElementById('modal');m.classList.add('open');document.getElementById('mClose').focus()}
-function closeModal(){document.getElementById('modal').classList.remove('open');const b=document.getElementById('exBtn');if(b)b.focus()}
+/* Exhibit window: opens beside (or, on narrow screens, below) the question; can be moved and resized */
+let exPos=null;
+const exWin=document.getElementById('modal'),exHd=document.getElementById('mHd');
+const exWide=()=>innerWidth>=900;
+function exHome(){
+  if(exWide()){const w=Math.min(680,Math.round(innerWidth*.46)),y=Math.max(12,Math.min(120,Math.round(document.querySelector('header').getBoundingClientRect().bottom)+16));
+    return{x:document.documentElement.clientWidth-w-24,y,w,h:Math.min(innerHeight-y-16,Math.max(260,w*.85))}}
+  const h=Math.round(innerHeight*.42);return{x:0,y:innerHeight-h,w:document.documentElement.clientWidth,h};
+}
+function exPlace(){
+  const home=exHome(),p=exPos||home;
+  if(exPos){p.w=Math.max(220,Math.min(p.w,innerWidth));p.h=Math.max(140,Math.min(p.h,innerHeight));
+    p.x=Math.max(120-p.w,Math.min(p.x,innerWidth-120));p.y=Math.max(0,Math.min(p.y,innerHeight-50))}
+  Object.assign(exWin.style,{left:p.x+'px',top:p.y+'px',width:p.w+'px',height:p.h+'px'});
+  document.getElementById('mReset').hidden=!exPos;
+  document.body.style.setProperty('--exw',home.w+'px');document.body.style.setProperty('--exh',home.h+16+'px');
+  document.body.classList.toggle('exside',exWide());document.body.classList.toggle('exdock',!exWide());
+}
+function openModal(){if(exWin.classList.contains('open'))return closeModal();exWin.classList.add('open');document.getElementById('mBody').scrollTop=0;exPlace();exBtnState()}
+function hideModal(){exWin.classList.remove('open');document.body.classList.remove('exside','exdock');exBtnState()}
+function closeModal(){if(!exWin.classList.contains('open'))return;hideModal();const b=document.getElementById('exBtn');if(b)b.focus({preventScroll:true})}
+function exBtnState(){const b=document.getElementById('exBtn');if(b)b.setAttribute('aria-expanded',exWin.classList.contains('open'))}
+function exDrag(el,move){
+  el.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;e.preventDefault();
+    const r=exWin.getBoundingClientRect(),x0=e.clientX,y0=e.clientY;el.setPointerCapture(e.pointerId);
+    const mv=v=>{exPos=move({x:r.left,y:r.top,w:r.width,h:r.height},v.clientX-x0,v.clientY-y0);exPlace()};
+    const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up)};
+    el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+}
+exDrag(exHd,(p,dx,dy)=>({...p,x:p.x+dx,y:p.y+dy}));
+exDrag(document.getElementById('mSize'),(p,dx,dy)=>({...p,w:p.w+dx,h:p.h+dy}));
+exHd.addEventListener('keydown',e=>{const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(!d||e.target!==exHd)return;e.preventDefault();
+  const r=exWin.getBoundingClientRect();exPos={x:r.left+d[0],y:r.top+d[1],w:r.width,h:r.height};exPlace()});
+document.getElementById('mReset').onclick=()=>{exPos=null;exPlace()};
 document.getElementById('mClose').onclick=closeModal;
-document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+addEventListener('resize',()=>{if(exWin.classList.contains('open'))exPlace()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 function gradeVal(q,v){
