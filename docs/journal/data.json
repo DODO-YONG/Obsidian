@@ -1,6 +1,26 @@
 {
  "days": [
   {
+   "headline": "커밋 4건",
+   "projects": [
+    {
+     "name": "작업 기록",
+     "emoji": "📝",
+     "items": [
+      "CCNA 실전 문제 13개: 내 답과 정답 비교 칸, Sim 정답 명령, 답 안 한 문제 해설 오류 수정",
+      "CCNA 실전 문제 13개: Exhibit 창을 문제 옆에 띄우고 옮기기·크기 조절 추가",
+      "CCNA 핵심 60문제 추가(Anki 카드 위주, 시험 전날 복습)와 허브 연결",
+      "CCNA 핵심 60문제 해설 영어로 변경, 시험 모드에 바로 해설 보기 버튼 추가"
+     ]
+    }
+   ],
+   "learned": "",
+   "date": "2026-12-23",
+   "weekday": "수",
+   "commits": 4,
+   "en": null
+  },
+  {
    "headline": "커밋 10건",
    "projects": [
     {
@@ -1199,14 +1219,14 @@
  ],
  "weeks": [
   {
-   "title": "커밋 23건",
+   "title": "커밋 27건",
    "summary": [],
    "projects": [],
    "decisions": [],
    "next": [],
    "start": "2026-12-21",
    "end": "2026-12-27",
-   "commits": 23,
+   "commits": 27,
    "en": null
   },
   {
@@ -1685,5 +1705,5 @@
    }
   }
  ],
- "updated": "2026-12-22 22:01"
+ "updated": "2026-12-23 22:11"
 }
