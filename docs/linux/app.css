@@ -69,6 +69,21 @@ pre{margin:0;font:15px/1.5 'IBM Plex Mono','IBM Plex Sans KR',monospace;white-sp
 .top1 .plain,.top1 #cnt{flex:none;white-space:nowrap}
 #under{display:flex;flex-direction:column;gap:10px}
 #under:empty{display:none}
+/* 영단어 */
+.w{border-bottom:1.5px dotted var(--blue);cursor:help}
+.w i{font-style:normal;font-size:.9em;color:#A9D3EF;margin-left:1px}
+.ticket .w{border-color:#5B7F9A}.ticket .w i{color:#2F5F80}
+.fb .w,.know .w{border-color:#6FA9CF}
+#tip{position:fixed;z-index:20;width:max-content;max-width:min(340px,calc(100vw - 16px));background:#F4F7F9;color:#14202B;border-radius:10px;padding:10px 14px;box-shadow:0 8px 28px #000A;font-size:15.5px;line-height:1.55}
+#tip b{font-size:18px;margin-right:8px}
+#tip span{color:#2F5F80;font-weight:600}
+#tip p{margin-top:4px}
+.words summary{color:var(--blue);cursor:pointer}
+.words dl{display:grid;grid-template-columns:minmax(90px,auto) 1fr;gap:6px 14px;margin:10px 0 0;font-size:15.5px}
+.words dt{color:#A9D3EF;font-weight:600;max-width:150px}
+.words dd{margin:0}
+.tray small,h2 small{display:block;font-weight:400;font-size:13.5px;color:var(--soft)}
+h2 small{display:inline;font-size:16px}
 /* 설명이 길어도 버튼은 늘 보이게 */
 .lab.run .card:has(>.act){padding-bottom:0}
 .act{position:sticky;bottom:0;z-index:2;margin:0 -20px;padding:12px 20px;background:var(--panel);border-top:1px solid var(--line);border-radius:0 0 12px 12px}
