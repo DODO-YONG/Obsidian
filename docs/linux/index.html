@@ -66,7 +66,7 @@ footer a{color:var(--blue)}
 <div id="term"></div>
 <div id="cover">
 <button class="go" id="start">리눅스 켜기</button>
-<p id="msg" class="soft">처음 한 번 약 20MB를 받습니다. 와이파이를 권합니다.</p>
+<p id="msg" class="soft">처음 한 번 약 15MB를 받고, 다음부터는 바로 켜집니다. 와이파이를 권합니다.</p>
 <div class="track" id="track" hidden><i id="bar"></i></div>
 </div>
 </div>
@@ -98,7 +98,7 @@ footer a{color:var(--blue)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const VER='1';
+const VER='2';
 const STEPS=[
 ['진짜 리눅스인지 확인','uname -a',/Linux server01 \S+/,'커널 이름과 버전이 나왔습니다. 내 브라우저 안에서 리눅스 커널이 돌고 있습니다.'],
 ['연결된 디스크 보기','lsblk',/loop0[\s\S]*md0/,'loop0~loop3이 연습용 디스크 4개이고, 앞의 3개가 md0이라는 RAID 5로 묶여 있습니다.'],
@@ -108,7 +108,7 @@ const STEPS=[
 ['데이터는 무사할까?','cat /srv/memo.txt',/데이터가 무사한/,'RAID 5는 하나가 고장 나도 읽을 수 있습니다. 하지만 하나 더 고장 나면 잃습니다.'],
 ['고장 난 디스크를 빼고 새 디스크 넣기','mdadm /dev/md0 --remove /dev/loop1 --add /dev/loop3',/added \/dev\/loop3/,'loop1을 빼고 남아 있던 loop3을 넣었습니다. 복구가 자동으로 시작됩니다.'],
 ['복구됐는지 확인','cat /proc/mdstat',/\[UUU\]/,'다시 [UUU]입니다. 고장, 교체, 복구, 확인까지 직접 해냈습니다.']];
-const st={cur:0,boot:0,t0:0,err:'',ready:false,mb:0};
+const st={cur:0,boot:0,dl:0,t0:0,err:'',ready:false,mb:0};
 let em,buf='',mark=0,out='';
 const term=new Terminal({fontFamily:"'IBM Plex Mono',monospace",fontSize:15,cursorBlink:true,scrollback:3000,theme:{background:'#080D13',foreground:'#D5DFE6',cursor:'#F2B441'}});
 const fit=new FitAddon.FitAddon();term.loadAddon(fit);term.open($('term'));
@@ -120,7 +120,7 @@ function draw(){
  const ua=navigator.userAgent,ip=/iPad|iPhone/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
  const dev=ip?(/iPhone/.test(ua)?'아이폰':'아이패드'):/Android/.test(ua)?'안드로이드':/Macintosh/.test(ua)?'맥':/Windows/.test(ua)?'윈도우':'기타';
  const br=/CriOS|Chrome\//.test(ua)&&!/Edg/.test(ua)?'크롬':/Edg/.test(ua)?'엣지':/SamsungBrowser/.test(ua)?'삼성 인터넷':/Safari/.test(ua)?'사파리':'기타';
- $('info').textContent=`기기: ${dev} / ${br} / 화면 ${innerWidth}x${innerHeight}\n켜지는 데: ${st.boot?st.boot.toFixed(1)+'초':st.err?'실패':st.t0?'켜는 중':'아직 안 켬'}\n따라 해 보기: ${st.cur} / ${STEPS.length}${st.err?'\n오류: '+st.err:''}`;
+ $('info').textContent=`기기: ${dev} / ${br} / 화면 ${innerWidth}x${innerHeight}\n받는 데: ${st.dl?st.dl.toFixed(1)+'초':'-'}\n켜지는 데: ${st.boot?st.boot.toFixed(1)+'초':st.err?'실패':st.t0?'켜는 중':'아직 안 켬'}\n따라 해 보기: ${st.cur} / ${STEPS.length}${st.err?'\n오류: '+st.err:''}`;
 }
 $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;send('\x15'+STEPS[b.dataset.i][1]);term.focus()});
 $('keys').addEventListener('pointerdown',e=>{if(e.target.dataset.k)e.preventDefault()});
@@ -132,18 +132,19 @@ function check(){
  const t=out.replace(/\x1b\[[0-9;?]*[a-zA-Z]/g,'').replace(/\r/g,'');
  if(s[2].test(t)&&/\$ $|# $/.test(t)){st.cur++;out='';draw()}
 }
-$('start').onclick=()=>{
+$('start').onclick=async()=>{
  if(typeof WebAssembly!=='object')return fail('이 브라우저는 WebAssembly를 지원하지 않습니다');
  $('start').hidden=true;$('track').hidden=false;$('msg').textContent='리눅스를 받는 중입니다';
  st.t0=performance.now();draw();
- const q='?v='+VER,got={};
+ let bufs;
+ try{bufs=await load()}catch(e){return fail('파일을 받지 못했습니다: '+(e.message||e))}
+ st.dl=(performance.now()-st.t0)/1000;st.t0=performance.now();
+ $('bar').style.width='100%';$('msg').textContent='다 받았습니다. 리눅스를 켜는 중입니다 (느린 기기는 1분까지 걸립니다)';draw();
+ const tm=setTimeout(()=>fail('2분 안에 켜지지 않음'),120000);
  try{
- em=new V86({wasm_path:'v86.wasm'+q,memory_size:256*1048576,vga_memory_size:2*1048576,bios:{url:'seabios.bin'+q},vga_bios:{url:'vgabios.bin'+q},bzimage:{url:'vmlinuz.bin'+q},initrd:{url:'initrd.zst'+q},
+ em=new V86({wasm_fn:async o=>(await WebAssembly.instantiate(bufs['v86.wasm'],o)).instance.exports,memory_size:256*1048576,vga_memory_size:2*1048576,bios:{buffer:bufs['seabios.bin']},vga_bios:{buffer:bufs['vgabios.bin']},bzimage:{buffer:bufs['vmlinuz.bin']},initrd:{buffer:bufs['initrd.zst']},
   cmdline:'console=ttyS0 quiet loglevel=3 tsc=reliable mitigations=off random.trust_cpu=on rdinit=/init',autostart:true,disable_speaker:true,disable_keyboard:true,disable_mouse:true});
  }catch(e){return fail(String(e.message||e))}
- em.add_listener('download-progress',e=>{if(e.total){got[e.file_name]=[e.loaded,e.total];let a=0;for(const k in got)a+=got[k][0];$('bar').style.width=Math.min(100,a/TOTAL*100)+'%'}});
- em.add_listener('download-error',()=>fail('파일을 받지 못했습니다'));
- em.add_listener('emulator-started',()=>{$('bar').style.width='100%';$('msg').textContent='받기를 마쳤습니다. 리눅스를 켜는 중입니다 (느린 기기는 1분까지 걸립니다)'});
  let q8=[];const flush=()=>{if(q8.length){const u=new Uint8Array(q8);q8=[];term.write(u);out+=dec.decode(u,{stream:true});if(out.length>20000)out=out.slice(-20000);check()}};
  const dec=new TextDecoder();
  em.add_listener('serial0-output-byte',b=>{
@@ -153,9 +154,32 @@ $('start').onclick=()=>{
     term.write('\x1b[33m리눅스가 켜졌습니다. 아래에 명령어를 쳐 보세요.\x1b[0m\r\n');}
    return}
   if(!q8.length)setTimeout(flush,12);q8.push(b)});
- const tm=setTimeout(()=>fail('2분 안에 켜지지 않음'),120000);
 };
-const TOTAL=18605372;
+const FILES={"vmlinuz.bin": 8724992, "initrd.zst": 5199014, "v86.wasm": 1994187, "seabios.bin": 131072, "vgabios.bin": 36352};
+// 한 번 받은 파일은 브라우저에 저장해 두고 다시 쓴다. 저장이 안 되는 환경이면 그냥 받는다.
+async function load(){
+ const total=Object.values(FILES).reduce((a,b)=>a+b),out={},t0=performance.now();let have=0,net=0,store=null;
+ try{store=await caches.open('linux-lab-'+VER);for(const k of await caches.keys())if(k.startsWith('linux-lab-')&&k!=='linux-lab-'+VER)await caches.delete(k)}catch(e){}
+ const show=()=>{const mb=x=>(x/1048576).toFixed(1),s=(performance.now()-t0)/1000,left=net>200000?Math.ceil((total-have)/(net/s)):0;
+  $('bar').style.width=have/total*100+'%';$('msg').textContent=`리눅스를 받는 중입니다: ${mb(have)} / ${mb(total)}MB`+(left>1?`, 약 ${left>=60?Math.ceil(left/60)+'분':left+'초'} 남음`:'')};
+ for(const f in FILES){
+  const url=f+'?v='+VER;let hit=null;
+  try{hit=store&&await store.match(url)}catch(e){}
+  if(hit){const b=await hit.arrayBuffer();if(b.byteLength===FILES[f]){out[f]=b;have+=b.byteLength;show();continue}}
+  for(let n=1;;n++){let got=0;
+   try{
+    const res=await fetch(url);if(!res.ok)throw Error(f+' '+res.status);
+    const rd=res.body.getReader(),parts=[];
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;have+=value.length;net+=value.length;show()}
+    if(got!==FILES[f])throw Error(f+' 크기가 맞지 않음');
+    const u=new Uint8Array(got);let o=0;for(const x of parts){u.set(x,o);o+=x.length}
+    out[f]=u.buffer;try{await store?.put(url,new Response(u.slice()))}catch(e){}
+    break;
+   }catch(e){have-=got;if(n>=4)throw e;$('msg').textContent='연결이 끊겨 다시 받는 중입니다';await new Promise(r=>setTimeout(r,1500*n))}
+  }
+ }
+ return out;
+}
 addEventListener('error',e=>{if(st.t0&&!st.ready)fail(String(e.message))});
 addEventListener('unhandledrejection',e=>{if(st.t0&&!st.ready)fail(String(e.reason?.message||e.reason))});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{refit();draw()},200)});

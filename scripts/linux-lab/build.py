@@ -1,6 +1,6 @@
 # 브라우저 리눅스 실습(docs/linux/)에 쓰는 리눅스 이미지를 만든다. 알파인 공식 저장소에서 필요한 패키지만 받아 묶는다.
 # 실행(임시 폴더에서): mkdir -p alpine web && python3 <볼트>/scripts/linux-lab/build.py <패키지,쉼표로> web <볼트>/scripts/linux-lab/overlay
-#   패키지: linux-virt,kmod,mdadm,lsblk,losetup,coreutils,e2fsprogs,iproute2,ethtool,procps-ng,bash
+#   패키지: linux-virt,mdadm,lsblk,losetup,e2fsprogs,iproute2,ethtool,procps-ng,bash
 #   끝나면: web/vmlinuz -> docs/linux/vmlinuz.bin, gunzip -c web/initrd.gz | zstd -19 -> docs/linux/initrd.zst
 #   index.html 의 VER 와 TOTAL(받는 파일 크기 합계)도 고친다. 에뮬레이터는 npm v86 0.5.494, 바이오스는 copy/v86 저장소의 bios/.
 import urllib.request,tarfile,io,os,sys,hashlib,re,gzip,stat
@@ -76,6 +76,9 @@ for n in list(files):
     while p:
         files.setdefault(p,(stat.S_IFDIR|0o755,b'')); p=os.path.dirname(p)
 for n in [n for n in files if n.startswith(('sbin/apk','etc/apk','lib/apk','usr/lib/apk','var/cache','usr/lib/libapk','lib/libapk'))]: del files[n]
+# 이미지 안에서 쓰는 패키지가 없으면 암호 라이브러리(4.6MB)를 뺀다
+if not any('libcrypto' in pk[n].get('D','') for n in need):
+    for n in [n for n in files if 'libcrypto' in n or 'libssl' in n or n.endswith(('ssl_client','ossl-modules'))]: del files[n]
 big=sorted(((len(v[1]),n) for n,v in files.items()),reverse=True)[:14]; print(big)
 out=io.BytesIO(); ino=1
 def ent(n,mode,data,rd=(0,0)):
