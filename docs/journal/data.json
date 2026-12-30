@@ -1,6 +1,43 @@
 {
  "days": [
   {
+   "headline": "브라우저에서 바로 연습하는 리눅스·DCO 실습실을 만들고 다듬은 날",
+   "projects": [
+    {
+     "name": "작업실·위키",
+     "emoji": "🖥️",
+     "items": [
+      "웹 브라우저에서 리눅스를 바로 써 보는 시험 페이지를 만들고, 용량을 줄이고 받은 파일을 저장해 느린 인터넷에서도 잘 열리게 했습니다.",
+      "DCO 실습실에 리눅스 장애 해결 실습 12개와 하드웨어 실습 4개를 완성하고, 설명·힌트·판단 문제와 실습 중 열어 볼 수 있는 교재를 연결했습니다.",
+      "DCO 실습실에 입장 비밀번호를 켜서 접근을 관리할 수 있게 했습니다.",
+      "설명 칸만 따로 스크롤되게 화면을 나누고, 버튼과 하드웨어 실습 화면을 보기 좋게 다듬었습니다.",
+      "실습 화면에 영어 단어를 함께 보여 주고 마우스를 올리면 뜻이 나오도록 기능을 더했습니다."
+     ]
+    }
+   ],
+   "learned": "웹 브라우저에서 바로 실습할 수 있게 용량을 줄이고 느린 인터넷 환경에 대비하는 한편, 교재와 영단어 뜻까지 한 화면에서 보도록 구성했습니다.",
+   "date": "2026-12-30",
+   "weekday": "수",
+   "commits": 7,
+   "en": {
+    "headline": "Built and refined a browser-based Linux and DCO practice lab",
+    "projects": [
+     {
+      "name": "Workshop & Wiki",
+      "emoji": "🖥️",
+      "items": [
+       "Built a test page for running Linux directly in a web browser, reducing file size and caching downloaded files so it loads reliably on slow connections.",
+       "Completed 12 Linux troubleshooting labs and 4 hardware labs in the DCO practice lab, connecting explanations, hints, decision questions, and study materials accessible during practice.",
+       "Enabled an entry password to manage access to the DCO practice lab.",
+       "Split the layout so the instructions panel scrolls independently, and polished the buttons and hardware lab interface.",
+       "Added English vocabulary alongside the lab interface with definitions shown on hover."
+      ]
+     }
+    ],
+    "learned": "Reduced file size and planned for slow connections to support in-browser practice, while bringing study materials and English term definitions together on a single screen."
+   }
+  },
+  {
    "headline": "Midnight Run Korea의 소개 문구를 다듬고 빈 글을 정리한 날",
    "projects": [
     {
@@ -1254,6 +1291,73 @@
  ],
  "weeks": [
   {
+   "title": "브라우저 속 서버 운영 실습실 완성",
+   "summary": [
+    "웹 브라우저에서 별도 설치 없이 바로 리눅스를 다뤄 볼 수 있는 실습 페이지를 새로 만들었습니다.",
+    "리눅스 장애 해결 실습 12개와 장비 점검 실습 4개를 완성하고, 실습 중에 바로 볼 수 있는 교재를 연결했습니다.",
+    "입장 비밀번호를 켜고 화면 배치와 영어 단어 뜻 보기 기능까지 더해 공부하기 편하게 다듬었습니다."
+   ],
+   "projects": [
+    {
+     "name": "작업실·위키",
+     "emoji": "🖥️",
+     "outcome": "웹 브라우저만으로 리눅스 장애 해결과 장비 점검을 힌트·교재·단어 뜻과 함께 연습할 수 있게 되었습니다.",
+     "items": [
+      "브라우저에서 바로 실행되는 리눅스 시험 페이지를 추가하고 파일 크기를 줄여 느린 인터넷 환경에 대응",
+      "한 번 받은 파일을 저장해 두어 다시 열 때 부담을 줄이도록 개선",
+      "리눅스 장애 실습 12개와 컴퓨터 장비 실습 4개에 설명·힌트·판단 문제를 채워 완성",
+      "실습 중에 바로 열어 볼 수 있는 교재를 연결하고 입장 비밀번호 설정 추가",
+      "설명 영역만 따로 스크롤되게 화면을 나누고 영어 단어에 마우스를 올리면 뜻이 보이게 개선"
+     ]
+    }
+   ],
+   "decisions": [
+    "별도 프로그램 설치 없이 웹 브라우저 안에서 바로 리눅스 실습을 할 수 있게 구성하기로 정함",
+    "인터넷이 느린 곳에서도 열리도록 파일 크기를 줄이고 받은 파일을 저장해 두기로 함",
+    "실습실에 입장 비밀번호를 걸어 접근을 제한하기로 함",
+    "실습 화면에 교재 연결과 영어 단어 뜻 보기 기능을 함께 넣어 흐름이 끊기지 않게 함"
+   ],
+   "next": [
+    "완성한 리눅스 장애 12개와 장비 실습 4개를 실제로 진행하며 화면과 설명 점검하기",
+    "느린 인터넷 환경에서도 파일 저장과 불러오기가 매끄러운지 확인하기"
+   ],
+   "start": "2026-12-28",
+   "end": "2027-01-03",
+   "commits": 7,
+   "en": {
+    "projects": [
+     {
+      "name": "Workshop & Wiki",
+      "emoji": "🖥️",
+      "outcome": "Enabled practicing Linux troubleshooting and hardware checks directly in a web browser, complete with hints, study guides, and word definitions.",
+      "items": [
+       "Added a browser-based Linux practice page and reduced file sizes to support slow internet connections",
+       "Cached downloaded files to reduce loading overhead on repeat visits",
+       "Completed 12 Linux troubleshooting labs and 4 computer hardware labs with instructions, hints, and assessment questions",
+       "Linked reference study guides accessible during labs and added an entry password setting",
+       "Split the layout so the instructions pane scrolls independently and added hover definitions for English terms"
+      ]
+     }
+    ],
+    "title": "Built a Browser-Based Server Operations Lab",
+    "summary": [
+     "Created a new practice page for working with Linux directly in a web browser with no installation required.",
+     "Completed 12 Linux troubleshooting labs and 4 hardware check labs, and linked reference guides accessible during exercises.",
+     "Enabled an entry password and refined the layout with hover definitions for English terms to make studying easier."
+    ],
+    "decisions": [
+     "Decided to run Linux labs directly inside the web browser without requiring separate software installation",
+     "Decided to reduce file sizes and cache downloaded files so the lab opens reliably on slow internet connections",
+     "Decided to restrict access to the lab using an entry password",
+     "Integrated reference guides and hover definitions directly into the lab screen to keep the study flow uninterrupted"
+    ],
+    "next": [
+     "Walk through all 12 Linux troubleshooting labs and 4 hardware labs to verify the UI and instructions",
+     "Verify that file caching and loading work smoothly on slow internet connections"
+    ]
+   }
+  },
+  {
    "title": "CCNA 전 영역 학습·문제 사이트 완성",
    "summary": [
     "네트워크 자격증(CCNA) 13개 전 영역의 이론 공부 페이지와 실전 문제, 확인 퀴즈를 한곳에 모아 완성했습니다.",
@@ -1794,5 +1898,5 @@
    }
   }
  ],
- "updated": "2026-12-29 22:00"
+ "updated": "2026-12-30 22:01"
 }
