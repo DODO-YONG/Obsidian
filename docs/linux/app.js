@@ -57,7 +57,7 @@ narrow.addEventListener('change',layout);phone.addEventListener('change',layout)
 function vfit(){const v=visualViewport;if(v.scale>1.01)return;root.style.setProperty('--vh',v.height+'px');if(root.classList.contains('split')&&scrollY)scrollTo(0,0)}
 if(window.visualViewport){visualViewport.addEventListener('resize',vfit);visualViewport.addEventListener('scroll',vfit);vfit()}
 // 다시 그려도 읽던 위치를 지킨다
-function paint(html){const q=['.lab>.stack','.lab>.right'],k=q.map(s=>$(s)?.scrollTop||0);app.innerHTML=html;Gloss.hide();const st=$('.lab>.stack')||app,u=Gloss.deco(app,'bench');st.insertAdjacentHTML('beforeend',Gloss.list(u));layout();q.forEach((s,i)=>{const e=$(s);if(e)e.scrollTop=k[i]})}
+function paint(html){const q=['.lab>.stack','.lab>.right'],k=q.map(s=>$(s)?.scrollTop||0);app.innerHTML=html;Gloss.hide();const st=$('.lab>.stack')||app,u=Gloss.deco(app);st.insertAdjacentHTML('beforeend',Gloss.list(u));layout();q.forEach((s,i)=>{const e=$(s);if(e)e.scrollTop=k[i]})}
 document.fonts?.ready.then(refit);
 const plain=s=>s.replace(/\x1b\][^\x07\x1b]*(\x07|\x1b\\)/g,'').replace(/\x1b\[[0-9;?]*[a-zA-Z@]/g,'').replace(/\x1b[()][A-Z0-9]|\x1b[=>78]|\x0f/g,'').replace(/\r/g,'').replace(/[^\n]\x08/g,'');
 // 셸이 보내는 보이지 않는 표시(777;C;명령 / 777;D;결과코드)로 명령과 결과를 짝짓는다
@@ -126,8 +126,8 @@ class Lab{
   this.last(txt);
  }
  see(c,early){const s=this.step;this.st.seen=c;this.st.early=early;if(!s.q)this.st.done=true;this.last(explain(c)+' <b>찾던 결과가 나왔습니다.</b>');card();scrollCard('.found')}
- last(h){const e=$('#last');if(e){e.innerHTML=h;e._w=null;Gloss.deco(e,'',true);e.hidden=!h;if(h)scrollCard('#last')}}
- say(tone,t){const p=$('#say');if(!p)return;p.className='fb '+tone;p.innerHTML=`<b class="k">${{bad:'잠깐 생각해 보세요',good:'좋습니다',info:'알아 두기'}[tone]}</b>${t}`;p._w=null;Gloss.deco(p,X?.step?.id);p.hidden=false;if(tone!=='good')this.last('');if(tone==='bad')this.miss++;p.scrollIntoView({block:'nearest',behavior:'smooth'})}
+ last(h){const e=$('#last');if(e){e.innerHTML=h;Gloss.deco(e,true);e.hidden=!h;if(h)scrollCard('#last')}}
+ say(tone,t){const p=$('#say');if(!p)return;p.className='fb '+tone;p.innerHTML=`<b class="k">${{bad:'잠깐 생각해 보세요',good:'좋습니다',info:'알아 두기'}[tone]}</b>${t}`;Gloss.deco(p);p.hidden=false;if(tone!=='good')this.last('');if(tone==='bad')this.miss++;p.scrollIntoView({block:'nearest',behavior:'smooth'})}
  done(){this.st.done=true;this.ep=(this.ep||0)+1;const p=$('#say');if(p)p.hidden=true;this.sel=null;this.draw();card();scrollCard('.found')}
  next(){
   this.idx++;this.st=this.fresh();this.sel=null;const p=$('#say');if(p)p.hidden=true;
@@ -178,7 +178,7 @@ function card(){
  const x=X,el=$('#card'),m=x.m,s=x.step,st=x.st;
  $('#dots').innerHTML=m.steps.map((_,i)=>`<i class="${i<x.idx?'d':i===x.idx?'n':''}"></i>`).join('');
  $('#cnt').textContent=s?`${x.idx+1} / ${m.steps.length}단계`:'완료';
- Gloss.hide();if(!s){el.innerHTML=summary(x);Gloss.deco(el,'end');return}
+ Gloss.hide();if(!s){el.innerHTML=summary(x);Gloss.deco(el);return}
  const known=!x.solo||st.seen||st.done||st.hint>0;let h=`<h2>${known?s.t:'다음에 무엇을 해야 할지 스스로 정해 보세요'}</h2>`;
  if(!x.solo||st.seen||st.done){h+=`<p>${s.why}</p>`;if(s.know)h+=`<details class="know"${st.seen||st.done?'':' open'}><summary>먼저 알기: ${s.know.t}</summary><div>${s.know.b}</div></details>`}
  if(!st.seen&&!st.done){
@@ -202,7 +202,7 @@ function card(){
   if(st.done)h+=`<div class="sec stack"><p><b>${x.idx<m.steps.length-1?'그래서 다음은':'마무리'}</b> ${s.end}</p></div>`;
   h+='</div>'+act(st.done?`<button class="go" data-next="1">${x.idx<m.steps.length-1?'다음 단계로':'전체 흐름 정리하기'}</button>`:'');
  }
- el.innerHTML=h;const u=Gloss.deco(el,s.id),a=$('.act',el);a?a.insertAdjacentHTML('beforebegin',Gloss.list(u)):el.insertAdjacentHTML('beforeend',Gloss.list(u));
+ el.innerHTML=h;const u=Gloss.deco(el),a=$('.act',el);a?a.insertAdjacentHTML('beforebegin',Gloss.list(u)):el.insertAdjacentHTML('beforeend',Gloss.list(u));
 }
 const parts=s=>`<pre style="margin-top:8px">${esc(s.cmd)}</pre><div class="parts">${(s.parts||[]).map(p=>`<code>${esc(p[0])}</code><span>${p[1]}</span>`).join('')}</div>`;
 function order(s){if(!s.q.ord)s.q.ord=s.q.o.map((_,i)=>i).sort(()=>Math.random()-.5);return s.q.ord}
@@ -239,7 +239,7 @@ function lab(m,solo){
  <div class="right"><div class="screen" id="screen"><div class="cover" id="cover"><button class="go" id="cbtn">서버 콘솔 열기</button><p class="soft" id="cmsg">${files?'바로 켜집니다.':'처음 한 번만 리눅스를 받습니다. 와이파이를 권합니다. 받는 동안 설명을 먼저 읽어 보세요.'}</p><div class="bar" id="cbar" hidden><i></i></div></div></div>
  <div class="keys" id="keys" aria-label="화면 키"><button data-k="&#9;">Tab</button><button data-k="&#27;[A">↑</button><button data-k="&#27;[B">↓</button><button data-k="&#27;[D">←</button><button data-k="&#27;[C">→</button><button data-k="|">|</button><button data-k="/">/</button><button data-k="-">-</button><button data-k="&#3;">Ctrl+C</button><button data-k="q">q</button><button data-k="&#12;">지우기</button><button data-k="&#13;">Enter</button></div>
  <div id="under"><div class="fb last" id="last" hidden></div><div class="fb" id="say" hidden></div><div id="srv"></div></div></div></div>`;layout();
- Gloss.deco($('.ticket'),'ticket');Gloss.deco($('.note'),'ticket');$('#screen').prepend(termEl);makeTerm();term.reset();
+ Gloss.deco($('.ticket'));Gloss.deco($('.note'));$('#screen').prepend(termEl);makeTerm();term.reset();
  $('#cbtn').onclick=()=>X.boot();$('#keys').onpointerdown=e=>{if(e.target.dataset.k)e.preventDefault()};
  card();X.draw();scrollTo(0,0);if(files)X.boot();
 }
@@ -277,14 +277,14 @@ function openBook(ids){
 function page(i){if(i<0||i>=BOOK.length)return;const s=BOOK[i];dlg.i=i;
  dlg.root.innerHTML=`<style>.w{border-bottom:2px dotted #7CC4F5;cursor:help}${BOOKCSS}*{margin:0}section{width:1920px;height:1080px;overflow:hidden;position:relative;transform-origin:0 0;border-radius:18px}h1,h2,h3,p,td,th{overflow-wrap:break-word}h2{margin-bottom:20px}.lead{margin-bottom:32px}.node p{margin-top:4px}.pt h3{margin-bottom:6px}.say{margin-top:32px}table{border-spacing:0}th,td{border-bottom:1px solid #3A4D5C}.cn{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}.fragment{opacity:1}</style>`+s.h;
  $('#btabs',dlg).innerHTML=dlg.ids.map(k=>{const b=BOOK.find(q=>q.id===k);return`<button data-bk="${k}" class="${k===s.id?'go':''}">${b.t.length>18?b.t.slice(0,17)+'…':b.t}</button>`}).join('');
- $('#bpg',dlg).textContent=`${s.n}쪽`;$('#btxt',dlg).innerHTML=s.s.map(p=>`<p>${esc(p)}</p>`).join('');Gloss.hide();Gloss.deco(dlg.root.querySelector('section'),'',true);$('#btxt',dlg)._w=null;Gloss.deco($('#btxt',dlg),'book'+i);scale();$('#bs',dlg).scrollLeft=0;dlg.scrollTop=0}
+ $('#bpg',dlg).textContent=`${s.n}쪽`;$('#btxt',dlg).innerHTML=s.s.map(p=>`<p>${esc(p)}</p>`).join('');Gloss.hide();Gloss.deco(dlg.root.querySelector('section'),true);Gloss.deco($('#btxt',dlg));scale();$('#bs',dlg).scrollLeft=0;dlg.scrollTop=0}
 function scale(){const b=$('#bs',dlg),e=dlg.root.querySelector('section');if(!e||!b.clientWidth)return;const w=Math.max(b.clientWidth,720),k=w/1920;e.style.transform=`scale(${k})`;const h=$('#bstage',dlg);h.style.width=w+'px';h.style.height=1080*k+'px'}
 
 let cur0='';
 const leave=()=>!X?.m||!X.idx||!X.step||confirm('지금 나가면 이 실습은 처음부터 다시 시작합니다. 나갈까요?');
 function route(){
  const h=location.hash.slice(1);cur0=h;const m=MISSIONS.find(m=>m.id===h),b=BENCH.find(b=>b.id===h);
- if(X?.stop)X.stop();X=null;box?.off();app.innerHTML='';root.classList.remove('split');Gloss.reset();
+ if(X?.stop)X.stop();X=null;box?.off();app.innerHTML='';root.classList.remove('split');Gloss.hide();
  if(m)lab(m);else if(b)b.open();else home();scrollTo(0,0);
 }
 addEventListener('hashchange',route);

@@ -6,7 +6,7 @@
 | `docs/linux/missions.js`, `missions2.js` | 리눅스 장애 상황 12개: 설명, 힌트, 판단 문제, 고장을 만드는 스크립트 |
 | `docs/linux/book.js` | 실습 중에 여는 교재. 발표 자료에서 `book.py`로 자동으로 만든다(직접 고치지 않음) |
 | `docs/linux/bench.js` | 하드웨어 작업대 4개(PC 조립, 화면이 안 나옴, 켜졌다가 꺼짐, RAID 비교) |
-| `docs/linux/words.js` | 영단어 풀이(단어 목록과 커서를 올리면 뜨는 설명). 단어를 더하려면 `WORDS`에 `[영어, 글에서 찾을 말, 뜻, 설명]` 한 줄 추가 |
+| `docs/linux/words.js` | 핵심 영단어 풀이(커서를 올리면 뜨는 설명). 단어를 더하려면 `WORDS`에 `[영어, 글에서 찾을 말, 뜻, 한 문장 설명]` 한 줄 추가. 쉬운 말까지 넣으면 글이 읽기 어려우니 한 단계에 5개 안팎으로 둔다 |
 | `docs/linux/app.js` | 화면과 진행 |
 | `docs/linux/box.js` | 가상 컴퓨터와 통로(ttyS1) |
 | `overlay/` | 리눅스 안에 넣는 파일. `init`, 모의 명령(`ipmitool` 등) |
