@@ -64,9 +64,18 @@ pre{margin:0;font:15px/1.5 'IBM Plex Mono','IBM Plex Sans KR',monospace;white-sp
 .fb.bad{border-color:var(--bad)}.fb.good{border-color:var(--good)}
 .fb b.k{display:block}
 .fb.bad b.k{color:var(--bad)}.fb.good b.k{color:var(--good)}
+.top1{display:flex;align-items:center;gap:4px 18px}
+.top1 h1{flex:1;font-size:24px}
+.top1 .plain,.top1 #cnt{flex:none;white-space:nowrap}
+#under{display:flex;flex-direction:column;gap:10px}
+#under:empty{display:none}
+/* 설명이 길어도 버튼은 늘 보이게 */
+.lab.run .card:has(>.act){padding-bottom:0}
+.act{position:sticky;bottom:0;z-index:2;margin:0 -20px;padding:12px 20px;background:var(--panel);border-top:1px solid var(--line);border-radius:0 0 12px 12px}
+.pwr{display:none}
 /* 터미널 */
 .screen{position:relative;background:var(--term);border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
-#term{height:clamp(220px,38vh,420px)}
+#term{height:clamp(220px,calc(var(--vh,100vh)*.44),560px)}
 #term .xterm,#term .xterm-viewport{background:var(--term)!important}
 #term .xterm{padding:10px 4px 10px 12px;height:100%}
 .cover{position:absolute;inset:0;background:var(--term);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
@@ -134,14 +143,32 @@ th{color:var(--soft);font-weight:600}
 footer{margin-top:44px;font-size:14px;color:var(--soft)}
 @media(max-width:1000px){
 .lab{grid-template-columns:minmax(0,1fr);gap:12px}
-.lab.run>.stack,.lab.run>.right{display:contents}
-.lab.run .ticket{order:0}.lab.run .screen{order:1}.lab.run .keys{order:2}.lab.run .last{order:3}.lab.run .note{order:4}.lab.run .dots{order:5}.lab.run .card{order:6}.lab.run #say{order:7}.lab.run #srv{order:8}
-.right{position:static;max-height:none}
-.lab:not(.run)>.right{order:-1}
-#term{height:clamp(200px,32vh,340px)}
+.right{position:static;max-height:none;order:-1}
+#term{height:clamp(170px,calc(var(--vh,100vh)*.32),340px)}
+.keys{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.keys button{flex:none}
 }
-@media(max-width:1000px) and (min-height:600px){.lab.run .screen{position:sticky;top:4px;z-index:3;box-shadow:0 6px 14px #0F1720}.lab.run #card,.lab.run .found,.lab.run #say,.lab.run .fb,.lab.run #srv{scroll-margin-top:calc(clamp(200px,32vh,340px) + 20px)}}
+/* 두 칸으로 나눈 화면: 페이지는 고정, 설명 칸만 스크롤 */
+@media(min-height:560px){
+html.split,.split body{height:100%;overflow:hidden}
+.split main{height:var(--vh,100vh);max-width:1640px;padding-top:12px;padding-bottom:0;display:flex;flex-direction:column}
+.split main>*{flex:none}
+.split h1{font-size:24px}
+.split .lead{font-size:16px;margin-top:4px;max-width:none}
+.split .lab{flex:1;min-height:0;margin-top:12px;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+.split .lab>.stack,.split #under,.split .lab:not(.run)>.right{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4A6175 transparent}
+.split .lab>.stack{padding:0 10px 40px 0;-webkit-mask-image:linear-gradient(#000 calc(100% - 32px),transparent);mask-image:linear-gradient(#000 calc(100% - 32px),transparent)}
+.split .lab>.stack>*,.split #under>*,.split .lab>.right>*{flex:none}
+.split .right{position:static;max-height:none;overflow:hidden;padding-bottom:12px}
+.split .lab.run>.right>#under{flex:1;min-height:0}
+.split .benchsvg{max-height:calc(var(--vh,100vh)*.58)}
+}
+@media(min-height:560px) and (max-width:1000px){.split .lab{grid-template-rows:auto minmax(0,1fr)}.split .right{padding-bottom:0}}
+@media(min-height:560px){.split .lab.run>.stack::after{content:'';flex:none;height:1px}.split .lab.run>.stack{padding-bottom:0;scroll-padding:12px 0 84px;-webkit-mask-image:none;mask-image:none}}
+@media(min-height:560px) and (min-width:641px) and (max-width:1000px){.split .lab:not(.run)>.right{max-height:calc(var(--vh,100vh)*.6)}.split .benchsvg{max-height:calc(var(--vh,100vh)*.36)}}
+@media(max-width:1000px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pwr{display:block;text-align:center}}
 @media(max-width:700px){.bays.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){#pic::before{content:'옆으로 밀면 모니터와 전원 버튼이 보입니다.';display:block;position:sticky;left:0;width:min(100%,300px);font-size:14px;color:var(--soft);padding-bottom:6px}}
-@media(max-width:520px){body{font-size:16px}.bays,.dimms,.ports{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:27px}.card{padding:16px 14px}}
+@media(max-width:520px){body{font-size:16px}.bays,.dimms,.ports{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:27px}.top1{flex-wrap:wrap}.top1 h1{order:3;flex-basis:100%;font-size:19px}.top1 #cnt{margin-left:auto}.split h1{font-size:20px}.card{padding:16px 14px}.act{margin:0 -14px;padding:10px 14px}.act button{padding:8px 12px;font-size:15.5px}#term{height:clamp(170px,calc(var(--vh,100vh)*.27),300px)}}
 @media(prefers-reduced-motion:reduce){.led.blink{animation-duration:1.4s}}

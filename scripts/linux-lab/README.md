@@ -11,7 +11,7 @@
 | `overlay/` | 리눅스 안에 넣는 파일. `init`, 모의 명령(`ipmitool` 등) |
 
 - **이미지 다시 만들기**: `build.py` 맨 위 설명대로 만든 뒤 `python3 sizes.py`, `app.js`의 `VER`와 `index.html`의 `?v=`를 올린다.
-- **시험**: `cd test && ../../../.venv/bin/python lab.py ../../../docs/linux <저장 폴더> mem,ecc,reboot,raid,hwraid,inode,link,miscable,loss,ssh,slow,cpu,first` (전체 풀이), `bench.py`(하드웨어), `dev.py`(패드·폰 화면), `stress.py`(반복해서 켜기), `many.py`(여러 명 동시)
+- **시험**: `cd test && ../../../.venv/bin/python lab.py ../../../docs/linux <저장 폴더> mem,ecc,reboot,raid,hwraid,inode,link,miscable,loss,ssh,slow,cpu,first` (전체 풀이), `bench.py`(하드웨어), `dev.py`(패드·폰 화면), `stress.py`(반복해서 켜기), `many.py`(여러 명 동시), `layout.py`(스크롤·버튼 위치·화면 키보드), `screens.py`(맥북·패드·폰 화면 찍기)
 - **입장 비밀번호**: `set-password.sh` (직접 입력, 해시만 저장), 없애기는 `set-password.sh off`
 - 진짜: dmesg, lsblk, mdadm, df, ip, ping, top, iostat 등. 모의: ipmitool, dmidecode, smartctl, storcli, lldpctl, journalctl, systemctl, ethtool -m/-S/-p (화면에 표시됨)
 - **발표 자료를 고쳤다면**: 슬라이드 폴더를 내려받아 `python3 book.py <deck/project>` → `index.html`의 `?v=`를 올린다

@@ -70,12 +70,11 @@ function openBuild(){
   if(!h.ssd)return[['부팅할 장치가','없습니다'],'BOOT','POST는 통과했습니다. 하지만 운영체제를 읽어 올 저장장치가 없습니다.'];
   return null};
  function draw(){const p=part(),left=PARTS.length-st.done.length;
-  app.innerHTML=`<div class="row" style="justify-content:space-between"><button class="plain" data-go="home">← 처음 화면</button><span class="soft">${st.done.length} / ${PARTS.length}개 완료</span></div><h1>PC를 직접 조립해 보세요</h1>
+  paint(`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>PC를 직접 조립해 보세요</h1>${bookBtn(['parts','boot'])}<span class="soft" id="cnt">${st.done.length} / ${PARTS.length}개 완료</span></div>
   <p class="lead">면접에서는 “부품을 말해 보세요”, “어떤 순서로 조립하나요?”라고 묻습니다. 부품을 고르고, 그림에서 꽂을 자리를 누르세요. 순서가 틀리면 이유를 알려 줍니다.</p>
-  <div class="row" style="margin-top:10px">${bookBtn(['parts','boot'])}</div>
   <div class="lab"><div class="stack">${st.fin?recap():''}<div class="card"><h3>부품</h3><div class="tray">${PARTS.map(q=>`<button data-pick="${q.id}" class="${st.sel===q.id?'sel':''} ${st.in[q.id]?'used':''}" ${st.in[q.id]?'disabled':''}>${q.n}</button>`).join('')}</div>
   ${p?`<div class="sec stack"><h2>${p.n}</h2><p>${p.w}</p><p>${p.why}</p><div class="know"><p><b>고장 나거나 빠지면</b> ${p.bad}</p><p style="margin-top:8px"><b>서버에서는</b> ${p.srv}</p></div><p><b>그림에서 꽂을 자리를 누르세요.</b></p><div><button data-where="1">자리를 모르겠어요</button></div></div>`:`<p class="soft">${left?'부품을 하나 골라 보세요. 무엇부터 해야 할까요?':'모두 꽂았습니다. 그림의 전원 버튼을 눌러 보세요.'}</p>`}
-  </div></div><div class="right"><div id="pic">${pcsvg(st)}</div><div id="say" class="fb ${st.msg?.[0]||''}" ${st.msg?'':'hidden'}>${st.msg?`<b class="k">${{bad:'잠깐 생각해 보세요',good:'좋습니다',info:'알아 두기'}[st.msg[0]]}</b>${st.msg[1]}`:''}</div></div></div>`}
+  </div></div><div class="right"><div id="pic">${pcsvg(st)}</div><button class="pwr" data-pw="1">${st.on?'전원 끄기':'전원 켜기'}</button><div id="say" class="fb ${st.msg?.[0]||''}" ${st.msg?'':'hidden'}>${st.msg?`<b class="k">${{bad:'잠깐 생각해 보세요',good:'좋습니다',info:'알아 두기'}[st.msg[0]]}</b>${st.msg[1]}`:''}</div></div></div>`)}
  const recap=()=>`<div class="card"><h2>조립 순서를 정리하면</h2><ol class="flow"><li><b>안전</b>: 전원 분리, 정전기 방지</li><li><b>보드에 먼저</b>: CPU → 서멀 페이스트와 쿨러 → 메모리 → SSD. 넓은 곳에서 하는 편이 쉽습니다.</li><li><b>케이스에 고정</b>: 받침 나사를 확인하고 보드를 넣습니다.</li><li><b>전기 연결</b>: 전원장치 → 24핀 → CPU 보조전원</li><li><b>마무리</b>: 그래픽카드 → 모니터 케이블</li><li><b>확인</b>: 전원을 켜서 POST를 통과하는지, 운영체제가 부품을 모두 알아보는지 봅니다.</li></ol><p class="soft">정해진 순서가 하나만 있는 것은 아닙니다. 다만 <b>왜 그 순서인지</b> 설명할 수 있어야 합니다.</p><div class="sec stack"><h3>면접이라면 이렇게 물어봅니다</h3><p>“PC 부품을 말해 보세요. 조립은 어떤 순서로 하나요?”</p><textarea id="note" data-k="build" aria-label="내 답변">${esc(mem.get('note.build',''))}</textarea><details><summary>예시 답변 보기 (30초)</summary><p>CPU는 계산하는 두뇌, 메모리는 지금 하는 일을 펼쳐 두는 책상, SSD는 전원을 꺼도 남는 서랍입니다. 메인보드가 이들을 잇고, 전원장치가 전기를 나눠 주고, 쿨러가 열을 식힙니다. 조립은 전원을 분리하고 정전기를 막은 뒤, 보드에 CPU, 쿨러, 메모리를 먼저 꽂습니다. 그다음 케이스에 보드를 고정하고 전원선, 저장장치, 그래픽카드를 연결합니다. 마지막으로 켜서 POST를 통과하는지 확인합니다.</p></details><details><summary>영어로 말하면</summary><p lang="en">The CPU does the calculations, the RAM holds what I’m working on now, and the SSD keeps data when the power is off. The motherboard connects everything, the power supply gives power, and the cooler removes heat. To build a PC, I use ESD protection first. I put the CPU, the cooler, and the RAM on the motherboard, and then I mount it in the case. After that, I connect the power cables, the storage, and the graphics card. Finally, I power it on and check that it passes POST.</p></details></div></div>`;
  function put(k){const p=part();if(!p)return say('info','먼저 왼쪽 목록에서 부품을 고르세요.');
   if(st.on)return say('bad','전원이 켜져 있습니다. 부품은 반드시 끄고 만집니다. 전원 버튼을 눌러 끄세요.');
@@ -101,7 +100,7 @@ function openBuild(){
   if(r){st.screen=r[0];st.led=r[1];if(r[0][0]==='반응 없음')st.on=false;return say('bad',r[2]+(st.on?' 부품을 더 꽂으려면 먼저 전원을 끄세요.':''))}
   const seq=[['CPU',['점검 중'],'전원장치가 전기를 보내고, 메인보드의 펌웨어(UEFI)가 깨어납니다. 먼저 <b>CPU</b>를 확인합니다.'],['DRAM',['점검 중'],'다음은 <b>메모리</b>입니다. 여기서 문제가 있으면 DRAM 불빛에서 멈춥니다.'],['VGA',['점검 중'],'<b>그래픽카드</b>를 찾습니다. 이때부터 화면이 나올 수 있습니다.'],['BOOT',['SSD 찾음'],'<b>부팅할 장치</b>를 찾습니다. 여기까지가 POST(켜질 때 하는 자가 점검)입니다.'],['',['GRUB','리눅스 선택'],'POST를 통과했습니다. 부트로더 <b>GRUB</b>이 리눅스 커널을 메모리에 올립니다.'],['',['리눅스 준비 완료'],'커널이 부품을 알아보고, systemd 같은 첫 프로그램이 서비스를 켭니다. 이제 <b>진짜 리눅스</b>로 들어갈 수 있습니다.']];
   let i=0;const tick=()=>{const q=seq[i++];st.led=q[0];st.screen=q[1];st.msg=['good',q[2]];if(i===seq.length){clearInterval(x.tm);st.fin=true;const d=mem.get('done',{});d.build={h:0,m:0};mem.set('done',d);st.msg[1]+='<div class="row" style="margin-top:12px"><button class="go" data-go="first">내가 조립한 PC에서 리눅스 켜기</button></div>'}draw()};tick();x.tm=setInterval(tick,2600)}
- x.click=(b,g)=>{if(b?.dataset.pick){st.sel=b.dataset.pick;st.lit=null;st.msg=null;draw();if(innerWidth<=1000)$('.card .sec')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ x.click=(b,g)=>{if(b?.dataset.pw)g='power';if(b?.dataset.pick){st.sel=b.dataset.pick;st.lit=null;st.msg=null;draw();if(phone.matches)$('.card .sec')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
   if(b?.dataset.where){const p=part();st.lit=[p.id==='ram2'&&st.in.B2?'A2':p.id==='ram1'&&st.in.A2?'B2':p.at];st.msg=['info',p.at==='case'?'초록색 판 바깥의 케이스 금속 부분을 누르세요.':p.at==='board'?'메인보드(초록색 판)의 빈 곳을 누르세요.':'노란 테두리로 표시했습니다. 왜 그 자리인지 설명을 함께 읽어 보세요.'];draw();return}
   if(g==='power')return power();if(g)put(g)};
  x.auto=()=>st;draw();
@@ -142,24 +141,24 @@ function detective(D){
  const show=()=>$('#say')?.scrollIntoView({block:'nearest',behavior:'smooth'});
  function draw(){
   const c=s.c,l=left(),r=s.tests.at(-1)?.r,pic={...D.pic(c),sel:s.sel,on:s.on,led:s.on?D.SYM[r][1]:'',screen:s.on?D.SYM[r][2]:['꺼짐'],hot:s.on&&/도/.test(D.SYM[r][2].join())&&!/45도/.test(D.SYM[r][2].join())};
-  const head=`<div class="row" style="justify-content:space-between"><button class="plain" data-go="home">← 처음 화면</button><span class="soft">시험 ${s.tests.length}번</span></div>`;
-  if(s.end){app.innerHTML=head+done();return}
+  const head=`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>${s.end?`범인을 증명했습니다: ${nm(f)}`:D.h1}</h1>${bookBtn(D.book)}<span class="soft" id="cnt">시험 ${s.tests.length}번</span></div>`;
+  if(s.end){paint(head+done());return}
   const m=s.sel&&D.menu(s.sel,c);
-  app.innerHTML=`${head}<h1>${D.h1}</h1><p class="lead">${D.lead}</p>
+  paint(`${head}<p class="lead">${D.lead}</p>
   <div class="lab"><div class="stack">
   <div class="card"><h2>생각하는 순서</h2><p>형사가 용의자를 한 명씩 지워 가는 것과 같습니다. 부품을 아무거나 바꾸는 것이 아니라, <b>시험 하나를 할 때마다 용의자가 줄어야</b> 합니다.</p>
   ${D.know.map((k,i)=>`<details class="know"${i||s.tests.length?'':' open'}><summary>먼저 알기: ${k[0]}</summary><div>${k[1]}</div></details>`).join('')}
   <div class="sec"><h3>남은 용의자 ${l.length}</h3><div class="sus">${ids.map(k=>`<span class="${l.includes(k)?'':'no'}">${nm(k)}</span>`).join('')}</div><p class="soft sm" style="margin-top:8px">지금까지의 시험 결과와 맞지 않는 것은 줄을 그었습니다. ${D.other}</p></div>
-  <div class="row"><button data-tip="1">다음에 무엇을 할지 힌트</button>${bookBtn(D.book)}<button data-new="1">다른 고장으로 새로 시작</button></div></div>
+  <div class="row"><button data-tip="1">다음에 무엇을 할지 힌트</button><button data-new="1">다른 고장으로 새로 시작</button></div></div>
   <div class="card"><h3>시험 기록</h3>${s.tests.length?`<div style="overflow-x:auto"><table><tr><th style="white-space:nowrap">번호</th><th>바꾼 것</th><th>결과</th></tr>${s.tests.map((t,i)=>`<tr><td>${i+1}</td><td>${i?t.chg.join(', ')||'없음':'처음 상태'}</td><td>${D.SYM[t.r][0]}</td></tr>`).join('')}</table></div>`:'<p class="soft">아직 켜 보지 않았습니다. 그림의 전원 버튼을 눌러 증상을 확인하세요.</p>'}</div>
   ${s.tests.length>1?`<div class="card"><h3>범인을 지목하세요</h3><div class="row">${ids.map(k=>`<button data-guess="${k}">${nm(k)}</button>`).join('')}</div></div>`:''}
-  </div><div class="right"><div id="pic">${pcsvg(pic)}</div>
+  </div><div class="right"><div id="pic">${pcsvg(pic)}</div><button class="pwr" data-pw="1">전원 버튼 누르기</button>
   ${s.sel?`<div class="pop stack" style="margin:0"><b>${D.title(s.sel,c)}</b>${m?`<div class="row">${m.map(a=>`<button data-do="${a[0]}">${a[1]}</button>`).join('')}</div>`:'<p class="soft">이 부분은 지금 바꿀 수 있는 것이 없습니다.</p>'}</div>`:'<p class="soft sm">그림의 부품이나 전원 버튼을 누르세요.</p>'}
-  <div id="say" class="fb ${s.msg?.[0]||''}" ${s.msg?'':'hidden'}>${s.msg?`<b class="k">${{bad:'잠깐 생각해 보세요',good:'좋습니다',info:'결과'}[s.msg[0]]}</b>${s.msg[1]}`:''}</div></div></div>`}
- const done=()=>`<h1>범인을 증명했습니다: ${nm(f)}</h1><div class="card" style="margin-top:16px"><p>${D.F[f].why}</p><div class="sec"><h3>증거</h3><ol class="flow">${s.tests.map((t,i)=>`<li>${i?t.chg.join(', ')||'그대로 다시 켜기':'처음 상태로 켜기'} → ${D.SYM[t.r][0]}</li>`).join('')}</ol></div>
+  <div id="say" class="fb ${s.msg?.[0]||''}" ${s.msg?'':'hidden'}>${s.msg?`<b class="k">${{bad:'잠깐 생각해 보세요',good:'좋습니다',info:'결과'}[s.msg[0]]}</b>${s.msg[1]}`:''}</div></div></div>`)}
+ const done=()=>`<div class="card" style="margin-top:16px"><p>${D.F[f].why}</p><div class="sec"><h3>증거</h3><ol class="flow">${s.tests.map((t,i)=>`<li>${i?t.chg.join(', ')||'그대로 다시 켜기':'처음 상태로 켜기'} → ${D.SYM[t.r][0]}</li>`).join('')}</ol></div>
  ${talk(D)}<div class="sec"><h3>실제와 다른 점</h3><p>${D.real}</p></div>
  <div class="sec row"><button class="go" data-new="1">다른 고장으로 한 번 더</button><button data-go="home">처음 화면으로</button></div></div>`;
- x.click=(b,g)=>{const d=b?.dataset||{};
+ x.click=(b,g)=>{const d=b?.dataset||{};if(d.pw)g='power';
   if(d.new)return detective(D);if(d.tip){s.hint++;s.msg=['info',tip()];draw();return show()}
   if(d.do)return act(s.sel,d.do);if(d.guess)return answer(d.guess);if(d.book)return;
   if(g==='power'){s.sel=null;return test()}
@@ -243,8 +242,8 @@ function openRaid(){
   s.reb=true;s.msg=['info','새 디스크에 빠진 조각을 채우는 중입니다. 실제로는 몇 시간에서 며칠이 걸리고, 그동안 남은 디스크가 많이 일합니다.'];draw();x.tm=setTimeout(()=>{hit('rebuild');s.reb=false;s.x=[];s.msg=['good','복구가 끝났습니다. 다시 여유가 생겼습니다.'];draw()},1800)}
  function draw(){const R=RL[s.l],n=Object.keys(s.done).length,all=n===RTASK.length,ok=alive(s.l,s.x),fin=s.q>=RQ.length;
   if(fin&&!s.saved){s.saved=1;const d=mem.get('done',{});d.raidlab={h:0,m:0};mem.set('done',d)}
-  app.innerHTML=`<div class="row" style="justify-content:space-between"><button class="plain" data-go="home">← 처음 화면</button><span class="soft">해 보기 ${n} / ${RTASK.length}</span></div><h1>RAID를 직접 고장 내 보세요</h1><p class="lead">RAID는 면접에서 가장 자주 묻는 주제입니다. 숫자를 외우지 말고, 디스크를 하나씩 뽑아 <b>언제까지 버티는지</b> 눈으로 확인해 보세요.</p>
-  <div class="lab"><div class="stack"><div class="card"><div class="row">${Object.keys(RL).map(l=>`<button data-l="${l}" class="${s.l==l?'go':''}">${RL[l].n}</button>`).join('')}${bookBtn(['raid','disk'])}</div>
+  paint(`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>RAID를 직접 고장 내 보세요</h1>${bookBtn(['raid','disk'])}<span class="soft" id="cnt">해 보기 ${n} / ${RTASK.length}</span></div><p class="lead">RAID는 면접에서 가장 자주 묻는 주제입니다. 숫자를 외우지 말고, 디스크를 하나씩 뽑아 <b>언제까지 버티는지</b> 눈으로 확인해 보세요.</p>
+  <div class="lab"><div class="stack"><div class="card"><div class="row">${Object.keys(RL).map(l=>`<button data-l="${l}" class="${s.l==l?'go':''}">${RL[l].n}</button>`).join('')}</div>
   <h2>${R.n}</h2><p>${R.w}</p><div class="know"><p>${R.m}</p></div><div class="parts"><span>최소 디스크</span><b>${R.min}개</b><span>2TB ${R.d}개를 묶으면</span><b>${R.cap}TB 사용 가능</b><span>고장 나도 되는 수</span><b>${R.ok}${typeof R.ok==='number'?'개':'개씩'}</b><span>어울리는 곳</span><b>${R.u}</b></div></div>
   <div class="card"><h3>해 보기</h3>${RTASK.map(t=>`<p class="${s.done[t[0]]?'':'soft'}">${s.done[t[0]]?'완료: ':'· '}${t[1]}</p>`).join('')}</div>
   ${s.done.f1?`<div class="card"><h3>패리티로 정말 되살릴 수 있을까</h3><p>디스크 세 개에 <b>7, 2, 4</b>를 적고, 네 번째에 합계 <b>13</b>을 적었습니다. 두 번째 디스크를 잃었다면 13 - 7 - 4 = <b>2</b>. 되살렸습니다. 두 개를 잃으면 13 - 7 = 6까지만 알 수 있어, 2와 4였는지 1과 5였는지 모릅니다.</p><p class="soft">실제 RAID는 더하기 대신 XOR이라는 계산을 쓰지만 생각은 같습니다. 패리티는 한 디스크에 몰아 두지 않고 번갈아 나눠 둡니다. 그림에서 P의 자리가 줄마다 다른 이유입니다.</p></div>`:''}
@@ -254,7 +253,7 @@ function openRaid(){
   <div class="rdisks">${Array.from({length:R.d},(_,d)=>`<button class="rdisk${s.x.includes(d)?' gone':''}" data-pull="${d}" aria-label="디스크 ${d+1}${s.x.includes(d)?' 뽑힘':''}"><b>디스크 ${d+1}</b>${[0,1,2,3].map(r=>{const[c,k]=cell(s.l,r,d);return`<i class="b ${k}">${c}</i>`}).join('')}<span class="soft">${s.x.includes(d)?s.reb?'채우는 중':'뽑힘':'정상'}</span></button>`).join('')}</div>
   <p class="soft sm" style="margin-top:10px">파랑은 데이터, 초록은 똑같은 복사본, 노랑(P, Q)은 복구용 정보입니다.</p></div>
   <div class="row"><button data-reb="1">새 디스크로 복구</button><button data-rst="1">처음 상태로</button></div>
-  <div id="say" class="fb ${s.msg?.[0]||''}" ${s.msg?'':'hidden'}>${s.msg?`<b class="k">${{bad:'데이터 상태',good:'버텼습니다',info:'알아 두기'}[s.msg[0]]}</b>${s.msg[1]}`:''}</div></div></div>`}
+  <div id="say" class="fb ${s.msg?.[0]||''}" ${s.msg?'':'hidden'}>${s.msg?`<b class="k">${{bad:'데이터 상태',good:'버텼습니다',info:'알아 두기'}[s.msg[0]]}</b>${s.msg[1]}`:''}</div></div></div>`)}
  const led=c=>`<i class="led ${c}"></i>`;
  x.click=b=>{const d=b?.dataset;if(!d)return;if(d.l!==undefined){clearTimeout(x.tm);Object.assign(s,{l:+d.l,x:[],msg:null,reb:false});return draw()}if(d.pull!==undefined)return pull(+d.pull);if(d.reb)return rebuild();if(d.rst){clearTimeout(x.tm);s.x=[];s.reb=false;s.msg=null;return draw()}
   if(d.rq!==undefined){const q=RQ[s.q];if(+d.rq===q[1]){s.q++;s.qw=['good',`앞 문제의 답은 ${RL[q[1]].n}입니다. ${RL[q[1]].u}에 어울립니다.`]}else s.qw=['bad',q[2][d.rq]];draw()}};

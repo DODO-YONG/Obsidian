@@ -44,7 +44,20 @@ function makeTerm(){
 }
 function refit(){if(!term||!termEl.isConnected||!termEl.clientWidth)return;const c=term.cols,r=term.rows;try{fit.fit()}catch(e){}
  if(X?.open&&(c!==term.cols||r!==term.rows))box.run(`stty -F /dev/ttyS0 cols ${term.cols} rows ${term.rows}`)}
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(refit,200)});
+let rt;const later=()=>{clearTimeout(rt);rt=setTimeout(refit,200)};addEventListener('resize',later);new ResizeObserver(later).observe(termEl);
+// 실습 화면은 페이지를 고정하고 설명 칸만 따로 스크롤한다. 리눅스 창은 움직이지 않는다
+const narrow=matchMedia('(max-width:1000px)'),phone=matchMedia('(max-width:640px)'),root=document.documentElement;
+function layout(){
+ const run=$('.lab.run'),l=$('.lab');root.classList.toggle('split',!!run||!!l&&!phone.matches);
+ if(!run){const p=$('.lead');if(l&&p)narrow.matches&&!phone.matches?$('.lab>.stack').prepend(p):l.before(p);return}
+ const a=$('#last'),s=$('#say'),v=$('#srv');if(narrow.matches){$('#card').before(a);$('#card').after(s,v)}else $('#under').append(a,s,v);
+}
+narrow.addEventListener('change',layout);phone.addEventListener('change',layout);
+// 화면 키보드가 올라오면 남은 높이에 맞춰 줄인다
+function vfit(){const v=visualViewport;if(v.scale>1.01)return;root.style.setProperty('--vh',v.height+'px');if(root.classList.contains('split')&&scrollY)scrollTo(0,0)}
+if(window.visualViewport){visualViewport.addEventListener('resize',vfit);visualViewport.addEventListener('scroll',vfit);vfit()}
+// 다시 그려도 읽던 위치를 지킨다
+function paint(html){const q=['.lab>.stack','.lab>.right'],k=q.map(s=>$(s)?.scrollTop||0);app.innerHTML=html;layout();q.forEach((s,i)=>{const e=$(s);if(e)e.scrollTop=k[i]})}
 document.fonts?.ready.then(refit);
 const plain=s=>s.replace(/\x1b\][^\x07\x1b]*(\x07|\x1b\\)/g,'').replace(/\x1b\[[0-9;?]*[a-zA-Z@]/g,'').replace(/\x1b[()][A-Z0-9]|\x1b[=>78]|\x0f/g,'').replace(/\r/g,'').replace(/[^\n]\x08/g,'');
 // 셸이 보내는 보이지 않는 표시(777;C;명령 / 777;D;결과코드)로 명령과 결과를 짝짓는다
@@ -113,7 +126,7 @@ class Lab{
   this.last(txt);
  }
  see(c,early){const s=this.step;this.st.seen=c;this.st.early=early;if(!s.q)this.st.done=true;this.last(explain(c)+' <b>찾던 결과가 나왔습니다.</b>');card();scrollCard('.found')}
- last(h){const e=$('#last');if(e){e.innerHTML=h;e.hidden=!h}}
+ last(h){const e=$('#last');if(e){e.innerHTML=h;e.hidden=!h;if(h)scrollCard('#last')}}
  say(tone,t){const p=$('#say');if(!p)return;p.className='fb '+tone;p.innerHTML=`<b class="k">${{bad:'잠깐 생각해 보세요',good:'좋습니다',info:'알아 두기'}[tone]}</b>${t}`;p.hidden=false;if(tone!=='good')this.last('');if(tone==='bad')this.miss++;p.scrollIntoView({block:'nearest',behavior:'smooth'})}
  done(){this.st.done=true;this.ep=(this.ep||0)+1;const p=$('#say');if(p)p.hidden=true;this.sel=null;this.draw();card();scrollCard('.found')}
  next(){
@@ -138,7 +151,7 @@ function explain(c){
  return `${head}<span class="chip ${real?'r':'f'}">${real?'진짜 결과':'모의'}</span> ${d[0]} ${extra}`;
 }
 function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]!==b[j-1]));p=t}}return d[b.length]}
-function scrollCard(q){requestAnimationFrame(()=>{const e=q&&$(q)||$('#card');e?.scrollIntoView({block:q?'nearest':'start',behavior:'smooth'})})}
+function scrollCard(q){requestAnimationFrame(()=>{const e=q&&$(q)||$('#card');if(!e)return;const room=(root.classList.contains('split')?$('.lab>.stack').clientHeight:innerHeight)-100;e.scrollIntoView({block:q&&e.offsetHeight<room?'nearest':'start',behavior:'smooth'})})}
 
 // ---------- 서버 그림 ----------
 function server(x){
@@ -161,6 +174,7 @@ function server(x){
 
 // ---------- 단계 카드 ----------
 function card(){
+ const act=b=>`<div class="row act">${bookBtn(X.step.book||X.m.book)}${b}</div>`;
  const x=X,el=$('#card'),m=x.m,s=x.step,st=x.st;
  $('#dots').innerHTML=m.steps.map((_,i)=>`<i class="${i<x.idx?'d':i===x.idx?'n':''}"></i>`).join('');
  $('#cnt').textContent=s?`${x.idx+1} / ${m.steps.length}단계`:'완료';
@@ -171,10 +185,9 @@ function card(){
   h+=`<div class="sec"><h3>직접 해 보기</h3><p>${s.todo||(s.type==='cmd'?'어떤 명령을 치면 답이 나올까요? 먼저 생각해 보고 터미널에 쳐 보세요. 모르겠으면 <b>교재에서 찾아보고</b>, 그래도 막히면 힌트를 여세요.':'')}</p>`;
   if(s.choices)h+=`<div class="opts">${s.choices.map(c=>`<button data-choice="${c[0]}">${c[1]}</button>`).join('')}</div>`;
   const hs=[...(x.solo?[s.t]:[]),...(s.hint||[])],n=hs.length+(s.cmd?1:0);
-  h+=`<div class="stack" style="margin-top:12px">${hs.slice(0,st.hint).map((t,i)=>`<div class="hint"><b>힌트 ${i+1}</b> ${t}</div>`).join('')}`;
-  if(s.cmd&&st.hint>hs.length-0&&st.hint>=n)h+=`<div class="hint"><b>명령어 뜯어보기</b>${parts(s)}<div class="row" style="margin-top:12px"><button data-type="1">터미널에 적어 넣기</button><span class="soft sm">실행은 Enter로 직접 합니다.</span></div></div>`;
-  h+=`<div class="row">${bookBtn(s.book||m.book)}`+(st.hint<n?`<button data-hint="1">${st.hint===0?'힌트 보기':st.hint===n-1&&s.cmd?'명령어까지 보기':'힌트 더 보기'} (${st.hint+1}/${n})</button>`:'')+'</div>';
-  h+='</div></div>';
+  h+=`<div class="stack" style="margin-top:12px">${hs.slice(0,st.hint).map((t,i)=>`<div class="hint${i===st.hint-1?' new':''}"><b>힌트 ${i+1}</b> ${t}</div>`).join('')}`;
+  if(s.cmd&&st.hint>hs.length-0&&st.hint>=n)h+=`<div class="hint new"><b>명령어 뜯어보기</b>${parts(s)}<div class="row" style="margin-top:12px"><button data-type="1">터미널에 적어 넣기</button><span class="soft sm">실행은 Enter로 직접 합니다.</span></div></div>`;
+  h+='</div></div>'+act(st.hint<n?`<button data-hint="1">${st.hint===0?'힌트 보기':st.hint===n-1&&s.cmd?'명령어까지 보기':'힌트 더 보기'} (${st.hint+1}/${n})</button>`:'');
  }else{
   h+='<div class="found stack">';
   if(st.seen){const t=s.pick?s.pick(st.seen):st.seen.out;
@@ -186,8 +199,8 @@ function card(){
    if(st.done)h+=`<div class="fb good" style="margin-top:12px"><b class="k">맞습니다</b>${s.q.o.find(o=>o[1])[2].replace(/^맞습니다\.\s*/,'')}</div>`;
    else if(w!==undefined)h+=`<div class="fb bad" style="margin-top:12px"><b class="k">다시 생각해 보세요</b>${s.q.o[w][2]}</div>`;
    h+='</div>'}
-  if(st.done)h+=`<div class="sec stack"><p><b>${x.idx<m.steps.length-1?'그래서 다음은':'마무리'}</b> ${s.end}</p><div><button class="go" data-next="1">${x.idx<m.steps.length-1?'다음 단계로':'전체 흐름 정리하기'}</button></div></div>`;
-  h+='</div>';
+  if(st.done)h+=`<div class="sec stack"><p><b>${x.idx<m.steps.length-1?'그래서 다음은':'마무리'}</b> ${s.end}</p></div>`;
+  h+='</div>'+act(st.done?`<button class="go" data-next="1">${x.idx<m.steps.length-1?'다음 단계로':'전체 흐름 정리하기'}</button>`:'');
  }
  el.innerHTML=h;
 }
@@ -219,13 +232,12 @@ function report(d){const ua=navigator.userAgent,ip=/iPad|iPhone/.test(ua)||(/Mac
  return `기기: ${os} / ${br} / 화면 ${innerWidth}x${innerHeight}\n받는 데: ${d?.dl?d.dl.toFixed(1)+'초':'-'}\n켜지는 데: ${d?.boot?d.boot.toFixed(1)+'초':'아직 안 켬'}\n끝낸 실습: ${Object.keys(mem.get('done',{})).length}개${d?.err?'\n오류: '+d.err:''}`}
 function lab(m,solo){
  document.title=m.name;const t=m.ticket;X=new Lab(m,solo);
- app.innerHTML=`<div class="row" style="justify-content:space-between"><button class="plain" data-go="home">← 처음 화면</button><span class="soft" id="cnt"></span></div>
- <h1>${m.name}</h1><div class="lab run"><div class="stack">
+ app.innerHTML=`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>${m.name}</h1><span class="soft" id="cnt"></span></div><div class="lab run"><div class="stack">
  ${t?`<div class="ticket"><div class="hd"><span>티켓 <b>${t.no}</b></span><span>보낸 곳 <b>${t.from}</b></span><span>급한 정도 <b>${t.sev}</b></span><span>위치 <b>${t.where}</b></span></div><p style="margin-top:8px">${t.text}</p>${t.sheet?`<dl>${t.sheet.map(s=>`<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl>`:''}</div>`:''}
  <p class="soft sm note">${m.note||''}</p><div class="dots" id="dots"></div><div class="card" id="card"></div></div>
  <div class="right"><div class="screen" id="screen"><div class="cover" id="cover"><button class="go" id="cbtn">서버 콘솔 열기</button><p class="soft" id="cmsg">${files?'바로 켜집니다.':'처음 한 번만 리눅스를 받습니다. 와이파이를 권합니다. 받는 동안 설명을 먼저 읽어 보세요.'}</p><div class="bar" id="cbar" hidden><i></i></div></div></div>
  <div class="keys" id="keys" aria-label="화면 키"><button data-k="&#9;">Tab</button><button data-k="&#27;[A">↑</button><button data-k="&#27;[B">↓</button><button data-k="&#27;[D">←</button><button data-k="&#27;[C">→</button><button data-k="|">|</button><button data-k="/">/</button><button data-k="-">-</button><button data-k="&#3;">Ctrl+C</button><button data-k="q">q</button><button data-k="&#12;">지우기</button><button data-k="&#13;">Enter</button></div>
- <div class="fb last" id="last" hidden></div><div class="fb" id="say" hidden></div><div id="srv"></div></div></div>`;
+ <div id="under"><div class="fb last" id="last" hidden></div><div class="fb" id="say" hidden></div><div id="srv"></div></div></div></div>`;layout();
  $('#screen').prepend(termEl);makeTerm();term.reset();
  $('#cbtn').onclick=()=>X.boot();$('#keys').onpointerdown=e=>{if(e.target.dataset.k)e.preventDefault()};
  card();X.draw();scrollTo(0,0);if(files)X.boot();
@@ -233,11 +245,11 @@ function lab(m,solo){
 app.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset,x=X;
  if(d.book){openBook(d.book.split(','));return}
- if(d.go){location.hash=d.go==='home'?'':d.go;if(d.go===cur0)route();return}
+ if(d.go){if(!leave())return;location.hash=d.go==='home'?'':d.go;if(d.go===cur0)route();return}
  if(d.copy){navigator.clipboard?.writeText('[DCO 실습실]\n'+$('#dev').textContent).then(()=>b.textContent='복사했습니다',()=>b.textContent='위 글자를 길게 눌러 복사하세요');return}
  if(!x||!x.m)return;
  if(d.k!==undefined){if(x.open){box.key(d.k);term.focus()}return}
- if(d.hint){x.st.hint++;x.hints++;card();return}
+ if(d.hint){x.st.hint++;x.hints++;card();scrollCard('.hint.new');return}
  if(d.type){if(!x.open)return x.say('info','먼저 “서버 콘솔 열기”를 누르세요.');box.key('\x15'+x.step.cmd);term.focus();return}
  if(d.ans!==undefined){const i=+d.ans;if(x.step.q.o[i][1])x.st.done=true;else{x.st.wrong.push(i);x.miss++}card();scrollCard('.opts + .fb');return}
  if(d.next){x.next();return}
@@ -256,7 +268,7 @@ function openBook(ids){
   dlg.innerHTML=`<div class="bh"><div class="row" id="btabs"></div><button data-bx="close">닫기</button></div><div class="bs" id="bs"><div id="bstage"></div></div><div class="bn"><button data-bx="prev">← 앞쪽</button><span class="soft" id="bpg"></span><button data-bx="next">뒤쪽 →</button></div><div class="bt"><h3>설명</h3><div id="btxt" class="stack"></div></div>`;
   document.body.append(dlg);dlg.root=$('#bstage',dlg).attachShadow({mode:'open'});
   dlg.addEventListener('click',e=>{const b=e.target.closest('button')?.dataset;if(e.target===dlg||b?.bx==='close')return dlg.close();if(b?.bx)return page(dlg.i+(b.bx==='next'?1:-1));if(b?.bk)page(BOOK.findIndex(s=>s.id===b.bk))});
-  dlg.root.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();dlg.close();location.hash=a.getAttribute('href').slice(1)}});
+  dlg.root.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();if(!leave())return;dlg.close();location.hash=a.getAttribute('href').slice(1)}});
   dlg.addEventListener('close',()=>{if(X?.open&&matchMedia('(hover:hover)').matches)term?.focus()});
   dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')page(dlg.i+1);if(e.key==='ArrowLeft')page(dlg.i-1)});
   new ResizeObserver(scale).observe($('#bs',dlg))}
@@ -268,9 +280,10 @@ function page(i){if(i<0||i>=BOOK.length)return;const s=BOOK[i];dlg.i=i;
 function scale(){const b=$('#bs',dlg),e=dlg.root.querySelector('section');if(!e||!b.clientWidth)return;const w=Math.max(b.clientWidth,720),k=w/1920;e.style.transform=`scale(${k})`;const h=$('#bstage',dlg);h.style.width=w+'px';h.style.height=1080*k+'px'}
 
 let cur0='';
+const leave=()=>!X?.m||!X.idx||!X.step||confirm('지금 나가면 이 실습은 처음부터 다시 시작합니다. 나갈까요?');
 function route(){
  const h=location.hash.slice(1);cur0=h;const m=MISSIONS.find(m=>m.id===h),b=BENCH.find(b=>b.id===h);
- if(X?.stop)X.stop();X=null;box?.off();
+ if(X?.stop)X.stop();X=null;box?.off();app.innerHTML='';root.classList.remove('split');
  if(m)lab(m);else if(b)b.open();else home();scrollTo(0,0);
 }
 addEventListener('hashchange',route);
