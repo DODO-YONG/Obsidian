@@ -1,12 +1,12 @@
 import sys,time
 from playwright.sync_api import sync_playwright
-from lab import serve
+from lab import serve,ungate
 O=sys.argv[2]
 def bump(g,k):
     if k=='case': return g.locator('[data-p=case] > rect').first.click(force=True,position=dict(x=14,y=200))
     g.locator(f'[data-p="{k}"] > rect').last.click(force=True)
 with sync_playwright() as p:
-    u=serve(sys.argv[1]); b=p.chromium.launch(channel='chrome'); g=b.new_page(viewport=dict(width=1360,height=950)); errs=[]; g.on('pageerror',lambda e:errs.append(str(e)[:300]))
+    u=serve(sys.argv[1]); b=p.chromium.launch(channel='chrome'); c=b.new_context(viewport=dict(width=1360,height=950)); ungate(c); g=c.new_page(); errs=[]; g.on('pageerror',lambda e:errs.append(str(e)[:300]))
     g.goto(u+'#build'); say=lambda:g.inner_text('#say').replace('\n',' ')[:110]
     g.screenshot(path=O+'/b0.png')
     g.click('[data-pick=cpu]'); bump(g,'cpu'); print('순서 틀림:',say())
@@ -44,9 +44,33 @@ with sync_playwright() as p:
             elif '메모리 칸 B2 불량' in L and len(L)>1: do('B2','in9')
             else: do('A1','in9')
             P()
-        L=left(); nm=g.evaluate('FAULTS[X.fault].n'); others=[x for x in ['전원장치 약해짐','메모리 막대 2 불량'] if x!=nm][0]
+        L=left(); nm=g.evaluate('X.D.F[X.fault].n'); others=[x for x in ['전원장치 약해짐','메모리 막대 2 불량'] if x!=nm][0]
         g.click(f'button:text-is("{others}")'); w=say()
         if f=='s1': g.screenshot(path=O+'/n1.png')
         g.click(f'button:text-is("{nm}")'); time.sleep(.2); ok='증명했습니다' in g.inner_text('h1')
         print(f, '첫 증상',r,'시험',g.evaluate('X.s.tests.length'),'남은',L,'증명' if ok else 'X 실패: '+say(),'| 틀린 지목:',w[:80])
+    # 켜졌다가 꺼지는 PC
+    for f in ['short','fan','paste','dust','psu','ram','gpu']:
+        g.goto('about:blank'); g.goto(f'{u}?fault={f}#loop'); P=lambda:bump(g,'power')
+        def do(k,a):
+            bump(g,k)
+            if not g.locator(f'[data-do="{a}"]').count(): bump(g,k)
+            g.click(f'[data-do="{a}"]')
+        left=lambda: g.evaluate("[...document.querySelectorAll('.sus span:not(.no)')].map(e=>e.textContent)")
+        P(); r=g.evaluate('X.s.tests.at(-1).r'); P(); 
+        for k,a in {'FAST':[('board','short')],'NOFAN':[('cpu','fan')],'HOT':[('cpu','paste')],'SLOW':[('case','clean')],'LOOP':[('psu','newpsu'),('A2','ramnew'),('pcie','gnew')]}[r]:
+            do(k,a); P()
+            if g.evaluate('X.s.tests.at(-1).r')=='OK': break
+            P()
+        g.click('[data-tip]'); L=left(); g.click(f"button:text-is(\"{g.evaluate('X.D.F[X.fault].n')}\")"); time.sleep(.2); print('loop',f,r,'시험',g.evaluate('X.s.tests.length'),'남은',L,'증명' if '증명했습니다' in g.inner_text('h1') else 'X '+say())
+        if f=='gpu': g.screenshot(path=O+'/l1.png',full_page=True)
+    # RAID 비교
+    g.goto(u+'#raidlab'); d=lambda n:g.click(f'[data-pull="{n}"]'); L=lambda l:g.click(f'[data-l="{l}"]'); R=lambda:g.click('[data-rst]')
+    d(0); print('RAID0:',say()); L(5); d(1); print('RAID5 1개:',say()); g.click('[data-reb]'); time.sleep(2.2); print(say()); d(1); d(2); print('RAID5 2개:',say()); g.click('[data-reb]'); print(say()); g.screenshot(path=O+'/r1.png')
+    L(6); d(0); d(3); print('RAID6 2개:',say()); L(10); d(0); d(2); print('RAID10 다른 짝:',say()); R(); d(0); d(1); print('RAID10 같은 짝:',say())
+    for bad,ok in ((5,0),(5,1),(5,6),(5,10)): g.click(f'[data-rq="{bad}"]'); assert '다시 생각' in g.inner_text('.stack'); g.click(f'[data-rq="{ok}"]')
+    print('RAID 끝:', g.locator('text=RAID를 끝냈습니다').count()); g.screenshot(path=O+'/r2.png',full_page=True)
+    # 교재 창
+    g.goto(u+'#'); g.click('[data-book]'); time.sleep(.6); g.screenshot(path=O+'/k1.png'); g.click('[data-bk=cli3]'); g.click('[data-bx=next]'); print('교재 쪽:',g.inner_text('#bpg')); g.click('[data-bk=cli2]'); g.evaluate("dlg.root.querySelector('a[href=\"#raid\"]').click()"); time.sleep(.6); print('교재에서 실습으로:',g.inner_text('h1'),'| 창 닫힘',not g.evaluate('dlg.open'))
+    g.click('[data-book]'); time.sleep(.4); g.screenshot(path=O+'/k2.png'); g.keyboard.press('Escape'); print('Esc 닫힘',not g.evaluate('dlg.open'))
     g.screenshot(path=O+'/n2.png',full_page=True); print('오류',errs); b.close()

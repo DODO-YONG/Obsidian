@@ -1,0 +1,5 @@
+#!/bin/sh
+# 모의 명령: 이웃 스위치가 알려 준 정보
+[ "$(id -u)" = 0 ] || { echo "[WARN/lldpctl] unable to connect to socket /run/lldpd.socket: Permission denied" >&2; exit 1; }
+if [ -s /run/lab/lldp ] && [ "$(cat /sys/class/net/eth0/carrier 2>/dev/null)" = 1 ]; then cat /run/lab/lldp
+else l=$(printf '%.0s-' $(seq 1 62)); printf '%s\nLLDP neighbors:\n%s\n' $l $l; fi

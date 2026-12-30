@@ -125,7 +125,7 @@ const MISSIONS=[
   hint:['CPU 정보를 정리해서 보여 주는 명령이 있습니다. 목록(list)과 cpu를 합친 이름입니다.','ls + cpu 입니다. 옵션은 없어도 됩니다.'],
   cmd:'lscpu',parts:[['lscpu','CPU 정보를 표로 정리해서 보여 준다 (list CPU)']],
   ok:c=>has(c,/^CPU\(s\):/m),
-  read:[[/^CPU\(s\):.*$/m,'리눅스가 쓸 수 있는 CPU 수입니다. 이 가상 서버는 1개입니다.'],[/^Model name:.*$/m,'CPU 모델입니다. 브라우저가 흉내 내는 오래된 CPU라 이렇게 나옵니다.'],[/^\s*Core\(s\) per socket:.*$/m,'소켓 하나에 든 코어 수입니다.'],[/^\s*Socket\(s\):.*$/m,'CPU를 꽂은 자리 수입니다. 서버에는 2개인 경우가 많습니다.']],
+  read:[[/^CPU\(s\):.*$/m,'리눅스가 쓸 수 있는 CPU 수입니다. 이 가상 서버는 1개입니다.'],[/^\s*Model name:.*$/m,'CPU 모델입니다. 브라우저가 흉내 내는 오래된 CPU라 이렇게 나옵니다.'],[/^\s*Core\(s\) per socket:.*$/m,'소켓 하나에 든 코어 수입니다.'],[/^\s*Socket\(s\):.*$/m,'CPU를 꽂은 자리 수입니다. 서버에는 2개인 경우가 많습니다.']],
   q:{t:'다른 서버에서 Socket(s) 2, Core(s) per socket 8, Thread(s) per core 2라고 나왔습니다. CPU(s)는 몇일까요?',o:[
    ['32',1,'맞습니다. 2 × 8 × 2 = 32입니다. 만약 16으로 나온다면 CPU 하나가 인식되지 않았거나, 스레드를 나누는 기능(하이퍼스레딩)이 꺼진 것입니다.'],
    ['16',0,'실제 코어 수는 16개가 맞습니다. 하지만 코어 하나가 스레드 2개로 보이므로 리눅스는 32로 셉니다.'],
@@ -568,4 +568,3 @@ function MODULE(rx,mw,al){return `cat > /run/lab/module_eth0 <<'X'
 	Laser rx power low alarm                  : ${al?'On':'Off'}
 	Laser rx power low warning                : ${al?'On':'Off'}
 X`}
-const SOON=[['① 하드웨어','메모리 오류 경보','dmesg, ipmitool sel list'],['① 하드웨어','서버가 저절로 재부팅됨','uptime, journalctl, ipmitool sensor'],['② 디스크','하드웨어 RAID 디스크 고장','storcli'],['② 디스크','용량은 남았는데 파일이 안 써짐','df -h, df -i'],['③ 네트워크','선이 다른 포트에 꽂힘','lldpctl'],['③ 네트워크','가끔씩 끊김','ping, mtr'],['③ 네트워크','SSH 접속이 안 됨','ss -tulnp'],['④ 부하','서버가 느림: 프로그램 때문','top'],['하드웨어','RAID 0·1·5·6·10 비교','디스크를 하나씩 뽑아 보기'],['하드웨어','30초마다 꺼졌다 켜짐, 과열','전원, 팬, 쿨러']];

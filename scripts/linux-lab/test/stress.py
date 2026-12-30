@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import lab
 url=lab.serve(sys.argv[1]); N=int(sys.argv[2])
 with sync_playwright() as p:
-    b=p.chromium.launch(channel='chrome'); c=b.new_context(); g=c.new_page(); errs=[]; g.on('pageerror',lambda e:errs.append(str(e)[:300])); g.on('console',lambda m:m.type=='error' and errs.append(m.text[:300]))
+    b=p.chromium.launch(channel='chrome'); c=b.new_context(); lab.ungate(c); g=c.new_page(); errs=[]; g.on('pageerror',lambda e:errs.append(str(e)[:300])); g.on('console',lambda m:m.type=='error' and errs.append(m.text[:300]))
     g.goto(url+'#raid'); g.click('#cbtn'); ts=[]
     for i in range(N):
         t=time.time()

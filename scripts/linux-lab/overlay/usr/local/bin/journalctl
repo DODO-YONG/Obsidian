@@ -1,0 +1,12 @@
+#!/bin/bash
+# 모의 명령: 이 작은 리눅스에는 systemd가 없어, 기록 파일과 커널 기록을 journalctl 모양으로 보여 준다
+L=/run/lab/journal; b=0; k=0; u=; n=; p=
+while [ $# -gt 0 ]; do case "$1" in
+  -b|--boot) if [[ "$2" =~ ^-?[0-9]+$ ]]; then b=$2; shift; fi;; -b-1|--boot=-1) b=-1;;
+  -k|--dmesg) k=1;; -kb|-bk) k=1; if [[ "$2" =~ ^-?[0-9]+$ ]]; then b=$2; shift; fi;;
+  -u|--unit|-xeu|-fu) u=${2%.service}; shift;; -n) n=$2; shift;; -n*) n=${1#-n};; -p) p=$2; shift;;
+  --list-boots) printf 'IDX BOOT ID\n -1 7f1c0e5b2ad54d0c9c1f0b7f5a1e6d11\n  0 a93d2b6e41f34a7f8e2f6c0d9b3a5c27\n'; exit;; esac; shift; done
+[ "$(id -u)" = 0 ] || echo "Hint: You are currently not seeing messages from other users and the system." >&2
+src(){ if [ "$b" != 0 ]; then [ -s $L.prev ] && cat $L.prev || echo "Specifying boot ID or boot offset has no effect, no persistent journal was found."
+  else [ -n "$u" ] || dmesg --time-format ctime 2>/dev/null | sed -E 's/^\[\w+ (\w+ +[0-9]+ [0-9:]+) [0-9]+\]/\1 server01 kernel:/'; [ $k = 1 ] || cat $L 2>/dev/null; fi; }
+src | if [ $k = 1 ]; then grep 'kernel:'; else cat; fi | if [ -n "$u" ]; then grep -iE "$u"; else cat; fi | if [ -n "$p" ]; then grep -iE 'error|fail|critical|emerg'; else cat; fi | if [ -n "$n" ]; then tail -n "$n"; else cat; fi

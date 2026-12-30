@@ -1,0 +1,23 @@
+#!/bin/bash
+# 모의 명령: 하드웨어 RAID 카드. 상태는 /run/lab/hwraid (칸 상태 용량 시리얼), 복구 시작 시각은 /run/lab/rbld (빈 파일이면 복구 중 아님)
+L=/run/lab; [ "$(id -u)" = 0 ] || { echo "Failure: insufficient privilege. (root 권한이 필요합니다)" >&2; exit 1; }
+[ -s $L/hwraid ] || { printf 'CLI Version = 007.2707.0000.0000\nOperating system = Linux\nController = 0\nStatus = Failure\nDescription = Controller 0 not found\n'; exit 1; }
+a=$(echo "$*" | sed 's# */#/#g; s#/*$##'); up=$(cut -d. -f1 /proc/uptime); p=0
+if [ -s $L/rbld ]; then p=$(( (up-$(cat $L/rbld))*100/30 )); [ $p -ge 100 ] && { sed -i 's/ Rbld / Onln /' $L/hwraid; : > $L/rbld; }; fi
+hd(){ printf 'CLI Version = 007.2707.0000.0000\nOperating system = Linux\nController = 0\nStatus = Success\nDescription = %s\n\n' "$1"; }
+case "$a" in
+ /c0/eall/sall\ show|/c0/e252/sall\ show)
+  hd "Show Drive Information Succeeded."; printf 'Drive Information :\n=================\n\n'; l=$(printf '%.0s-' {1..66}); echo "$l"
+  printf '%-8s %-3s %-6s %-2s %9s %-4s %-3s %-14s %s\n' EID:Slt DID State DG Size Intf Med Model Sp; echo "$l"
+  while read s st sz sn; do printf '252:%-4s %-3s %-6s %-2s %9s %-4s %-3s %-14s %s\n' $s $((s+8)) $st 0 "$sz TB" SAS HDD EXDISK-2T U; done < $L/hwraid
+  echo "$l"; printf '\nOnln-Online|Offln-Offline|UGood-Unconfigured Good|Rbld-Rebuild|Failed\n';;
+ /c0/vall\ show|/c0/v0\ show)
+  hd None; n=$(grep -c ' Onln ' $L/hwraid); t=$(wc -l < $L/hwraid); st=Optl; [ $n -lt $t ] && st=Pdgd; [ $((t-n)) -ge 2 ] && st=Dgrd
+  l=$(printf '%.0s-' {1..46}); printf 'Virtual Drives :\n==============\n\n%s\n%-6s %-6s %-5s %-6s %10s %s\n%s\n%-6s %-6s %-5s %-6s %10s %s\n%s\n\nPdgd=Partially Degraded|Dgrd=Degraded|Optl=Optimal\n' $l DG/VD TYPE State Access Size Name $l 0/0 RAID6 $st RW "7.276 TB" data $l;;
+ /c0/e252/s[0-9]\ show\ rebuild) s=${a#/c0/e252/s}; s=${s%% *}; hd "Show Drive Rebuild Status Succeeded."; l=$(printf '%.0s-' {1..56})
+  if grep -q "^$s Rbld" $L/hwraid; then printf '%s\n%-12s %-10s %-12s %s\n%s\n%-12s %-10s %-12s %s\n%s\n' $l Drive-ID "Progress%" Status "Time Left" $l /c0/e252/s$s $p "In progress" "3 Hours" $l
+  else printf '%s\n%-12s %-10s %-12s\n%s\n%-12s %-10s %-12s\n%s\n' $l Drive-ID "Progress%" Status $l /c0/e252/s$s - "Not in progress" $l; fi;;
+ /c0/e252/s[0-9]\ start\ locate) s=${a#/c0/e252/s}; s=${s%% *}; hd "Start Drive Locate Succeeded."; echo "@@EV locate $s on" >/dev/ttyS1;;
+ /c0/e252/s[0-9]\ stop\ locate) s=${a#/c0/e252/s}; s=${s%% *}; hd "Stop Drive Locate Succeeded."; echo "@@EV locate $s off" >/dev/ttyS1;;
+ *) printf '쓸 수 있는 명령:\n  storcli /c0 /eall /sall show        모든 칸의 디스크 상태\n  storcli /c0 /vall show              묶은 RAID의 상태\n  storcli /c0/e252/s번호 start locate 그 칸의 불빛 깜빡이기 (stop locate 로 끄기)\n  storcli /c0/e252/s번호 show rebuild 그 칸의 복구 진행률\n'; exit 1;;
+esac

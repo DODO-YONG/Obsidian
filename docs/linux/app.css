@@ -101,6 +101,20 @@ textarea{width:100%;min-height:110px;font:16px/1.6 'IBM Plex Sans KR',system-ui,
 input{font:16px 'IBM Plex Sans KR',system-ui,sans-serif;color:var(--ink);background:var(--term);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
 ol.flow{margin:6px 0 0;padding-left:1.4em}
 ol.flow li{margin-bottom:8px}
+.bays.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.rdisks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rdisk{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:center;background:#121A22;border:2px solid #4A5B6A;padding:10px 8px;font-size:15px}
+.rdisk .b{font-style:normal;font-weight:700;font-size:18px;border-radius:5px;padding:7px 0;background:#2C5F93}
+.rdisk .c{background:#2F7A58}.rdisk .p{background:#8A6A1E}
+.rdisk.gone{border-style:dashed;border-color:var(--bad)}.rdisk.gone .b{opacity:.18}
+/* 교재 */
+#book{width:min(1240px,96vw);max-width:none;height:94vh;max-height:none;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);overflow:auto}
+#book::backdrop{background:rgba(4,8,12,.78)}
+.bh,.bn{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px}
+.bh>button{flex:none;white-space:nowrap}
+.bh{position:sticky;top:0;background:var(--panel);z-index:2;border-bottom:1px solid var(--line)}
+.bs{overflow-x:auto;padding:0;background:#0F1720}
+.bt{padding:4px 20px 28px;max-width:52em}.bt h3{color:var(--amber);margin-bottom:8px}
 /* 하드웨어 작업대 */
 .benchsvg{width:100%;height:auto;display:block;background:#101921;border-radius:10px;touch-action:manipulation}
 .benchsvg [data-p]{cursor:pointer}
@@ -123,8 +137,11 @@ footer{margin-top:44px;font-size:14px;color:var(--soft)}
 .lab.run>.stack,.lab.run>.right{display:contents}
 .lab.run .ticket{order:0}.lab.run .screen{order:1}.lab.run .keys{order:2}.lab.run .last{order:3}.lab.run .note{order:4}.lab.run .dots{order:5}.lab.run .card{order:6}.lab.run #say{order:7}.lab.run #srv{order:8}
 .right{position:static;max-height:none}
+.lab:not(.run)>.right{order:-1}
 #term{height:clamp(200px,32vh,340px)}
 }
 @media(max-width:1000px) and (min-height:600px){.lab.run .screen{position:sticky;top:4px;z-index:3;box-shadow:0 6px 14px #0F1720}.lab.run #card,.lab.run .found,.lab.run #say,.lab.run .fb,.lab.run #srv{scroll-margin-top:calc(clamp(200px,32vh,340px) + 20px)}}
+@media(max-width:700px){.bays.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){#pic::before{content:'옆으로 밀면 모니터와 전원 버튼이 보입니다.';display:block;position:sticky;left:0;width:min(100%,300px);font-size:14px;color:var(--soft);padding-bottom:6px}}
 @media(max-width:520px){body{font-size:16px}.bays,.dimms,.ports{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:27px}.card{padding:16px 14px}}
 @media(prefers-reduced-motion:reduce){.led.blink{animation-duration:1.4s}}

@@ -1,0 +1,21 @@
+#!/bin/bash
+# 모의 명령: systemd 대신 서비스 상태를 관리한다. ssh는 진짜 sshd 프로그램을 켜고 끈다. 자동 시작 여부는 이름.en 파일의 내용(yes/no)
+S=/run/lab/svc; c=$1; [ "$c" = --failed ] && { printf '  UNIT LOAD ACTIVE SUB DESCRIPTION\n0 loaded units listed.\n'; exit; }
+[ -n "$c" ] || { echo "사용: systemctl status|start|stop|restart|enable|disable <서비스>"; exit 1; }; shift
+now=0; [ "$1" = --now ] && { now=1; shift; }; n=${1%.service}; [ "$n" = sshd ] && n=ssh
+need(){ [ "$(id -u)" = 0 ] || { echo "Failed to $c $n.service: Interactive authentication required." >&2; exit 1; }; }
+[ -n "$n" ] || { [ "$c" = status ] && { printf '● server01\n    State: running\n'; exit; }; echo "Too few arguments."; exit 1; }
+[ -e $S/$n.def ] || { echo "Unit $n.service could not be found."; exit 4; }
+pr=$(cut -d' ' -f1 $S/$n.def); pid(){ pgrep -o -x "$pr"; }; en=disabled; [ "$(cat $S/$n.en 2>/dev/null)" = yes ] && en=enabled
+j(){ echo "$(date '+%b %d %T') server01 systemd[1]: $1" >> /run/lab/journal; date '+%a %Y-%m-%d %T KST' > $S/$n.since; }
+start(){ [ -n "$(pid)" ] && return; sh -c "$(cut -d' ' -f2- $S/$n.def)" >/dev/null 2>&1 </dev/null; sleep 0.5; j "Started $n.service - $(cat $S/$n.desc)."; }
+stop(){ pkill -x "$pr"; sleep 0.2; j "Stopped $n.service - $(cat $S/$n.desc)."; }
+case "$c" in
+ status) q=$(pid); if [ -n "$q" ]; then o='\e[1;32m●\e[0m'; a="\e[1;32mactive (running)\e[0m since $(cat $S/$n.since)"; else o='○'; a="inactive (dead)"; fi
+  printf "$o $n.service - $(cat $S/$n.desc)\n     Loaded: loaded (/lib/systemd/system/$n.service; $en; preset: enabled)\n     Active: $a\n"; [ -n "$q" ] || exit 3; printf "   Main PID: $q ($pr)\n";;
+ is-active) [ -n "$(pid)" ] && echo active || { echo inactive; exit 3; };; is-enabled) echo $en; [ $en = enabled ];;
+ start) need; start;; stop) need; stop;; restart|reload) need; stop; start;;
+ enable) need; echo yes > $S/$n.en; [ $en = enabled ] || echo "Created symlink /etc/systemd/system/multi-user.target.wants/$n.service → /lib/systemd/system/$n.service."; [ $now = 0 ] || start;;
+ disable) need; echo no > $S/$n.en; echo "Removed \"/etc/systemd/system/multi-user.target.wants/$n.service\"."; [ $now = 0 ] || stop;;
+ *) echo "Unknown command verb $c."; exit 1;;
+esac

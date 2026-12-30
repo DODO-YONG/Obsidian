@@ -6,7 +6,7 @@ url=sys.argv[1] if sys.argv[1].startswith('http') else lab.serve(sys.argv[1]); N
 with sync_playwright() as p:
     b=p.chromium.launch(channel='chrome'); gs=[]; t=time.time()
     for i in range(N):
-        g=b.new_context().new_page(); g.goto(url+'#'+['raid','mem','link','slow'][i%4]); gs.append(g)
+        c=b.new_context(); lab.ungate(c); g=c.new_page(); g.goto(url+'#'+['raid','cpu','loss','ssh'][i%4]); gs.append(g)
     for g in gs: g.click('#cbtn')
     for g in gs: g.wait_for_function('X.open',timeout=300000)
     print(f'{N}명 모두 켜짐 {time.time()-t:.1f}s'); time.sleep(4)

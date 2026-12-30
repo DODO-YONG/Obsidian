@@ -1,5 +1,5 @@
 // DCO 실습실: 화면과 진행. 상황 내용은 missions.js, 하드웨어 작업대는 bench.js, 가상 컴퓨터는 box.js
-const VER='3',FILES=/*FILES*/{"vmlinuz.bin": 9343488, "initrd.zst": 10357613, "v86.wasm": 1994187, "seabios.bin": 131072, "vgabios.bin": 36352};
+const VER='4',FILES=/*FILES*/{"vmlinuz.bin": 9343488, "initrd.zst": 10360416, "v86.wasm": 1994187, "seabios.bin": 131072, "vgabios.bin": 36352};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem('dcolab.'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('dcolab.'+k,JSON.stringify(v))}catch(e){}}};
@@ -94,9 +94,10 @@ class Lab{
  off(t){$('#cover').hidden=false;$('#cbtn').hidden=true;$('#cbar').hidden=true;$('#cmsg').textContent=t}
  event(e){
   if(e==='poweroff')return this.m.on(this,'power','off');
-  if(e==='reboot')return this.m.id==='mem'?this.power(false).then(()=>this.m.on(this,'power','on')):this.m.on(this,'power','off');
+  if(e==='reboot')return this.m.view==='inside'?this.power(false).then(()=>this.m.on(this,'power','on')):this.m.on(this,'power','off');
   if(e==='hardreset')return this.say('bad','전원을 강제로 껐다 켜는 명령입니다. 저장하지 않은 데이터를 잃을 수 있어, 실제로는 기록을 남기고 승인을 받은 뒤 마지막에 씁니다. 여기서는 실행하지 않았습니다.');
   if(e==='identify')return this.say('info','서버 앞뒤의 위치 표시등(UID)을 켜는 명령입니다. 수백 대 가운데 이 서버를 눈으로 찾을 때 씁니다.');
+  const lo=e.match(/^locate (\d) (on|off)/);if(lo){this.loc=lo[2]==='on'?+lo[1]:null;this.draw();return}
   const m=e.match(/^blink (\S+) (on|off)/);if(m){this.blink=m[2]==='on';this.draw();if(this.blink&&this.step?.id==='blink')this.say('good','불빛을 깜빡이고 있습니다. 터미널이 멈춘 것처럼 보이는 것이 정상입니다. 아래 서버 그림에서 깜빡이는 포트를 누르세요.')}
  }
  // 사용자가 친 명령 하나가 끝났을 때
@@ -142,7 +143,8 @@ function scrollCard(q){requestAnimationFrame(()=>{const e=q&&$(q)||$('#card');e?
 // ---------- 서버 그림 ----------
 function server(x){
  const h=x.hw,on=h.power,v=x.m.view;if(!v)return'';
- const led=(c)=>`<i class="led ${c}"></i>`,sel=k=>x.sel===k?' sel':'';let g='',cap='';
+ const V=typeof v==='function'?v(x,k=>x.sel===k?' sel':''):null;
+ const led=(c)=>`<i class="led ${c}"></i>`,sel=k=>x.sel===k?' sel':'';let g=V?V.g:'',cap=V?V.cap:'';
  if(v==='front'){cap='서버 앞면: 디스크';g=`<div class="bays">${h.bays.map((b,i)=>`<button class="part${sel('bay:'+i)}" data-part="bay:${i}" aria-label="디스크 ${i}번 칸"><span class="hd"><span>${i}번 칸</span>${led(on?(b.busy?'blink':'on'):'')}</span><span class="soft">${b.busy?'교체 중':b.fresh?'새 디스크':'디스크'}</span><span class="slots"></span></button>`).join('')}</div>`}
  if(v==='inside'){cap='서버 안쪽: 메모리 칸';g=`<div class="dimms">${Object.entries(h.dimm).map(([k,d])=>`<button class="part stick${d.loose&&!on?' loose':''}${sel('dimm:'+k)}" data-part="dimm:${k}" aria-label="메모리 칸 ${k}"><span class="hd"><b>DIMM_${k}</b></span><span class="soft">64MB</span><span class="slots"></span></button>`).join('')}</div>`}
  if(v==='rear'){cap='서버 뒷면: 네트워크 포트';g=`<div class="ports">${h.ports.map((p,i)=>{const b=x.blink&&p.n==='eth0';return`<button class="part${p.empty?' emptyp':''}${sel('port:'+i)}" data-part="port:${i}" aria-label="${p.lab||p.n}${b?' 깜빡임':''}"><span class="hd"><span>${p.lab||p.n}</span>${led(b?'blink':on&&p.link?'on':'')}</span><span class="soft">${p.empty?'비어 있음':'광케이블 연결됨'}</span>${x.found&&p.n==='eth0'?'<b>eth0</b>':'<span class="slots"></span>'}</button>`}).join('')}</div>`}
@@ -151,6 +153,7 @@ function server(x){
   if(t==='bay'){const b=h.bays[i];l=`<span class="lbl">EXDISK-16M<br>S/N ${b.sn}</span>`}
   if(t==='dimm')l=`<span class="lbl">DIMM_${i}<br>64MB DDR4 S/N ${h.dimm[i].sn}</span>`;
   if(t==='port')l=`<span class="lbl">${h.ports[i].lab||h.ports[i].n}</span>`;
+  if(x.m.label&&V)l=`<span class="lbl">${x.m.label(x.sel,x)}</span>`;
   const mn=x.m.menu?.(x.sel,x);
   pop=`<div class="pop stack"><div>${t==='bay'?'라벨을 읽었습니다. ':''}${l}</div>${mn?`<div class="row">${mn.map(a=>`<button data-act="${a[0]}">${a[1]}</button>`).join('')}</div>`:''}</div>`}
  return `<div class="srv"><div class="top"><span>${cap}</span><button class="pw" data-power="${on?'off':'on'}">${led(on?'on':'')}${on?'전원 켜짐, 끄기':'전원 켜기'}</button></div>${g}${pop}</div>`;
@@ -165,12 +168,12 @@ function card(){
  const known=!x.solo||st.seen||st.done||st.hint>0;let h=`<h2>${known?s.t:'다음에 무엇을 해야 할지 스스로 정해 보세요'}</h2>`;
  if(!x.solo||st.seen||st.done){h+=`<p>${s.why}</p>`;if(s.know)h+=`<details class="know"${st.seen||st.done?'':' open'}><summary>먼저 알기: ${s.know.t}</summary><div>${s.know.b}</div></details>`}
  if(!st.seen&&!st.done){
-  h+=`<div class="sec"><h3>직접 해 보기</h3><p>${s.todo||(s.type==='cmd'?'어떤 명령을 치면 답이 나올까요? 먼저 생각해 보고 터미널에 쳐 보세요.':'')}</p>`;
+  h+=`<div class="sec"><h3>직접 해 보기</h3><p>${s.todo||(s.type==='cmd'?'어떤 명령을 치면 답이 나올까요? 먼저 생각해 보고 터미널에 쳐 보세요. 모르겠으면 <b>교재에서 찾아보고</b>, 그래도 막히면 힌트를 여세요.':'')}</p>`;
   if(s.choices)h+=`<div class="opts">${s.choices.map(c=>`<button data-choice="${c[0]}">${c[1]}</button>`).join('')}</div>`;
   const hs=[...(x.solo?[s.t]:[]),...(s.hint||[])],n=hs.length+(s.cmd?1:0);
   h+=`<div class="stack" style="margin-top:12px">${hs.slice(0,st.hint).map((t,i)=>`<div class="hint"><b>힌트 ${i+1}</b> ${t}</div>`).join('')}`;
   if(s.cmd&&st.hint>hs.length-0&&st.hint>=n)h+=`<div class="hint"><b>명령어 뜯어보기</b>${parts(s)}<div class="row" style="margin-top:12px"><button data-type="1">터미널에 적어 넣기</button><span class="soft sm">실행은 Enter로 직접 합니다.</span></div></div>`;
-  h+=st.hint<n?`<div><button data-hint="1">${st.hint===0?'힌트 보기':st.hint===n-1&&s.cmd?'명령어까지 보기':'힌트 더 보기'} (${st.hint+1}/${n})</button></div>`:'';
+  h+=`<div class="row">${bookBtn(s.book||m.book)}`+(st.hint<n?`<button data-hint="1">${st.hint===0?'힌트 보기':st.hint===n-1&&s.cmd?'명령어까지 보기':'힌트 더 보기'} (${st.hint+1}/${n})</button>`:'')+'</div>';
   h+='</div></div>';
  }else{
   h+='<div class="found stack">';
@@ -205,9 +208,9 @@ function home(){
  app.innerHTML=`<h1>DCO 실습실</h1>
  <p class="lead">장애 티켓을 받고, 직접 명령을 치고, 결과를 읽고, 부품을 바꾸고, 고쳐졌는지 확인합니다. 화면 속 리눅스는 이 브라우저 안에서 켜지는 진짜 리눅스입니다. 무엇을 해도 내 기기나 다른 사람에게 영향이 없습니다.</p>
  <div class="how"><div><b>1. 생각하기</b><p class="sm">왜 이것을 확인하는지 읽고, 어떤 명령이 필요할지 먼저 떠올립니다.</p></div><div><b>2. 쳐 보기</b><p class="sm">터미널에 직접 칩니다. 막히면 힌트를 한 단계씩 엽니다.</p></div><div><b>3. 읽고 판단하기</b><p class="sm">결과를 한 줄씩 읽고, 무슨 뜻인지 고릅니다. 틀리면 왜 아닌지 알려 줍니다.</p></div><div><b>4. 고치고 확인하기</b><p class="sm">서버 그림에서 부품을 다루고, 같은 명령으로 고쳐졌는지 봅니다.</p></div></div>
- <section class="track"><h2>하드웨어</h2><p class="soft">전원을 누르고 리눅스가 켜지기 전까지의 세계입니다. 면접에서 가장 자주 묻는 부분입니다.</p><div class="list">${BENCH.map(b=>it(b.id,b.tag,b.name,'',b.desc)).join('')}</div></section>
+ <div class="row" style="margin-top:18px">${bookBtn(['cli1','cli2','cli3','cli4'],'교재 펼쳐 보기')}<span class="soft sm">명령어가 생각나지 않을 때 상황별로 찾아볼 수 있습니다. 실습 중에도 열립니다.</span></div>
+ <section class="track"><h2>하드웨어</h2><p class="soft">전원을 누르고 리눅스가 켜지기 전까지입니다. 면접에서 가장 자주 묻는 부분입니다.</p><div class="list">${BENCH.map(b=>it(b.id,b.tag,b.name,'',b.desc)).join('')}</div></section>
  <section class="track"><h2>리눅스 장애 티켓</h2><p class="soft">DCO 필수 CLI ①~④를 상황 속에서 씁니다. 처음 시작할 때 한 번만 약 ${Math.round(Object.values(FILES).reduce((a,b)=>a+b,0)/1048576)}MB를 받습니다.</p><div class="list">${MISSIONS.filter(m=>!m.hide).map(m=>it(m.id,m.cli+' · '+m.tag,m.name,m.cmds,m.ticket.text.split('. ')[0]+'.')).join('')}</div></section>
- <section class="track"><h2>준비 중</h2><div class="soon">${SOON.map(s=>`<p><span class="soft sm">${s[0]}</span><br>${s[1]}<br><code>${s[2]}</code></p>`).join('')}</div></section>
  <section class="track"><details><summary>내 기기에서 되는지 알려 주기</summary><div class="stack"><p class="soft">리눅스 티켓을 하나 시작한 뒤, 아래 내용을 복사해 알려 준 사람에게 보내 주세요. 자동으로 보내는 것은 없습니다.</p><pre id="dev">${esc(report(dv))}</pre><div><button data-copy="1">복사하기</button></div></div></details></section>
  <footer>사용한 공개 프로그램: <a href="https://alpinelinux.org">Alpine Linux 3.25</a>(리눅스 커널 7.3.11, GPL-2.0, <a href="https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.25-stable">소스</a>), <a href="https://github.com/copy/v86">v86</a>(BSD-2-Clause), <a href="https://github.com/xtermjs/xterm.js">xterm.js</a>(MIT), <a href="https://www.seabios.org">SeaBIOS</a>(LGPL-3.0). 제조사 이름과 시리얼 번호는 연습용으로 지은 것이고, 작업 순서는 일반적인 흐름이며 특정 회사의 내부 절차가 아닙니다.</footer>`;
 }
@@ -229,6 +232,7 @@ function lab(m,solo){
 }
 app.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset,x=X;
+ if(d.book){openBook(d.book.split(','));return}
  if(d.go){location.hash=d.go==='home'?'':d.go;if(d.go===cur0)route();return}
  if(d.copy){navigator.clipboard?.writeText('[DCO 실습실]\n'+$('#dev').textContent).then(()=>b.textContent='복사했습니다',()=>b.textContent='위 글자를 길게 눌러 복사하세요');return}
  if(!x||!x.m)return;
@@ -244,6 +248,25 @@ app.addEventListener('click',e=>{
  if(d.act){x.m.on(x,x.sel,d.act);return}
 });
 app.addEventListener('input',e=>{if(e.target.id==='note'&&X?.m)mem.set('note.'+X.m.id,e.target.value)});
+// ---------- 교재: 발표 자료를 실습 화면 안에서 연다 ----------
+function bookBtn(ids,t){return ids?`<button data-book="${ids.join(',')}">${t||'교재에서 찾아보기'}</button>`:''}
+let dlg=null;
+function openBook(ids){
+ if(!dlg){dlg=document.createElement('dialog');dlg.id='book';dlg.setAttribute('aria-label','교재');
+  dlg.innerHTML=`<div class="bh"><div class="row" id="btabs"></div><button data-bx="close">닫기</button></div><div class="bs" id="bs"><div id="bstage"></div></div><div class="bn"><button data-bx="prev">← 앞쪽</button><span class="soft" id="bpg"></span><button data-bx="next">뒤쪽 →</button></div><div class="bt"><h3>설명</h3><div id="btxt" class="stack"></div></div>`;
+  document.body.append(dlg);dlg.root=$('#bstage',dlg).attachShadow({mode:'open'});
+  dlg.addEventListener('click',e=>{const b=e.target.closest('button')?.dataset;if(e.target===dlg||b?.bx==='close')return dlg.close();if(b?.bx)return page(dlg.i+(b.bx==='next'?1:-1));if(b?.bk)page(BOOK.findIndex(s=>s.id===b.bk))});
+  dlg.root.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();dlg.close();location.hash=a.getAttribute('href').slice(1)}});
+  dlg.addEventListener('close',()=>{if(X?.open&&matchMedia('(hover:hover)').matches)term?.focus()});
+  dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')page(dlg.i+1);if(e.key==='ArrowLeft')page(dlg.i-1)});
+  new ResizeObserver(scale).observe($('#bs',dlg))}
+ dlg.ids=ids.filter(i=>BOOK.some(s=>s.id===i));dlg.showModal();page(BOOK.findIndex(s=>s.id===dlg.ids[0]))}
+function page(i){if(i<0||i>=BOOK.length)return;const s=BOOK[i];dlg.i=i;
+ dlg.root.innerHTML=`<style>${BOOKCSS}*{margin:0}section{width:1920px;height:1080px;overflow:hidden;position:relative;transform-origin:0 0;border-radius:18px}h1,h2,h3,p,td,th{overflow-wrap:break-word}h2{margin-bottom:20px}.lead{margin-bottom:32px}.node p{margin-top:4px}.pt h3{margin-bottom:6px}.say{margin-top:32px}table{border-spacing:0}th,td{border-bottom:1px solid #3A4D5C}.cn{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}.fragment{opacity:1}</style>`+s.h;
+ $('#btabs',dlg).innerHTML=dlg.ids.map(k=>{const b=BOOK.find(q=>q.id===k);return`<button data-bk="${k}" class="${k===s.id?'go':''}">${b.t.length>18?b.t.slice(0,17)+'…':b.t}</button>`}).join('');
+ $('#bpg',dlg).textContent=`${s.n}쪽`;$('#btxt',dlg).innerHTML=s.s.map(p=>`<p>${esc(p)}</p>`).join('');scale();$('#bs',dlg).scrollLeft=0;dlg.scrollTop=0}
+function scale(){const b=$('#bs',dlg),e=dlg.root.querySelector('section');if(!e||!b.clientWidth)return;const w=Math.max(b.clientWidth,720),k=w/1920;e.style.transform=`scale(${k})`;const h=$('#bstage',dlg);h.style.width=w+'px';h.style.height=1080*k+'px'}
+
 let cur0='';
 function route(){
  const h=location.hash.slice(1);cur0=h;const m=MISSIONS.find(m=>m.id===h),b=BENCH.find(b=>b.id===h);
