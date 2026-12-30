@@ -13,5 +13,8 @@ else:
     if len(a)<8: sys.exit('8자 이상으로 정해 주세요. 바꾸지 않았습니다.')
     s=os.urandom(16); n=600000; v='{"salt":"%s","iter":%d,"hash":"%s"}'%(s.hex(),n,hashlib.pbkdf2_hmac('sha256',a.encode(),s,n).hex())
 with open(P,'w') as f: f.write(H+'const GATE='+v+';\n')
+import re,time
+i='docs/linux/index.html'; s=open(i).read()
+with open(i,'w') as f: f.write(re.sub(r'gate\.js\?v=\d+','gate.js?v='+str(int(time.time())),s))
 print('저장했습니다. 사이트에 올려야 적용됩니다.' if v!='null' else '비밀번호를 없앴습니다. 사이트에 올려야 적용됩니다.')
 PY
