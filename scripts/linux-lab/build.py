@@ -1,8 +1,8 @@
 # 브라우저 리눅스 실습(docs/linux/)에 쓰는 리눅스 이미지를 만든다. 알파인 공식 저장소에서 필요한 패키지만 받아 묶는다.
 # 실행(임시 폴더에서): mkdir -p alpine web && python3 <볼트>/scripts/linux-lab/build.py <패키지,쉼표로> web <볼트>/scripts/linux-lab/overlay
-#   패키지: linux-virt,mdadm,lsblk,losetup,e2fsprogs,iproute2,ethtool,procps-ng,bash
+#   패키지: linux-lts,mdadm,lsblk,lscpu,dmesg,losetup,sfdisk,e2fsprogs,iproute2,iputils-ping,ethtool,procps-ng,bash,sudo,coreutils,openssh-server,openssh-client-default,openssh-keygen,sysstat,mtr,grep,less
 #   끝나면: web/vmlinuz -> docs/linux/vmlinuz.bin, gunzip -c web/initrd.gz | zstd -19 -> docs/linux/initrd.zst
-#   index.html 의 VER 와 TOTAL(받는 파일 크기 합계)도 고친다. 에뮬레이터는 npm v86 0.5.494, 바이오스는 copy/v86 저장소의 bios/.
+#   그다음 sizes.py 로 크기를 맞추고 app.js 의 VER 를 올린다. 에뮬레이터는 npm v86 0.5.494, 바이오스는 copy/v86 저장소의 bios/.
 import urllib.request,tarfile,io,os,sys,hashlib,re,gzip,stat
 B='https://dl-cdn.alpinelinux.org/alpine/v3.25/'; C='alpine/'
 def get(u):
@@ -48,7 +48,7 @@ def add(t,filt=None):
         data=t.extractfile(m).read() if m.isfile() else (m.linkname.encode() if m.issym() else b'')
         files[n]=((m.mode&0o7777)|(stat.S_IFREG if m.isfile() else stat.S_IFLNK if m.issym() else stat.S_IFDIR),data)
 add(mt)
-MODS='loop raid456 raid1 ext4 crc32c_generic crc32c_intel veth sch_netem dm-mod'.split()
+MODS='scsi_debug sd_mod raid456 raid1 ext4 crc32c_generic crc32c_intel veth sch_netem dm-mod loop ata_piix'.split()
 DROP=re.compile(r'usr/share/(man|doc|locale|info|bash-completion|misc|terminfo/(?!x/xterm-256color|l/linux))|usr/lib/(python|gconv)|etc/ssl|usr/share/apk')
 for n in need:
     p=pk[n]; t=tarfile.open(fileobj=io.BytesIO(get(B+f"{p['r']}/x86/{n}-{p['V']}.apk")),mode='r:gz',ignore_zeros=True)
@@ -61,7 +61,7 @@ for n in need:
         while q:
             x=q.pop()
             if x not in keep: keep.add(x); q+=D[x]
-        add(t,lambda x: (any(x.endswith('/'+k) for k in keep) if re.search(r'\.ko(\.\w+)?$',x) else x.startswith('boot/vmlinuz') or '/modules.' in x))
+        add(t,lambda x: (any(x.endswith('/'+k) for k in keep) if re.search(r'\.ko(\.\w+)?$',x) else x.startswith('boot/vmlinuz') or x.endswith(('modules.dep','modules.builtin'))))
     else: add(t,lambda x: not DROP.search(x))
 k=[n for n in files if n.startswith('boot/vmlinuz')][0]
 with open(WEB+'/vmlinuz','wb') as h: h.write(files[k][1])

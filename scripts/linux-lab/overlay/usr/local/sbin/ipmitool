@@ -1,0 +1,15 @@
+#!/bin/sh
+# 모의 명령: 가상 컴퓨터에는 BMC가 없어 웹 화면이 만든 값을 보여 준다
+[ "$(id -u)" = 0 ] || { echo "Could not open device at /dev/ipmi0 or /dev/ipmi/0 or /dev/ipmidev/0: No such file or directory" >&2; exit 1; }
+L=/run/lab
+case "$*" in
+  "sel list"|"sel elist"|"sel list last"*) [ -s $L/sel ] && cat $L/sel || echo "SEL has no entries";;
+  "sensor"|"sensor list") cat $L/sensor;;
+  "sdr"|"sdr list"|"sdr elist") awk -F'|' '{gsub(/ +$/,"",$1);v=$2+0;u=$3;gsub(/^ +| +$/,"",u);s=$4;gsub(/ /,"",s);printf "%-16s | %-17s | %s\n",$1,(u=="discrete"?"0x01":v" "u),s}' $L/sensor;;
+  "power status"|"chassis power status"|"chassis status") echo "Chassis Power is on";;
+  "chassis identify"|"chassis identify "*) echo "Chassis identify interval: default (15 seconds)"; echo "@@EV identify" >/dev/ttyS1;;
+  "power "*|"chassis power "*) echo "Chassis Power Control: Reset"; echo "@@EV hardreset" >/dev/ttyS1;;
+  "sel clear") echo "Clearing SEL.  Please allow a few seconds to erase."; : >$L/sel;;
+  "") echo "No command provided!"; echo "Commands: sel list | sensor | sdr | power status | chassis identify"; exit 1;;
+  *) echo "Invalid command: $*"; echo "Commands: sel list | sensor | sdr | power status | chassis identify"; exit 1;;
+esac

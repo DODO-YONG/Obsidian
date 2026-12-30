@@ -1,0 +1,12 @@
+#!/bin/sh
+# 기본 조회는 진짜 ethtool, -m/-S/-p 는 모의(가상 네트워크에는 광모듈과 불빛이 없음)
+L=/run/lab
+root(){ [ "$(id -u)" = 0 ] || { echo "netlink error: Operation not permitted" >&2; exit 1; }; }
+dev(){ [ -e "/sys/class/net/$1" ] || { echo "netlink error: No such device" >&2; exit 1; }; }
+case "$1" in
+  -m|--module-info) root; dev "$2"; cat $L/module_$2 2>/dev/null || { echo "netlink error: Operation not supported"; exit 1; };;
+  -S|--statistics) dev "$2"; [ -x $L/stats_$2 ] && $L/stats_$2 || cat $L/stats_$2;;
+  -p|--identify) root; dev "$2"; echo "@@EV blink $2 on" >/dev/ttyS1; trap 'echo "@@EV blink '$2' off" >/dev/ttyS1; exit 130' INT TERM
+     if [ -n "$3" ]; then sleep "$3"; else while :; do sleep 1; done; fi; echo "@@EV blink $2 off" >/dev/ttyS1;;
+  *) exec /usr/sbin/ethtool "$@";;
+esac

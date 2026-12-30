@@ -1,0 +1,3 @@
+#!/bin/sh
+[ "$(id -u)" = 0 ] || { echo "reboot: Operation not permitted" >&2; exit 1; }
+echo "@@EV reboot" >/dev/ttyS1; sleep 5

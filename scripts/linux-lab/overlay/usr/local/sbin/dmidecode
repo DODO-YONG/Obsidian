@@ -1,0 +1,16 @@
+#!/bin/sh
+# 모의 명령: 가상 컴퓨터의 부품 정보 대신 웹 화면이 만든 서버의 부품표를 보여 준다
+[ "$(id -u)" = 0 ] || { echo "# dmidecode 3.7"; echo "/sys/firmware/dmi/tables/smbios_entry_point: Permission denied" >&2; echo "Can't read memory from /dev/mem" >&2; exit 1; }
+L=/run/lab; H='# dmidecode 3.7
+Getting SMBIOS data from sysfs.
+SMBIOS 3.2.0 present.
+'
+case "$*" in
+  "-t memory"|"-t 17"|"--type memory"|"--type 17") echo "$H"; cat $L/dmi_memory;;
+  "-t system"|"-t 1"|"--type system"|"--type 1") echo "$H"; cat $L/dmi_system;;
+  "-s system-serial-number") sed -n 's/.*Serial Number: //p' $L/dmi_system | head -1;;
+  "-s system-product-name") sed -n 's/.*Product Name: //p' $L/dmi_system | head -1;;
+  "-s system-manufacturer") sed -n 's/.*Manufacturer: //p' $L/dmi_system | head -1;;
+  "") echo "$H"; cat $L/dmi_system $L/dmi_memory;;
+  *) echo "dmidecode: 이 실습실에서는 -t memory, -t system, -s system-serial-number 를 쓸 수 있습니다"; exit 1;;
+esac

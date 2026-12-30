@@ -1,0 +1,2 @@
+#!/bin/sh
+cat /run/lab/serial/$(readlink -f /sys/block/$1/device | sed 's#.*/host\([0-9]*\)/.*#\1#') 2>/dev/null || echo unknown

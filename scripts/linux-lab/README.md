@@ -1,0 +1,15 @@
+# DCO 실습실 (docs/linux/)
+브라우저 안에서 켜지는 진짜 리눅스(v86 + 알파인)로 장애 티켓을 푸는 실습. 서버가 없어서 몇 명이 써도 각자 자기 기기에서 돈다.
+
+| 파일 | 하는 일 |
+|---|---|
+| `docs/linux/missions.js` | 리눅스 장애 상황: 설명, 힌트, 판단 문제, 고장을 만드는 스크립트 |
+| `docs/linux/bench.js` | 하드웨어 작업대(PC 조립, 화면이 안 나오는 PC) |
+| `docs/linux/app.js` | 화면과 진행 |
+| `docs/linux/box.js` | 가상 컴퓨터와 통로(ttyS1) |
+| `overlay/` | 리눅스 안에 넣는 파일. `init`, 모의 명령(`ipmitool` 등) |
+
+- **이미지 다시 만들기**: `build.py` 맨 위 설명대로 만든 뒤 `python3 sizes.py`, `app.js`의 `VER`와 `index.html`의 `?v=`를 올린다.
+- **시험**: `cd test && ../../../.venv/bin/python lab.py ../../../docs/linux <저장 폴더> mem,raid,link,slow,first` (전체 풀이), `bench.py`(하드웨어), `dev.py`(패드·폰 화면), `stress.py`(반복해서 켜기), `many.py`(여러 명 동시)
+- **입장 비밀번호**: `set-password.sh` (직접 입력, 해시만 저장), 없애기는 `set-password.sh off`
+- 진짜: dmesg, lsblk, mdadm, df, ip, ping, top, iostat 등. 모의: ipmitool, dmidecode, smartctl, ethtool -m/-S/-p (화면에 표시됨)

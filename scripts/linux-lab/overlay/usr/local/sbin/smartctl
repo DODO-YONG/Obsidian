@@ -1,0 +1,16 @@
+#!/bin/sh
+# 모의 명령: 가상 디스크에는 수명 기록이 없어 웹 화면이 만든 값을 보여 준다
+dev=; opt=
+for a in "$@"; do case "$a" in /dev/*) dev=$a;; -*) opt="$opt $a";; esac; done
+echo "smartctl 7.5 2025-04-30 r5714 [x86_64-linux] (local build)"
+echo "Copyright (C) 2002-25, Bruce Allen, Christian Franke, www.smartmontools.org"; echo
+[ -n "$dev" ] || { echo "ERROR: smartctl requires a device name as the final command-line argument."; echo; echo "예: sudo smartctl -a /dev/sda"; exit 1; }
+[ -b "$dev" ] || { echo "Smartctl open device: $dev failed: No such device"; exit 2; }
+[ "$(id -u)" = 0 ] || { echo "Smartctl open device: $dev failed: Permission denied"; exit 2; }
+n=$(basename "$dev" | sed 's/[0-9]*$//'); f=/run/lab/smart/$n; [ -s $f ] || f=/run/lab/smart/default
+s=$(lab-serial $n)
+case "$opt" in
+  *-H*) sed -n '/START OF READ SMART/,/^$/p' $f;;
+  *-i*) sed -n '1,/^$/p' $f | sed "s/@SN@/$s/";;
+  *) sed "s/@SN@/$s/" $f;;
+esac

@@ -1,0 +1,4 @@
+#!/bin/sh
+[ "$(id -u)" = 0 ] || { echo "shutdown: Operation not permitted" >&2; exit 1; }
+case "$*" in *-r*) e=reboot;; *) e=poweroff;; esac
+echo "@@EV $e" >/dev/ttyS1; sleep 5
