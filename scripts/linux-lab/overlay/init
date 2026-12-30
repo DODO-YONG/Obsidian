@@ -1,0 +1,23 @@
+#!/bin/sh
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/root TERM=xterm-256color LANG=C.UTF-8
+mount -t proc proc /proc; mount -t sysfs sys /sys; mount -t devtmpfs dev /dev 2>/dev/null
+mkdir -p /dev/pts /disk /srv; mount -t devpts devpts /dev/pts
+exec </dev/ttyS0 >/dev/ttyS0 2>&1
+stty -echo
+echo 3 > /proc/sys/kernel/printk
+hostname server01; ip link set lo up
+modprobe loop max_loop=4; modprobe raid456; modprobe ext4
+mount -t tmpfs -o size=160m tmpfs /disk
+for i in 0 1 2 3; do truncate -s 32M /disk/d$i; losetup /dev/loop$i /disk/d$i; done
+mdadm --create /dev/md0 --run --level=5 --raid-devices=3 /dev/loop0 /dev/loop1 /dev/loop2 >/dev/null 2>&1
+mkfs.ext4 -q /dev/md0; mount -t ext4 /dev/md0 /srv
+echo "이 문장이 보이면 데이터가 무사한 것입니다." > /srv/memo.txt
+ip link add eth0 type veth peer name sw0; ip netns add switch; ip link set sw0 netns switch
+ip addr add 10.20.12.47/24 dev eth0; ip link set eth0 up
+ip netns exec switch ip addr add 10.20.12.1/24 dev sw0; ip netns exec switch ip link set sw0 up
+for i in 1 2 3 4 5 6 7 8 9 10; do grep -q recovery /proc/mdstat || break; sleep 1; done
+echo LABREADY
+read -t 5 COLS ROWS
+stty sane; stty cols ${COLS:-80} rows ${ROWS:-24}
+cd /root
+while :; do setsid -c /bin/bash --login -i; echo; done
