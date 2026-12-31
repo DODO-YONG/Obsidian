@@ -130,9 +130,11 @@ class Lab{
  last(h){const e=$('#last');if(e){e.innerHTML=h;Gloss.deco(e,true);e.hidden=!h;if(h)scrollCard('#last')}}
  say(tone,t){const p=$('#say');if(!p)return;p.className='fb '+tone;p.innerHTML=`<b class="k">${{bad:'잠깐 생각해 보세요',good:'좋습니다',info:'알아 두기'}[tone]}</b>${t}`;Gloss.deco(p);p.hidden=false;if(tone!=='good')this.last('');if(tone==='bad')this.miss++;p.scrollIntoView({block:'nearest',behavior:'smooth'})}
  done(){this.st.done=true;this.ep=(this.ep||0)+1;const p=$('#say');if(p)p.hidden=true;this.sel=null;this.draw();card();scrollCard('.found')}
+ // 마지막 단계를 푸는 순간 저장한다. “전체 흐름 정리하기”를 누르지 않고 나가도 해결로 남는다
+ finished(){return !this.step||this.idx===this.m.steps.length-1&&this.st.done}
+ save(){const d=mem.get('done',{});d[this.m.id]={h:this.hints,m:this.miss,solo:this.solo||d[this.m.id]?.solo};mem.set('done',d)}
  next(){
   this.idx++;this.st=this.fresh();this.sel=null;const p=$('#say');if(p)p.hidden=true;
-  if(!this.step){const d=mem.get('done',{});d[this.m.id]={h:this.hints,m:this.miss,solo:this.solo||d[this.m.id]?.solo};mem.set('done',d)}
   const s=this.step;card();this.draw();scrollCard();
   if(s?.type==='cmd'&&!s.fresh){const c=[...this.hist].reverse().find(c=>c.ep===(this.ep||0)&&s.ok(c));if(c)this.see(c,true)}
  }
@@ -176,7 +178,7 @@ function server(x){
 // ---------- 단계 카드 ----------
 function card(){
  const act=b=>`<div class="row act">${Ref.btn()}${b}</div>`;
- const x=X,el=$('#card'),m=x.m,s=x.step,st=x.st;Ref.sync();
+ const x=X,el=$('#card'),m=x.m,s=x.step,st=x.st;if(x.finished())x.save();Ref.sync();
  $('#dots').innerHTML=m.steps.map((_,i)=>`<i class="${i<x.idx?'d':i===x.idx?'n':''}"></i>`).join('');
  $('#cnt').textContent=s?`${x.idx+1} / ${m.steps.length}단계`:'완료';
  Gloss.hide();if(!s){el.innerHTML=summary(x);Gloss.deco(el);return}
@@ -200,7 +202,7 @@ function card(){
    if(st.done)h+=`<div class="fb good" style="margin-top:12px"><b class="k">맞습니다</b>${s.q.o.find(o=>o[1])[2].replace(/^맞습니다\.\s*/,'')}</div>`;
    else if(w!==undefined)h+=`<div class="fb bad" style="margin-top:12px"><b class="k">다시 생각해 보세요</b>${s.q.o[w][2]}</div>`;
    h+='</div>'}
-  if(st.done)h+=`<div class="sec stack"><p><b>${x.idx<m.steps.length-1?'그래서 다음은':'마무리'}</b> ${s.end}</p></div>`;
+  if(st.done)h+=`<div class="sec stack"><p><b>${x.idx<m.steps.length-1?'그래서 다음은':'마무리'}</b> ${s.end}</p>${x.finished()?'<p class="ok">✓ 해결로 저장했습니다.</p>':''}</div>`;
   h+='</div>'+act(st.done?`<button class="go" data-next="1">${x.idx<m.steps.length-1?'다음 단계로':'전체 흐름 정리하기'}</button>`:'');
  }
  el.innerHTML=h;const u=Gloss.deco(el),a=$('.act',el);a?a.insertAdjacentHTML('beforebegin',Gloss.list(u)):el.insertAdjacentHTML('beforeend',Gloss.list(u));
@@ -249,7 +251,7 @@ app.addEventListener('click',e=>{
 });
 app.addEventListener('input',e=>{if(e.target.id==='note'&&X?.m)mem.set('note.'+X.m.id,e.target.value)});
 let cur0='';
-const leave=()=>!X?.m||!X.idx||!X.step||confirm('지금 나가면 이 실습은 처음부터 다시 시작합니다. 나갈까요?');
+const leave=()=>!X?.m||!X.idx||X.finished()||confirm('지금 나가면 이 실습은 처음부터 다시 시작합니다. 나갈까요?');
 function route(){
  const h=location.hash.slice(1);cur0=h;const m=MISSIONS.find(m=>m.id===h),b=BENCH.find(b=>b.id===h);
  if(X?.stop)X.stop();X=null;box?.off();app.innerHTML='';root.classList.remove('split');Gloss.hide();Ref.reset();

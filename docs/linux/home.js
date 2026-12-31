@@ -17,7 +17,7 @@ const RACKSAY={'①':'부품이 잘 붙어 있는지','②':'저장이 안 되�
 function home(){
  X=null;box?.off();document.title='DCO 실습실';
  const d=mem.get('done',{}),dv=mem.get('dev',null),T=MISSIONS.filter(m=>!m.hide),all=[...BENCH,...T],n=all.filter(x=>d[x.id]).length,next=all.find(x=>!d[x.id]),isB=next&&BENCH.includes(next);
- const stat=id=>d[id]?`<span class="ok">✓ ${d[id].solo?'설명 없이 해결':'해결'}</span>`:'',cls=id=>(d[id]?' fin':'')+(next?.id===id?' next':'');
+ const stat=id=>d[id]?`<span class="ok">✓ ${d[id].solo?'설명 없이 해결':'해결'}${id==='build'&&d.first?', 리눅스 확인까지':''}</span>`:'',cls=id=>(d[id]?' fin':'')+(next?.id===id?' next':'');
  const lamps=(l,t)=>`<div><span>${t}</span><span class="lamps">${l.map(x=>`<i class="${d[x.id]?'on':next===x?'now':''}"></i>`).join('')}</span><b>${l.filter(x=>d[x.id]).length}/${l.length}</b></div>`;
  const racks=[...new Set(T.map(m=>m.cli))].map(c=>[c,T.filter(m=>m.cli===c)]);
  app.innerHTML=`<div class="hero"><div class="intro"><h1>DCO 실습실</h1>
