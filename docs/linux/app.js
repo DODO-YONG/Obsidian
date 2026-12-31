@@ -225,6 +225,7 @@ function home(){
  <p class="soft sm" style="margin-top:10px">실습 글에서 점선이 그어진 <span class="w" data-w="${WORDS.findIndex(w=>w[1]==='ticket'||w[0]==='ticket')}">단어(word)</span>에 커서를 올리면 뜻이 나옵니다. 패드와 폰에서는 누르세요.</p>
  <section class="track"><h2>하드웨어</h2><p class="soft">전원을 누르고 리눅스가 켜지기 전까지입니다. 면접에서 가장 자주 묻는 부분입니다.</p><div class="list">${BENCH.map(b=>it(b.id,b.tag,b.name,'',b.desc)).join('')}</div></section>
  <section class="track"><h2>리눅스 장애 티켓</h2><p class="soft">DCO 필수 CLI ①~④를 상황 속에서 씁니다. 처음 시작할 때 한 번만 약 ${Math.round(Object.values(FILES).reduce((a,b)=>a+b,0)/1048576)}MB를 받습니다.</p><div class="list">${MISSIONS.filter(m=>!m.hide).map(m=>it(m.id,m.cli+' · '+m.tag,m.name,m.cmds,m.ticket.text.split('. ')[0]+'.')).join('')}</div></section>
+ <section class="track"><h2>HW 자료와 같이 보기</h2><p class="soft">자료를 읽은 다음 바로 해 볼 실습입니다. 실습 안에서도 자료의 어디를 볼지 알려 줍니다.</p><div class="map">${HWMAP.map(([n,t,k,l])=>`<div>${hwA(k,n+'번 '+t)}</div><div class="row">${l.map((i,j)=>{const b=BENCH.find(b=>b.id===i)||MISSIONS.find(m=>m.id===i);return`<button data-go="${i}" class="${d[i]?'fin':''}">${n===9?j+1+'. ':''}${b.name}</button>`}).join('')}</div>`).join('')}</div></section>
  <section class="track"><details><summary>내 기기에서 되는지 알려 주기</summary><div class="stack"><p class="soft">리눅스 티켓을 하나 시작한 뒤, 아래 내용을 복사해 알려 준 사람에게 보내 주세요. 자동으로 보내는 것은 없습니다.</p><pre id="dev">${esc(report(dv))}</pre><div><button data-copy="1">복사하기</button></div></div></details></section>
  <footer>사용한 공개 프로그램: <a href="https://alpinelinux.org">Alpine Linux 3.25</a>(리눅스 커널 7.3.11, GPL-2.0, <a href="https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.25-stable">소스</a>), <a href="https://github.com/copy/v86">v86</a>(BSD-2-Clause), <a href="https://github.com/xtermjs/xterm.js">xterm.js</a>(MIT), <a href="https://www.seabios.org">SeaBIOS</a>(LGPL-3.0). 제조사 이름과 시리얼 번호는 연습용으로 지은 것이고, 작업 순서는 일반적인 흐름이며 특정 회사의 내부 절차가 아닙니다.</footer>`;
 }
@@ -235,7 +236,7 @@ function lab(m,solo){
  document.title=m.name;const t=m.ticket;X=new Lab(m,solo);
  app.innerHTML=`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>${m.name}</h1><span class="soft" id="cnt"></span></div><div class="lab run"><div class="stack">
  ${t?`<div class="ticket"><div class="hd"><span>Ticket <b>${t.no}</b></span><span>Requester <b>${t.from}</b></span><span>Severity <b>${{높음:'High',보통:'Medium'}[t.sev]||t.sev}</b></span><span>Location <b>${t.where}</b></span></div><p style="margin-top:8px">${t.text}</p>${t.sheet?`<dl>${t.sheet.map(s=>`<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl>`:''}</div>`:''}
- <p class="soft sm note">${m.note||''}</p><div class="dots" id="dots"></div><div class="card" id="card"></div></div>
+ <p class="soft sm note">${m.note||''}</p>${hwRefs(m.id)}<div class="dots" id="dots"></div><div class="card" id="card"></div></div>
  <div class="right"><div class="screen" id="screen"><div class="cover" id="cover"><button class="go" id="cbtn">서버 콘솔 열기</button><p class="soft" id="cmsg">${files?'바로 켜집니다.':'처음 한 번만 리눅스를 받습니다. 와이파이를 권합니다. 받는 동안 설명을 먼저 읽어 보세요.'}</p><div class="bar" id="cbar" hidden><i></i></div></div></div>
  <div class="keys" id="keys" aria-label="화면 키"><button data-k="&#9;">Tab</button><button data-k="&#27;[A">↑</button><button data-k="&#27;[B">↓</button><button data-k="&#27;[D">←</button><button data-k="&#27;[C">→</button><button data-k="|">|</button><button data-k="/">/</button><button data-k="-">-</button><button data-k="&#3;">Ctrl+C</button><button data-k="q">q</button><button data-k="&#12;">지우기</button><button data-k="&#13;">Enter</button></div>
  <div id="under"><div class="fb last" id="last" hidden></div><div class="fb" id="say" hidden></div><div id="srv"></div></div></div></div>`;layout();
@@ -290,12 +291,17 @@ function route(){
 addEventListener('hashchange',route);
 
 // ---------- 입장 비밀번호 ----------
+const by=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const pbk=async(pw,salt)=>hx(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:by(salt),iterations:GATE.iter},await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']),256));
+// HW 자료 주소는 비밀번호로 잠겨 있다(gate.js의 doc). 맞는 비밀번호에서 만든 열쇠가 있을 때만 풀린다
+async function openDoc(){const d=GATE?.doc,k=mem.get('gatekey');if(!d||!k)return;
+ try{const key=await crypto.subtle.importKey('raw',by(k),'AES-GCM',false,['decrypt']),o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:by(d.iv)},key,by(d.data))));
+  HWDOC.url=o.url;for(const[i,b]of Object.entries(o.s))if(HWDOC.s[i])HWDOC.s[i][2]=b}catch(e){}}
 async function gate(){
- if(!GATE||mem.get('gate')===GATE.hash)return route();
+ if(!GATE||mem.get('gate')===GATE.hash){await openDoc();return route()}
  app.innerHTML=`<h1>DCO 실습실</h1><form id="gf" class="stack" style="max-width:360px;margin-top:20px"><label for="pw">비밀번호를 입력하세요</label><input id="pw" type="password" autocomplete="current-password" autofocus><button class="go">들어가기</button><p id="gm" class="soft" role="status"></p></form>`;
  $('#gf').onsubmit=async e=>{e.preventDefault();$('#gm').textContent='확인하는 중입니다';
-  const by=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),k=await crypto.subtle.importKey('raw',new TextEncoder().encode($('#pw').value),'PBKDF2',false,['deriveBits']);
-  const r=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:by(GATE.salt),iterations:GATE.iter},k,256),hx=[...new Uint8Array(r)].map(x=>x.toString(16).padStart(2,'0')).join('');
-  if(hx===GATE.hash){mem.set('gate',hx);route()}else{$('#gm').textContent='비밀번호가 다릅니다.';$('#pw').select()}};
+  const pw=$('#pw').value,h=await pbk(pw,GATE.salt);
+  if(h===GATE.hash){mem.set('gate',h);if(GATE.doc){mem.set('gatekey',await pbk(pw,GATE.doc.salt));await openDoc()}route()}else{$('#gm').textContent='비밀번호가 다릅니다.';$('#pw').select()}};
 }
 gate();

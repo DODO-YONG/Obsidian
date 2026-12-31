@@ -14,17 +14,18 @@ with sync_playwright() as p:
     put('strap','board'); print('띠를 보드에:',say()); bump(g,'case'); put('cpu','cpu'); put('cooler','cpu'); print('쿨러 먼저:',say()); put('paste','cpu'); put('cooler','cpu'); put('ram1','A1'); print('A1:',say()); bump(g,'A2'); put('ram2','B2'); g.screenshot(path=O+'/b1.png')
     put('ssd','m2'); put('mount','board'); put('psu','psu'); put('p24','p24'); put('gpu','pcie'); put('mon','gport'); bump(g,'power'); print('보조전원 빠짐:',say()); g.screenshot(path=O+'/b2.png'); bump(g,'power'); put('p8','p8'); print(say()); bump(g,'power')
     g.wait_for_selector('[data-go=first]',timeout=30000); time.sleep(.3); g.screenshot(path=O+'/b3.png'); print('조립 끝:',say()); g.click('[data-go=first]'); g.wait_for_selector('#cbtn',state='attached'); print('이어짐:',g.inner_text('h1'),errs)
-    for f in ['loose','s1','s2','A2','B2','p8','gpu','mon','psu','cooler']:
+    for f in ['loose','s1','s2','A2','B2','p8','gpu','mon','psu','cmos']:
         g.goto('about:blank'); g.goto(f'{u}?fault={f}#noboot'); tests=0
         P=lambda:bump(g,'power')
         def do(k,a): 
             bump(g,k)
             if not g.locator(f'[data-do="{a}"]').count(): bump(g,k)
             g.click(f'[data-do="{a}"]')
+            if g.locator('[data-safe]').count(): g.click('[data-safe]'); assert '손목띠를 찼습니다' in say()
         def left(): return g.evaluate("[...document.querySelectorAll('.sus span:not(.no)')].map(e=>e.textContent)")
         P(); r=g.evaluate('X.s.tests.at(-1).r'); P()
         if f=='s1': g.screenshot(path=O+'/n0.png')
-        seq={'CPU':[('p8','re')],'VGA':[('pcie','re')],'NOSIG':[('gport','re')],'LOOP':[('psu','sw')],'HOT':[('cpu','co')],'DRAM':[('A2','re'),('A2','out'),('B2','out'),None]}[r]
+        seq={'CPU':[('p8','re')],'VGA':[('pcie','re')],'NOSIG':[('gport','re')],'LOOP':[('cmos','clr'),('psu','sw')],'DRAM':[('A2','re'),('A2','out'),('B2','out'),None]}[r]
         for a in seq:
             if a is None: break
             do(*a); P(); r2=g.evaluate('X.s.tests.at(-1).r')
@@ -49,6 +50,12 @@ with sync_playwright() as p:
         if f=='s1': g.screenshot(path=O+'/n1.png')
         g.click(f'button:text-is("{nm}")'); time.sleep(.2); ok='증명했습니다' in g.inner_text('h1')
         print(f, '첫 증상',r,'시험',g.evaluate('X.s.tests.length'),'남은',L,'증명' if ok else 'X 실패: '+say(),'| 틀린 지목:',w[:80])
+    # 전원장치와 BIOS 설정을 한꺼번에 바꿔도 되돌려서 가려낼 수 있어야 한다
+    for f in ['psu','cmos']:
+        g.goto('about:blank'); g.goto(f'{u}?fault={f}#noboot'); P=lambda:bump(g,'power')
+        P(); P(); do('cmos','clr'); do('psu','sw'); P(); g.click('[data-tip]'); assert '되돌려' in say(),say(); two=left(); P(); do('psu','old'); P(); r=g.evaluate('X.s.tests.at(-1).r')
+        if r!='OK': P(); do('psu','sw'); P()
+        print('한꺼번에 바꾼 뒤',f,two,'→',left())
     # 켜졌다가 꺼지는 PC
     for f in ['short','fan','paste','dust','psu','ram','gpu']:
         g.goto('about:blank'); g.goto(f'{u}?fault={f}#loop'); P=lambda:bump(g,'power')
@@ -56,6 +63,7 @@ with sync_playwright() as p:
             bump(g,k)
             if not g.locator(f'[data-do="{a}"]').count(): bump(g,k)
             g.click(f'[data-do="{a}"]')
+            if g.locator('[data-safe]').count(): g.click('[data-safe]'); assert '손목띠를 찼습니다' in say()
         left=lambda: g.evaluate("[...document.querySelectorAll('.sus span:not(.no)')].map(e=>e.textContent)")
         P(); r=g.evaluate('X.s.tests.at(-1).r'); P(); 
         for k,a in {'FAST':[('board','short')],'NOFAN':[('cpu','fan')],'HOT':[('cpu','paste')],'SLOW':[('case','clean')],'LOOP':[('psu','newpsu'),('A2','ramnew'),('pcie','gnew')]}[r]:

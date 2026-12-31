@@ -253,7 +253,7 @@ mkfs.ext4 -q /dev/md0; mount /dev/md0 /srv; echo "고객 주문 기록 1,204건"
   know:{t:'sdc는 실물 어디에도 적혀 있지 않습니다',b:'<code>sda</code>, <code>sdb</code>는 리눅스가 <b>켤 때 찾은 순서대로</b> 붙이는 이름입니다. 출석 번호와 같아서, 다시 켜면 바뀔 수 있습니다. 칸의 위치와도 상관이 없습니다. 세 번째 칸이 sdc라는 보장이 없습니다.<br><br><b>시리얼 번호</b>는 디스크마다 하나뿐이고, 디스크 라벨에도 인쇄되어 있습니다. 그래서 화면의 번호와 실물 라벨을 맞춰 볼 수 있습니다.<br><br>다만 라벨은 디스크 <b>몸통</b>에 있어, 꽂힌 채로는 안 보이는 서버가 많습니다. 그럴 때는 앞면에 붙여 둔 스티커, 칸 번호 기록, 위치 표시등을 켜는 도구로 칸을 먼저 확인합니다. <b>라벨을 보려고 멀쩡한 디스크를 뽑아 보면 안 됩니다.</b>'},
   hint:['연결된 디스크 목록을 보는 명령에, 보고 싶은 칸을 고르는 -o 옵션을 붙입니다.','lsblk -o 뒤에 NAME,SIZE,MODEL,SERIAL을 띄어쓰기 없이 적습니다.'],
   cmd:'lsblk -o NAME,SIZE,MODEL,SERIAL',parts:[['lsblk','디스크 목록 (list block devices)'],['-o','보여 줄 칸(output)을 고른다'],['NAME,SIZE,MODEL,SERIAL','이름, 크기, 모델, 시리얼. 쉼표 뒤에 띄어쓰기 없음']],
-  ok:c=>/sdc/.test(c.out)&&/6000/.test(c.out)&&/lsblk|smartctl/.test(c.cmd),
+  fresh:1,ok:c=>/6000/.test(c.out)&&(/lsblk/.test(c.cmd)&&/sdc/.test(c.out)||/smartctl/.test(c.cmd)&&/\bsdc\b/.test(c.cmd)),
   read:[[/sdc .*6000|Serial Number:\s+6000/,'<b>sdc의 시리얼 번호는 6000</b>입니다. 이 번호를 티켓에 적고 서버 앞으로 갑니다.'],[/└─md0.*/,'이 디스크 위에 md0(RAID)이 올라가 있다는 표시입니다.']],
   q:{t:'어떤 디스크를 뽑아야 하나요?',o:[
    ['라벨의 시리얼 번호가 6000인 디스크',1,'맞습니다. 화면, 티켓, 라벨의 번호 <b>세 개가 같을 때만</b> 뽑습니다.'],
@@ -330,8 +330,8 @@ mkfs.ext4 -q /dev/md0; mount /dev/md0 /srv; echo "고객 주문 기록 1,204건"
  ticket:{no:'T-1072',from:'자동 감시',sev:'높음',where:'C03 랙, 9번 칸',text:'server01이 10분 전부터 응답하지 않습니다. SSH도 ping도 되지 않습니다. 원격 관리 콘솔(BMC)로는 화면이 보입니다. 원인을 찾아 복구해 주세요.',sheet:[['시리얼 번호','SRV-9C4T22'],['서버 IP','10.20.12.47'],['게이트웨이','10.20.12.1'],['연결','eth0, 광케이블로 랙 위 스위치에 연결']]},
  note:'지금 보는 터미널은 SSH가 아니라 원격 관리 콘솔(BMC)로 들어온 화면입니다. 그래서 네트워크가 끊겨도 쓸 수 있습니다.',
  mem:256,view:'rear',
- hw:()=>({power:true,sn:'SRV-9C4T22',dimm:{},bays:[{sn:'2000',dev:'sda'}],ports:[{n:'eth3',lab:'포트 1',link:true},{n:'eth2',lab:'포트 2',link:false,empty:true},{n:'eth0',lab:'포트 3',link:false},{n:'eth1',lab:'포트 4',link:false,empty:true}]}),
- setup:h=>[DISKS(1),NET,DMI(h.sn,{A1:'1',A2:'2',B1:'3',B2:'4'}),SENSOR,SMART('default'),SERIALS,MODULE('-33.98','0.0004',1),`printf '#!/bin/sh\\nprintf "NIC statistics:\\\\n     rx_packets: 0\\\\n     tx_packets: 0\\\\n     rx_crc_errors: 0\\\\n     rx_errors: 0\\\\n"\\n' > /run/lab/stats_eth0; chmod +x /run/lab/stats_eth0`,`ip netns exec tor ip link set sw0 down; sleep 0.3`].join('\n'),
+ hw:()=>({power:true,sn:'SRV-9C4T22',dimm:{},bays:[{sn:'2000',dev:'sda'}],ports:[{n:'bmc',lab:'포트 1',link:true},{n:'eth2',lab:'포트 2',link:false,empty:true},{n:'eth0',lab:'포트 3',link:false},{n:'eth1',lab:'포트 4',link:false,empty:true}]}),
+ setup:h=>[DISKS(1),NET,DMI(h.sn,{A1:'1',A2:'2',B1:'3',B2:'4'}),SENSOR,SMART('default'),SERIALS,MODULE('-33.98','0.0004',1),`printf '#!/bin/sh\\nprintf "NIC statistics:\\\\n     rx_packets: 0\\\\n     tx_packets: 0\\\\n     rx_crc_errors: 0\\\\n     rx_errors: 0\\\\n"\\n' > /run/lab/stats_eth0; chmod +x /run/lab/stats_eth0`,`ip netns exec tor ip link set sw0 down; ip link add eth1 type veth peer name eth2; sleep 0.3`].join('\n'),
  steps:[
  {id:'ping',type:'cmd',t:'정말 통신이 안 되는지, 서버 쪽에서도 확인하세요',
   why:'티켓에는 “밖에서 서버가 안 보인다”고 되어 있습니다. <b>서버 안에서 밖을 봐도 안 되는지</b> 확인하면 문제가 어디쯤인지 좁힐 수 있습니다.',
@@ -351,7 +351,7 @@ mkfs.ext4 -q /dev/md0; mount /dev/md0 /srv; echo "고객 주문 기록 1,204건"
   hint:['주소(address)를 보는 ip 명령입니다. 한 글자로 줄여 쓸 수 있습니다.','ip a 입니다. eth0 부분을 보세요.'],
   cmd:'ip a',parts:[['ip','네트워크를 보고 바꾸는 명령'],['a','address를 줄인 것. 주소와 상태를 보여 준다']],
   ok:c=>/\bip\b/.test(c.cmd)&&has(c,/NO-CARRIER/),
-  read:[[/eth0\S*: <[^>]*>/,'<b>NO-CARRIER</b>가 핵심입니다. 선에서 아무 신호도 들어오지 않는다는 뜻입니다. 맨 뒤의 UP은 “포트를 켜 두었다”는 설정일 뿐입니다.'],[/state DOWN/,'실제로는 연결이 끊긴 상태입니다. 설정은 UP인데 상태는 DOWN인 것이 단서입니다.'],[/inet 10\.20\.12\.47\/24/,'IP 주소는 <b>정상으로 들어 있습니다.</b> 설정 문제는 아닙니다.'],[/link\/ether \S+/,'이 포트의 MAC 주소입니다.']],
+  read:[[/eth0\S*: <[^>]*>/,'<b>NO-CARRIER</b>가 핵심입니다. 선에서 아무 신호도 들어오지 않는다는 뜻입니다. 맨 뒤의 UP은 “포트를 켜 두었다”는 설정일 뿐입니다.'],[/state DOWN/,'실제로는 연결이 끊긴 상태입니다. 설정은 UP인데 상태는 DOWN인 것이 단서입니다.'],[/inet 10\.20\.12\.47\/24/,'IP 주소는 <b>정상으로 들어 있습니다.</b> 설정 문제는 아닙니다.'],[/link\/ether \S+/,'이 포트의 MAC 주소입니다.'],[/eth1\S*: <[^>]*>/,'eth1과 eth2는 쓰지 않아 꺼 둔 포트입니다. UP이 없는 것이 다릅니다.']],
   q:{t:'주소는 있는데 NO-CARRIER입니다. 어느 쪽 문제일까요?',o:[
    ['1계층 물리 문제. 케이블, 광모듈, 상대 스위치 포트를 봐야 한다',1,'맞습니다. 주소를 아무리 고쳐도 선에서 신호가 안 들어오면 소용이 없습니다.'],
    ['3계층 문제. IP 주소를 다시 설정해야 한다',0,'inet 줄을 보면 티켓과 같은 주소가 들어 있습니다. 정상인 것을 고치면 문제가 하나 더 생깁니다.'],
@@ -376,7 +376,7 @@ mkfs.ext4 -q /dev/md0; mount /dev/md0 /srv; echo "고객 주문 기록 1,204건"
    ['커넥터의 먼지나 덜 꽂힘, 케이블, 상대 광모듈과 포트, 또는 내 광모듈의 받는 부분',1,'맞습니다. 빛이 오는 길에서 막혔거나, 내 광모듈이 빛을 못 읽는 것입니다. 광모듈은 보내는 부분과 받는 부분이 따로라서, 보내는 쪽이 정상이어도 받는 쪽은 고장일 수 있습니다. 이 가운데 <b>가장 쉬운 것부터</b> 확인합니다.'],
    ['내 광모듈의 보내는 부분이 고장 나서 빛을 못 내고 있다',0,'그랬다면 Tx(output power)가 낮아야 합니다. 지금 Tx는 정상입니다.'],
    ['리눅스 드라이버를 다시 설치해야 한다',0,'드라이버가 광모듈의 값을 잘 읽어 오고 있습니다. 빛이 안 들어오는 것은 소프트웨어로 고칠 수 없습니다.']]},
-  end:'현장으로 가야 합니다. 그런데 서버 뒤에는 포트가 네 개 있고, 어느 것이 eth0인지 적혀 있지 않습니다.'},
+  end:'현장으로 가야 합니다. 그런데 서버 뒤에는 포트가 네 개 있고, 어느 것이 eth0인지 적혀 있지 않습니다. eth1과 eth2는 쓰지 않아 꺼 둔 포트이고, 하나는 지금 이 화면을 보여 주는 BMC 전용 포트입니다.'},
  {id:'blink',type:'act',t:'eth0의 불빛을 깜빡이게 해서, 실물 포트를 찾으세요',
   why:'잘못된 선을 뽑으면 멀쩡한 연결이 끊깁니다. 디스크의 시리얼 번호처럼, 포트도 <b>확실하게 확인하고</b> 만집니다.',
   know:{t:'포트 불빛으로 찾기',b:'<code>ethtool -p</code>는 그 포트의 불빛을 깜빡이게 합니다. 여러 사람 가운데 “이름 불리면 손 드세요” 하는 것과 같습니다.<br><br>이 명령은 멈추라고 할 때까지 계속 깜빡입니다. 그동안 터미널은 멈춘 것처럼 보이는데 정상입니다. 다 찾았으면 <b>Ctrl+C</b>로 끕니다.'},
@@ -417,9 +417,9 @@ mkfs.ext4 -q /dev/md0; mount /dev/md0 /srv; echo "고객 주문 기록 1,204건"
   if(p==='power')return x.say('bad','선 문제는 서버를 끄지 않고 고칠 수 있습니다. 끄면 원인을 볼 화면도 사라집니다.');
   if(p.startsWith('port:')){const t=h.ports[+p.slice(5)];
    if(s==='blink'){if(!x.blink)return x.say('info','아직 깜빡이는 포트가 없습니다. 짐작으로 고르지 말고, 터미널에서 불빛을 깜빡이게 하는 명령을 먼저 치세요.');
-    if(t.n!=='eth0')return x.say('bad',`${t.lab}은 깜빡이지 않습니다. ${t.link?'지금 잘 쓰고 있는 다른 연결입니다. 뽑으면 새 장애가 생깁니다.':'비어 있는 포트입니다.'}`);
+    if(t.n!=='eth0')return x.say('bad',`${t.lab}은 깜빡이지 않습니다. ${t.link?'지금 이 화면이 들어오는 <b>BMC 전용 포트</b>입니다. 뽑으면 원격 화면까지 끊깁니다. 네트워크 포트와 모양이 같아 헷갈리기 쉽습니다.':'비어 있는 포트입니다.'}`);
     x.found=true;x.draw();return x.done()}
-   if(t.n!=='eth0')return x.say('bad',`${t.lab}은 eth0이 아닙니다. ${t.link?'잘 되고 있는 연결을 건드리면 새 장애가 됩니다.':'비어 있는 포트입니다.'}`);
+   if(t.n!=='eth0')return x.say('bad',`${t.lab}은 eth0이 아닙니다. ${t.link?'BMC 전용 포트라 뽑으면 원격 화면이 끊깁니다.':'비어 있는 포트입니다.'}`);
    if(s!=='fix')return x.say('info',x.idx<x.at('fix')?'아직 만질 때가 아닙니다. 지금 할 일은 “'+x.step.t+'”입니다.':'이미 고친 포트입니다.');
    const no={cable:'케이블을 새로 까는 데는 시간이 걸리고, 다른 선까지 건드리게 됩니다. 먼저 닦고 다시 꽂아 본 뒤에 해도 늦지 않습니다.',sfp:'광모듈의 받는 부분이 고장일 수도 있어 나중에는 바꿔 볼 수 있습니다. 하지만 그 전에 돈이 안 드는 더 쉬운 방법이 남아 있습니다.',nic:'네트워크 카드를 바꾸려면 서버를 꺼야 합니다. 그런데 카드가 고장이라는 근거가 없습니다.'}[a];
    if(no)return x.say('bad',no);
@@ -430,7 +430,7 @@ mkfs.ext4 -q /dev/md0; mount /dev/md0 /srv; echo "고객 주문 기록 1,204건"
  follow:[['ping이 안 되면 무조건 선 문제인가요?','아닙니다. 선이 정상이면 IP 주소, 게이트웨이 설정, 상대 서버 전원, 방화벽을 차례로 봅니다. ping만 막아 둔 곳도 많아서 다른 방법으로도 확인합니다.'],
   ['같은 스위치의 서버가 한꺼번에 끊기면요?','서버 한 대의 문제가 아닙니다. 스위치나 스위치의 전원, 위쪽 연결을 의심하고 <b>영향 범위를 먼저 알립니다.</b> 서버를 하나씩 보지 않습니다.'],
   ['싱글모드와 멀티모드는 무엇이 다른가요?','싱글모드는 빛의 길이 가늘어 먼 거리, 멀티모드는 굵어서 짧은 거리에 씁니다. 케이블과 광모듈의 종류가 서로 맞아야 합니다.']],
- real:'ping, ip, ethtool의 링크 상태는 진짜이고, 광모듈의 빛 세기와 포트 불빛은 모의입니다. 포트 이름 뒤의 @if2는 가상 포트라서 붙는 표시로, 실제 서버에는 없습니다.'},
+ real:'ping, ip, ethtool의 링크 상태는 진짜이고, 광모듈의 빛 세기와 포트 불빛은 모의입니다. 포트 이름 뒤의 @if2, @eth1 같은 글자는 가상 포트라서 붙는 표시로, 실제 서버에는 없습니다.'},
 
 // =====================================================================
 {id:'slow',cli:'④ 부하',name:'서버가 느려졌습니다',tag:'원인 가려내기',cmds:'uptime, top, iostat',

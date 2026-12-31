@@ -131,6 +131,31 @@ ol.flow li{margin-bottom:8px}
 .rdisk .b{font-style:normal;font-weight:700;font-size:18px;border-radius:5px;padding:7px 0;background:#2C5F93}
 .rdisk .c{background:#2F7A58}.rdisk .p{background:#8A6A1E}
 .rdisk.gone{border-style:dashed;border-color:var(--bad)}.rdisk.gone .b{opacity:.18}
+/* 전원·부팅 단계·부품 고르기 */
+.stg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.stg span{background:#1F2F3E;border-radius:6px;padding:7px 4px;text-align:center;font-size:15px;color:var(--soft)}
+.stg .d{background:#20402F;color:var(--good)}.stg .n{background:#40351B;color:var(--amber)}.stg .x{background:#4A2A22;color:#FFB59F;font-weight:700}
+.con,.bio{min-height:252px;font:15px/1.6 'IBM Plex Mono','IBM Plex Sans KR',monospace}
+.bio{background:#12306B;border-radius:8px;padding:12px 14px;color:#EAF0FF}
+.bio .parts{grid-template-columns:90px 1fr;gap:2px 14px;margin-top:6px;font-size:15px}
+.bo{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;border-top:1px solid #3B5AA0}
+.ponly{display:none}
+.bio button{flex:none;white-space:nowrap;font-size:15px;min-height:38px;padding:5px 12px;background:#1C418C;border-color:#5C7CC4}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.shelf button{background:#121A22;border-width:2px;padding:12px}
+.shelf .o{border-color:var(--good);opacity:1}.shelf .x{border-color:var(--bad)}
+.spec{display:flex;flex-direction:column;padding:10px 14px;font-weight:500}
+.spec b{font-size:18px}.spec i{font-style:normal;font-size:13.5px;color:#5A6672}
+div>.spec{display:inline-flex;min-width:220px}.shelf .spec{display:flex;min-width:0}
+/* HW 자료 연결 */
+.refs{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:15px}
+.refs b{color:var(--soft);font-weight:600;margin-right:2px}
+.ref{border:1px solid var(--line);border-radius:6px;padding:5px 10px;color:var(--ink);text-decoration:none;background:#1B2A38}
+a.ref{color:var(--blue)}a.ref:hover{border-color:var(--blue)}
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0 20px;margin-top:10px}
+.map>div{border-top:1px solid var(--line);padding:9px 0}
+.map .row{gap:8px}.map button{min-height:38px;padding:5px 12px;font-size:15px;font-weight:500}.map .fin{color:var(--good)}
+
 /* 교재 */
 #book{width:min(1240px,96vw);max-width:none;height:94vh;max-height:none;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);overflow:auto}
 #book::backdrop{background:rgba(4,8,12,.78)}
@@ -184,6 +209,6 @@ html.split,.split body{height:100%;overflow:hidden}
 @media(max-width:1000px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.pwr{display:block;text-align:center}}
 @media(max-width:700px){.bays.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){#pic::before{content:'옆으로 밀면 모니터와 전원 버튼이 보입니다.';display:block;position:sticky;left:0;width:min(100%,300px);font-size:14px;color:var(--soft);padding-bottom:6px}}
+@media(max-width:640px){.ponly{display:block}#pic::before{content:'옆으로 밀면 모니터와 전원 버튼이 보입니다.';display:block;position:sticky;left:0;width:min(100%,300px);font-size:14px;color:var(--soft);padding-bottom:6px}#pic[data-h]::before{content:attr(data-h)}#pic[data-h='']::before{display:none}}
 @media(max-width:520px){body{font-size:16px}.bays,.dimms,.ports{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:27px}.top1{flex-wrap:wrap}.top1 h1{order:3;flex-basis:100%;font-size:19px}.top1 #cnt{margin-left:auto}.split h1{font-size:20px}.card{padding:16px 14px}.act{margin:0 -14px;padding:10px 14px}.act button{padding:8px 12px;font-size:15.5px}#term{height:clamp(170px,calc(var(--vh,100vh)*.27),300px)}}
 @media(prefers-reduced-motion:reduce){.led.blink{animation-duration:1.4s}}

@@ -44,6 +44,15 @@ const VIEW={
  hwbays:(x,sel)=>({cap:'서버 앞면: RAID 카드가 관리하는 디스크 6개',g:`<div class="bays six">${x.hw.slots.map((b,i)=>`<button class="part${sel('slot:'+i)}" data-part="slot:${i}" aria-label="디스크 ${i}번 칸"><span class="hd"><span>${i}번</span>${led(x.loc===i?'blink':b.st==='Failed'?'warn':'on')}</span><span class="soft">${b.busy?'교체 중':b.fresh?'새 디스크':'2TB'}</span><span class="slots"></span></button>`).join('')}</div>`}),
  sw:(x,sel)=>({cap:'랙 위 스위치 tor-12의 포트 (일부)',g:`<div class="bays six">${[15,16,17,18,19,20].map(n=>{const c=x.hw.sw[n];return`<button class="part${sel('sw:'+n)}${c?'':' emptyp'}" data-part="sw:${n}" aria-label="스위치 포트 ${n}"><span class="hd"><b>${n}</b>${led(c?'on':'')}</span><span class="soft">${c?c==='me'?'server01의 선':c:'비어 있음'}</span></button>`}).join('')}</div>`})};
 
+// RAID 카드 도구에 운영체제용 드라이브(0/0)와 시리얼 조회(show all)를 더한다
+const STOR2=`[ -e /usr/local/sbin/storcli.bin ] || { mv /usr/local/sbin/storcli /usr/local/sbin/storcli.bin; cat > /usr/local/sbin/storcli <<'X'
+#!/bin/bash
+a=$(echo "$*" | sed 's# */#/#g'); s=\${a#/c0/e252/s}; s=\${s%% *}
+case "$a" in /c0/e252/s[0-9]\\ show\\ all) if [ "$(id -u)" = 0 ]; then printf 'Drive /c0/e252/s%s Device attributes :\\n==================================\\nSN = %s\\nModel Number = EXDISK-2T\\nRaw size = 1.819 TB\\n' $s "$(sed -n "s/^$s .* //p" /run/lab/hwraid)"; exit; fi;; esac
+/usr/local/sbin/storcli.bin "$@" | sed '/ RAID6 /{s/7.276 TB/7.179 TB/;h;s#0/0#0/1#;x;s/7.179 TB/99.00 GB/;s/ data/ os/;p;x}'
+exit \${PIPESTATUS[0]}
+X
+chmod +x /usr/local/sbin/storcli; }`;
 MISSIONS.push(
 // =====================================================================
 {id:'ecc',cli:'① 하드웨어',name:'메모리 오류 경보가 계속 울립니다',tag:'예방 교체',cmds:'dmesg, ipmitool sel list',book:['cli1','logs'],
@@ -98,7 +107,7 @@ X`,h.fixed?'':[3,9,24].map(n=>`echo '<4>EDAC MC0: ${n} CE memory read error on D
   why:'제조사는 “정말 고장이었나요?”라고 묻습니다. 부품을 바꾸고 나면 증명할 것은 <b>미리 저장한 기록</b>뿐입니다.',
   hint:['화면에 나온 것을 파일로 보내는 화살표를 떠올려 보세요.','sudo ipmitool sel list > sel.txt'],
   cmd:'sudo ipmitool sel list > sel.txt',parts:[['sudo ipmitool sel list','BMC 사건 일지를'],['> sel.txt','화면 대신 파일로 보낸다']],
-  ok:c=>/ipmitool.*(>|tee)\s*\S+/.test(c.cmd)&&c.code===0,read:[],quiet:'아무 말이 없으면 저장된 것입니다. <code>cat sel.txt</code>로 확인할 수 있습니다. 커널 기록도 <code>sudo dmesg -T &gt; dmesg.txt</code>로 함께 남기면 좋습니다.',
+  ok:c=>/ipmitool.*(>|tee)\s*\S+/.test(c.cmd)&&c.code===0,read:[],quiet:'아무 말이 없으면 저장된 것입니다. <code>cat sel.txt</code>로 확인할 수 있습니다. 커널 기록도 <code>sudo dmesg -T &gt; dmesg.txt</code>로 함께 남기면 좋습니다. 이 파일은 서버 안에 있어서 서버가 안 켜지면 볼 수 없습니다. 그래서 실제로는 <b>티켓에도 붙여 둡니다.</b> 이 연습 서버는 다시 켜면 파일이 사라집니다.',
   end:'증거를 남겼습니다. 그런데 이 서버는 지금 <b>서비스 중</b>입니다.'},
  {id:'ask',type:'act',t:'서비스 중인 서버의 메모리를 바꾸려면 무엇이 먼저일까요?',
   why:'메모리는 켜 둔 채로 바꿀 수 없습니다. 서버를 꺼야 하는데, 끄면 고객이 쓰는 서비스가 멈춥니다.',
@@ -114,9 +123,16 @@ X`,h.fixed?'':[3,9,24].map(n=>`echo '<4>EDAC MC0: ${n} CE memory read error on D
   know:{t:'다시 꽂기와 교체, 언제 무엇을 할까',b:'<b>안 잡힌 메모리</b>는 덜 꽂힌 경우가 많아 다시 꽂기부터 합니다.<br><br>이번에는 다릅니다. 잘 인식되고 일도 하는데 <b>같은 칸에서 오류가 점점 늘었습니다.</b> 기록이 충분하고 새 부품과 작업 시간도 확보했으니 교체합니다. 칸이 고장인지 의심되면 다른 칸과 자리를 바꿔 시험하기도 합니다.'},
   hint:['기록에 나온 칸을 찾으세요.','DIMM_B2를 누르고 “새 메모리로 교체”를 고르세요.'],todo:'서버 그림에서 메모리 칸을 누르고 할 일을 고르세요.',
   end:'교체했습니다. 덮개를 닫고 전원선을 꽂습니다. 이제 켜서 확인합니다.'},
- {id:'v',type:'cmd',fresh:1,t:'켜서 오류가 사라졌는지 확인하세요',
+ {id:'size',type:'cmd',fresh:1,t:'켜서 새 메모리가 보이는지 먼저 확인하세요',
+  why:'새 메모리가 덜 꽂혀 아예 안 보여도 오류 기록은 깨끗합니다. 그래서 “오류가 없다”보다 <b>“제대로 보인다”를 먼저</b> 확인합니다.',
+  hint:['먼저 서버 그림에서 전원을 켜세요. 그다음 규격을 확인할 때 쓴 명령을 다시 칩니다.','sudo dmidecode -t memory | grep -B5 -A12 DIMM_B2'],
+  cmd:'sudo dmidecode -t memory | grep -B5 -A12 DIMM_B2',parts:[['sudo dmidecode -t memory','부품표의 메모리 정보'],['grep -B5 -A12 DIMM_B2','B2 칸의 앞뒤 줄까지']],
+  ok:c=>/dmidecode/.test(c.cmd)&&has(c,/DIMM_B2/,/M-9001/),
+  read:[[/Size: 64 MB/,'B2 칸이 64MB로 보입니다. 덜 꽂혔다면 No Module Installed라고 나옵니다.'],[/Serial Number: M-9001/,'새 메모리의 번호입니다. 옛 번호와 새 번호를 모두 티켓에 적습니다.']],
+  end:'새 부품이 제대로 보입니다. 이제 오류가 사라졌는지 봅니다.'},
+ {id:'v',type:'cmd',fresh:1,t:'오류가 사라졌는지 확인하세요',
   why:'처음에 오류를 찾은 명령을 그대로 다시 칩니다. 같은 질문을 해야 전과 후를 비교할 수 있습니다.',
-  hint:['먼저 서버 그림에서 전원을 켜세요. 그다음 맨 처음 친 명령을 다시 칩니다.','sudo dmesg -T | grep -i edac'],
+  hint:['맨 처음 친 명령을 다시 칩니다.','sudo dmesg -T | grep -i edac'],
   cmd:'sudo dmesg -T | grep -i edac',parts:[['sudo dmesg -T | grep -i edac','메모리 오류 기록이 있는지 다시 본다']],
   ok:c=>/dmesg/.test(c.cmd)&&/edac|grep|\bCE\b/i.test(c.cmd)&&!/CE memory/.test(c.out)&&!/not permitted/.test(c.out),read:[],
   quiet:'<b>아무것도 안 나왔습니다.</b> grep은 찾는 글자가 없으면 말이 없습니다. 메모리 오류 기록이 없다는 뜻입니다. BMC 일지(sel list)에는 옛 기록이 그대로 남아 있는데, 이것은 정상입니다. 새로 추가되지 않으면 됩니다.',
@@ -133,8 +149,8 @@ X`,h.fixed?'':[3,9,24].map(n=>`echo '<4>EDAC MC0: ${n} CE memory read error on D
    if(a==='reseat')return x.say('info','다시 꽂아서 나아지는 경우도 있어 틀린 방법은 아닙니다. 하지만 이번에는 오류가 충분히 쌓였고, 새 부품과 작업 시간도 확보했습니다. 다시 서비스를 옮기지 않도록 이번에 교체합니다.');
    h.dimm.B2={sn:'M-9001'};h.fixed=true;x.draw();x.done()}},
  menu:p=>p.startsWith('dimm:')?[['reseat','뺐다가 다시 꽂기'],['replace','새 메모리로 교체']]:null,
- say30:'dmesg에서 EDAC 기록을 보고 어느 칸인지, 고쳐진 오류인지 못 고친 오류인지 확인합니다. BMC의 SEL에도 같은 칸이 나오는지 맞춰 봅니다. 고쳐진 오류라도 같은 칸에서 계속 늘면 고장 나기 전에 교체를 준비합니다. dmidecode로 규격을 확인해 부품을 요청하고, 기록을 저장한 뒤 담당자와 작업 시간을 정합니다. 교체 후에는 오류가 다시 생기는지 며칠 지켜봅니다.',
- en:'I check the kernel log to see which DIMM has errors and whether they are correctable. Then I check the BMC event log to see if it points to the same slot. If correctable errors keep increasing on one DIMM, I plan a replacement before it fails. I save the logs, get approval for downtime, replace the DIMM, and keep monitoring it.',
+ say30:'dmesg에서 EDAC 기록을 보고 어느 칸인지, 고쳐진 오류인지 못 고친 오류인지 확인합니다. BMC의 SEL에도 같은 칸이 나오는지 맞춰 봅니다. 고쳐진 오류라도 같은 칸에서 계속 늘면 고장 나기 전에 교체를 준비합니다. dmidecode로 규격을 확인해 부품을 요청하고, 기록을 저장한 뒤 담당자와 작업 시간을 정합니다. 교체 후에는 용량이 제대로 보이는지 확인하고, 오류가 다시 생기는지 며칠 지켜봅니다.',
+ en:'I check the kernel log to see which DIMM has errors and whether they are correctable. Then I check the BMC event log to see if it points to the same slot. If correctable errors keep increasing on one DIMM, I plan a replacement before it fails. I save the logs, get approval for downtime, replace the DIMM, check that the system sees the full memory, and keep monitoring it.',
  follow:[['UE가 났다면 무엇이 다른가요?','못 고친 오류라 데이터가 틀렸을 수 있고 서버가 멈출 수 있습니다. 지켜보지 않고 <b>바로 알리고</b> 서비스를 옮긴 뒤 교체합니다.'],['칸이 고장인지 메모리가 고장인지 어떻게 아나요?','정상 칸의 메모리와 자리를 바꿉니다. 오류가 메모리를 따라가면 메모리, 칸에 남으면 칸이나 메인보드 쪽입니다.']],
  real:'dmesg의 오류 줄은 실제와 같은 모양으로 넣은 것이고, ipmitool과 dmidecode는 모의입니다. 실제 서버의 EDAC 기록은 DIMM_B2 대신 CPU와 채널 번호로 나오기도 하고, sel list는 부품 이름 대신 번호만 보여 주기도 합니다(이름까지 보려면 sel elist). 교체 기준이 되는 횟수는 회사와 제조사마다 다릅니다.'},
 
@@ -232,16 +248,16 @@ X`].join('\n'),
 // =====================================================================
 {id:'hwraid',cli:'② 디스크',name:'디스크가 여섯 개인데 하나만 보입니다',tag:'하드웨어 RAID',cmds:'lsblk, storcli',book:['cli2','raid'],
  ticket:{no:'T-1061',from:'자동 감시',sev:'높음',where:'B12 랙, 15번 칸',text:'server01의 데이터 디스크에 이상 경보가 있습니다. 이 서버는 RAID 카드를 씁니다. 고장 난 디스크를 찾아 교체해 주세요.',sheet:[['시리얼 번호','SRV-4D7R26'],['저장 방식','RAID 카드로 묶은 RAID 6, 2TB 디스크 6개'],['예비 부품','같은 모델의 새 디스크 1개']]},
- note:'RAID 카드는 가상 컴퓨터에 없어 storcli의 결과는 모의입니다. 읽는 법과 순서는 실제와 같습니다.',mem:256,view:VIEW.hwbays,
+ note:'RAID 카드는 가상 컴퓨터에 없어 storcli의 결과는 모의입니다. 읽는 법과 순서는 실제와 같습니다. lsblk의 크기가 16M로 작은 것은 연습용 디스크라서입니다.',mem:256,view:VIEW.hwbays,
  hw:()=>({power:true,sn:'SRV-4D7R26',slots:[0,1,2,3,4,5].map(i=>({st:i===3?'Failed':'Onln',sn:'D-60'+i})),dimm:{},bays:[],ports:[]}),
- setup:h=>[DISKS(2).replace('inq_product=EXDISK-16M','inq_product=MR9460-16i').replace('inq_vendor=ATA','inq_vendor=AVAGO'),NET,DMI(h.sn,four),SENS(45,1),SMART('default'),SERIALS,`printf '${h.slots.map((s,i)=>`${i} ${s.st} 1.819 ${s.sn}\\n`).join('')}' > /run/lab/hwraid; : > /run/lab/rbld`].join('\n'),
+ setup:h=>[DISKS(2).replace('inq_product=EXDISK-16M','inq_product=MR9460-16i').replace('inq_vendor=ATA','inq_vendor=AVAGO'),NET,DMI(h.sn,four),SENS(45,1),SMART('default'),SERIALS,`printf '${h.slots.map((s,i)=>`${i} ${s.st} 1.819 ${s.sn}\\n`).join('')}' > /run/lab/hwraid; : > /run/lab/rbld`,STOR2].join('\n'),
  steps:[
  {id:'ls',type:'cmd',t:'리눅스에는 디스크가 몇 개로 보이는지 확인하세요',
   why:'티켓에는 디스크가 6개라고 되어 있습니다. 서버 그림에서도 6개가 보입니다. 리눅스에서는 어떨까요?',
   know:{t:'소프트웨어 RAID와 하드웨어 RAID',b:'RAID를 <b>누가 묶느냐</b>의 차이입니다.<br><br>· <b>소프트웨어 RAID</b>: 리눅스가 직접 묶습니다. 디스크가 모두 보이고 <code>mdadm</code>으로 관리합니다.<br>· <b>하드웨어 RAID</b>: <b>RAID 카드</b>가 묶습니다. 카드가 디스크를 뒤로 감추고, 리눅스에는 <b>큰 디스크 하나</b>처럼 보여 줍니다.<br><br>식당에서 주방에 요리사가 여섯 명 있어도, 손님은 종업원 한 명만 만나는 것과 같습니다.'},
   hint:['연결된 디스크 목록을 보는 명령입니다.','모델 이름까지 보려면 lsblk -o NAME,SIZE,MODEL'],
   cmd:'lsblk -o NAME,SIZE,MODEL',parts:[['lsblk','디스크 목록'],['-o NAME,SIZE,MODEL','이름, 크기, 모델 칸만']],ok:c=>/lsblk/.test(c.cmd)&&has(c,/^sdb/m),
-  read:[[/^sda.*$/m,'운영체제가 들어 있는 디스크입니다. 이것도 RAID 카드가 보여 준 것입니다.'],[/^sdb.*$/m,'데이터 디스크입니다. <b>6개가 아니라 하나로</b> 보입니다.'],[/MR9460-16i/,'모델 칸에 디스크가 아니라 <b>RAID 카드의 이름</b>이 나옵니다. 하드웨어 RAID라는 단서입니다.']],
+  read:[[/^sda.*$/m,'운영체제가 들어 있는 디스크입니다. 이것도 RAID 카드가 같은 디스크 여섯 개에서 <b>조금 떼어 준 것</b>입니다.'],[/^sdb.*$/m,'데이터 디스크입니다. <b>6개가 아니라 하나로</b> 보입니다.'],[/MR9460-16i/,'모델 칸에 디스크가 아니라 <b>RAID 카드의 이름</b>이 나옵니다. 하드웨어 RAID라는 단서입니다.']],
   q:{t:'이 서버에서 cat /proc/mdstat이나 mdadm으로 고장 난 디스크를 찾을 수 있을까요?',o:[
    ['없다. 디스크를 묶은 것은 리눅스가 아니라 RAID 카드라서, 카드에게 물어봐야 한다',1,'맞습니다. 직접 쳐 보면 mdstat이 비어 있습니다. <b>누가 묶었는지에 따라 물어볼 상대가 다릅니다.</b>'],
    ['있다. RAID는 모두 mdadm으로 관리한다',0,'mdadm은 리눅스가 묶은 RAID만 압니다. cat /proc/mdstat을 쳐 보면 비어 있습니다.'],
@@ -254,14 +270,14 @@ X`].join('\n'),
   cmd:'sudo storcli /c0 /eall /sall show',parts:[['sudo storcli','RAID 카드 관리 도구'],['/c0','0번 카드'],['/eall /sall','모든 상자, 모든 칸'],['show','보여 줘']],
   ok:c=>/storcli/.test(c.cmd)&&has(c,/252:3\s+11\s+Failed/),
   read:[[/EID:Slt.*/,'EID는 상자 번호, <b>Slt가 칸 번호</b>입니다. State가 상태입니다.'],[/252:3.*/,'252번 상자의 <b>3번 칸이 Failed</b>입니다.'],[/252:0.*/,'다른 칸은 Onln으로 정상입니다.']],
-  q:{t:'고장 난 디스크의 위치는?',o:[['252번 상자의 3번 칸',1,'맞습니다. 소프트웨어 RAID에서는 시리얼 번호로 찾았지만, 하드웨어 RAID는 카드가 <b>칸 번호</b>를 알고 있어 더 쉽습니다. 칸 번호는 보통 0부터 셉니다.'],['11번 칸',0,'11은 DID라는 카드 내부의 번호입니다. 실제 칸 번호는 EID:Slt의 쌍점 뒤 숫자입니다.'],['앞에서 세 번째 디스크',0,'칸 번호는 0부터 셉니다. 3번 칸은 앞에서 <b>네 번째</b>입니다. 이런 착각이 사고로 이어집니다.']]},
+  q:{t:'고장 난 디스크의 위치는?',o:[['252번 상자의 3번 칸',1,'맞습니다. 소프트웨어 RAID에서는 시리얼 번호로 찾았지만, 하드웨어 RAID는 카드가 <b>칸 번호</b>를 알려 줍니다. 칸 번호는 보통 0부터 셉니다. 그래도 뽑을 때는 <b>시리얼 번호까지</b> 라벨과 맞춥니다. <code>sudo storcli /c0/e252/s3 show all</code>을 치면 SN이 나옵니다.'],['11번 칸',0,'11은 DID라는 카드 내부의 번호입니다. 실제 칸 번호는 EID:Slt의 쌍점 뒤 숫자입니다.'],['앞에서 세 번째 디스크',0,'칸 번호는 0부터 셉니다. 3번 칸은 앞에서 <b>네 번째</b>입니다. 이런 착각이 사고로 이어집니다.']]},
   end:'3번 칸입니다. 얼마나 급한지 RAID 전체의 상태도 봅니다.'},
  {id:'vd',type:'cmd',t:'묶은 RAID 전체는 아직 버티고 있는지 확인하세요',
   why:'디스크 하나의 고장과 <b>데이터의 위험</b>은 다릅니다. RAID 종류에 따라 남은 여유가 다릅니다.',
   know:{t:'RAID 6과 가상 드라이브',b:'<b>RAID 6</b>은 복구용 정보를 두 벌 저장합니다. 그래서 <b>두 개까지</b> 고장 나도 버팁니다. RAID 5보다 용량은 조금 적지만 더 안전합니다.<br><br>카드가 여러 디스크를 묶어 만든 큰 디스크를 <b>가상 드라이브</b>(virtual drive)라고 하고 <code>/v</code>로 씁니다.<br>· <b>Optl</b> = 최적 상태<br>· <b>Pdgd</b> = 일부 여유가 줄어듦<br>· <b>Dgrd</b> = 여유가 없음'},
   hint:['이번에는 디스크가 아니라 묶은 드라이브(v)를 모두(all) 봅니다.','sudo storcli /c0 /vall show'],
   cmd:'sudo storcli /c0 /vall show',parts:[['sudo storcli /c0','0번 카드에게'],['/vall','모든 가상 드라이브(virtual drive)'],['show','보여 줘']],ok:c=>/storcli/.test(c.cmd)&&has(c,/RAID6/),
-  read:[[/0\/0\s+RAID6.*/,'RAID 6이고 상태가 <b>Pdgd</b>입니다. 부분적으로만 약해졌다는 뜻입니다.'],[/Pdgd=.*/,'약자의 뜻이 아래에 적혀 있습니다. 외우지 않아도 됩니다.']],
+  read:[[/0\/0\s+RAID6.*/,'운영체제용으로 조금 떼어 둔 가상 드라이브입니다. 같은 디스크 여섯 개 위에 있어 함께 약해졌습니다.'],[/0\/1\s+RAID6.*/,'데이터용입니다. RAID 6이고 상태가 <b>Pdgd</b>입니다. 부분적으로만 약해졌다는 뜻입니다.'],[/Pdgd=.*/,'약자의 뜻이 아래에 적혀 있습니다. 외우지 않아도 됩니다.']],
   q:{t:'지금 디스크가 하나 더 고장 나면 어떻게 될까요?',o:[['데이터는 아직 괜찮다. 하지만 여유가 완전히 사라진다',1,'맞습니다. RAID 6은 두 개까지 버팁니다. 그래도 <b>여유가 있을 때 바꾸는 것</b>이 원칙입니다.'],['모두 잃는다',0,'그것은 RAID 5일 때입니다. RAID 6은 하나 더 버팁니다.'],['아무 변화가 없다',0,'서비스는 계속되지만, 다음 하나가 마지막이 됩니다. 위험이 커집니다.']]},
   end:'아직 여유가 있습니다. 이제 현장에서 정확한 칸을 찾습니다.'},
  {id:'loc',type:'cmd',t:'뽑을 디스크의 불빛을 깜빡이게 하세요',
@@ -271,7 +287,7 @@ X`].join('\n'),
   cmd:'sudo storcli /c0/e252/s3 start locate',parts:[['/c0/e252/s3','0번 카드, 252번 상자, 3번 칸'],['start locate','위치 표시등을 깜빡이기 시작한다']],
   ok:c=>/\/?s3\b.*start locate/.test(c.cmd)&&has(c,/Start Drive Locate Succeeded/),near:c=>/start locate/.test(c.cmd)?'다른 칸의 불빛을 켰습니다. 고장 난 칸 번호를 다시 확인하고, 잘못 켠 칸은 stop locate로 끄세요.':'',
   read:[[/Description = Start Drive Locate Succeeded./,'명령이 받아들여졌습니다. 서버 그림을 보세요.']],end:'서버 그림에서 불빛이 깜빡이는 칸이 보입니다.'},
- {id:'swap',type:'act',t:'깜빡이는 디스크를 교체하세요',why:'명령의 칸 번호와 깜빡이는 칸이 같은지 눈으로 한 번 더 확인합니다.',
+ {id:'swap',type:'act',t:'깜빡이는 디스크를 교체하세요',why:'명령의 칸 번호와 깜빡이는 칸이 같은지 눈으로 한 번 더 확인합니다. 라벨의 시리얼 번호(D-603)도 카드가 알려 준 번호와 맞춰 티켓에 적습니다. 폐기할 때까지 이 번호로 추적합니다.',
   hint:['깜빡이는 칸을 누르세요.','3번 칸을 누르고 “뽑고 새 디스크 넣기”를 고르세요.'],todo:'서버 그림에서 디스크를 누르고 교체하세요.',
   end:'새 디스크를 넣었습니다. 소프트웨어 RAID에서는 mdadm --add를 해야 했습니다. 이번에는 어떨까요?'},
  {id:'rb',type:'cmd',fresh:1,t:'새 디스크가 어떤 상태인지 확인하세요',why:'하드웨어 RAID는 새 디스크를 꽂으면 카드가 <b>스스로 복구를 시작</b>하는 경우가 많습니다. 정말 시작했는지 봅니다.',
@@ -404,7 +420,7 @@ X`].join('\n'),
  ticket:{no:'T-1079',from:'서비스 담당자',sev:'높음',where:'C02 랙, 14번 칸',text:'server01이 가끔 느리고 화면이 멈춥니다. 되다 안 되다 합니다. 다른 서버는 괜찮습니다.',sheet:[['시리얼 번호','SRV-7Q2B19'],['게이트웨이','10.20.12.1'],['자주 쓰는 상대','10.30.0.5 (데이터베이스)'],['예비 부품','같은 규격의 새 케이블 1개']]},
  note:'패킷이 정말로 무작위로 사라지고 있습니다. 그래서 칠 때마다 숫자가 조금씩 다릅니다.',mem:256,view:'rear',
  hw:()=>({power:true,sn:'SRV-7Q2B19',dimm:{},bays:[],ports:[{n:'eth0',lab:'eth0',link:true},{n:'eth1',lab:'eth1',link:false,empty:true}]}),
- setup:h=>[DISKS(1),NET,WAN(22),DMI(h.sn,four),SENS(44,1),SMART('default'),SERIALS,`echo 48213 > /run/lab/crc0; cut -d. -f1 /proc/uptime > /run/lab/crct
+ setup:h=>[DISKS(1),NET,WAN(22),MODULE('-9.87','0.1030',0),DMI(h.sn,four),SENS(44,1),SMART('default'),SERIALS,`echo 48213 > /run/lab/crc0; cut -d. -f1 /proc/uptime > /run/lab/crct
 cat > /run/lab/stats_eth0 <<'X'
 #!/bin/sh
 b=$(cat /run/lab/crc0); if [ -s /run/lab/crct ]; then n=$(cut -d. -f1 /proc/uptime); b=$((b+(n-$(cat /run/lab/crct))*7)); fi
@@ -449,14 +465,15 @@ chmod +x /run/lab/stats_eth0`].join('\n'),
   q:{t:'ethtool -S를 다시 보니 rx_crc_errors가 여전히 수만입니다. 문제가 남은 걸까요?',o:[['아니다. 쌓인 숫자는 줄지 않는다. 더 늘지 않으면 해결된 것이다',1,'맞습니다. 직접 두 번 쳐서 숫자가 멈췄는지 확인해 보세요. 티켓에는 <b>지금 숫자를 적어</b> 두면 나중에 다시 늘었는지 알 수 있습니다.'],['그렇다. 0이 되어야 고친 것이다',0,'이 숫자는 주행거리처럼 계속 쌓이기만 합니다. 서버를 다시 켜거나 드라이버를 다시 읽을 때 0으로 돌아갑니다.']]},end:'원인은 케이블이었습니다. 가끔 생기는 문제를 숫자로 잡아냈습니다.'}],
  on(x,p,a){const h=x.hw,s=x.step?.id;if(p==='power')return x.say('bad','서버를 다시 켜도 상한 케이블은 낫지 않습니다. 그리고 쌓인 오류 수가 0이 되어 근거가 사라집니다.');
   if(p.startsWith('port:')){if(p!=='port:0')return x.say('bad','비어 있는 포트입니다.');
-   if(s==='r1'){if(a==='reseat')return x.done();return x.say('bad',{cable:'새 케이블이 있으니 바꿔도 됩니다. 하지만 먼저 닦고 다시 꽂아 보면 부품을 쓰지 않고 끝날 수도 있습니다.',nic:'네트워크 카드를 바꾸려면 서버를 꺼야 합니다. 가장 나중에 할 일입니다.'}[a])}
-   if(s==='r2'){if(a==='cable')return x.run(`ip netns exec tor tc qdisc del dev sw0 root; /run/lab/stats_eth0 | sed -n 's/.*rx_crc_errors: //p' > /run/lab/crc1; cp /run/lab/crc1 /run/lab/crc0; : > /run/lab/crct`).then(()=>x.done());return x.say('bad',a==='reseat'?'방금 해 봤고 효과가 없었습니다. 같은 시험을 되풀이하면 시간만 갑니다.':'아직 더 쉬운 방법이 남아 있습니다. 예비 케이블을 받았습니다.')}
+   if(s==='r1'){if(a==='reseat')return x.done();return x.say('bad',{cable:'새 케이블이 있으니 바꿔도 됩니다. 하지만 먼저 닦고 다시 꽂아 보면 부품을 쓰지 않고 끝날 수도 있습니다.',sfp:'광모듈이 원인일 수도 있습니다. 하지만 부품을 쓰기 전에, 돈이 안 드는 방법부터 해 봅니다.',nic:'네트워크 카드를 바꾸려면 서버를 꺼야 합니다. 가장 나중에 할 일입니다.'}[a])}
+   if(s==='r2'){if(a==='cable')return x.run(`ip netns exec tor tc qdisc del dev sw0 root; ${MODULE('-2.55','0.5559',0)}
+ /run/lab/stats_eth0 | sed -n 's/.*rx_crc_errors: //p' > /run/lab/crc1; cp /run/lab/crc1 /run/lab/crc0; : > /run/lab/crct`).then(()=>x.done());return x.say('bad',a==='reseat'?'방금 해 봤고 효과가 없었습니다. 같은 시험을 되풀이하면 시간만 갑니다.':'아직 더 쉬운 방법이 남아 있습니다. 예비 케이블을 받았습니다.')}
    return notyet(x,x.idx<x.at('r1')?'r1':'r2')}},
- menu:(p,x)=>p==='port:0'&&['r1','r2'].includes(x.step?.id)?[['reseat','뺐다가 닦고 다시 꽂기'],['cable','새 케이블로 교체'],['nic','네트워크 카드 교체']]:null,
+ menu:(p,x)=>p==='port:0'&&['r1','r2'].includes(x.step?.id)?[['reseat','뺐다가 닦고 다시 꽂기'],['cable','새 케이블로 교체'],['sfp','광모듈 교체'],['nic','네트워크 카드 교체']]:null,
  say30:'가끔 생기는 문제라서 ping을 20번 이상 보내 손실률을 숫자로 확인합니다. mtr로 어느 구간부터 손실이 시작되는지 봅니다. 첫 구간이면 서버와 스위치 사이를 의심하고, ethtool -S로 CRC 오류가 지금도 늘고 있는지 봅니다. 늘고 있으면 물리 문제라서 다시 꽂기, 케이블, 광모듈, 포트 순서로 하나씩 바꾸고, 바꿀 때마다 같은 시험으로 확인합니다.',
  ask:'네트워크가 간헐적으로 끊깁니다. 원인을 어떻게 찾으시겠어요?',
  en:'Because it’s intermittent, I send at least 20 pings and check the packet loss. Then I use mtr to see where the loss starts. If it starts at the first hop, I check the port errors with ethtool -S. If the CRC errors keep increasing, it’s a physical problem, so I reseat the connector, then replace the cable, and test again after each change.',
- follow:[['mtr에서 중간 한 줄만 손실이 크고 마지막은 0%면요?','대부분 문제가 아닙니다. 중간 장비가 자기에게 온 ping에는 천천히 대답하지만, 지나가는 데이터는 잘 전달하는 경우입니다. <b>마지막 줄</b>을 봅니다.'],['케이블을 바꿔도 그대로면요?','광모듈, 스위치 포트, 서버의 네트워크 카드 순서로 하나씩 바꿔 봅니다. 정상인 옆 포트로 잠깐 옮겨 보면 어느 쪽 문제인지 빨리 나눌 수 있습니다.']],
+ follow:[['mtr에서 중간 한 줄만 손실이 크고 마지막은 0%면요?','대부분 문제가 아닙니다. 중간 장비가 자기에게 온 ping에는 천천히 대답하지만, 지나가는 데이터는 잘 전달하는 경우입니다. <b>마지막 줄</b>을 봅니다.'],['광케이블이라면 빛의 세기도 볼 수 있나요?','볼 수 있습니다. <code>sudo ethtool -m eth0</code>에서 들어오는 빛(Rx)을 봅니다. 이 서버는 케이블을 바꾸기 전에 -9.87dBm으로 어둡다가, 바꾼 뒤 -2.55dBm으로 밝아집니다. 링크는 켜져 있어도 빛이 약하면 데이터가 깨질 수 있습니다.'],['케이블을 바꿔도 그대로면요?','광모듈, 스위치 포트, 서버의 네트워크 카드 순서로 하나씩 바꿔 봅니다. 정상인 옆 포트로 잠깐 옮겨 보면 어느 쪽 문제인지 빨리 나눌 수 있습니다.']],
  real:'ping과 mtr의 손실은 진짜로 일어난 것이고, ethtool -S의 오류 수는 모의입니다. 실제 네트워크 카드는 항목 이름이 제조사마다 조금씩 다릅니다.'},
 
 // =====================================================================
@@ -506,7 +523,7 @@ echo "sshd /usr/sbin/sshd" > /run/lab/svc/ssh.def; echo "OpenBSD Secure Shell se
  real:'ss, ssh와 SSH 프로그램(sshd)은 진짜입니다. systemctl은 이 작은 리눅스에 없어서 같은 모양으로 만든 모의 명령이지만, SSH를 정말로 켜고 끕니다. 80번 포트의 nginx는 자리만 지키는 연습용 프로그램입니다. 또 여기서는 서버가 하나뿐이라 자기 자신에게 접속했습니다. 이러면 중간의 방화벽을 거치지 않으므로, 실제로는 <b>바깥의 다른 컴퓨터에서</b> 접속해 봐야 확인이 끝납니다.'},
 
 // =====================================================================
-{id:'cpu',cli:'④ 부하',name:'또 서버가 느립니다. 이번에도 디스크일까요?',tag:'같은 증상, 다른 원인',cmds:'uptime, top, iostat, ipmitool',book:['cli4','slow'],
+{id:'cpu',cli:'④ 부하',name:'또 서버가 느립니다. 이번에도 디스크일까요?',tag:'같은 증상, 다른 원인 (시간이 남으면)',cmds:'uptime, top, iostat, ipmitool',book:['cli4','slow'],
  ticket:{no:'T-1093',from:'서비스 담당자',sev:'보통',where:'B14 랙, 8번 칸',text:'server01이 느립니다. 지난번 서버도 디스크를 바꾸고 나았으니, 이번에도 디스크를 바꿔 주세요.',sheet:[['시리얼 번호','SRV-3G8N64'],['CPU','1개'],['디스크','2개']]},
  note:'“서버가 느려졌습니다”를 먼저 해 보면 더 좋습니다. 증상은 같고 원인은 다릅니다.',mem:256,view:null,
  hw:()=>({power:true,sn:'SRV-3G8N64',dimm:{},bays:[],ports:[]}),

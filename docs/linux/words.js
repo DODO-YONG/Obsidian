@@ -65,11 +65,11 @@ const CMDS={sudo:['superuser do','이 명령 하나만 관리자 권한으로 �
 
 // ---------- 글에서 단어를 찾아 밑줄을 긋고 영어를 붙인다 ----------
 const Gloss=(()=>{
- const by={},JOSA='은|는|이|가|을|를|의|에|로|으|와|과|도|만|까|부터|처|마|보다|라|입|였|인(?![가-힣])|인가|인지|인데|하|합|한|해|했|할|되|됩|된|됐|들|끼|씩|별|뿐',$1=(s,r=document)=>r.querySelector(s);
+ const by={},JOSA='은|는|이|가|을|를|의|에|로|으|와|과|도|만|까|부터|처|마|보다|라|입|였|인가|인지|인데|하|합|한|해|했|할|되|됩|된|됐|들|끼|씩|별|뿐',$1=(s,r=document)=>r.querySelector(s);
  WORDS.forEach((w,i)=>w[1].split('|').forEach(k=>by[k]=i));
  const keys=Object.keys(by).sort((a,b)=>b.length-a.length),q=s=>s.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&'),ko=k=>/[가-힣]$/.test(k);
  const RE=new RegExp(`(?:(?:${keys.filter(ko).map(q).join('|')})(?=${JOSA}|[^가-힣]|$))|(?:(?:${keys.filter(k=>!ko(k)).map(q).join('|')})(?![A-Za-z0-9_-]))`,'g');
- const SKIP='pre,code,h1,h2,h3,summary,textarea,svg,style,[lang=en],.w,.words,button,a,.top1,.keys,.sus';
+ const SKIP='pre,code,h1,h2,h3,summary,textarea,svg,style,[lang=en],.w,.words,button,a,.top1,.keys,.sus,.refs,.map,.stg,.con,.bio';
  // el 안의 글을 꾸민다. 단어마다 처음 나온 곳 한 번만. plain: 영어를 끼워 넣지 않고 밑줄만
  function deco(el,plain){
   if(!el)return[];const seen=new Set(),used=new Set(),nodes=[],tw=document.createTreeWalker(el,4);
