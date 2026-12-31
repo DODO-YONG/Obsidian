@@ -21,7 +21,7 @@ with sync_playwright() as p:
         def cmd(t): g.evaluate("box.key('\\x15')"); g.click('#term'); g.keyboard.type(t,delay=8); g.keyboard.press('Enter'); time.sleep(1.6)
         cmd('lsblkk'); shot('wrong')
         g.click('[data-hint]'); time.sleep(.3); cmd(g.evaluate('X.step.cmd')); time.sleep(1); shot('found')
-        g.evaluate("openBook(['cli2','disk'])"); time.sleep(.6); shot('book'); g.click('[data-bx=close]')
+        g.evaluate("Ref.open('cli2.smart')"); time.sleep(.6); shot('book'); g.click('[data-refx=close]')
         g.goto(u+'#noboot'); time.sleep(.5); shot('noboot')
         g.click('[data-p=power]',force=True) if g.locator('[data-p=power]').count() else None
         time.sleep(1.2); g.click('[data-p=gpu]',force=True) if g.locator('[data-p=gpu]').count() else None; time.sleep(.4); shot('noboot2')

@@ -78,7 +78,6 @@ with sync_playwright() as p:
     L(6); d(0); d(3); print('RAID6 2개:',say()); L(10); d(0); d(2); print('RAID10 다른 짝:',say()); R(); d(0); d(1); print('RAID10 같은 짝:',say())
     for bad,ok in ((5,0),(5,1),(5,6),(5,10)): g.click(f'[data-rq="{bad}"]'); assert '다시 생각' in g.inner_text('.stack'); g.click(f'[data-rq="{ok}"]')
     print('RAID 끝:', g.locator('text=RAID를 끝냈습니다').count()); g.screenshot(path=O+'/r2.png',full_page=True)
-    # 교재 창
-    g.goto(u+'#'); g.click('[data-book]'); time.sleep(.6); g.screenshot(path=O+'/k1.png'); g.click('[data-bk=cli3]'); g.click('[data-bx=next]'); print('교재 쪽:',g.inner_text('#bpg')); g.click('[data-bk=cli2]'); g.evaluate("dlg.root.querySelector('a[href=\"#raid\"]').click()"); time.sleep(.6); print('교재에서 실습으로:',g.inner_text('h1'),'| 창 닫힘',not g.evaluate('dlg.open'))
-    g.click('[data-book]'); time.sleep(.4); g.screenshot(path=O+'/k2.png'); g.keyboard.press('Escape'); print('Esc 닫힘',not g.evaluate('dlg.open'))
+    # 자료에서 실습으로
+    g.goto(u+'#ref/disk'); time.sleep(.5); g.click('.refr [data-go=raid]'); time.sleep(.6); print('자료에서 실습으로:',g.inner_text('h1'))
     g.screenshot(path=O+'/n2.png',full_page=True); print('오류',errs); b.close()

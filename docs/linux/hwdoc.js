@@ -12,4 +12,5 @@ const HWLAB={build:['in','cpu','esd'],'power:one':['s2','psu','bmc'],'power:dead
 // 자료 번호 → [읽을 것, 이어서 할 실습]
 const HWMAP=[[1,'서버는 어떻게 생겼나','in',['build','mem']],[2,'CPU, ECC RAM, PSU, 냉각','ecc',['ecc','power','heat','loop']],[3,'켜지는 과정(POST, BIOS/UEFI)','order',['noboot','stage']],[4,'디스크 연결(SATA, SAS, NVMe)','conn',['pick','slow']],[5,'RAID','raidt',['raidlab','raid','hwraid']],[6,'원격 관리(BMC, IPMI)','bmc',['reboot','ssh']],[7,'부품 교체 절차','step5',['pick','ecc','hwraid']],[9,'장애 상황 1~6','s1',['noboot','power','ecc','ssh','power','heat']]];
 const hwA=(k,t)=>{const s=HWDOC.s[k],n=t||`${s[0]}번 ${s[1]}`;return HWDOC.url?`<a class="ref" href="${HWDOC.url}${s[2]?'#'+s[2]:''}" target="_blank" rel="noopener noreferrer">${n} ↗</a>`:`<span class="ref">${n}</span>`};
-const hwRefs=(id,sc)=>{const l=HWLAB[id+':'+sc]||HWLAB[id];return l?`<div class="refs"><b>HW 자료에서 볼 곳</b>${l.map(k=>hwA(k)).join('')}</div>`:''};
+// 링크가 없으면 눌러지지 않는 이름표라 헷갈린다. 그때는 실습 안에 보여 주지 않는다(실습 안 자료는 refui.js)
+const hwRefs=(id,sc)=>{if(!HWDOC.url)return'';const l=HWLAB[id+':'+sc]||HWLAB[id];return l?`<div class="refs"><b>HW 자료에서 볼 곳</b>${l.map(k=>hwA(k)).join('')}</div>`:''};

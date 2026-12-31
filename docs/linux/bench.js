@@ -13,7 +13,7 @@ MISSIONS.push({id:'first',hide:1,cli:'하드웨어',tag:'조립한 PC',name:'내
   read:[[/^sda.*$/m,'첫 번째 디스크라 sda입니다. 실제 M.2 NVMe SSD라면 nvme0n1이라는 이름으로 보입니다.']],end:'내가 꽂은 세 가지를 리눅스가 모두 알아봤습니다. 조립이 끝났다고 말할 수 있는 것은 바로 이 순간입니다.'}],
  on(){},say30:'부품을 꽂은 것과 인식된 것은 다르기 때문에, 조립한 뒤에는 운영체제에서 다시 확인합니다. CPU는 lscpu, 메모리는 free, 디스크는 lsblk로 봅니다. 하나라도 안 보이면 전원을 끄고 그 부품부터 다시 꽂아 봅니다.',
  ask:'PC를 조립한 뒤에 잘됐는지 어떻게 확인하나요?',en:'After I build the PC, I check that the system can see every part. I use lscpu for the CPU, free for the memory, and lsblk for the disk. If something is missing, I power it off and reseat that part first.',
- book:['cli1','parts'],follow:[['메모리가 절반만 보이면요?','한 개가 덜 꽂혔거나 고장일 수 있습니다. 전원을 끄고 다시 꽂아 보고, 그래도 안 되면 한 개씩 따로 꽂아 봅니다.'],['디스크가 안 보이면요?','먼저 BIOS 화면에서 보이는지 봅니다. BIOS에도 없으면 꽂힘과 케이블 문제이고, BIOS에는 있는데 운영체제에서 안 보이면 설정이나 드라이버 문제일 수 있습니다.']],
+ follow:[['메모리가 절반만 보이면요?','한 개가 덜 꽂혔거나 고장일 수 있습니다. 전원을 끄고 다시 꽂아 보고, 그래도 안 되면 한 개씩 따로 꽂아 봅니다.'],['디스크가 안 보이면요?','먼저 BIOS 화면에서 보이는지 봅니다. BIOS에도 없으면 꽂힘과 케이블 문제이고, BIOS에는 있는데 운영체제에서 안 보이면 설정이나 드라이버 문제일 수 있습니다.']],
  real:'명령의 결과는 진짜 리눅스가 센 값입니다. 조립 화면의 부품 크기와 여기서 보이는 크기는 가상 PC라 실제보다 훨씬 작습니다.',after:['noboot','다음: 화면이 안 나오는 PC']});
 
 // 받침이 있는지에 따라 조사를 고른다
@@ -60,7 +60,7 @@ const PARTS=[
  {id:'mon',n:'모니터 케이블',en:'Monitor cable',at:'gport',need:['gpu'],w:'그래픽카드의 신호를 <b>모니터로</b> 보냅니다.',why:'그래픽카드가 있으면 메인보드가 아니라 <b>그래픽카드 쪽 단자</b>에 꽂아야 합니다.',bad:'PC는 정상인데 화면만 검습니다. 가장 먼저 확인할 쉬운 원인입니다.',srv:'서버는 평소 모니터 없이 쓰고, 원격 관리 장치(BMC)로 화면을 봅니다.'}];
 function openBuild(){
  document.title='PC 조립';const st={in:{},sel:null,done:[],lit:null,on:false,screen:['꺼짐'],led:'',msg:null,post:0};
- const x=X={stop(){clearInterval(x.tm)}};
+ const x=X={s:st,stop(){clearInterval(x.tm)}};
  const names=Object.fromEntries(PARTS.map(p=>[p.id,p.n])),part=()=>PARTS.find(p=>p.id===st.sel);
  const post=()=>{// 지금 상태로 전원을 켜면 어떻게 되나
   const h=st.in;if(!h.psu||!h.p24)return[['반응 없음'],'','전기가 메인보드까지 오지 않습니다. 전원장치와 24핀 전원선이 필요합니다.'];
@@ -71,7 +71,7 @@ function openBuild(){
   if(!h.ssd)return[['부팅할 장치가','없습니다'],'BOOT','POST는 통과했습니다. 하지만 운영체제를 읽어 올 저장장치가 없습니다.'];
   return null};
  function draw(){const p=part(),left=PARTS.length-st.done.length;
-  paint(`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>PC를 직접 조립해 보세요</h1>${bookBtn(['parts','boot'])}<span class="soft" id="cnt">${st.done.length} / ${PARTS.length}개 완료</span></div>
+  paint(`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>PC를 직접 조립해 보세요</h1>${Ref.btn()}<span class="soft" id="cnt">${st.done.length} / ${PARTS.length}개 완료</span></div>
   <p class="lead">면접에서는 “부품을 말해 보세요”, “어떤 순서로 조립하나요?”라고 묻습니다. 부품을 고르고, 그림에서 꽂을 자리를 누르세요. 순서가 틀리면 이유를 알려 줍니다.</p>
   <div class="lab"><div class="stack">${st.fin?recap():''}<div class="card"><h3>부품</h3><div class="tray">${PARTS.map(q=>`<button data-pick="${q.id}" class="${st.sel===q.id?'sel':''} ${st.in[q.id]?'used':''}" ${st.in[q.id]?'disabled':''}>${q.n}<small lang="en">${q.en}</small></button>`).join('')}</div>
   ${p?`<div class="sec stack"><h2>${p.n}${p.n.includes(p.en)?'':` <small lang="en">${p.en}</small>`}</h2><p>${p.w}</p><p>${p.why}</p><div class="know"><p><b>고장 나거나 빠지면</b> ${p.bad}</p><p style="margin-top:8px"><b>서버에서는</b> ${p.srv}</p></div><p><b>그림에서 꽂을 자리를 누르세요.</b></p><div><button data-where="1">자리를 모르겠어요</button></div></div>`:`<p class="soft">${left?'부품을 하나 골라 보세요. 무엇부터 해야 할까요?':'모두 꽂았습니다. 그림의 전원 버튼을 눌러 보세요.'}</p>`}${hwRefs('build')}
@@ -143,7 +143,7 @@ function detective(D){
  const show=()=>$('#say')?.scrollIntoView({block:'nearest',behavior:'smooth'});
  function draw(){
   const c=s.c,l=left(),r=s.tests.at(-1)?.r,pic={...D.pic(c),sel:s.sel,on:s.on,led:s.on?D.SYM[r][1]:'',screen:s.on?D.SYM[r][2]:['꺼짐'],hot:s.on&&/도/.test(D.SYM[r][2].join())&&!/45도/.test(D.SYM[r][2].join())};
-  const head=`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>${s.end?`범인을 증명했습니다: ${nm(f)}`:D.h1}</h1>${bookBtn(D.book)}<span class="soft" id="cnt">시험 ${s.tests.length}번</span></div>`;
+  const head=`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>${s.end?`범인을 증명했습니다: ${nm(f)}`:D.h1}</h1>${Ref.btn()}<span class="soft" id="cnt">시험 ${s.tests.length}번</span></div>`;
   if(s.end){paint(head+done());return}
   const m=s.sel&&D.menu(s.sel,c);
   paint(`${head}<p class="lead">${D.lead}</p>
@@ -163,7 +163,7 @@ function detective(D){
  x.click=(b,g)=>{const d=b?.dataset||{};if(d.pw)g='power';
   if(d.new)return detective(D);if(d.tip){s.hint++;s.msg=['info',tip()];draw();return show()}
   if(d.safe){s.safe=true;const p=s.pend;act(...p);s.msg[1]='전원선을 뽑고 손목띠를 찼습니다. 다시 켤 때는 전원선을 꽂고, 만질 때는 다시 뽑는 것으로 하겠습니다.<br>'+s.msg[1];draw();return show()}
-  if(d.do)return act(s.sel,d.do);if(d.guess)return answer(d.guess);if(d.book)return;
+  if(d.do)return act(s.sel,d.do);if(d.guess)return answer(d.guess);
   if(g==='power'){s.sel=null;return test()}
   if(g){s.sel=!D.menu(g,s.c)&&!N[g]?null:s.sel===g?null:g;draw()}};
  draw();
@@ -172,7 +172,7 @@ function detective(D){
 const talk=D=>`<div class="sec stack"><h3>면접이라면 이렇게 물어봅니다</h3><p>“${D.ask}”</p><textarea id="note" data-k="${D.id}" aria-label="내 답변">${esc(mem.get('note.'+D.id,''))}</textarea><details><summary>예시 답변 보기 (30초)</summary><p>${D.say30}</p></details><details><summary>영어로 말하면</summary><p lang="en">${D.en}</p></details></div><div class="sec stack"><h3>꼬리 질문</h3>${D.follow.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>`;
 
 const ST=s=>s===9?'정상 예비 메모리':`메모리 막대 ${s}`;
-const NOBOOT={id:'noboot',name:'화면이 안 나오는 PC',book:['nodisplay','boot'],h1:'전원은 켜지는데 화면이 안 나옵니다',lead:'하드웨어 면접에서 아주 자주 나오는 질문입니다. 고장은 매번 무작위로 바뀝니다. 짐작이 아니라 <b>시험 결과로</b> 범인을 증명하세요.',
+const NOBOOT={id:'noboot',name:'화면이 안 나오는 PC',h1:'전원은 켜지는데 화면이 안 나옵니다',lead:'하드웨어 면접에서 아주 자주 나오는 질문입니다. 고장은 매번 무작위로 바뀝니다. 짐작이 아니라 <b>시험 결과로</b> 범인을 증명하세요.',
  F:{loose:{n:'A2 칸의 메모리가 덜 꽂힘',why:'가장 흔한 원인입니다. 걸쇠가 양쪽 모두 올라와야 다 꽂힌 것입니다.'},s1:{n:'메모리 막대 1 불량',why:'막대를 다른 칸에 꽂아도 고장이 따라왔습니다. 그래서 칸이 아니라 막대입니다.'},s2:{n:'메모리 막대 2 불량',why:'막대를 다른 칸에 꽂아도 고장이 따라왔습니다. 그래서 칸이 아니라 막대입니다.'},A2:{n:'메모리 칸 A2 불량',why:'정상 메모리를 꽂아도 그 칸에서만 고장이 났습니다. 그래서 막대가 아니라 칸이고, 메인보드를 수리하거나 바꿔야 합니다.'},B2:{n:'메모리 칸 B2 불량',why:'정상 메모리를 꽂아도 그 칸에서만 고장이 났습니다. 그래서 막대가 아니라 칸이고, 메인보드를 수리하거나 바꿔야 합니다.'},
   p8:{n:'CPU 보조전원선 빠짐',why:'팬은 다른 전원으로 돌기 때문에 켜진 것처럼 보입니다. 정작 CPU는 전기를 못 받고 있었습니다.'},gpu:{n:'그래픽카드 덜 꽂힘',why:'무거운 카드라 옮기는 중에 자주 빠집니다. 끝의 걸쇠까지 걸어야 합니다.'},mon:{n:'모니터 케이블 빠짐',why:'PC는 처음부터 정상이었습니다. 쉬운 것을 먼저 확인하는 이유입니다.'},psu:{n:'전원장치 약해짐',why:'켜는 순간은 버티지만 부품들이 전기를 쓰기 시작하면 모자라 꺼졌습니다. 그래서 화면이 나오기도 전에 다시 시작했습니다.'},cmos:{n:'BIOS 설정이 꼬임',why:'잘못된 설정으로 시작에 실패할 때마다 메인보드가 스스로 다시 켰습니다. CMOS를 초기화해 처음 값으로 돌리자 켜졌습니다. 부품은 모두 정상이었습니다.'}},
  more:['s1','s2','A2','B2','loose','psu','cmos'],base:()=>({ram:{A2:1,B2:2},gpu:true,re:{},newpsu:false}),
@@ -203,7 +203,7 @@ const NOBOOT={id:'noboot',name:'화면이 안 나오는 PC',book:['nodisplay','b
  follow:[['30초마다 꺼졌다 켜지면 무엇을 의심하나요?','화면이 아예 안 나오면 전원장치, BIOS 설정, 메모리를 의심합니다. 화면이 나왔다가 꺼지면 온도를 먼저 봅니다. 높으면 팬과 쿨러 쪽, 정상이면 전원장치나 메모리 쪽입니다. 이 경우는 “켜졌다가 얼마 못 가 꺼집니다” 실습에서 해 볼 수 있습니다.'],['메모리 막대와 칸 가운데 무엇이 고장인지 어떻게 아나요?','막대를 정상인 다른 칸으로 옮깁니다. 고장이 막대를 따라가면 막대, 원래 칸에 남으면 칸이나 메인보드 문제입니다.'],['서버라면 무엇이 다른가요?','모니터 없이도 원격 관리 장치(BMC)의 기록에서 멈춘 시각과 부품 이름을 볼 수 있습니다. 그래서 먼저 기록을 보고, 그다음 같은 원칙으로 좁힙니다. 서비스 중인 서버라면 영향 범위와 승인도 확인합니다.']],
  real:'증상과 원인이 늘 이렇게 깔끔하지는 않습니다. DRAM 불빛이 켜져도 CPU나 메인보드가 원인일 때가 있습니다. 여기서는 생각하는 방법을 익히려고 자주 있는 원인 열 가지만 넣었습니다.'};
 
-const LOOP={id:'loop',name:'켜졌다가 꺼지는 PC',book:['loop','nodisplay'],h1:'켜졌다가 얼마 못 가 꺼집니다',lead:'화면은 나오는데 버티지 못하고 꺼지는 PC입니다. 이번에는 <b>몇 초 만에 꺼지는지, 얼마나 뜨거운지</b>가 단서입니다. 고장은 매번 바뀝니다.',
+const LOOP={id:'loop',name:'켜졌다가 꺼지는 PC',h1:'켜졌다가 얼마 못 가 꺼집니다',lead:'화면은 나오는데 버티지 못하고 꺼지는 PC입니다. 이번에는 <b>몇 초 만에 꺼지는지, 얼마나 뜨거운지</b>가 단서입니다. 고장은 매번 바뀝니다.',
  F:{paste:{n:'서멀 페이스트가 말라 있음',why:'팬은 잘 돌았지만 CPU의 열이 쿨러로 건너가지 못했습니다. 오래된 PC에서 흔합니다.'},fan:{n:'CPU 팬이 멈춤',why:'팬의 전원선이 빠져 있었습니다. 쿨러가 달려 있어도 바람이 없으면 금방 뜨거워집니다.'},dust:{n:'먼지로 바람길이 막힘',why:'천천히 뜨거워졌습니다. 식히는 힘이 조금 모자랐기 때문입니다. 서버에서도 막힌 바람길은 흔한 과열 원인입니다.'},short:{n:'보드 아래 합선',why:'보드 뒷면이 케이스 금속에 닿아 있었습니다. 전원장치가 위험을 느끼고 바로 끊었습니다.'},psu:{n:'전원장치 약해짐',why:'가벼운 일은 버티지만, 부품이 전기를 많이 쓰는 순간 모자라 꺼졌습니다.'},ram:{n:'메모리가 불안정함',why:'켜지기는 해도 쓰다 보면 오류가 나서 다시 시작했습니다.'},gpu:{n:'그래픽카드 불량',why:'일을 시작하면 문제를 일으켜 PC 전체를 꺼뜨렸습니다.'}},
  more:['psu','ram','gpu','psu','ram','gpu'],base:()=>({re:{},clean:false,newpsu:false,ram:'old',gpu:'old'}),
  sim(f,c){if(f==='short'&&!c.re.short)return'FAST';if(f==='fan'&&!c.re.fan)return'NOFAN';if(f==='paste'&&!c.re.paste)return'HOT';if(f==='dust'&&!c.clean)return'SLOW';
@@ -246,7 +246,7 @@ function openRaid(){
   s.reb=true;s.msg=['info','새 디스크에 빠진 조각을 채우는 중입니다. 실제로는 몇 시간에서 며칠이 걸리고, 그동안 남은 디스크가 많이 일합니다.'];draw();x.tm=setTimeout(()=>{hit('rebuild');s.reb=false;s.x=[];s.msg=['good','복구가 끝났습니다. 다시 여유가 생겼습니다.'];draw()},1800)}
  function draw(){const R=RL[s.l],n=Object.keys(s.done).length,all=n===RTASK.length,ok=alive(s.l,s.x),fin=s.q>=RQ.length;
   if(fin&&!s.saved){s.saved=1;const d=mem.get('done',{});d.raidlab={h:0,m:0};mem.set('done',d)}
-  paint(`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>RAID를 직접 고장 내 보세요</h1>${bookBtn(['raid','disk'])}<span class="soft" id="cnt">해 보기 ${n} / ${RTASK.length}</span></div><p class="lead">RAID는 면접에서 가장 자주 묻는 주제입니다. 숫자를 외우지 말고, 디스크를 하나씩 뽑아 <b>언제까지 버티는지</b> 눈으로 확인해 보세요.</p>
+  paint(`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>RAID를 직접 고장 내 보세요</h1>${Ref.btn()}<span class="soft" id="cnt">해 보기 ${n} / ${RTASK.length}</span></div><p class="lead">RAID는 면접에서 가장 자주 묻는 주제입니다. 숫자를 외우지 말고, 디스크를 하나씩 뽑아 <b>언제까지 버티는지</b> 눈으로 확인해 보세요.</p>
   <div class="lab"><div class="stack"><div class="card"><div class="row">${Object.keys(RL).map(l=>`<button data-l="${l}" class="${s.l==l?'go':''}">${RL[l].n}</button>`).join('')}</div>
   <h2>${R.n}</h2><p>${R.w}</p><div class="know"><p>${R.m}</p></div><div class="parts"><span>최소 디스크</span><b>${R.min}개</b><span>2TB ${R.d}개를 묶으면</span><b>${R.cap}TB 사용 가능</b><span>고장 나도 되는 수</span><b>${R.ok}${typeof R.ok==='number'?'개':'개씩'}</b><span>어울리는 곳</span><b>${R.u}</b></div>${hwRefs('raidlab')}</div>
   <div class="card"><h3>해 보기</h3>${RTASK.map(t=>`<p class="${s.done[t[0]]?'':'soft'}">${s.done[t[0]]?'완료: ':'· '}${t[1]}</p>`).join('')}</div>

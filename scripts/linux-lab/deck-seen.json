@@ -1,0 +1,28 @@
+{
+ "하드웨어": {
+  "hmethod": "1723bb8f2dc3a6a1",
+  "hinside": "d096fd559aeed7a3",
+  "hparts": "2d3dd7cd13719084",
+  "hbuild": "f313f6394d722f52",
+  "hpost": "472b14a00b824bba",
+  "hnoboot": "913dafca9b9e2d32",
+  "hswap": "ae7d2a89c62115bc",
+  "hloop": "763a1b041acfb270",
+  "hstage": "8045bc448eeb4958",
+  "hbios": "f93953ff2dce6288",
+  "hscope": "a6cb778a377cebd4",
+  "hpower": "88eb9d944c24d06b",
+  "hpsu": "aef617d75d47abe9",
+  "hair": "aa96b7a027a3270d",
+  "hheat": "df9570c593572866",
+  "hraid": "002b10729cc1f297",
+  "hparity": "cfda0a449e103780",
+  "hraidfail": "6079c0f0e8dc777c",
+  "hraidpick": "86ba65585613ea93",
+  "hlabel": "d67af454f3317bd8",
+  "hlabel2": "7a1a84a9a923d973",
+  "hhot": "3ee7dbadc00b9a15",
+  "hsteps": "116a049b6f1e7023",
+  "hticket": "1df13cb66c8a4abc"
+ }
+}

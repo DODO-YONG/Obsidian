@@ -6,8 +6,7 @@ function probe(D){
  document.title=D.name;
  const all=Object.keys(D.F),q=new URLSearchParams(location.search).get('fault'),last=mem.get('last.'+D.id,''),pool=all.filter(k=>k!==last),f=all.includes(q)?q:pool[Math.random()*pool.length|0];mem.set('last.'+D.id,f);
  const ids=all.filter(k=>D.F[k].sc===D.F[f].sc),s={f,seen:[],log:[],post:[],msg:null,fix:false,end:false,hint:0,miss:0,stage:!D.stage,v:{}};
- const x=X={fault:f,s,D,stop(){clearInterval(x.tm)}},nm=k=>D.F[k].n,vn=l=>`<b>${l.map(v=>D.C[v]).join(', ')}</b>`,left=()=>ids.filter(k=>s.seen.every(c=>D.obs(k,c)===D.obs(f,c)));
- const say=(a,b)=>{s.msg=[a,b];draw();show()},show=()=>$('#say')?.scrollIntoView({block:'nearest',behavior:'smooth'});x.say=say;
+ const x=X={fault:f,s,D,stop(){clearInterval(x.tm)}},nm=k=>D.F[k].n,vn=l=>`<b>${l.map(v=>D.C[v]).join(', ')}</b>`,left=()=>ids.filter(k=>s.seen.every(c=>D.obs(k,c)===D.obs(f,c))); const say=(a,b)=>{s.msg=[a,b];draw();show()},show=()=>$('#say')?.scrollIntoView({block:'nearest',behavior:'smooth'});x.say=say;
  function look(c){
   if(D.pre?.(c,s,x,look))return;
   if(s.fix){if(D.after(f,c)){if(!s.post.includes(c))s.post.push(c);const no=D.verify.filter(v=>!s.post.includes(v));
@@ -34,7 +33,7 @@ function probe(D){
   if(s.fix)return`고친 뒤에는 ${jo(vn(D.verify.filter(v=>!s.post.includes(v))),'을','를')} 다시 봅니다.`;
   return D.tip(f,s,l)}
  function draw(){
-  const l=left(),head=`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>${s.end?`원인을 찾아 고쳤습니다: ${nm(f)}`:D.h1}</h1>${bookBtn(D.book)}<span class="soft" id="cnt">확인 ${s.seen.length}번</span></div>`;
+  const l=left(),head=`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>${s.end?`원인을 찾아 고쳤습니다: ${nm(f)}`:D.h1}</h1>${Ref.btn()}<span class="soft" id="cnt">확인 ${s.seen.length}번</span></div>`;
   if(s.end){paint(head+done());return}
   paint(`${head}<div class="lab"><div class="stack">${tkt(D.tk(f))}
   <div class="card"><h2>생각하는 순서</h2><p>${D.lead}</p>${D.know.map((k,i)=>`<details class="know"${i||s.seen.length?'':' open'}><summary>먼저 알기: ${k[0]}</summary><div>${k[1]}</div></details>`).join('')}
@@ -70,7 +69,7 @@ function rackpic(s,f){
  return`<svg class="benchsvg" viewBox="0 0 880 560" aria-label="랙 뒷면: 서버 세 대와 PDU 두 개">${g}</svg>`}
 const SELL=(t,l)=>`<pre style="margin:8px 0">${l.map((r,i)=>`${i+1} | 03:1${2+i}:0${4+i} | ${r}`).join('\n')}</pre>${t}`;
 const SELP=t=>`<pre style="margin:8px 0">${t}</pre>`;
-const POWER={id:'power',pic:rackpic,wide:'옆으로 밀면 오른쪽 PSU와 PDU가 보입니다.',name:'서버 전원 찾기',book:['oob','parts'],h1:'서버 전원에 문제가 생겼습니다',lead:'전기가 들어오는 길을 따라 확인합니다. <b>뜯지 않고 볼 수 있는 것부터</b> 봅니다. 확인할 때마다 원인이 줄어듭니다.',
+const POWER={id:'power',pic:rackpic,wide:'옆으로 밀면 오른쪽 PSU와 PDU가 보입니다.',name:'서버 전원 찾기',h1:'서버 전원에 문제가 생겼습니다',lead:'전기가 들어오는 길을 따라 확인합니다. <b>뜯지 않고 볼 수 있는 것부터</b> 봅니다. 확인할 때마다 원인이 줄어듭니다.',
  tk:f=>POWER.F[f].sc==='one'?['T-1066','Medium','A12, U18','server01(SRV-7K2M41)에서 “전원 이중화 깨짐” 경보가 왔습니다. 서비스는 정상입니다. 확인하고 고쳐 주세요.']:['T-1067','High','A12, U18','어제 이 랙으로 옮긴 server01(SRV-7K2M41)이 꺼져 있습니다. 전원 버튼을 눌러도 아무 반응이 없습니다.'],
  C:{label:'서버 이름표',near:'옆 서버',led:'PSU 불빛',cab:'전원선 양끝',pdu:'PDU 화면',sel:'BMC 기록',btn:'전원 버튼'},btn:{sel:'BMC 기록 보기',btn:'앞면 전원 버튼 누르기'},btn2:{label:'이름표 읽기',near:'옆 서버 보기',led:'PSU 불빛 보기',cab:'전원선 양끝 보기',pdu:'PDU 화면 보기'},
  F:{cord:{sc:'one',n:'전원선이 덜 꽂힘',act:'seat',did:'전원선을 끝까지 꽂고 빠지지 않게 고정 고리를 걸었습니다.',why:'PSU는 멀쩡했습니다. 불이 꺼졌다고 바로 PSU를 바꿨다면 새 PSU도 켜지지 않았을 것입니다.'},
@@ -123,7 +122,7 @@ function conpic(s,f){
   body=`<div class="bio"><b>SETUP UTILITY</b><div class="parts"><span>CPU</span><b>2</b><span>Memory</span><b>128GB</b><span>Disk 0</span><b>${no?'Not present':'960GB SSD, server01-os'}</b></div><p style="margin-top:12px">Boot order</p>${B.filter(b=>!(no&&b[0].startsWith('Disk'))).map((b,i)=>`<div class="bo"><span>${b[1]?i+1+'.':'—'} ${b[0]}${b[1]?'':' (Disabled)'}</span>${i||!b[1]?`<button data-x="up" data-i="${i}" aria-label="${b[0]} 위로">▲ 위로</button>`:''}</div>`).join('')}<div class="row" style="margin-top:12px"><button data-x="save">저장하고 다시 시작 (F10)</button><button data-x="esc">바꾸지 않고 나가기 (Esc)</button></div></div>`}
  else body=`<pre class="con" aria-label="원격 화면">${on?esc(full.slice(0,n).join('\n')):'<span class="soft">원격 화면이 닫혀 있습니다. 아래에서 “원격 화면 보기”를 누르세요.</span>'}</pre>`;
  return`${strip}<div class="srv"><div class="top"><span>BMC 원격 화면: server01</span><span>${`<i class="led on"></i>`} 전원 켜짐</span></div>${body}</div>`}
-const STAGE={id:'stage',pic:conpic,name:'어느 단계에서 멈췄나',book:['bootfail','boot','oob'],h1:'서버가 켜지다가 멈췄습니다',lead:'서버는 <b>전원 → POST → 부팅 장치 → OS → 로그인</b> 순서로 켜집니다. 부품부터 의심하지 말고, <b>어디까지 갔는지</b>를 먼저 봅니다.',
+const STAGE={id:'stage',pic:conpic,name:'어느 단계에서 멈췄나',h1:'서버가 켜지다가 멈췄습니다',lead:'서버는 <b>전원 → POST → 부팅 장치 → OS → 로그인</b> 순서로 켜집니다. 부품부터 의심하지 말고, <b>어디까지 갔는지</b>를 먼저 봅니다.',
  tk:()=>['T-1071','High','A12, U18','server01이 다시 켜지다가 돌아오지 않습니다. ping도 SSH도 안 됩니다. 전원 불은 들어와 있고, 어제 저녁에 부품 작업이 있었습니다.'],
  C:{scr:'원격 화면',sel:'BMC 기록',bios:'BIOS 설정 화면',bay:'앞면 디스크 칸'},btn:{scr:'원격 화면 보기',sel:'BMC 기록 보기',bios:'BIOS 설정 화면 열기 (F2)',bay:'앞면 디스크 칸 보기'},
  F:{ram:{n:'메모리가 덜 꽂힘',act:'ram',req:['sel'],did:'승인을 받고 서버를 껐습니다. 전원선을 뽑고 손목띠를 찬 뒤, DIMM_A1을 양쪽 걸쇠가 잠길 때까지 다시 꽂고 켰습니다.',why:'POST에서 멈췄으니 OS보다 먼저, 부품 쪽을 봤습니다. 화면과 BMC 기록이 같은 칸을 가리켰습니다. 다시 꽂아도 같다면 메모리를 바꾸고, 그래도 같다면 칸이나 CPU를 의심합니다.'},
@@ -177,7 +176,7 @@ function heatpic(s,f){
  ${cab&&seen('back')?'<g pointer-events="none"><path d="M652 150c30 10 -10 24 22 34s-12 22 14 34M664 146c34 14 -8 22 20 36s-4 26 8 38M680 148c20 18 -14 26 10 40s-10 20 4 32" stroke="#8FA0AC" stroke-width="8" fill="none"/></g>'+T(764,246,'케이블 뭉치','text-anchor="middle" font-size="15"'):''}</svg>`}
 const HS=(a,b,i,fan)=>[['CPU1 Temp',a],['CPU2 Temp',b],['Inlet Temp',i]].map(([n,v])=>`${n.padEnd(11)}| ${String(v).padStart(5)} degrees C | ${v>=80||(n[0]==='I'&&v>=33)?'cr':'ok'}`).concat(fan).join('\n');
 const FANS=(a,b)=>[`FAN1        | ${String(a).padStart(5)} RPM       | ok`,`FAN2        | ${String(a).padStart(5)} RPM       | ok`,`FAN3        | ${String(b).padStart(5)} RPM       | ${b?'ok':'cr'}`];
-const HEAT={id:'heat',pic:heatpic,wide:'옆으로 밀면 랙 뒤쪽이 보입니다.',name:'서버 과열',book:['oob','logs'],h1:'서버 온도가 높다는 경고가 떴습니다',lead:'<b>이 서버만의 문제인지, 주변 전체의 문제인지</b>부터 나눕니다. 그다음 공기가 지나는 길을 앞에서 뒤로 따라갑니다.',
+const HEAT={id:'heat',pic:heatpic,wide:'옆으로 밀면 랙 뒤쪽이 보입니다.',name:'서버 과열',h1:'서버 온도가 높다는 경고가 떴습니다',lead:'<b>이 서버만의 문제인지, 주변 전체의 문제인지</b>부터 나눕니다. 그다음 공기가 지나는 길을 앞에서 뒤로 따라갑니다.',
  tk:()=>['T-1074','High','A12, U18','server01의 CPU 온도가 위험 수준이라는 경고가 왔습니다. 서비스는 아직 되지만 느려졌습니다. 꺼지기 전에 원인을 찾아 주세요.'],
  C:{sen:'BMC 센서',near:'주변 서버',front:'랙 앞면',back:'랙 뒷면'},btn:{sen:'BMC 센서 보기',near:'주변 서버 온도 보기',front:'랙 앞면 보기',back:'랙 뒷면 보기'},
  F:{fan:{n:'팬 고장',act:'fan',did:'새 팬을 손에 들고 준비한 뒤, 서버를 켠 채로 FAN3만 바꿨습니다.',why:'들어오는 공기는 시원한데 팬 하나가 0 RPM이었습니다. 식힐 바람이 모자라 두 CPU가 함께 뜨거워졌습니다.',req:['near']},
@@ -229,7 +228,7 @@ const PICK=[
 function openPick(){
  document.title='맞는 부품 고르기';const s={i:0,ok:false,h:false,bad:[],msg:null,miss:0,ord:null},x=X={s},say=(a,b)=>{s.msg=[a,b];draw();$('#say')?.scrollIntoView({block:'nearest',behavior:'smooth'})};
  const lab=(l,h)=>`<span class="lbl spec">${h?`<i>${h}</i>`:''}${l.map((t,i)=>i?`<span>${t}</span>`:`<b>${t}</b>`).join('')}</span>`;
- function draw(){const r=PICK[s.i],head=`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>${r?'창고에서 맞는 부품을 고르세요':'맞는 부품을 모두 골랐습니다'}</h1>${bookBtn(['disk','raid','net'])}<span class="soft" id="cnt">${Math.min(s.i+1,PICK.length)} / ${PICK.length}</span></div>`;
+ function draw(){const r=PICK[s.i],head=`<div class="top1"><button class="plain" data-go="home">← 처음 화면</button><h1>${r?'창고에서 맞는 부품을 고르세요':'맞는 부품을 모두 골랐습니다'}</h1>${Ref.btn()}<span class="soft" id="cnt">${Math.min(s.i+1,PICK.length)} / ${PICK.length}</span></div>`;
   if(!r){const d=mem.get('done',{});d.pick={h:0,m:s.miss};mem.set('done',d);
    return paint(head+`<div class="card" style="margin-top:16px"><div class="sec" style="border:0;padding:0"><h3>고르는 기준을 정리하면</h3><div class="parts" style="max-width:52em"><b>디스크</b><span>연결 방식(SATA, SAS, NVMe) → 모양 → 같거나 더 큰 용량</span><b>메모리</b><span>DDR 세대 → 서버용(RDIMM, ECC) → 용량과 속도</span><b>PSU</b><span>서버 모델 → 출력(W) → 교류인지 직류인지</span><b>광모듈</b><span>모양(SFP+, SFP28, QSFP28)과 속도 → SR 또는 LR</span><b>광케이블</b><span>멀티모드 또는 싱글모드 → 단자(LC, MPO) → 길이</span></div></div><div class="sec"><h3>켠 채로 바꿀 수 있나</h3><p><b>보통 켠 채로</b>: 앞면 디스크, 이중화된 PSU, 광모듈, 일부 팬. <b>끄고</b>: 메모리, CPU, 메인보드. 모델마다 다르니 설명서를 먼저 확인합니다.</p></div>${talk(PICKT)}${hwRefs('pick')}<div class="sec"><h3>실제와 다른 점</h3><p>라벨은 연습용으로 줄인 것입니다. 실제로는 부품 번호(P/N)로 맞는지 확인하는 것이 가장 확실하고, 바꿔도 되는 부품 목록은 회사와 제조사가 정합니다.</p></div><div class="sec row"><button class="go" data-go="hwraid">진짜 리눅스에서: 고장 난 디스크 찾아 교체하기</button><button data-re="1">처음부터 다시</button><button data-go="home">처음 화면으로</button></div></div>`)}
   s.ord??=r.o.map((_,i)=>i).sort(()=>Math.random()-.5);

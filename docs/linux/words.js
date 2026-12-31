@@ -98,7 +98,6 @@ const Gloss=(()=>{
   tip.style.left=x+'px';tip.style.top=(up>8?up:Math.min(rs.at(-1).bottom+8,innerHeight-h-8))+'px'}
  function hide(){clearTimeout(tm);tip.hidden=true;now=null}
  const hit=e=>{const p=e.composedPath();return p.includes(tip)?tip:p.find(n=>n.classList?.contains('w'))};
- // 교재 그림은 따로 떨어진 방(shadow)이라 그 안에서도 듣는다
  const watch=r=>r.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const s=hit(e);if(s===tip)return clearTimeout(tm);if(s){clearTimeout(tm);if(now)return show(s);tm=setTimeout(()=>s.isConnected&&show(s),130);return}clearTimeout(tm);if(now){clearTimeout(tm);tm=setTimeout(hide,180)}});watch(document);
  document.addEventListener('click',e=>{const s=hit(e);if(s===tip)return;if(!s||s.closest('button'))return hide();if(now===s&&e.pointerType==='touch')return hide();show(s)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()},true);
