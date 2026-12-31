@@ -32,7 +32,7 @@ ${ask('serial','뽑을 디스크의 번호는','lsblk -o NAME,SIZE,MODEL,SERIAL'
 ${ask('md','리눅스가 묶은 RAID의 상태는','cat /proc/mdstat','<b>[UUU]</b>는 디스크 세 개가 모두 정상이라는 뜻입니다. 밑줄(_)은 빠진 자리, <b>(F)</b>는 고장 난 디스크입니다. 복구 중이면 진행률(%)이 나옵니다.')}
 ${ask('rm','RAID에서 고장 난 디스크를 빼려면','sudo mdadm --manage /dev/md0 --remove /dev/sdX','손으로 뽑기 전에 리눅스에게 먼저 알립니다. (F) 표시가 없는 디스크라면 <code>--fail</code>을 먼저 합니다.')}
 ${ask('add','새 디스크를 넣으려면','sudo mdadm --manage /dev/md0 --add /dev/sdX','리눅스가 묶은 RAID는 보통 직접 넣어 줘야 복구가 시작됩니다. 그다음 /proc/mdstat에서 끝날 때까지 봅니다.')}
-${ask('card','RAID 카드에 꽂힌 디스크의 상태는','sudo storcli /c0 /eall /sall show','c0은 첫 번째 카드, eall은 모든 디스크 상자, sall은 모든 칸입니다. <b>State</b>가 <b>Failed</b>인 줄의 칸 번호를 봅니다.')}
+${ask('card','RAID 카드에 꽂힌 디스크의 상태는','sudo storcli /c0 /eall /sall show','c0은 첫 번째 카드, eall은 모든 디스크 상자, sall은 모든 칸입니다. <b>State</b>가 <b>Onln</b>(정상)이 아닌 줄의 칸 번호를 봅니다. 고장 난 디스크는 도구에 따라 Offln, UBad, Failed처럼 나옵니다.')}
 ${ask('vd','카드가 묶은 RAID 전체는 버티나','sudo storcli /c0 /vall show','<b>Optl</b>은 정상, <b>Dgrd</b>는 디스크가 빠졌지만 아직 버티는 상태입니다.')}
 ${ask('loc','뽑을 디스크를 눈으로 찾으려면','sudo storcli /c0/e252/s3 start locate','상자 252번, 3번 칸의 불빛을 깜빡이게 합니다. 끝나면 <code>stop locate</code>로 끕니다.')}
 ${ask('rb','카드의 복구는 얼마나 됐나','sudo storcli /c0/e252/s3 show rebuild','<b>Progress%</b>를 봅니다. 카드는 새 디스크를 꽂으면 스스로 복구를 시작하는 경우가 많습니다. 칸의 상태가 Rbld면 복구 중입니다.')}
@@ -168,7 +168,7 @@ ${saying('설정 파일은 주로 /etc에 있습니다. 예를 들어 SSH 서버
 ${more([['로그는 파일로만 보나요?','요즘은 journalctl로도 봅니다. 파일은 Ubuntu가 /var/log/syslog, Red Hat 계열이 /var/log/messages입니다.']])}`},
 
 {id:'boot',g:'base',t:'서버가 켜지는 순서',w:'POST, GRUB, 커널, systemd가 헷갈릴 때',b:`
-<p>매장을 여는 순서와 비슷합니다. 앞 단계가 끝나야 다음으로 갑니다.</p>
+<p>매장을 여는 순서와 비슷합니다. 앞 단계가 끝나야 다음으로 갑니다. 리눅스가 켜지는 과정을 자세히 나눈 것입니다.</p>
 ${seq([['펌웨어(BIOS/UEFI): 불을 켜고 점검','부품을 점검하고(POST) 부팅할 디스크를 고릅니다.'],['부트로더(GRUB): 점장 부르기','커널을 찾아 메모리에 올립니다.'],['커널: 점장 출근','하드웨어를 알아보고 디스크를 연결합니다.'],['systemd: 직원 배치','커널이 맨 처음 켜는 프로그램입니다. 네트워크와 SSH 같은 서비스를 시작합니다.'],['로그인: 문 열기','사용자가 접속할 수 있습니다.']])}
 <p>어디서 멈췄는지로 원인을 좁히는 방법은 ${to('stage','켜지다가 멈췄을 때')}에 있습니다. 리눅스 기록은 커널부터 남습니다. 그래서 <b>POST에서 멈추면 리눅스 로그가 없고</b>, 불빛과 비프음, BMC 기록을 봅니다.</p>
 ${saying('먼저 펌웨어가 POST로 하드웨어를 점검하고 부팅 장치를 고릅니다. 부트로더인 GRUB이 커널을 메모리에 올립니다. 커널이 하드웨어를 인식하고 루트 파일 시스템을 연결하면, systemd가 서비스를 시작하고 로그인 화면이 나옵니다.')}

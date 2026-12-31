@@ -2,7 +2,7 @@
 # 보기: python3 deck.py <발표 자료 project 폴더> <리눅스|하드웨어>      자료에 반영한 뒤 기억하기: 끝에 --save
 import sys,re,json,os,html,hashlib
 P,K=sys.argv[1:3]; F=os.path.join(os.path.dirname(os.path.abspath(__file__)),'deck-seen.json')
-SKIP=set('cover asked english quiz1 quiz2 wrap hcover hasked hsay hen hquiz1 hquiz2 hwrap'.split())   # 면접 조사·발표용 쪽은 공개 자료에 넣지 않는다
+SKIP=set('cover asked english quiz1 quiz2 wrap hcover hasked hsay hen hquiz1 hquiz2 hwrap find hfind hsay2'.split())   # 면접 조사·발표용 쪽과 찾아보기 쪽은 공개 자료에 넣지 않는다
 # 쪽 이름 → 자료 주제 (이름이 같으면 적지 않는다)
 TO=dict(cmds='cli1 cli2 cli3 cli4',bootfail='stage',hmethod='method',hinside='inside',hparts='parts',hbuild='build',hpost='stage boot',hnoboot='nodisplay',hswap='stick',hloop='loop',hstage='stage',hbios='stage',hscope='scope',hpower='power',hpsu='psu',hair='air',hheat='heat',hraid='raid',hparity='raid',hraidfail='raidfail',hraidpick='raidpick',hlabel='label',hlabel2='label2',hhot='hot',hsteps='steps',hticket='method psu')
 seen=json.load(open(F)) if os.path.exists(F) else {}; old=seen.get(K,{}); new={}

@@ -19,6 +19,6 @@
 - **시험**: `cd test && ../../../.venv/bin/python lab.py ../../../docs/linux <저장 폴더> mem,ecc,reboot,raid,hwraid,inode,link,miscable,loss,ssh,slow,cpu,first` (전체 풀이), `bench.py`·`bench2.py`(하드웨어), `dev.py`(패드·폰 화면), `stress.py`(반복해서 켜기), `many.py`(여러 명 동시), `words.py`(영단어 풀이), `layout.py`(스크롤·버튼 위치·화면 키보드), `screens.py`(맥북·패드·폰 화면 찍기)
 - **입장 비밀번호**: `set-password.sh` (직접 입력, 해시만 저장. 12자 이상. HW 자료 주소도 이때 함께 잠근다), 없애기는 `set-password.sh off`
 - 진짜: dmesg, lsblk, mdadm, df, ip, ping, top, iostat 등. 모의: ipmitool, dmidecode, smartctl, storcli, lldpctl, journalctl, systemctl, ethtool -m/-S/-p (화면에 표시됨)
-- **발표 자료를 고쳤다면**: `python3 deck.py <project 폴더> <리눅스|하드웨어>`가 바뀐 쪽과 고칠 자료 주제를 알려 준다 → `ref.js`나 `ref-hw.js`를 고친다 → `node test/refs.js` → `index.html`의 `?v=`를 올린다 → `deck.py … --save`. 리눅스 자료는 아직 기억해 둔 것이 없어 처음 한 번은 모든 쪽이 나온다(자료는 2026-12-31 발표 자료 기준)
+- **발표 자료를 고쳤다면**: `python3 deck.py <project 폴더> <리눅스|하드웨어>`가 바뀐 쪽과 고칠 자료 주제를 알려 준다 → `ref.js`나 `ref-hw.js`를 고친다 → `node test/refs.js` → `index.html`의 `?v=`를 올린다 → `deck.py … --save`. 발표 자료의 쪽 아래에는 실습(`#실습id`)과 자료(`#ref/주제`)로 가는 링크가 있으니, 실습 id나 자료 주제 이름을 바꾸면 발표 자료의 링크도 고친다
 - **자료 시험**: `node test/refs.js`(연결이 끊긴 곳), `test/refs.py <저장 폴더>`(맥북·패드·폰에서 안 가리는지, 그 단계의 자료로 가는지)
 - **사실 검토용 글 뽑기**: `node test/dump.js 저장파일 [실습id,…]`
