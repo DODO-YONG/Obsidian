@@ -1342,44 +1342,44 @@
  ],
  "weeks": [
   {
-   "title": "브라우저에서 여는 DCO 실습실 완성",
+   "title": "웹 브라우저 리눅스·서버 실습실 완성",
    "summary": [
-    "웹 브라우저에서 따로 프로그램을 설치하지 않고 서버 운영을 연습할 수 있는 DCO 실습실을 새로 만들고 핵심 구성을 마쳤다.",
-    "리눅스 장애 문제 12개와 하드웨어 실습 4개를 완성하고, 실습을 돕는 교재 연결과 영어 용어 풀이, 입장 비밀번호 기능까지 갖추었다.",
-    "발표 자료 검토 결과를 반영해 설명의 오류를 바로잡고, 위키의 프로젝트 문구 기록과 개발 보드도 최신 상태로 정리했다."
+    "웹 브라우저에서 바로 리눅스와 서버 하드웨어 문제를 연습할 수 있는 DCO 실습실을 처음 만들고 완성했습니다.",
+    "리눅스 장애 12개와 서버 하드웨어 실습 4개를 채우고, 실습을 가리지 않는 교재 창과 핵심 영단어 풀이까지 붙여 학습 화면을 다듬었습니다.",
+    "발표 자료의 사실 오류를 고쳐 실습 내용에 반영하고, 작업실·위키에 외부 글 정리 기록과 개발 보드도 최신화했습니다."
    ],
    "projects": [
     {
      "name": "DCO 실습실",
      "emoji": "🖥️",
-     "outcome": "웹 브라우저만 열면 느린 인터넷 환경에서도 리눅스 장애 대응과 서버 하드웨어 점검을 단계별로 실습할 수 있게 되었다.",
+     "outcome": "별도 설치 없이 웹 브라우저에서 리눅스 장애 12개와 서버 하드웨어 실습 4개를 교재와 함께 풀어볼 수 있게 되었습니다.",
      "items": [
-      "웹 브라우저에서 바로 실행되는 리눅스 실습 페이지를 만들고, 파일 크기를 줄여 받은 파일을 저장해 두면서 느린 인터넷에서도 무리 없이 열리게 개선했다.",
-      "리눅스 장애 문제 12개와 서버 전원·부팅 단계·과열·부품 고르기 등 하드웨어 실습 4개를 완성하고, 마지막 단계를 푸는 순간 곧바로 해결 상태로 저장되게 했다.",
-      "첫 화면을 그림 타일과 서버 랙 형태로 다시 구성하고, 실습 화면을 가리지 않는 별도 자료 칸에 교재를 연결하며 설명 영역만 따로 위아래로 넘길 수 있게 다듬었다.",
-      "핵심 영어 용어를 함께 보여 주고 마우스를 올리면 한 문장 뜻풀이가 나오도록 구성해 처음 보는 개념도 쉽게 익힐 수 있게 했다.",
-      "입장 비밀번호 기능을 켜고, 발표 자료 사실 검토에서 찾아낸 오류와 모순을 교재와 실습 글에 모두 반영했다."
+      "웹 브라우저에서 리눅스를 시험 실행하는 페이지를 만들고, 용량을 줄여 받은 파일을 저장하며 느린 인터넷에도 대응",
+      "리눅스 장애 12개와 서버 하드웨어 실습 4개(서버 전원, 켜지는 단계, 과열, 부품 고르기)에 설명·힌트·판단 문제 완성",
+      "첫 화면을 그림 타일과 서버 랙 형태로 바꾸고, 설명 칸만 따로 내려 볼 수 있게 나누며 실습을 가리지 않는 교재 칸 연결",
+      "핵심 영단어만 남기고 마우스를 올리면 한 문장 뜻이 나오게 정리했으며, 입장 비밀번호 기능 적용",
+      "발표 자료 사실 검토에서 고친 내용과 모순을 자료·실습 글에 반영하고, 마지막 단계를 풀면 바로 해결로 저장되게 개선"
      ]
     },
     {
      "name": "작업실·위키",
      "emoji": "📝",
-     "outcome": "프로젝트 안내 문구 정리 내역과 전체 작업 현황이 위키에 최신 상태로 반영되었다.",
+     "outcome": "외부에 공개하는 문구·글 정리 내역과 작업 현황이 위키와 개발 보드에 정리되었습니다.",
      "items": [
-      "Midnight Run Korea의 안내 문구와 외부에 공개할 글을 정리한 내용을 위키에 기록했다.",
-      "최근 작업 흐름에 맞춰 개발 보드를 최신 상태로 갱신했다."
+      "Midnight Run Korea 관련 문구와 외부 글 정리 기록을 위키에 추가",
+      "최근 작업 현황에 맞춰 개발 보드 갱신"
      ]
     }
    ],
    "decisions": [
-    "DCO 실습실은 입장 비밀번호를 켜서 허가된 사람만 들어올 수 있게 운영하기로 했다.",
-    "실습 화면의 영어 용어는 핵심 단어만 남기고, 마우스를 올렸을 때 나오는 설명은 한 문장으로 간결하게 줄이기로 했다.",
-    "참고 교재는 실습 화면을 가리지 않는 별도 칸에 배치하고, 설명 영역만 따로 위아래로 움직이게 화면을 나누기로 했다.",
-    "실습의 마지막 단계를 푸는 즉시 해결 완료로 자동 저장되도록 판정 방식을 정했다."
+    "DCO 실습실에 입장 비밀번호를 켜서 접근을 관리하기로 함",
+    "영단어 도움말은 핵심 단어만 남기고 한 문장으로 간결하게 보여 주기로 함",
+    "실습 화면을 가리지 않도록 자료 칸을 따로 두고, 마지막 단계를 푸는 순간 해결 상태로 바로 저장되게 정함",
+    "느린 인터넷 환경에서도 열 수 있도록 브라우저 리눅스 용량을 줄이고 받은 파일을 저장하는 방식을 채택함"
    ],
    "next": [
-    "완성된 리눅스 장애 12개와 하드웨어 실습 4개의 실제 풀이 흐름 점검하기",
-    "느린 인터넷 환경에서도 브라우저 리눅스 실습이 안정적으로 열리는지 확인하기"
+    "완성한 DCO 실습실의 리눅스·하드웨어 문제와 교재 연결 흐름 점검",
+    "갱신한 개발 보드를 바탕으로 다음 작업 이어서 진행"
    ],
    "start": "2026-12-28",
    "end": "2027-01-03",
@@ -1389,40 +1389,40 @@
      {
       "name": "DCO Lab",
       "emoji": "🖥️",
-      "outcome": "Enabled step-by-step practice of Linux incident response and server hardware checks directly in a web browser, even on slow internet connections.",
+      "outcome": "Enabled users to solve 12 Linux troubleshooting scenarios and 4 server hardware labs alongside reference materials directly in a web browser without any installation.",
       "items": [
-       "Built an in-browser Linux lab page and reduced file sizes while caching downloaded files so it loads smoothly on slow internet connections.",
-       "Completed 12 Linux troubleshooting scenarios and 4 hardware labs covering server power, boot stages, overheating, and component selection, saving solved status automatically upon completing the final step.",
-       "Redesigned the landing page with visual tiles and a server rack layout, linked study materials in a separate non-obstructive panel, and made the instruction pane independently scrollable.",
-       "Displayed key English terms with one-sentence hover definitions to make unfamiliar concepts easier to learn.",
-       "Enabled access password protection and fixed errors and inconsistencies across both study materials and lab instructions based on a fact-check of the presentation materials."
+       "Built a web page to run Linux in the browser, reduced its size, saved downloaded files locally, and handled slow internet connections.",
+       "Completed explanations, hints, and decision questions for 12 Linux troubleshooting scenarios and 4 server hardware labs (server power, boot stages, overheating, and component selection).",
+       "Redesigned the home screen with illustrated tiles and a server rack layout, made the explanation panel independently scrollable, and connected a reference pane that does not block the lab view.",
+       "Trimmed English vocabulary tooltips to key terms with one-sentence definitions on hover, and added entry password protection.",
+       "Applied fact-checking corrections and resolved contradictions from presentation materials across reference and lab texts, and updated labs to save as solved immediately upon completing the final step."
       ]
      },
      {
       "name": "Workshop & Wiki",
       "emoji": "📝",
-      "outcome": "Updated the wiki with the latest project copy revisions and overall work status.",
+      "outcome": "Organized public-facing copy, writing revision records, and current work status in the wiki and development board.",
       "items": [
-       "Documented the revised guide copy and public-facing text for Midnight Run Korea in the wiki.",
-       "Updated the development board to reflect recent work progress."
+       "Added Midnight Run Korea copy and records of public writing revisions to the wiki.",
+       "Updated the development board to reflect recent work status."
       ]
      }
     ],
-    "title": "Completed the Browser-Based DCO Lab",
+    "title": "Completed Browser-Based Linux & Server Lab",
     "summary": [
-     "Built the DCO Lab for practicing server operations directly in a web browser without installing extra software, completing its core setup.",
-     "Completed 12 Linux troubleshooting scenarios and 4 hardware labs, along with linked study materials, English term definitions, and password-protected access.",
-     "Corrected explanation errors based on the presentation review and updated the wiki's project copy records and development board."
+     "Built and completed DCO Lab from scratch so users can practice Linux and server hardware troubleshooting directly in a web browser.",
+     "Added 12 Linux troubleshooting scenarios and 4 server hardware labs, and refined the learning interface with a non-intrusive reference pane and concise definitions for key English terms.",
+     "Corrected factual errors from presentation materials across the lab content, and updated Workshop & Wiki with public writing logs and the latest development board status."
     ],
     "decisions": [
-     "Enabled password protection for the DCO Lab to restrict access to authorized users.",
-     "Limited English terms in the lab interface to key words and kept hover explanations to a single concise sentence.",
-     "Placed reference materials in a separate panel that does not obscure the lab view and split the layout so only the instruction area scrolls independently.",
-     "Set labs to automatically record completion as soon as the final step is solved."
+     "Enabled an entry password on DCO Lab to manage access.",
+     "Limited English vocabulary tooltips to key terms with a concise one-sentence definition each.",
+     "Separated reference materials into their own pane so they do not cover the lab workspace, and saved labs as solved immediately when the final step is completed.",
+     "Reduced the browser Linux footprint and saved downloaded files locally so the lab can open on slow internet connections."
     ],
     "next": [
-     "Verify the end-to-end solving flow for all 12 Linux troubleshooting scenarios and 4 hardware labs",
-     "Confirm that the in-browser Linux lab loads reliably on slow internet connections"
+     "Review the Linux and hardware scenarios and reference-linking flow in the completed DCO Lab.",
+     "Continue with the next tasks based on the updated development board."
     ]
    }
   },
@@ -1967,5 +1967,5 @@
    }
   }
  ],
- "updated": "2026-12-31 22:02"
+ "updated": "2027-01-01 22:01"
 }
